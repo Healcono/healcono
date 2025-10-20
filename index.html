@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جعبه راه‌حل‌ها</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="text-gray-900">
+
+    <div class="container mx-auto p-4 md:p-6 min-h-screen flex flex-col">
+        <header class="mb-6">
+             <div class="relative py-2 text-center">
+                <!-- Absolute positioned controls -->
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-x-2 sm:gap-x-4">
+                    <div id="lang-switcher" class="flex gap-x-2">
+                        <img src="https://flagcdn.com/ir.svg" width="28" alt="فارسی" class="lang-btn active" data-lang="fa">
+                        <img src="https://flagcdn.com/gb.svg" width="28" alt="English" class="lang-btn" data-lang="en">
+                        <img src="https://flagcdn.com/sa.svg" width="28" alt="العربية" class="lang-btn" data-lang="ar">
+                    </div>
+                    <button id="about-btn" class="bg-gray-200 text-gray-700 hover:bg-indigo-100 hover:text-indigo-700 font-bold w-10 h-10 rounded-full transition-colors flex items-center justify-center text-xl" aria-label="About us">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                    </button>
+                    <button id="help-btn" class="bg-gray-200 text-gray-700 hover:bg-indigo-100 hover:text-indigo-700 font-bold w-10 h-10 rounded-full transition-colors flex items-center justify-center text-xl" aria-label="Help">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </button>
+                </div>
+                <!-- Centered Title -->
+                <div class="flex flex-col items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-700 mb-2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <h1 class="text-3xl md:text-4xl font-bold text-indigo-700" data-translate-key="mainTitle">جعبه راه‌حل‌ها</h1>
+                </div>
+            </div>
+            <p class="text-gray-500 mt-2 text-md md:text-lg text-center" data-translate-key="subtitle">پیمایش چالش‌های تغذیه‌ای نوجوانان با راه‌حل‌های مبتنی بر شواهد</p>
+            
+            <div class="mt-4 max-w-2xl mx-auto">
+                 <input type="search" id="search-input" data-translate-placeholder="searchPlaceholder" placeholder="جستجو در دامنه‌ها، مشکلات و راه‌حل‌ها..." class="w-full px-5 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" aria-label="Search">
+            </div>
+        </header>
+
+        <main id="main-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+            <!-- Column 1: Domains -->
+            <aside class="col-span-1 lg:col-span-3">
+                <div class="card">
+                    <h2 id="domains-title" class="text-xl font-bold mb-4 border-b pb-2"></h2>
+                    <ul id="domains-list" class="space-y-2 max-h-[70vh] overflow-y-auto">
+                        <!-- Filled by JS -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Column 2: Problems -->
+            <aside class="col-span-1 lg:col-span-3">
+                <div class="card">
+                    <h2 id="problems-title" class="text-xl font-bold mb-4 border-b pb-2"></h2>
+                    <ul id="problems-list" class="space-y-2 max-h-[70vh] overflow-y-auto">
+                         <!-- Filled by JS -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Column 3: Solutions -->
+            <section class="col-span-1 lg:col-span-6">
+                 <div class="flex justify-between items-center mb-4">
+                    <h2 id="solutions-title" class="text-2xl font-bold"></h2>
+                     <button id="show-all-btn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors" data-translate-key="showAll"></button>
+                </div>
+                <div id="solutions-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-h-[75vh] overflow-y-auto">
+                     <!-- Filled by JS -->
+                </div>
+            </section>
+        </main>
+
+        <div id="search-results-page" class="hidden flex-grow">
+             <h2 id="search-results-title" class="text-2xl font-bold mb-4"></h2>
+             <div id="search-results-container" class="space-y-4"></div>
+        </div>
+        
+        <footer class="text-center mt-8 py-4 border-t">
+            <p class="text-gray-600" data-translate-key="footerText">طراحی و توسعه: دکتر فاطمه زارعی</p>
+        </footer>
+    </div>
+
+    <!-- Solution Details Modal -->
+    <div id="solution-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-solution-text">
+        <div id="modal-content-solution" class="modal-base bg-white rounded-2xl shadow-2xl w-full max-w-3xl transform scale-95 opacity-0">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-start">
+                <h3 id="modal-solution-text" class="text-2xl font-bold text-gray-800"></h3>
+                <button class="close-modal-btn text-gray-400 hover:text-gray-700 text-4xl font-light" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+                <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                    <h4 class="font-bold text-red-800 mb-2" data-translate-key="problemAnalysisTitle">مسئله شناسی</h4>
+                    <p id="modal-problem" class="font-semibold text-red-900"></p>
+                    <p id="modal-problem-description" class="text-gray-700 mt-1"></p>
+                </div>
+                <div id="modal-factors-container" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help/About Modal -->
+    <div id="help-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
+        <div id="modal-content-help" class="modal-base bg-white rounded-2xl shadow-2xl w-full max-w-3xl transform scale-95 opacity-0">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-start">
+                <h3 id="modal-help-title" class="text-2xl font-bold text-gray-800" data-translate-key="helpTitle">راهنمای جعبه راه‌حل‌ها</h3>
+                <button class="close-modal-btn text-gray-400 hover:text-gray-700 text-4xl font-light" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto text-justify leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-indigo-700 text-lg mb-2" data-translate-key="helpIntroTitle">مقدمه</h4>
+                    <p data-translate-key="helpIntroText"></p>
+                </div>
+                 <div>
+                    <h4 class="font-bold text-indigo-700 text-lg mb-2" data-translate-key="helpHowToTitle">نحوه استفاده</h4>
+                    <ol class="list-decimal list-inside space-y-2" data-translate-key="helpHowToSteps">
+                    </ol>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border">
+                    <h4 class="font-bold text-indigo-700 text-lg mb-2" data-translate-key="helpScientificTitle">شناسنامه علمی</h4>
+                    <p class="text-sm" data-translate-key="helpScientificText">
+                    </p>
+                </div>
+                 <div>
+                    <h4 class="font-bold text-indigo-700 text-lg mb-2" data-translate-key="helpContactTitle">ارتباط با ما</h4>
+                    <p data-translate-key="helpContactText"></p>
+                    <p class="text-left" dir="ltr"><strong>f.zarei@modares.ac.ir</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About Us Modal -->
+    <div id="about-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-about-title">
+        <div id="modal-content-about" class="modal-base bg-white rounded-2xl shadow-2xl w-full max-w-3xl transform scale-95 opacity-0">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-start">
+                <h3 id="modal-about-title" class="text-2xl font-bold text-gray-800" data-translate-key="aboutTitle">درباره ما</h3>
+                <button class="close-modal-btn text-gray-400 hover:text-gray-700 text-4xl font-light" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto text-justify leading-relaxed">
+                <p data-translate-key="aboutContent1"></p>
+                <p data-translate-key="aboutContent2"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
