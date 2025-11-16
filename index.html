@@ -22,10 +22,13 @@
                         <img src="https://flagcdn.com/gb.svg" width="28" alt="English" class="lang-btn" data-lang="en">
                         <img src="https://flagcdn.com/sa.svg" width="28" alt="العربية" class="lang-btn" data-lang="ar">
                     </div>
-                    <button id="about-btn" class="bg-gray-200 text-gray-700 hover:bg-indigo-100 hover:text-indigo-700 font-bold w-10 h-10 rounded-full transition-colors flex items-center justify-center text-xl" aria-label="About us">
+                    <button id="mindmap-btn" class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 font-bold w-10 h-10 rounded-full transition-colors flex items-center justify-center text-xl" aria-label="Mind Map" data-translate-aria-label="mindmapBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-fork"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></svg>
+                    </button>
+                    <button id="about-btn" class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 font-bold w-10 h-10 rounded-full transition-colors flex items-center justify-center text-xl" aria-label="About us" data-translate-aria-label="aboutBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
                     </button>
-                    <button id="help-btn" class="bg-gray-200 text-gray-700 hover:bg-indigo-100 hover:text-indigo-700 font-bold w-10 h-10 rounded-full transition-colors flex items-center justify-center text-xl" aria-label="Help">
+                    <button id="help-btn" class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 font-bold w-10 h-10 rounded-full transition-colors flex items-center justify-center text-xl" aria-label="Help" data-translate-aria-label="helpBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                     </button>
                 </div>
@@ -38,7 +41,7 @@
             <p class="text-gray-500 mt-2 text-md md:text-lg text-center" data-translate-key="subtitle">پیمایش چالش‌های تغذیه‌ای نوجوانان با راه‌حل‌های مبتنی بر شواهد</p>
             
             <div class="mt-4 max-w-2xl mx-auto">
-                 <input type="search" id="search-input" data-translate-placeholder="searchPlaceholder" placeholder="جستجو در دامنه‌ها، مشکلات و راه‌حل‌ها..." class="w-full px-5 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" aria-label="Search">
+                 <input type="search" id="search-input" data-translate-placeholder="searchPlaceholder" placeholder="جستجو در دامنه‌ها، مشکلات و راه‌حل‌ها..." class="w-full px-5 py-3 bg-blue-50 border border-blue-200 rounded-full focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" aria-label="Search">
             </div>
         </header>
 
@@ -103,7 +106,7 @@
         </div>
     </div>
 
-    <!-- Help/About Modal -->
+    <!-- Help Modal -->
     <div id="help-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
         <div id="modal-content-help" class="modal-base bg-white rounded-2xl shadow-2xl w-full max-w-3xl transform scale-95 opacity-0">
             <div class="p-6 border-b border-gray-200 flex justify-between items-start">
@@ -144,6 +147,21 @@
             <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto text-justify leading-relaxed">
                 <p data-translate-key="aboutContent1"></p>
                 <p data-translate-key="aboutContent2"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mind Map Modal -->
+    <div id="mindmap-modal" class="fixed inset-0 bg-gray-900 bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-mindmap-title">
+        <div id="modal-content-mindmap" class="modal-base bg-white rounded-2xl shadow-2xl w-full h-full transform scale-95 opacity-0 flex flex-col">
+            <div class="p-4 border-b border-gray-200 flex justify-between items-center flex-shrink-0">
+                 <h3 id="modal-mindmap-title" class="text-xl font-bold text-gray-800" data-translate-key="mindmapTitle">نقشه راه حل ها</h3>
+                <button class="close-modal-btn text-gray-400 hover:text-gray-700 text-4xl font-light" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="p-6 flex-grow overflow-auto">
+                <div id="mindmap-container" class="mindmap-container">
+                    <!-- Mind map will be generated here -->
+                </div>
             </div>
         </div>
     </div>
