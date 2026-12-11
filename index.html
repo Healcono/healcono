@@ -107,7 +107,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div>
    <h1 class="brand">Healcono</h1>
    <p>یادگیری با طعم در کافه هلکانو</p>
-   <div class="count" id="count">در حال بارگذاری منو…</div>
   </div>
   <svg class="cup" viewBox="0 0 320 300" aria-hidden="true">
    <g class="steam" fill="none" stroke="#c9a884" stroke-width="6" stroke-linecap="round">
@@ -181,12 +180,11 @@ const render=()=>{
   const items=vis.filter(p=>p.cat===c.id&&hit(p));n+=items.length;
   return items.length?`<section class="sec" id="${esc(c.id)}"><h2><span class="hi">${svg(c.icon)}</span>${esc(c.title)}</h2><div class="sub">${esc(c.desc)}</div><div class="grid">${items.map((p,i)=>card(p).replace('<a class="item"',`<a style="--i:${i}" class="item"`)).join('')}</div></section>`:''}).join('');
  $('menu').innerHTML=html||'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>';
- $('count').textContent=`${n.toLocaleString('fa-IR')} محصول${q?' پیدا شد':' در منو'}`;
 };
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('hc-cat',cat)}catch(e){}render();animate();const m=$('menu');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('q').addEventListener('input',e=>{q=e.target.value;e.target.closest('.search').classList.toggle('has',!!q);render()});
 fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render();animate()})
- .catch(()=>{$('count').textContent='بارگذاری منو ممکن نشد.'});
+ .catch(()=>{$('menu').innerHTML='<div class="empty">بارگذاری منو ممکن نشد. صفحه را دوباره باز کنید.</div>'});
 }
 {
 const g=document.getElementById('gram'),tip=document.getElementById('gtip');let ctx,master,timer,on=false,audio=null,useFile=null;
