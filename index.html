@@ -36,10 +36,12 @@ header.hero{background:color-mix(in srgb,var(--deep) 70%,transparent);color:var(
 .search:focus-within{box-shadow:0 0 0 3px var(--car)}
 .count{font-size:14px;color:var(--soft);margin-top:12px}
 .cup{width:100%;max-width:340px;justify-self:center;height:auto}
-.steam path{animation:rise 4s ease-in-out infinite;opacity:.0}
-.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
-@keyframes rise{0%{opacity:0;transform:translateY(12px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-18px)}}
-@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.6}}
+.steam{filter:blur(1.2px)}
+.steam path{stroke-dasharray:46 120;stroke-dashoffset:166;opacity:0;animation:steam 3.6s cubic-bezier(.4,0,.6,1) infinite}
+.steam path:nth-child(2){animation-delay:1.2s;animation-duration:4.2s}.steam path:nth-child(3){animation-delay:2.4s}
+.steam path:nth-child(4){animation-delay:.6s;animation-duration:4.6s;stroke-width:4}.steam path:nth-child(5){animation-delay:3s;stroke-width:4}
+@keyframes steam{0%{stroke-dashoffset:166;opacity:0;transform:translate(0,6px)}20%{opacity:.85}60%{opacity:.55}100%{stroke-dashoffset:20;opacity:0;transform:translate(5px,-16px)}}
+
 nav.chips{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);scrollbar-width:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px}
@@ -69,6 +71,22 @@ nav.chips{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg)
 .empty{text-align:center;color:var(--soft);padding:48px 0}
 .foot{display:flex;justify-content:center;gap:14px;padding:32px 16px 40px}.soc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--brown);border:1px solid var(--line);background:var(--paper);transition:background .2s,color .2s}.soc:hover{background:var(--brown);color:#fff}.soc svg{width:22px;height:22px}.soc:focus-visible{outline:3px solid var(--car);outline-offset:2px}
 @media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cup{max-width:200px;grid-row:1}}
+
+.gram{position:fixed;inset-inline-end:max(2vw,12px);bottom:max(2vw,12px);z-index:9;width:96px;height:96px;border:1px solid var(--line);border-radius:50%;background:var(--paper);box-shadow:0 10px 28px -14px #5a3a2699;cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .2s}
+.gram:hover{transform:translateY(-2px)}.gram:focus-visible{outline:3px solid var(--car);outline-offset:3px}
+.gram svg{width:80px;height:80px;overflow:visible}
+.gram .rec{transform-box:view-box;transform-origin:0 0}
+.gram.on .rec{animation:spin 2.4s linear infinite}
+.gram .arm{transform-origin:56px 49px;transition:transform .5s}
+.gram .arm{transform:rotate(-16deg)}.gram.on .arm{transform:rotate(0)}
+.gram .nt{opacity:0}
+.gram.on .nt{animation:note 3s ease-out infinite}.gram.on .nt+.nt{animation-delay:1.5s}
+.gram .tip{position:absolute;bottom:100%;inset-inline-end:0;margin-bottom:8px;background:var(--brown);color:#fff;font-size:13px;padding:4px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.gram:hover .tip,.gram:focus-visible .tip{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes note{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(-14px,-30px)}}
+
+@media(max-width:600px){.gram{width:72px;height:72px}.gram svg{width:58px;height:58px}}
 </style>
 </head>
 <body>
@@ -82,7 +100,8 @@ nav.chips{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg)
   </div>
   <svg class="cup" viewBox="0 0 320 300" aria-hidden="true">
    <g class="steam" fill="none" stroke="#c9a884" stroke-width="6" stroke-linecap="round">
-    <path d="M120 90c-14-18 14-30 0-52"/><path d="M160 84c-14-18 14-30 0-52"/><path d="M200 90c-14-18 14-30 0-52"/>
+    <path d="M122 104c-16-14 14-24 0-40s12-26 0-44"/><path d="M160 100c-16-14 14-24 0-40s12-26 0-44"/><path d="M198 104c-16-14 14-24 0-40s12-26 0-44"/>
+    <path d="M141 102c-12-12 10-20 0-34s9-20 0-34"/><path d="M180 102c-12-12 10-20 0-34s9-20 0-34"/>
    </g>
    <ellipse cx="160" cy="264" rx="130" ry="20" fill="#e2d3c2"/>
    <ellipse cx="160" cy="256" rx="118" ry="18" fill="#ffffff" stroke="#e2d3c2" stroke-width="2"/>
@@ -98,6 +117,24 @@ nav.chips{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg)
 </header>
 <nav class="chips" aria-label="دسته‌ها"><div class="wrap" id="chips"></div></nav>
 <main class="band"><div class="wrap" id="menu"></div></main>
+<button class="gram" id="gram" type="button" aria-pressed="false" aria-label="پخش موسیقی">
+ <span class="tip" id="gtip">موسیقی کافه</span>
+ <svg viewBox="0 0 80 80" aria-hidden="true">
+  <rect x="6" y="54" width="54" height="16" rx="3" fill="#a0714a"/>
+  <rect x="10" y="60" width="46" height="6" rx="1.5" fill="#8a5f3d"/>
+  <path d="M8 70h50l-3 5H11z" fill="#6b4529"/>
+  <g transform="translate(32 52) scale(1 .34)"><g class="rec">
+   <circle r="24" fill="#2e2018"/><circle r="18" fill="none" stroke="#5a463a" stroke-width="1.4"/><circle r="12" fill="none" stroke="#5a463a" stroke-width="1.4"/>
+   <path d="M0 0L20-13A24 24 0 0 1 24 0z" fill="#fff" opacity=".22"/><circle r="6" fill="#c98a3c"/><circle r="1.6" fill="#2e2018"/>
+  </g></g>
+  <g class="arm"><path d="M56 49 42 52" stroke="#3a2a1f" stroke-width="2.4" stroke-linecap="round"/><circle cx="56" cy="49" r="2.6" fill="#3a2a1f"/></g>
+  <path d="M56 54V40c0-4 1-7 3-9" stroke="#7a5236" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M57 34C60 26 64 18 66 8l12 10C70 22 64 28 59 36z" fill="#c98a3c"/>
+  <ellipse cx="72" cy="13" rx="5" ry="9" transform="rotate(50 72 13)" fill="#e7b57c" stroke="#b8742f" stroke-width="1"/>
+  <path class="nt" d="M22 30v-9l7-2v9M22 30a2 1.6 0 1 1-.1 0M29 28a2 1.6 0 1 1-.1 0" stroke="#c98a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path class="nt" d="M10 38v-8M10 38a2 1.6 0 1 1-.1 0" stroke="#c98a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ </svg>
+</button>
 <footer class="foot">
  <a class="soc" href="https://t.me/healcono" target="_blank" rel="noopener" aria-label="تلگرام" title="تلگرام @healcono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l9-6"/></svg></a>
  <a class="soc" href="https://www.youtube.com/@healcono" target="_blank" rel="noopener" aria-label="یوتیوب" title="یوتیوب @healcono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12c0-3 .3-5 1-5.7C4.3 5.5 7 5 12 5s7.7.5 8.5 1.3c.7.7 1 2.7 1 5.7s-.3 5-1 5.7c-.8.8-3.5 1.3-8.5 1.3s-7.7-.5-8.5-1.3c-.7-.7-1-2.7-1-5.7zM10 9v6l5-3z"/></svg></a>
@@ -134,6 +171,25 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)
 $('q').addEventListener('input',e=>{q=e.target.value;render()});
 fetch('products.json').then(r=>r.json()).then(d=>{data=d;if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render()})
  .catch(()=>{$('count').textContent='بارگذاری منو ممکن نشد.'});
+}
+{
+const g=document.getElementById('gram'),tip=document.getElementById('gtip');let ctx,master,timer,on=false,audio=null,useFile=null;
+const chords=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,349.2]];
+const tone=(f,t,d,v)=>{const o=ctx.createOscillator(),e=ctx.createGain();o.type='sine';o.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.04);e.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(e).connect(master);o.start(t);o.stop(t+d+.1)};
+let step=0;
+const bar=()=>{const t=ctx.currentTime+.05,c=chords[step%4];c.forEach((f,i)=>tone(f/ (i?1:2),t+i*.06,3.6,.07));[0,1,2,3].forEach(k=>{if(Math.random()<.7)tone(c[(k+step)%4]*2,t+k*.9+.45,1.6,.05)});step++};
+const startSynth=()=>{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;master.connect(lp).connect(ctx.destination);const dl=ctx.createDelay();dl.delayTime.value=.32;const fb=ctx.createGain();fb.gain.value=.28;const wet=ctx.createGain();wet.gain.value=.35;master.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(lp)}
+ ctx.resume();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,.4);bar();timer=setInterval(bar,3600)};
+const stopSynth=()=>{clearInterval(timer);if(ctx)master.gain.setTargetAtTime(0,ctx.currentTime,.3)};
+const set=v=>{on=v;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on);g.setAttribute('aria-label',on?'توقف موسیقی':'پخش موسیقی');tip.textContent=on?'توقف موسیقی':'موسیقی کافه'};
+g.addEventListener('click',async()=>{
+ try{
+  if(on){audio?audio.pause():stopSynth();set(false);return}
+  if(useFile===null){try{const r=await fetch('music.mp3',{method:'HEAD'});useFile=r.ok}catch(e){useFile=false}}
+  if(useFile){audio=audio||Object.assign(new Audio('music.mp3'),{loop:true,volume:.6});await audio.play()}else startSynth();
+  set(true)
+ }catch(e){set(false)}
+});
 }
 </script>
 </body>
