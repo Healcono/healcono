@@ -660,26 +660,28 @@
   {
    "id": "textmarker",
    "title": "تکست‌مارکر",
-   "desc": "هایلایت و علامت‌گذاری متن در صفحه‌های وب.",
+   "desc": "متن انتخاب‌شده در صفحه‌های وب را با رنگ سبز یا صورتی هایلایت کنید و با یک کلیک پاکش کنید.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/Textmarker",
    "repo": "https://github.com/Healcono/Textmarker",
    "kind": "ext",
-   "guess": true,
+   "guess": false,
    "hidden": false,
-   "icon": "marker"
+   "icon": "marker",
+   "download": "downloads/textmarker.zip"
   },
   {
    "id": "fontfinder",
    "title": "فونت‌یاب",
-   "desc": "شناسایی فونت به‌کاررفته در صفحه‌های وب.",
+   "desc": "متنی را در صفحه انتخاب کنید تا نام فونت، اندازه، وزن و فاصلهٔ خطوط آن را ببینید.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/Fontfinder",
    "repo": "https://github.com/Healcono/Fontfinder",
    "kind": "ext",
-   "guess": true,
+   "guess": false,
    "hidden": false,
-   "icon": "font"
+   "icon": "font",
+   "download": "downloads/fontfinder.zip"
   }
  ]
 }
