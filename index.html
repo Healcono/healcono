@@ -182,7 +182,7 @@ const render=()=>{
 };
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('hc-cat',cat)}catch(e){}render();animate();const m=$('menu');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('q').addEventListener('input',e=>{q=e.target.value;render()});
-fetch('products.json').then(r=>r.json()).then(d=>{data=d;if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render();animate()})
+fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render();animate()})
  .catch(()=>{$('count').textContent='بارگذاری منو ممکن نشد.'});
 }
 {
