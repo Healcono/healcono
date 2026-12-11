@@ -27,9 +27,10 @@ a{color:inherit}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 header.hero{background:color-mix(in srgb,var(--deep) 70%,transparent);color:var(--ink)}
-.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(12px,3vw,40px)}
+.title{text-align:center;align-self:center;padding-bottom:clamp(20px,4vw,60px)}
+.hero .cup{justify-self:start}.hero .gram{justify-self:end}
 header.hero.band{padding-block:clamp(20px,3vw,40px) clamp(28px,3.5vw,48px)}
-.scene{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-bottom:4px}
 .brand{color:var(--brown);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1.05;margin:0;letter-spacing:-.5px}
 .hero p{color:var(--soft);max-width:52ch;margin:6px 0 0;font-size:18px}
 .search{flex:none;display:flex;align-items:center;width:44px;overflow:hidden;height:44px;border-radius:999px;background:rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 4px 14px -10px #7a523666;cursor:text;transition:width .4s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
@@ -40,7 +41,7 @@ header.hero.band{padding-block:clamp(20px,3vw,40px) clamp(28px,3.5vw,48px)}
 .search input::-webkit-search-cancel-button{cursor:pointer}
 .chips .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding-inline-end:max(5vw,16px)}
 .count{font-size:14px;color:var(--soft);margin-top:4px}
-.cup{width:min(56vw,250px);height:auto;flex:none}
+.cup{width:min(30vw,340px);height:auto}
 .steam{filter:blur(1.2px)}
 .steam path{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:steam 4s ease-in-out infinite}
 .steam path:nth-child(2){animation-delay:1.2s;animation-duration:4.2s}.steam path:nth-child(3){animation-delay:2.4s}
@@ -77,7 +78,7 @@ nav.chips{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.55);backd
 @media(prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
 .empty{text-align:center;color:var(--soft);padding:48px 0}
 .foot{display:flex;justify-content:center;gap:14px;padding:32px 16px 40px}.soc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--brown);border:1px solid var(--line);background:var(--paper);transition:background .2s,color .2s}.soc:hover{background:var(--brown);color:#fff}.soc svg{width:22px;height:22px}.soc:focus-visible{outline:3px solid var(--car);outline-offset:2px}
-@media(max-width:600px){.cup{width:min(52vw,190px)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.title{grid-column:1/-1;grid-row:1;padding-bottom:4px}.cup{width:min(46vw,200px)}.hero .cup{justify-self:center}.hero .gram{justify-self:center}}
 
 .item:hover .ico{transform:scale(1.06) rotate(-4deg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 85% 20%,#e8c9a455,transparent 70%),radial-gradient(45vw 45vw at 10% 75%,#d9b48a40,transparent 70%),radial-gradient(30vw 30vw at 60% 95%,#f0d9bd55,transparent 70%)}
@@ -86,9 +87,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @keyframes cardin{from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.anim .item,.anim .sec h2,.anim .sec .sub{animation-duration:.01s;animation-delay:0s}.ind{transition:none}}
-.gram{position:relative;flex:none;margin-bottom:10px;width:104px;height:104px;border:0;border-radius:16px;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .2s}
+.gram{position:relative;flex:none;margin-bottom:14px;width:128px;height:128px;border:0;border-radius:16px;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .2s}
 .gram:hover{transform:translateY(-2px)}.gram:focus-visible{outline:3px solid var(--car);outline-offset:3px}
-.gram svg{width:96px;height:96px;overflow:visible;filter:drop-shadow(0 6px 8px #5a3a2655)}
+.gram svg{width:120px;height:120px;overflow:visible;filter:drop-shadow(0 6px 8px #5a3a2655)}
 .gram .rec{transform-box:view-box;transform-origin:0 0}
 .gram.on .rec{animation:spin 2.4s linear infinite}
 .gram .arm{transform-origin:56px 49px;transition:transform .5s}
@@ -106,7 +107,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <body>
 <header class="hero band">
  <div class="wrap">
-  <div class="scene">
   <svg class="cup" viewBox="0 0 320 300" aria-hidden="true">
    <g class="steam" fill="none" stroke="#c9a884" stroke-width="6" stroke-linecap="round">
     <path d="M122 104c-16-14 14-24 0-40s12-26 0-44"/><path d="M160 100c-16-14 14-24 0-40s12-26 0-44"/><path d="M198 104c-16-14 14-24 0-40s12-26 0-44"/>
@@ -122,6 +122,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <ellipse cx="160" cy="122" rx="78" ry="11" fill="#6b4329"/>
    <path d="M140 120c8-6 32-6 40 0c-8 5-32 5-40 0z" fill="#c89466"/>
   </svg>
+  <div class="title"><h1 class="brand">Healcono</h1>
+  <p>یادگیری با طعم در کافه هلکانو</p></div>
   <button class="gram" id="gram" type="button" aria-pressed="false" aria-label="پخش موسیقی">
  <span class="tip" id="gtip">موسیقی کافه</span>
  <svg viewBox="0 0 80 80" aria-hidden="true">
@@ -140,9 +142,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <path class="nt" d="M10 38v-8M10 38a2 1.6 0 1 1-.1 0" stroke="#c98a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
  </svg>
 </button>
-  </div>
-  <h1 class="brand">Healcono</h1>
-  <p>یادگیری با طعم در کافه هلکانو</p>
 
  </div>
 </header>
