@@ -162,7 +162,8 @@ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const card=p=>{
  const ext=p.kind==='ext',hasPage=!/github\.com\//.test(p.url);
  const href=ext?(p.download||p.repo):hasPage?p.url:p.repo,lab=ext?'دریافت و نصب':'باز کردن';
- return `<a class="item" href="${esc(href)}" target="_blank" rel="noopener" title="${lab}"><span class="ico">${svg(p.icon||(ext?'puzzle':'globe'))}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a>`};
+ const dl=ext&&p.download&&!/^https?:/.test(p.download);
+ return `<a class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${svg(p.icon||(ext?'puzzle':'globe'))}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a>`};
 const moveInd=()=>{const a=$('chips').querySelector('.chip[aria-pressed=true]'),ind=$('ind');if(!a||!ind)return;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`;ind.style.left='0';a.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})};
 addEventListener('resize',()=>moveInd());
 const animate=()=>{const m=$('menu');m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')};
