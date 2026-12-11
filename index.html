@@ -30,11 +30,14 @@ header.hero{background:color-mix(in srgb,var(--deep) 70%,transparent);color:var(
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
 .brand{color:var(--brown);font-weight:800;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0;letter-spacing:-.5px}
 .hero p{color:var(--soft);max-width:52ch;margin:12px 0 24px;font-size:17px}
-.search{display:flex;gap:8px;background:rgba(255,255,255,.6);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 10px 30px -18px #7a523666;transition:box-shadow .3s;border-radius:14px;padding:6px;max-width:520px}
-.search{align-items:center}.search svg{width:22px;height:22px;color:var(--soft);margin-inline-start:10px;flex:none}
-.search input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:10px 12px;color:#2e2018;outline:none}
-.search:focus-within{box-shadow:0 0 0 3px var(--car)}
-.count{font-size:14px;color:var(--soft);margin-top:12px}
+.search{flex:none;display:flex;align-items:center;width:44px;overflow:hidden;height:44px;border-radius:999px;background:rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 4px 14px -10px #7a523666;cursor:text;transition:width .4s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.search:focus-within,.search.has{width:min(70vw,260px);background:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 0 0 2px var(--car)}
+.search svg{width:20px;height:20px;color:var(--brown);margin-inline:11px 4px;flex:none}
+.search input::placeholder{color:transparent;transition:color .3s}.search:focus-within input::placeholder{color:var(--soft)}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:0 4px 0 14px;height:100%;color:#2e2018;outline:none}
+.search input::-webkit-search-cancel-button{cursor:pointer}
+.chips .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding-inline-end:max(5vw,16px)}
+.count{font-size:14px;color:var(--soft);margin-top:4px}
 .cup{width:100%;max-width:340px;justify-self:center;height:auto}
 .steam{filter:blur(1.2px)}
 .steam path{stroke-dasharray:46 120;stroke-dashoffset:166;opacity:0;animation:steam 3.6s cubic-bezier(.4,0,.6,1) infinite}
@@ -43,7 +46,7 @@ header.hero{background:color-mix(in srgb,var(--deep) 70%,transparent);color:var(
 @keyframes steam{0%{stroke-dashoffset:166;opacity:0;transform:translate(0,6px)}20%{opacity:.85}60%{opacity:.55}100%{stroke-dashoffset:20;opacity:0;transform:translate(5px,-16px)}}
 
 nav.chips{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px -20px #7a523680}
-.chips .wrap{position:relative;display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);scrollbar-width:none}
+.chips .wrap{flex:1;min-width:0;position:relative;display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);padding-inline-end:6px;scrollbar-width:none}
 .chip{position:relative;z-index:1;flex:none;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 #fff,0 4px 14px -10px #7a523666;color:var(--ink);font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px;transition:color .35s,background .35s,transform .2s}
 .chip:hover{background:rgba(255,255,255,.75);transform:translateY(-1px)}
 .ind{position:absolute;z-index:0;top:12px;height:44px;border-radius:999px;background:linear-gradient(180deg,#8d6141,#6e4a30);box-shadow:inset 0 1px 0 #ffffff40,0 8px 18px -8px #5a3a26aa;transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
@@ -104,7 +107,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div>
    <h1 class="brand">Healcono</h1>
    <p>یادگیری با طعم در کافه هلکانو</p>
-   <label class="search" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="جست‌وجو در محصولات…" autocomplete="off"></label>
    <div class="count" id="count">در حال بارگذاری منو…</div>
   </div>
   <svg class="cup" viewBox="0 0 320 300" aria-hidden="true">
@@ -124,7 +126,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </svg>
  </div>
 </header>
-<nav class="chips" aria-label="دسته‌ها"><div class="wrap" id="chips"></div></nav>
+<nav class="chips" aria-label="دسته‌ها"><div class="bar"><div class="wrap" id="chips"></div><label class="search" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="جست‌وجو…" autocomplete="off"></label></div></nav>
 <main class="band"><div class="wrap" id="menu"></div></main>
 <button class="gram" id="gram" type="button" aria-pressed="false" aria-label="پخش موسیقی">
  <span class="tip" id="gtip">موسیقی کافه</span>
@@ -165,7 +167,7 @@ const card=p=>{
  const dl=ext&&p.download&&!/^https?:/.test(p.download);
  return `<a class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${svg(p.icon||(ext?'puzzle':'globe'))}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a>`};
 const moveInd=()=>{const a=$('chips').querySelector('.chip[aria-pressed=true]'),ind=$('ind');if(!a||!ind)return;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`;ind.style.left='0';a.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})};
-addEventListener('resize',()=>moveInd());
+addEventListener('resize',()=>moveInd());const chipsRO=new ResizeObserver(()=>moveInd());chipsRO.observe($('chips'));
 const animate=()=>{const m=$('menu');m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')};
 const render=()=>{
  const vis=data.products.filter(p=>!p.hidden);
@@ -182,7 +184,7 @@ const render=()=>{
  $('count').textContent=`${n.toLocaleString('fa-IR')} محصول${q?' پیدا شد':' در منو'}`;
 };
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('hc-cat',cat)}catch(e){}render();animate();const m=$('menu');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-$('q').addEventListener('input',e=>{q=e.target.value;render()});
+$('q').addEventListener('input',e=>{q=e.target.value;e.target.closest('.search').classList.toggle('has',!!q);render()});
 fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render();animate()})
  .catch(()=>{$('count').textContent='بارگذاری منو ممکن نشد.'});
 }
