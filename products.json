@@ -87,6 +87,7 @@
    "cat": "extensions",
    "url": "https://github.com/Healcono/sanjeh-extension",
    "repo": "https://github.com/Healcono/sanjeh-extension",
+   "download": "https://github.com/Healcono/sanjeh-extension/archive/refs/heads/main.zip",
    "kind": "ext",
    "guess": false,
    "hidden": false,
