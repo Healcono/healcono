@@ -27,9 +27,11 @@ a{color:inherit}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 header.hero{background:color-mix(in srgb,var(--deep) 70%,transparent);color:var(--ink)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
-.brand{color:var(--brown);font-weight:800;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0;letter-spacing:-.5px}
-.hero p{color:var(--soft);max-width:52ch;margin:12px 0 24px;font-size:17px}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+header.hero.band{padding-block:clamp(20px,3vw,40px) clamp(28px,3.5vw,48px)}
+.scene{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-bottom:4px}
+.brand{color:var(--brown);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1.05;margin:0;letter-spacing:-.5px}
+.hero p{color:var(--soft);max-width:52ch;margin:6px 0 0;font-size:18px}
 .search{flex:none;display:flex;align-items:center;width:44px;overflow:hidden;height:44px;border-radius:999px;background:rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 4px 14px -10px #7a523666;cursor:text;transition:width .4s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
 .search:focus-within,.search.has{width:min(70vw,260px);background:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 0 0 2px var(--car)}
 .search svg{width:20px;height:20px;color:var(--brown);margin-inline:11px 4px;flex:none}
@@ -38,12 +40,12 @@ header.hero{background:color-mix(in srgb,var(--deep) 70%,transparent);color:var(
 .search input::-webkit-search-cancel-button{cursor:pointer}
 .chips .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding-inline-end:max(5vw,16px)}
 .count{font-size:14px;color:var(--soft);margin-top:4px}
-.cup{width:100%;max-width:340px;justify-self:center;height:auto}
+.cup{width:min(56vw,250px);height:auto;flex:none}
 .steam{filter:blur(1.2px)}
-.steam path{stroke-dasharray:46 120;stroke-dashoffset:166;opacity:0;animation:steam 3.6s cubic-bezier(.4,0,.6,1) infinite}
+.steam path{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:steam 4s ease-in-out infinite}
 .steam path:nth-child(2){animation-delay:1.2s;animation-duration:4.2s}.steam path:nth-child(3){animation-delay:2.4s}
 .steam path:nth-child(4){animation-delay:.6s;animation-duration:4.6s;stroke-width:4}.steam path:nth-child(5){animation-delay:3s;stroke-width:4}
-@keyframes steam{0%{stroke-dashoffset:166;opacity:0;transform:translate(0,6px)}20%{opacity:.85}60%{opacity:.55}100%{stroke-dashoffset:20;opacity:0;transform:translate(5px,-16px)}}
+@keyframes steam{0%{opacity:0;transform:translateY(10px) scaleY(.7)}30%{opacity:.75}70%{opacity:.4}100%{opacity:0;transform:translate(6px,-18px) scaleY(1.1) skewX(-6deg)}}
 
 nav.chips{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px -20px #7a523680}
 .chips .wrap{flex:1;min-width:0;position:relative;display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);padding-inline-end:6px;scrollbar-width:none}
@@ -75,7 +77,7 @@ nav.chips{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.55);backd
 @media(prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
 .empty{text-align:center;color:var(--soft);padding:48px 0}
 .foot{display:flex;justify-content:center;gap:14px;padding:32px 16px 40px}.soc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--brown);border:1px solid var(--line);background:var(--paper);transition:background .2s,color .2s}.soc:hover{background:var(--brown);color:#fff}.soc svg{width:22px;height:22px}.soc:focus-visible{outline:3px solid var(--car);outline-offset:2px}
-@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cup{max-width:200px;grid-row:1}}
+@media(max-width:600px){.cup{width:min(52vw,190px)}}
 
 .item:hover .ico{transform:scale(1.06) rotate(-4deg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 85% 20%,#e8c9a455,transparent 70%),radial-gradient(45vw 45vw at 10% 75%,#d9b48a40,transparent 70%),radial-gradient(30vw 30vw at 60% 95%,#f0d9bd55,transparent 70%)}
@@ -84,30 +86,27 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @keyframes cardin{from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.anim .item,.anim .sec h2,.anim .sec .sub{animation-duration:.01s;animation-delay:0s}.ind{transition:none}}
-.gram{position:fixed;inset-inline-end:max(2vw,12px);bottom:max(2vw,12px);z-index:9;width:96px;height:96px;border:0;border-radius:16px;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .2s}
+.gram{position:relative;flex:none;margin-bottom:10px;width:104px;height:104px;border:0;border-radius:16px;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .2s}
 .gram:hover{transform:translateY(-2px)}.gram:focus-visible{outline:3px solid var(--car);outline-offset:3px}
-.gram svg{width:88px;height:88px;overflow:visible;filter:drop-shadow(0 6px 8px #5a3a2655)}
+.gram svg{width:96px;height:96px;overflow:visible;filter:drop-shadow(0 6px 8px #5a3a2655)}
 .gram .rec{transform-box:view-box;transform-origin:0 0}
 .gram.on .rec{animation:spin 2.4s linear infinite}
 .gram .arm{transform-origin:56px 49px;transition:transform .5s}
 .gram .arm{transform:rotate(-16deg)}.gram.on .arm{transform:rotate(0)}
 .gram .nt{opacity:0}
 .gram.on .nt{animation:note 3s ease-out infinite}.gram.on .nt+.nt{animation-delay:1.5s}
-.gram .tip{position:absolute;bottom:100%;inset-inline-end:0;margin-bottom:8px;background:var(--brown);color:#fff;font-size:13px;padding:4px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.gram .tip{position:absolute;bottom:100%;left:50%;translate:-50% 0;margin-bottom:8px;background:var(--brown);color:#fff;font-size:13px;padding:4px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
 .gram:hover .tip,.gram:focus-visible .tip{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes note{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(-14px,-30px)}}
 
-@media(max-width:600px){.gram{width:72px;height:72px}.gram svg{width:58px;height:58px}}
+@media(max-width:600px){.gram{width:80px;height:80px}.gram svg{width:72px;height:72px}}
 </style>
 </head>
 <body>
 <header class="hero band">
  <div class="wrap">
-  <div>
-   <h1 class="brand">Healcono</h1>
-   <p>یادگیری با طعم در کافه هلکانو</p>
-  </div>
+  <div class="scene">
   <svg class="cup" viewBox="0 0 320 300" aria-hidden="true">
    <g class="steam" fill="none" stroke="#c9a884" stroke-width="6" stroke-linecap="round">
     <path d="M122 104c-16-14 14-24 0-40s12-26 0-44"/><path d="M160 100c-16-14 14-24 0-40s12-26 0-44"/><path d="M198 104c-16-14 14-24 0-40s12-26 0-44"/>
@@ -123,11 +122,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <ellipse cx="160" cy="122" rx="78" ry="11" fill="#6b4329"/>
    <path d="M140 120c8-6 32-6 40 0c-8 5-32 5-40 0z" fill="#c89466"/>
   </svg>
- </div>
-</header>
-<nav class="chips" aria-label="دسته‌ها"><div class="bar"><div class="wrap" id="chips"></div><label class="search" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="جست‌وجو…" autocomplete="off"></label></div></nav>
-<main class="band"><div class="wrap" id="menu"></div></main>
-<button class="gram" id="gram" type="button" aria-pressed="false" aria-label="پخش موسیقی">
+  <button class="gram" id="gram" type="button" aria-pressed="false" aria-label="پخش موسیقی">
  <span class="tip" id="gtip">موسیقی کافه</span>
  <svg viewBox="0 0 80 80" aria-hidden="true">
   <rect x="6" y="54" width="54" height="16" rx="3" fill="#a0714a"/>
@@ -145,6 +140,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <path class="nt" d="M10 38v-8M10 38a2 1.6 0 1 1-.1 0" stroke="#c98a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
  </svg>
 </button>
+  </div>
+  <h1 class="brand">Healcono</h1>
+  <p>یادگیری با طعم در کافه هلکانو</p>
+
+ </div>
+</header>
+<nav class="chips" aria-label="دسته‌ها"><div class="bar"><div class="wrap" id="chips"></div><label class="search" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="جست‌وجو…" autocomplete="off"></label></div></nav>
+<main class="band"><div class="wrap" id="menu"></div></main>
 <footer class="foot">
  <a class="soc" href="https://t.me/healcono" target="_blank" rel="noopener" aria-label="تلگرام" title="تلگرام @healcono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l9-6"/></svg></a>
  <a class="soc" href="https://www.youtube.com/@healcono" target="_blank" rel="noopener" aria-label="یوتیوب" title="یوتیوب @healcono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12c0-3 .3-5 1-5.7C4.3 5.5 7 5 12 5s7.7.5 8.5 1.3c.7.7 1 2.7 1 5.7s-.3 5-1 5.7c-.8.8-3.5 1.3-8.5 1.3s-7.7-.5-8.5-1.3c-.7-.7-1-2.7-1-5.7zM10 9v6l5-3z"/></svg></a>
