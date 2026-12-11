@@ -81,6 +81,18 @@
    "icon": "msg"
   },
   {
+   "id": "sanjeh-extension",
+   "title": "سنجه",
+   "desc": "اعتبارسنج اطلاعات سلامت: با یک کلیک ببین منبع، تاریخ، نویسنده و تبلیغ صفحه چطور است و نمرهٔ اعتماد بگیر.",
+   "cat": "extensions",
+   "url": "https://github.com/Healcono/sanjeh-extension",
+   "repo": "https://github.com/Healcono/sanjeh-extension",
+   "kind": "ext",
+   "guess": false,
+   "hidden": false,
+   "icon": "check"
+  },
+  {
    "id": "dafter",
    "title": "دفتر",
    "desc": "متن را انتخاب کن و با یک میان‌بر، همراه آدرس صفحه در دفترت ذخیره کن.",
