@@ -59,7 +59,7 @@
   },
   {
    "id": "bladdy-extension",
-   "title": "بلدی",
+   "title": "مثانهٔ من",
    "desc": "یادآور مهربان و خصوصی برای استراحت و رفتن به دستشویی، مخصوص پشت‌میزنشین‌ها.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/bladdy-extension",
@@ -124,13 +124,13 @@
   {
    "id": "doi-finder",
    "title": "یابندهٔ DOI",
-   "desc": "پیدا کردن شناسهٔ DOI مقاله‌ها از درون مرورگر.",
+   "desc": "عنوان مقاله را بنویسید تا DOI آن را بگیرید. نزدیک‌ترین نتیجه‌ها را نشان می‌دهد تا مقالهٔ درست را انتخاب کنید.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/doi-finder",
    "repo": "https://github.com/Healcono/doi-finder",
    "download": "downloads/doi-finder.zip",
    "kind": "ext",
-   "guess": true,
+   "guess": false,
    "hidden": false,
    "icon": "search"
   },
@@ -144,7 +144,7 @@
    "download": "downloads/find-doi.zip",
    "kind": "ext",
    "guess": true,
-   "hidden": false,
+   "hidden": true,
    "icon": "link"
   },
   {
