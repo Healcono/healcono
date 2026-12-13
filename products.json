@@ -33,7 +33,7 @@
   {
    "id": "toolbox",
    "title": "جعبه‌ابزار پژوهش",
-   "desc": "پرسشنامه‌ها و ابزارهای سنجش معتبر؛ این فهرست خودکار از ToolBox به‌روز می‌شود",
+   "desc": "پرسشنامه‌ها، ابزارهای سنجش و ساخت پرسشنامه؛ فهرست ابزارهای ToolBox خودکار به‌روز می‌شود",
    "icon": "clip"
   },
   {
@@ -713,6 +713,18 @@
    "hidden": false,
    "icon": "clip",
    "feed": "https://zareitoolbox.vercel.app/tools.json"
+  },
+  {
+   "id": "measuretools",
+   "title": "سازندهٔ پرسشنامه COSMIN",
+   "desc": "طراحی و استانداردسازی گام‌به‌گام پرسشنامه طبق راهنمای COSMIN؛ از مفهوم‌سازی سازه تا روایی، پایایی و پاسخ‌پذیری، با دستیار هوشمند.",
+   "cat": "toolbox",
+   "url": "https://measuretools.vercel.app/",
+   "repo": "https://github.com/Healcono/Measure",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "icon": "check"
   }
  ]
 }
