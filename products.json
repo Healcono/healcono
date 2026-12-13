@@ -31,6 +31,12 @@
    "icon": "book"
   },
   {
+   "id": "toolbox",
+   "title": "جعبه‌ابزار پژوهش",
+   "desc": "پرسشنامه‌ها و ابزارهای سنجش معتبر؛ این فهرست خودکار از ToolBox به‌روز می‌شود",
+   "icon": "clip"
+  },
+  {
    "id": "dashboards",
    "title": "داشبوردهای دانشگاهی",
    "desc": "پایش، برنامه‌ریزی و اطلاع‌رسانی گروه آموزشی",
@@ -694,6 +700,19 @@
    "hidden": false,
    "icon": "font",
    "download": "downloads/fontfinder.zip"
+  },
+  {
+   "id": "toolbox",
+   "title": "ToolBox",
+   "desc": "کتابخانهٔ پرسشنامه‌ها و ابزارهای پژوهشی معتبر با فرم تعاملی و نمره‌دهی.",
+   "cat": "toolbox",
+   "url": "https://zareitoolbox.vercel.app/",
+   "repo": "https://github.com/Healcono/TOOLBOX",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "icon": "clip",
+   "feed": "https://zareitoolbox.vercel.app/tools.json"
   }
  ]
 }

@@ -185,8 +185,15 @@ const render=()=>{
 };
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('hc-cat',cat)}catch(e){}render();animate();const m=$('menu');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('q').addEventListener('input',e=>{q=e.target.value;e.target.closest('.search').classList.toggle('has',!!q);render()});
-fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render();animate()})
+fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render();animate();loadFeeds()})
  .catch(()=>{$('menu').innerHTML='<div class="empty">بارگذاری منو ممکن نشد. صفحه را دوباره باز کنید.</div>'});
+// Products with a "feed" (e.g. ToolBox) list their items live from that site's JSON, so the hub stays current.
+const loadFeeds=()=>data.products.filter(p=>p.feed&&!p.hidden).forEach(p=>fetch(p.feed,{cache:'no-cache'}).then(r=>r.json()).then(f=>{
+ const base=new URL(p.url),num=n=>String(n).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]);
+ const items=(f.tools||[]).map(t=>({id:p.id+'-'+t.id,title:t.acronym||t.title,desc:(t.titleFa||t.title)+(t.totalItems>0?` · ${num(t.totalItems)} گویه`:''),cat:p.cat,url:new URL(t.path||'/',base).href,kind:'web',icon:p.icon,hidden:false}));
+ if(f.count!=null)p.desc=p.desc.replace(/\s*\(.*\)$/,'')+` (${num(f.count)} ابزار)`;
+ data.products=data.products.filter(x=>!x.id.startsWith(p.id+'-')).concat(items);render();
+}).catch(()=>{}));
 }
 {
 const g=document.getElementById('gram'),tip=document.getElementById('gtip');let ctx,master,timer,on=false,audio=null,useFile=null;
