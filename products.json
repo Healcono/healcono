@@ -61,6 +61,7 @@
    "kind": "ext",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "cup"
   },
   {
@@ -74,6 +75,7 @@
    "kind": "ext",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "bell"
   },
   {
@@ -87,6 +89,7 @@
    "kind": "ext",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "msg"
   },
   {
@@ -100,6 +103,7 @@
    "kind": "ext",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "check"
   },
   {
@@ -113,6 +117,7 @@
    "kind": "ext",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "note"
   },
   {
@@ -125,7 +130,8 @@
    "download": "https://github.com/Healcono/abstractme/archive/refs/heads/main.zip",
    "kind": "ext",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "doi-finder",
@@ -138,6 +144,7 @@
    "kind": "ext",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "search"
   },
   {
@@ -151,6 +158,7 @@
    "kind": "ext",
    "guess": true,
    "hidden": true,
+   "added": "2026-12-11",
    "icon": "link"
   },
   {
@@ -164,6 +172,7 @@
    "kind": "ext",
    "guess": true,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "shield"
   },
   {
@@ -176,7 +185,8 @@
    "download": "https://github.com/Healcono/KTE-Interactive-Lab-Extension/archive/refs/heads/main.zip",
    "kind": "ext",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "lifestyle",
@@ -187,7 +197,8 @@
    "repo": "https://github.com/Healcono/lifestyle",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "nutrition",
@@ -198,7 +209,8 @@
    "repo": "https://github.com/Healcono/nutrition",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "physicalactivity",
@@ -209,7 +221,8 @@
    "repo": "https://github.com/Healcono/physicalactivity",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "sleep",
@@ -220,7 +233,8 @@
    "repo": "https://github.com/Healcono/sleep",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "mental-health",
@@ -231,7 +245,8 @@
    "repo": "https://github.com/Healcono/Mental-health",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "oralhealth",
@@ -242,7 +257,8 @@
    "repo": "https://github.com/Healcono/oralhealth",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "bp",
@@ -253,7 +269,8 @@
    "repo": "https://github.com/Healcono/BP",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "findrisk",
@@ -264,7 +281,8 @@
    "repo": "https://github.com/Healcono/FINDRISK",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "barvari",
@@ -275,7 +293,8 @@
    "repo": "https://github.com/Healcono/Barvari",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "elderly",
@@ -286,7 +305,8 @@
    "repo": "https://github.com/Healcono/elderly",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "plastino",
@@ -298,6 +318,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "drop"
   },
   {
@@ -310,6 +331,7 @@
    "kind": "web",
    "guess": true,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "leaf"
   },
   {
@@ -322,6 +344,7 @@
    "kind": "web",
    "guess": true,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "pulse"
   },
   {
@@ -333,7 +356,8 @@
    "repo": "https://github.com/Healcono/Publich-health-calendar",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "cheshmebaz",
@@ -344,7 +368,8 @@
    "repo": "https://github.com/Healcono/Cheshmebaz",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "hafezeh",
@@ -355,7 +380,8 @@
    "repo": "https://github.com/Healcono/Hafezeh",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "drzarei",
@@ -367,6 +393,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "cap"
   },
   {
@@ -378,7 +405,8 @@
    "repo": "https://github.com/Healcono/MHL",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "media",
@@ -389,7 +417,8 @@
    "repo": "https://github.com/Healcono/Media",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "tglance",
@@ -400,7 +429,8 @@
    "repo": "https://github.com/Healcono/Tglance",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "theory",
@@ -411,7 +441,8 @@
    "repo": "https://github.com/Healcono/Theory",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "theory-2",
@@ -422,7 +453,8 @@
    "repo": "https://github.com/Healcono/Theory-2",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "sociology",
@@ -433,7 +465,8 @@
    "repo": "https://github.com/Healcono/sociology",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "startegies-health-communication",
@@ -444,7 +477,8 @@
    "repo": "https://github.com/Healcono/Startegies-Health-Communication",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "kte",
@@ -456,6 +490,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "bulb"
   },
   {
@@ -468,6 +503,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "book"
   },
   {
@@ -479,7 +515,8 @@
    "repo": "https://github.com/Healcono/Students-hub",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "ai.dashboard",
@@ -491,6 +528,7 @@
    "kind": "web",
    "guess": true,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "spark"
   },
   {
@@ -502,7 +540,8 @@
    "repo": "https://github.com/Healcono/Ai-compssing",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "gamer",
@@ -514,6 +553,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "clip"
   },
   {
@@ -525,7 +565,8 @@
    "repo": "https://github.com/Healcono/COSMIN",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "ethic",
@@ -537,6 +578,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "scale"
   },
   {
@@ -549,6 +591,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "check"
   },
   {
@@ -560,7 +603,8 @@
    "repo": "https://github.com/Healcono/devguide-app",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "hehpworkshops",
@@ -571,7 +615,8 @@
    "repo": "https://github.com/Healcono/HEHPWorkshops",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "edu",
@@ -582,7 +627,8 @@
    "repo": "https://github.com/Healcono/EDU",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "bulletinboard",
@@ -593,7 +639,8 @@
    "repo": "https://github.com/Healcono/Bulletinboard",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "tarjoman",
@@ -604,7 +651,8 @@
    "repo": "https://github.com/Healcono/Tarjoman",
    "kind": "web",
    "guess": false,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "dashboard",
@@ -615,7 +663,8 @@
    "repo": "https://github.com/Healcono/Dashboard",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "dashboard-salamat",
@@ -627,6 +676,7 @@
    "kind": "web",
    "guess": true,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "chart"
   },
   {
@@ -638,7 +688,8 @@
    "repo": "https://github.com/Healcono/SolutionBox",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "fatemeh-zarei",
@@ -649,7 +700,8 @@
    "repo": "https://github.com/Healcono/Fatemeh-Zarei",
    "kind": "web",
    "guess": true,
-   "hidden": true
+   "hidden": true,
+   "added": "2026-12-11"
   },
   {
    "id": "creama",
@@ -661,6 +713,7 @@
    "kind": "web",
    "guess": true,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "palette"
   },
   {
@@ -673,6 +726,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-13",
    "icon": "film"
   },
   {
@@ -685,6 +739,7 @@
    "kind": "ext",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "marker",
    "download": "downloads/textmarker.zip"
   },
@@ -698,6 +753,7 @@
    "kind": "ext",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-11",
    "icon": "font",
    "download": "downloads/fontfinder.zip"
   },
@@ -711,6 +767,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-13",
    "icon": "clip",
    "feed": "https://zareitoolbox.vercel.app/tools.json"
   },
@@ -724,6 +781,7 @@
    "kind": "web",
    "guess": false,
    "hidden": false,
+   "added": "2026-12-13",
    "icon": "check"
   }
  ]

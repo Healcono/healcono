@@ -76,6 +76,16 @@ nav.chips{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.55);backd
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:500;font-size:15px;background:var(--brown);color:var(--paper)}
 .btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
+.cell{position:relative}
+.item h3{padding-inline-end:34px}
+.fav{position:absolute;top:10px;inset-inline-end:70px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s,transform .2s,color .2s}
+.fav svg{width:20px;height:20px}
+.cell:hover .fav,.fav:focus-visible,.fav[aria-pressed=true]{opacity:1}
+.fav:hover{transform:scale(1.12)}
+.fav[aria-pressed=true]{color:var(--car)}.fav[aria-pressed=true] svg{fill:currentColor}
+.fav:focus-visible{outline:3px solid var(--car);outline-offset:1px}
+.new{display:inline-block;vertical-align:middle;margin-inline-start:6px;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;background:var(--car);color:#fff}
+.sec.top{margin-bottom:40px}
 .empty{text-align:center;color:var(--soft);padding:48px 0}
 .foot{display:flex;justify-content:center;gap:14px;padding:32px 16px 40px}.soc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--brown);border:1px solid var(--line);background:var(--paper);transition:background .2s,color .2s}.soc:hover{background:var(--brown);color:#fff}.soc svg{width:22px;height:22px}.soc:focus-visible{outline:3px solid var(--car);outline-offset:2px}
 @media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.title{grid-column:1/-1;grid-row:1;padding-bottom:4px}.cup{width:min(46vw,200px)}.hero .cup{justify-self:center}.hero .gram{justify-self:center}}
@@ -160,13 +170,17 @@ const norm=s=>String(s||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک'
 const $=id=>document.getElementById(id);
 let data={categories:[],products:[]},cat='all',q='';
 try{cat=localStorage.getItem('hc-cat')||'all'}catch(e){}
-const IC={"film": "M4 5h16v14H4zM8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4", "open": "M8 16 16 8M9 8h7v7", "download": "M12 4v11m-5-5 5 5 5-5M5 20h14", "cup": "M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8zM6.6 9h10.8", "bell": "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4", "msg": "M4 5h16v11H9l-5 4z", "note": "M6 3h12v18H6zM9 3v18M12 8h3M12 12h3", "link": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1", "search": "M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4", "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16h.01", "marker": "M15 4l5 5-9 9H6v-5zM4 21h8", "font": "M5 20 12 4l7 16M8 14h8", "leaf": "M5 19C5 10 11 5 20 5c0 9-5 15-14 15zM5 19l7-7", "drop": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z", "pulse": "M3 12h4l2-5 4 10 2-5h6", "chart": "M5 20v-8M12 20V5M19 20v-5M3 20h18", "cap": "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5", "book": "M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z", "spark": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z", "clip": "M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M9 12h6M9 16h4", "scale": "M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z", "check": "M4 6l1.5 1.5L8 5M11 6h9M4 12l1.5 1.5L8 11M11 12h9M4 18l1.5 1.5L8 17M11 18h9", "bulb": "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z", "palette": "M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8zM7.5 11h.01M10 7h.01M15 7.5h.01", "globe": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "puzzle": "M5 7h3.5a2.5 2.5 0 1 1 5 0H17v3.5a2.5 2.5 0 1 1 0 5V19H5v-4a2 2 0 1 0 0-4z", "heart": "M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "game": "M6 9h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v4M6 13h4M16 12h.01M18 14h.01"};
+let favs=[];try{favs=JSON.parse(localStorage.getItem('hc-favs')||'[]')}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('hc-favs',JSON.stringify(favs))}catch(e){}};
+const IC={"star": "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z", "film": "M4 5h16v14H4zM8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4", "open": "M8 16 16 8M9 8h7v7", "download": "M12 4v11m-5-5 5 5 5-5M5 20h14", "cup": "M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8zM6.6 9h10.8", "bell": "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4", "msg": "M4 5h16v11H9l-5 4z", "note": "M6 3h12v18H6zM9 3v18M12 8h3M12 12h3", "link": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1", "search": "M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4", "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16h.01", "marker": "M15 4l5 5-9 9H6v-5zM4 21h8", "font": "M5 20 12 4l7 16M8 14h8", "leaf": "M5 19C5 10 11 5 20 5c0 9-5 15-14 15zM5 19l7-7", "drop": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z", "pulse": "M3 12h4l2-5 4 10 2-5h6", "chart": "M5 20v-8M12 20V5M19 20v-5M3 20h18", "cap": "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5", "book": "M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z", "spark": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z", "clip": "M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M9 12h6M9 16h4", "scale": "M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z", "check": "M4 6l1.5 1.5L8 5M11 6h9M4 12l1.5 1.5L8 11M11 12h9M4 18l1.5 1.5L8 17M11 18h9", "bulb": "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z", "palette": "M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8zM7.5 11h.01M10 7h.01M15 7.5h.01", "globe": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "puzzle": "M5 7h3.5a2.5 2.5 0 1 1 5 0H17v3.5a2.5 2.5 0 1 1 0 5V19H5v-4a2 2 0 1 0 0-4z", "heart": "M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "game": "M6 9h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v4M6 13h4M16 12h.01M18 14h.01"};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]||IC.globe}"/></svg>`;
-const card=p=>{
+const card=(p,i)=>{
+ const isNew=p.added&&p.added>launch&&Date.now()-Date.parse(p.added)<30*864e5,on=favs.includes(p.id);
  const ext=p.kind==='ext',hasPage=!/github\.com\//.test(p.url);
  const href=ext?(p.download||p.repo):hasPage?p.url:p.repo,lab=ext?'دریافت و نصب':'باز کردن';
  const dl=ext&&p.download&&!/^https?:/.test(p.download);
- return `<a class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${svg(p.icon||(ext?'puzzle':'globe'))}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a>`};
+ return `<div class="cell"><a style="--i:${i}" class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${svg(p.icon||(ext?'puzzle':'globe'))}</span><div><h3>${esc(p.title)}${isNew?'<span class="new">تازه</span>':''}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a><button class="fav" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}" title="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}">${svg('star')}</button></div>`};
+let launch='';
 const moveInd=()=>{const a=$('chips').querySelector('.chip[aria-pressed=true]'),ind=$('ind');if(!a||!ind)return;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`;ind.style.left='0';a.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})};
 addEventListener('resize',()=>moveInd());const chipsRO=new ResizeObserver(()=>moveInd());chipsRO.observe($('chips'));
 const animate=()=>{const m=$('menu');m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')};
@@ -178,14 +192,25 @@ const render=()=>{
  if(!$('chips').dataset.built){$('chips').innerHTML='<span class="ind" id="ind"></span>'+[{id:'all',title:'همه'},...cats].map(c=>`<button class="chip" data-c="${esc(c.id)}" aria-pressed="false">${svg(c.icon||'grid')}${esc(c.title)}</button>`).join('');$('chips').dataset.built=1}
  for(const b of $('chips').querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset.c===cat);moveInd();
  let n=0;
+ const sec=(c,items,cls='')=>items.length?`<section class="sec${cls}" id="${esc(c.id)}"><h2><span class="hi">${svg(c.icon)}</span>${esc(c.title)}</h2><div class="sub">${esc(c.desc)}</div><div class="grid">${items.map(card).join('')}</div></section>`:'';
  const html=cats.filter(c=>cat==='all'||c.id===cat).map(c=>{
   const items=vis.filter(p=>p.cat===c.id&&hit(p));n+=items.length;
-  return items.length?`<section class="sec" id="${esc(c.id)}"><h2><span class="hi">${svg(c.icon)}</span>${esc(c.title)}</h2><div class="sub">${esc(c.desc)}</div><div class="grid">${items.map((p,i)=>card(p).replace('<a class="item"',`<a style="--i:${i}" class="item"`)).join('')}</div></section>`:''}).join('');
- $('menu').innerHTML=html||'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>';
+  return sec(c,items)}).join('');
+ let top='';
+ if(cat==='all'&&!words.length){
+  const fav=favs.map(id=>vis.find(p=>p.id===id)).filter(Boolean);
+  const fresh=vis.filter(p=>p.added&&p.added>launch).sort((a,b)=>b.added.localeCompare(a.added)).slice(0,6);
+  top=sec({id:'favorites',icon:'star',title:'محبوب‌های من',desc:'ابزارهایی که ستاره زده‌اید؛ فقط در همین مرورگر ذخیره می‌شود'},fav,' top')+sec({id:'new',icon:'spark',title:'تازه‌ها',desc:'تازه‌ترین ابزارهایی که به کافه اضافه شده‌اند'},fresh,' top');
+ }
+ $('menu').innerHTML=top+html||'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>';
 };
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('hc-cat',cat)}catch(e){}render();animate();const m=$('menu');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('menu').addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;e.preventDefault();const id=b.dataset.id,y=b.getBoundingClientRect().top;
+ favs=favs.includes(id)?favs.filter(x=>x!==id):[id,...favs];saveFavs();render();
+ const nb=[...$('menu').querySelectorAll('.fav')].find(x=>x.dataset.id===id&&!x.closest('#favorites'))||$('menu').querySelector(`.fav[data-id="${CSS.escape(id)}"]`);
+ if(nb){scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true})}});
 $('q').addEventListener('input',e=>{q=e.target.value;e.target.closest('.search').classList.toggle('has',!!q);render()});
-fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render();animate();loadFeeds()})
+fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;launch=d.products.reduce((m,p)=>p.added&&(!m||p.added<m)?p.added:m,'');if(cat!=='all'&&!d.products.some(p=>p.cat===cat&&!p.hidden))cat='all';render();animate();loadFeeds()})
  .catch(()=>{$('menu').innerHTML='<div class="empty">بارگذاری منو ممکن نشد. صفحه را دوباره باز کنید.</div>'});
 // Products with a "feed" (e.g. ToolBox) list their items live from that site's JSON, so the hub stays current.
 const loadFeeds=()=>data.products.filter(p=>p.feed&&!p.hidden).forEach(p=>fetch(p.feed,{cache:'no-cache'}).then(r=>r.json()).then(f=>{
