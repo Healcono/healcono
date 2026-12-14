@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>یادداشت روی تخته‌سیاه · کافه هلکانو</title>
+<meta name="theme-color" content="#25362e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='20' rx='3' fill='%2325362e' stroke='%238a5a35' stroke-width='2'/%3E%3Cpath d='M8 17l4-5 4 3 6-6' stroke='%23f3efe4' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:#f3efe4;background:#25362e radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 60%) fixed;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.35))}
+.wrap{max-width:480px;margin:0 auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;min-height:100dvh}
+.top{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85}
+.top .sp{flex:1}
+.dot{width:9px;height:9px;border-radius:50%;background:#c9a24a;display:inline-block}
+.dot.ok{background:#8fd47a}.dot.bad{background:#e0584a}
+h1{font-size:24px;margin:6px 0 0;font-weight:700;text-shadow:0 0 1px currentColor}
+.lead{margin:0;opacity:.75;line-height:1.8;font-size:14px}
+.paper{position:relative;color:#3b2a1a;padding:30px 18px 26px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));transform:rotate(-.6deg);transition:transform .5s cubic-bezier(.5,-.4,.3,1.4),opacity .5s}
+.paper::before{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--pc,#efe2bd);background-image:radial-gradient(ellipse at 25% 15%,rgba(255,255,255,.4),transparent 60%),radial-gradient(ellipse at 85% 95%,rgba(130,85,35,.22),transparent 55%),repeating-linear-gradient(180deg,transparent 0 29.2px,rgba(90,60,30,.13) 29.2px 30.2px);background-position:0 0,0 0,0 34px;clip-path:polygon(0 1%,25% 0,50% .6%,75% 0,100% 1%,99.4% 30%,100% 60%,99.5% 92%,96% 97%,92% 94%,88% 99%,83% 95%,78% 98%,72% 94%,66% 99%,60% 95%,54% 98%,48% 94%,42% 99%,36% 95%,30% 98%,24% 94%,18% 99%,12% 95%,6% 98%,0 94%,.5% 60%,0 30%)}
+.tape{position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;transform:rotate(-3deg);background:linear-gradient(180deg,rgba(255,250,235,.7),rgba(235,225,195,.6));clip-path:polygon(2% 8%,7% 0,12% 10%,18% 2%,82% 0,88% 9%,93% 1%,100% 12%,97% 50%,100% 90%,93% 100%,87% 91%,80% 100%,18% 98%,12% 90%,6% 100%,0 88%,3% 48%)}
+textarea{width:100%;min-height:180px;border:0;background:transparent;resize:none;font:18px/1.68 Vazirmatn,Tahoma,sans-serif;color:inherit;outline:none;padding:0}
+textarea::placeholder{color:rgba(80,55,30,.42)}
+.name{display:flex;align-items:center;gap:6px;border-top:1px dashed rgba(59,42,26,.3);padding-top:8px;margin-top:6px;font-size:15px}
+.name input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:inherit;outline:none}
+.cnt{font-size:12px;opacity:.55;text-align:left;margin-top:2px}
+.colors{display:flex;gap:10px;justify-content:center;margin-bottom:8px}
+.colors button{width:34px;height:34px;border:0;border-radius:4px;background:var(--c);cursor:pointer;transform:rotate(var(--r));box-shadow:0 3px 6px rgba(0,0,0,.35);transition:transform .2s}
+.colors button.on{outline:2px solid #f3efe4;outline-offset:3px;transform:rotate(0) scale(1.08)}
+.send{width:100%;font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;min-height:54px;background:#e8b86a;color:#2a1f14;cursor:pointer;box-shadow:0 10px 24px -12px #000;display:flex;align-items:center;justify-content:center;gap:8px}
+.send:disabled{opacity:.55}
+.msg{text-align:center;min-height:24px;font-size:14px;opacity:.9}
+.msg.ok{color:#a8e69c}.msg.err{color:#ffb4a8}
+.paper.fly{transform:translateY(-120vh) rotate(-14deg);opacity:0}
+.paper.in{animation:in .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes in{from{transform:translateY(40px) rotate(3deg);opacity:0}}
+.codef{display:flex;gap:8px}
+.codef input{flex:1;min-width:0;font:700 22px/1 Vazirmatn,monospace;letter-spacing:4px;text-align:center;padding:14px;border-radius:14px;border:2px solid rgba(243,239,228,.25);background:rgba(0,0,0,.2);color:#f3efe4;text-transform:uppercase}
+.sent{display:flex;flex-direction:column;gap:6px;font-size:13px;opacity:.75}
+.sent div{border-right:3px solid #e8b86a;padding-right:8px}
+.closed{background:rgba(0,0,0,.25);border-radius:14px;padding:14px;text-align:center;line-height:1.8}
+.credit{margin-top:auto;text-align:center;font-size:11px;opacity:.35;color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="dot" id="dot"></span><span id="net">در حال اتصال…</span><span class="sp"></span><span id="codeLbl" hidden>کد <b id="code"></b></span></div>
+  <div id="ask" hidden>
+    <h1>ورود به تخته‌سیاه</h1>
+    <p class="lead">کد شش‌حرفی روی صفحهٔ استاد را وارد کنید.</p><br>
+    <form class="codef" id="cf"><input id="ci" maxlength="8" autocomplete="off" autocapitalize="characters" inputmode="latin" aria-label="کد جلسه"><button class="send" style="padding:0 20px">ورود</button></form>
+  </div>
+  <div id="main" hidden>
+    <h1>یادداشتتان را روی تخته بچسبانید</h1>
+    <p class="lead">بنویسید و بفرستید؛ کاغذتان همین حالا روی تختهٔ کلاس ظاهر می‌شود.</p>
+    <div class="colors" id="colors"></div>
+    <div class="paper in" id="paper"><i class="tape"></i>
+      <textarea id="tx" maxlength="280" placeholder="ایده، پرسش یا پاسخ خود را بنویسید…" dir="auto"></textarea>
+      <div class="cnt" id="cnt"></div>
+      <label class="name">✍️ <input id="nm" maxlength="30" placeholder="نام شما (اختیاری)" dir="auto"></label>
+    </div>
+    <div class="closed" id="closed" hidden>استاد فعلاً دریافت یادداشت را بسته است.<br>کمی بعد دوباره امتحان کنید.</div>
+    <button class="send" id="send">بچسبان روی تخته</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="sent" id="sent"></div>
+  </div>
+  <a class="credit" href="../">حمایت‌شده توسط <b>Healcono</b></a>
+</div>
+<script src="mqtt.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const NC=['#efe2bd','#ecc9b9','#d5dcbc','#cbd8da','#dcc095'];
+const P=new URLSearchParams(location.search);
+const room=(P.get('r')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+if(!room){$('ask').hidden=false;$('net').textContent='تخته‌سیاه';$('dot').hidden=true;
+  $('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length>=4)location.href='?r='+v;};$('ci').focus();}
+else start();
+function start(){
+  $('main').hidden=false;$('codeLbl').hidden=false;$('code').textContent=room;
+  const CK='healcono-board-cid';let cid=localStorage.getItem(CK);if(!cid){cid=HBrid(12);try{localStorage.setItem(CK,cid);}catch(_){}}
+  let col=+(localStorage.getItem('healcono-board-col')||0)%NC.length;
+  $('nm').value=localStorage.getItem('healcono-board-name')||'';
+  $('nm').addEventListener('input',()=>{try{localStorage.setItem('healcono-board-name',$('nm').value);}catch(_){}});
+  const C=$('colors');C.innerHTML=NC.map((c,i)=>`<button style="--c:${c};--r:${(i%2?3:-3)+i}deg" data-i="${i}" aria-label="رنگ کاغذ ${fa(i+1)}"></button>`).join('');
+  const setCol=i=>{col=i;$('paper').style.setProperty('--pc',NC[i]);C.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));try{localStorage.setItem('healcono-board-col',i);}catch(_){}};
+  C.onclick=e=>{const b=e.target.closest('button');if(b)setCol(+b.dataset.i);};setCol(col);
+  const tx=$('tx'),cnt=()=>{$('cnt').textContent=tx.value.length>200?fa(280-tx.value.length)+' حرف مانده':'';};tx.addEventListener('input',cnt);
+  let open=true,pending=null,seq=0;
+  const T=HBTopic(room);
+  const pool=new HBPool([T+'/s',T+'/a/'+cid],onMsg,()=>{send({k:'hi'});if(pending)resend();},(n)=>{$('dot').className='dot '+(n?'ok':'bad');$('net').textContent=n?'متصل':'بدون اتصال؛ در حال تلاش…';});
+  const mid=()=>cid+'.'+Date.now().toString(36)+'.'+(seq++);
+  function send(o){const m={m:mid(),c:cid,t:Date.now(),...o};pool.pub(T+'/i',JSON.stringify(m),false);return m;}
+  function resend(){if(pending)pool.pub(T+'/i',JSON.stringify(pending.m),false);}
+  function setOpen(v){open=v;$('closed').hidden=v;$('send').disabled=!v||!!pending;}
+  function onMsg(topic,raw){let a;try{a=JSON.parse(raw);}catch(_){return;}if(!a)return;
+    if(topic.endsWith('/s')){if('open' in a)setOpen(!!a.open);return;}
+    if('open' in a)setOpen(!!a.open);
+    if(pending&&a.id===pending.m.m){clearInterval(pending.iv);const m=pending.m;pending=null;$('send').disabled=!open;
+      if(a.ok){msg('روی تخته چسبید ✓','ok');const d=document.createElement('div');d.textContent=m.s;$('sent').prepend(d);
+        const p=$('paper');p.classList.add('fly');setTimeout(()=>{tx.value='';cnt();p.classList.remove('fly','in');void p.offsetWidth;p.classList.add('in');},520);}
+      else msg(a.closed?'استاد فعلاً دریافت یادداشت را بسته است':(a.slow?'کمی آهسته‌تر؛ چند ثانیه بعد دوباره بفرستید':'فرستاده نشد؛ دوباره امتحان کنید'),'err');}}
+  function msg(t,c){const m=$('msg');m.textContent=t;m.className='msg '+(c||'');}
+  $('send').onclick=()=>{const s=tx.value.trim();if(!s){tx.focus();msg('اول چیزی بنویسید');return;}if(!open)return;
+    const m=send({k:'note',s:s.slice(0,280),nm:$('nm').value.trim().slice(0,30),col});
+    pending={m,tries:0,iv:setInterval(()=>{if(!pending)return;if(++pending.tries>6){clearInterval(pending.iv);pending=null;$('send').disabled=!open;msg('به تخته نرسید؛ اتصال را بررسی کنید و دوباره بفرستید','err');return;}resend();},2500)};
+    $('send').disabled=true;msg('در حال فرستادن…');};
+  setInterval(()=>{if(pool.count())send({k:'hi'});},30000);
+}
+</script>
+</body>
+</html>
