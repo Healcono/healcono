@@ -196,6 +196,21 @@ body.drawing .joinp.mini{opacity:.3}
 .wcv{position:absolute;inset:0;pointer-events:none}
 .k-clock .paper,.k-clock .tape{display:none}
 .k-clock .nh{top:-4px}
+.sbox{position:absolute;inset:22px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.stitle{display:flex;align-items:center;gap:6px;font:700 16px Vazirmatn,Tahoma,sans-serif;color:#3b2a1a}
+.stitle svg{width:22px;height:22px;fill:none;stroke:#6b4226;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.srow{display:flex;gap:6px}
+.sq{flex:1;min-width:0;font:500 16px Vazirmatn,Tahoma,sans-serif;color:#3b2a1a;background:rgba(255,252,243,.75);border:1.5px solid rgba(90,59,36,.35);border-radius:22px;padding:9px 14px;outline:none;user-select:text;-webkit-user-select:text;box-shadow:inset 0 2px 4px rgba(90,59,36,.12)}
+.sq:focus{border-color:#6b4226;background:#fffcf3}
+.sq::placeholder{color:rgba(80,55,30,.4)}
+.sgo{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:#6b4226;color:#f3ecdd;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.sgo:hover{background:#5a3720}
+.sgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.schips{display:flex;gap:5px;flex-wrap:wrap}
+.schips button{font:500 12.5px Vazirmatn,Tahoma,sans-serif;color:#5a3b24;background:transparent;border:1px solid rgba(90,59,36,.3);border-radius:14px;padding:3px 11px;cursor:pointer}
+.schips button.on{background:#6b4226;color:#f3ecdd;border-color:#6b4226}
+.shint{font-size:11.5px;color:rgba(59,42,26,.55);margin-top:auto}
+.k-search .paper{--lines:linear-gradient(transparent,transparent)}
 @media print{.dock,.pager,.show,#cur{display:none!important}}
 </style>
 </head>
@@ -323,6 +338,7 @@ body.drawing .joinp.mini{opacity:.3}
       <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>نازک‌تر و ضخیم‌تر</dd>
       <dt><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>برگرد و دوباره</dd>
       <dt><kbd>PgUp</kbd> <kbd>PgDn</kbd></dt><dd>صفحهٔ قبل و بعد</dd>
+      <dt><kbd>G</kbd></dt><dd>جستجوی گوگل (نتیجه در زبانهٔ تازه باز می‌شود)</dd>
       <dt><kbd>F</kbd></dt><dd>تمام‌صفحه</dd>
       <dt><kbd>\</kbd></dt><dd>پنهان و آشکار کردن ابزارها</dd>
     </dl>
@@ -522,7 +538,7 @@ function torn(id){if(TORN[id])return TORN[id];const r=rng(hseed(id)),p=[];
   for(let i=6;i>=1;i--)p.push([r()*.012,i/7]);
   return TORN[id]=p;}
 const nrot=id=>((hseed(id)%9)-4)*.45;
-const CARD={note:{pc:null,minW:150,minH:110},media:{pc:'#f3ecdd',minW:200,minH:150},vote:{pc:'#d9c09a',minW:240,minH:180},clock:{pc:'transparent',minW:110,minH:110},cal:{pc:'#efe1c4',minW:230,minH:250}};
+const CARD={note:{pc:null,minW:150,minH:110},media:{pc:'#f3ecdd',minW:200,minH:150},vote:{pc:'#d9c09a',minW:240,minH:180},search:{pc:'#efe1c4',minW:260,minH:150},clock:{pc:'transparent',minW:110,minH:110},cal:{pc:'#efe1c4',minW:230,minH:250}};
 function placeN(d,n){const k=n.k||'note',p=torn(n.id);Object.assign(d.style,{left:n.x+'px',top:n.y+'px',width:n.w+'px',height:n.h+'px'});
   d.style.setProperty('--pc',CARD[k].pc||NC[n.c%NC.length]);d.style.setProperty('--rot',nrot(n.id)+'deg');d.style.setProperty('--trot',(((hseed(n.id)>>4)%7)-3)+'deg');
   d.style.setProperty('--clip',k==='note'?'polygon('+p.map(([a,b])=>`${(a*100).toFixed(2)}% ${(b*100).toFixed(2)}%`).join(',')+')':'none');d.classList.toggle('pinned',!!n.pin);
@@ -531,8 +547,8 @@ function renderNotes(){notesEl.textContent='';for(const n of page().notes)notesE
 const NB=(c,t,p)=>`<button class="${c}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></button>`;
 function noteEl(n){const k=n.k||'note',d=document.createElement('div');d.className='note k-'+k;
   const WG=k==='clock'||k==='cal';
-  const body=WG?'<canvas class="wcv"></canvas>':k==='media'?'<div class="mbox"></div><input class="cap" dir="auto" maxlength="90" placeholder="عنوان…">':k==='vote'?'<canvas class="vcv"></canvas><i class="vlive" title="زنده از پرسه"></i>':'<textarea dir="auto" placeholder="یادداشت…"></textarea>'+(n.from?`<span class="from">— ${esc(n.from)}</span>`:'');
-  const extra=k==='cal'?NB('nnext','ماه بعد','M15 6l-6 6 6 6')+NB('nprev','ماه قبل','M9 6l6 6-6 6')+NB('ntoday','این ماه','M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'):k==='clock'?'':k==='media'?NB('nzoom','نمایش بزرگ','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')+(/^https?:/.test(n.url)?NB('nopen','باز کردن در زبانهٔ تازه','M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'):''):k==='vote'?NB('nzoom','نمایش بزرگ','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'):'<button class="nc" title="تغییر رنگ کاغذ" aria-label="تغییر رنگ کاغذ"></button>';
+  const body=k==='search'?SEARCH_HTML:WG?'<canvas class="wcv"></canvas>':k==='media'?'<div class="mbox"></div><input class="cap" dir="auto" maxlength="90" placeholder="عنوان…">':k==='vote'?'<canvas class="vcv"></canvas><i class="vlive" title="زنده از پرسه"></i>':'<textarea dir="auto" placeholder="یادداشت…"></textarea>'+(n.from?`<span class="from">— ${esc(n.from)}</span>`:'');
+  const extra=k==='search'?'':k==='cal'?NB('nnext','ماه بعد','M15 6l-6 6 6 6')+NB('nprev','ماه قبل','M9 6l6 6-6 6')+NB('ntoday','این ماه','M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'):k==='clock'?'':k==='media'?NB('nzoom','نمایش بزرگ','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')+(/^https?:/.test(n.url)?NB('nopen','باز کردن در زبانهٔ تازه','M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'):''):k==='vote'?NB('nzoom','نمایش بزرگ','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'):'<button class="nc" title="تغییر رنگ کاغذ" aria-label="تغییر رنگ کاغذ"></button>';
   d.innerHTML=`<div class="paper"></div><i class="tape"></i><i class="pin"></i>${body}<div class="nh">${NB('np','سنجاق','M9 3h6l-1 6 4 4H6l4-4zM12 13v8')}${extra}<i></i><button class="nx" title="حذف" aria-label="حذف">×</button></div><b class="nr" title="تغییر اندازه"></b>`;
   placeN(d,n);
   const tx=d.querySelector(k==='media'?'.cap':'textarea');
@@ -542,6 +558,7 @@ function noteEl(n){const k=n.k||'note',d=document.createElement('div');d.classNa
     tx.addEventListener('blur',()=>{if(fsnap&&fsnap!==ser())pushHist(fsnap);fsnap=null;});
     tx.addEventListener('keydown',e=>{if(e.key==='Escape'||(k==='media'&&e.key==='Enter'))tx.blur();});}
   if(k==='media')setupMedia(d,n);
+  if(k==='search')setupSearch(d,n);
   if(WG){d._re=()=>renderWidget(d,n);d._re();if(k==='cal'){const mv=v=>{n.mo=v;d._re();save();};d.querySelector('.nnext').onclick=()=>mv((n.mo||0)+1);d.querySelector('.nprev').onclick=()=>mv((n.mo||0)-1);d.querySelector('.ntoday').onclick=()=>mv(0);}}
   if(k==='vote'){d._re=()=>renderVoteCard(d,n);d._re();d.querySelector('.nzoom').onclick=()=>cinema(n);}
   const mn=CARD[k];
@@ -585,6 +602,15 @@ function setupMedia(d,n){const box=d.querySelector('.mbox');box.innerHTML=mediaH
   box.addEventListener('click',e=>{const m=parseMedia(n.url);if(!m)return;if(m.t==='img'){cinema(n);return;}if(e.target.closest('.play')||!box.querySelector('iframe,video'))box.innerHTML=mediaHTML(n,true);});
   const z=d.querySelector('.nzoom');z.onclick=()=>{box.innerHTML=mediaHTML(n,false);cinema(n);};
   const o=d.querySelector('.nopen');if(o)o.onclick=()=>window.open(n.url,'_blank','noopener');}
+const SE={web:['وب','https://www.google.com/search?q='],img:['تصاویر','https://www.google.com/search?tbm=isch&q='],sch:['اسکالر','https://scholar.google.com/scholar?q='],yt:['یوتیوب','https://www.youtube.com/results?search_query='],ap:['آپارات','https://www.aparat.com/search/']};
+const SEARCH_HTML='<form class="sbox" autocomplete="off"><div class="stitle"><svg viewBox="0 0 24 24"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 4c-1 1.5 1 2 0 3.5M11.5 4c-1 1.5 1 2 0 3.5"/></svg>جستجو در گوگل</div><div class="srow"><input class="sq" type="search" dir="auto" placeholder="چه چیزی را پیدا کنیم؟" enterkeyhint="search"><button class="sgo" type="submit" aria-label="جستجو"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button></div><div class="schips">'+Object.entries(SE).map(([k,v])=>`<button type="button" data-e="${k}">${v[0]}</button>`).join('')+'</div><div class="shint">عکسی پیدا کردید؟ کپی کنید و روی تخته Ctrl+V بزنید.</div></form>';
+function setupSearch(d,n){const f=d.querySelector('.sbox'),q=d.querySelector('.sq');q.value=n.q||'';
+  const mark=()=>d.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e===(n.e||'web')));mark();
+  const go=()=>{const v=q.value.trim();if(!v){q.focus();return;}n.q=v;save();window.open(SE[n.e||'web'][1]+encodeURIComponent(v),'_blank','noopener');};
+  f.addEventListener('submit',e=>{e.preventDefault();go();});
+  d.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{n.e=b.dataset.e;mark();save();if(q.value.trim())go();else q.focus();});
+  q.addEventListener('keydown',e=>{if(e.key==='Escape')q.blur();});}
+function addSearch(){const ex=notesEl.querySelector('.k-search .sq');if(ex){ex.focus();return;}const d=addCard({k:'search',w:380,h:176,e:'web',q:''});setTimeout(()=>d.querySelector('.sq').focus(),50);}
 function addMedia(url,cap,x,y){const m=parseMedia(url);if(!m){toast('این لینک شناخته نشد؛ نشانی کامل را با https:// بچسبانید');return false;}
   const n={k:'media',url,cap:cap||'',w:360,h:262};
   if(m.t==='img'){const im=new Image();im.onload=()=>{const r=im.naturalHeight/im.naturalWidth||.6;n.w=Math.round(Math.min(380,Math.max(220,im.naturalWidth)));n.h=Math.round((n.w-24)*Math.min(r,1.4)+62);addCard(n,x,y);};im.onerror=()=>{addCard(n,x,y);};im.src=url;}
@@ -734,13 +760,14 @@ function addMenu(view){const f=$('#flyAdd');
   else if(view==='timer'){f.innerHTML=`<div class="lbl">ساعت شنی چند دقیقه‌ای؟</div><div class="tgrid">${[1,2,3,5,10,15,20,30].map(m=>`<button data-m="${m}">${fa(m)}</button>`).join('')}</div><div class="trow"><input id="tmMin" type="number" min="0.5" max="180" step="0.5" placeholder="دلخواه" aria-label="دقیقهٔ دلخواه"><button class="btn sm" id="tmGo">شروع</button></div><button class="mi" data-back>بازگشت</button>`;
     f.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>startTimer(+b.dataset.m));
     const go=()=>{const v=parseFloat($('#tmMin').value);if(v>0)startTimer(Math.min(180,v));};$('#tmGo').onclick=go;$('#tmMin').addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
-  else{f.innerHTML=ADD_ITEMS;f.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const a=b.dataset.add;if(a==='media'){closeFly();openMediaDlg();}else if(a==='collab'){closeFly();collabStart();}else if(a==='slides'){closeFly();$('#pdfFile').click();}else if(a==='clock'){closeFly();addCard({k:'clock',w:220,h:220});}else if(a==='cal'){closeFly();addCard({k:'cal',w:310,h:350});}else addMenu(a);});}
+  else{f.innerHTML=ADD_ITEMS;f.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const a=b.dataset.add;if(a==='media'){closeFly();openMediaDlg();}else if(a==='collab'){closeFly();collabStart();}else if(a==='slides'){closeFly();$('#pdfFile').click();}else if(a==='search'){closeFly();addSearch();}else if(a==='clock'){closeFly();addCard({k:'clock',w:220,h:220});}else if(a==='cal'){closeFly();addCard({k:'cal',w:310,h:350});}else addMenu(a);});}
   f.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>addMenu());
   if(!f.hidden){const r=$('#addBtn2').getBoundingClientRect();f.style.top=Math.max(8,Math.min(innerHeight-f.offsetHeight-8,r.top+r.height/2-f.offsetHeight/2))+'px';}}
 const ADD_ITEMS=`<button class="mi" data-add="media"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg>فیلم یا عکس<kbd>آپارات، یوتیوب، عکس</kbd></button>
 <button class="mi" data-add="vote"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4M3 20h18"/></svg>نتیجهٔ زندهٔ پرسه</button>
 <button class="mi" data-add="collab"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>یادداشت از گوشی حاضران<kbd>QR</kbd></button>
 <button class="mi" data-add="slides"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4M7 8h6M7 11h9"/></svg>اسلاید PDF پشت تخته<kbd>هر صفحه یک اسلاید</kbd></button>
+<button class="mi" data-add="search"><svg class="i" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>جستجوی گوگل<kbd>G</kbd></button>
 <button class="mi" data-add="clock"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg>ساعت دیواری</button>
 <button class="mi" data-add="cal"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h2M14 14h2M8 17h2"/></svg>تقویم شمسی<kbd>با تاریخ میلادی</kbd></button>
 <button class="mi" data-add="timer"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>ساعت شنی</button>`;
@@ -941,6 +968,7 @@ addEventListener('keydown',e=>{const tg=e.target;
   else if(c==='Escape'){closeFly();sels=[];drawLive();}
   else if(c==='PageDown')goto(S.cur+1);else if(c==='PageUp')goto(S.cur-1);
   else if(c==='KeyF')toggleFull();
+  else if(c==='KeyG')addSearch();
   else if(c==='Backslash'||c==='IntlBackslash')setDock(!S.dockHidden);
   else if(c==='Slash')$('#help').hidden=false;
   else return;
@@ -965,6 +993,7 @@ function drawCard(ctx,n){if(!n.k||n.k==='note')return drawNote(ctx,n);const w=n.
     if(m.t&&m.t!=='img'){ctx.save();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.fillStyle='rgba(0,0,0,.35)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(bx+bw/2,by+bh/2,22,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.moveTo(bx+bw/2-7,by+bh/2-11);ctx.lineTo(bx+bw/2+11,by+bh/2);ctx.lineTo(bx+bw/2-7,by+bh/2+11);ctx.fill();ctx.restore();}
     if(n.cap){ctx.fillStyle='#3b2a1a';ctx.font='500 16px Vazirmatn, Tahoma, sans-serif';ctx.textBaseline='middle';vtext(ctx,n.cap,isRtl(n.cap)?w-16:16,h-23,isRtl(n.cap)?'right':'left');}}
   else if(n.k==='vote'){cardFrame(ctx,n,CARD.vote.pc);ctx.save();ctx.translate(14,30);drawVote(ctx,n.snap,w-28,h-44,1);ctx.restore();}
+  else if(n.k==='search'){cardFrame(ctx,n,CARD.search.pc);ctx.save();ctx.textBaseline='middle';ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#3b2a1a';ctx.font='700 16px Vazirmatn, Tahoma, sans-serif';ctx.fillText('جستجو در گوگل',w-16,36);ctx.fillStyle='rgba(255,252,243,.75)';ctx.strokeStyle='rgba(90,59,36,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect?ctx.roundRect(16,56,w-32,40,20):ctx.rect(16,56,w-32,40);ctx.fill();ctx.stroke();ctx.fillStyle=n.q?'#3b2a1a':'rgba(80,55,30,.4)';ctx.font='500 16px Vazirmatn, Tahoma, sans-serif';ctx.direction=isRtl(n.q||'ا')?'rtl':'ltr';ctx.textAlign=isRtl(n.q||'ا')?'right':'left';ctx.fillText(n.q||'چه چیزی را پیدا کنیم؟',isRtl(n.q||'ا')?w-32:32,76);ctx.restore();}
   else if(n.k==='clock'){drawClock(ctx,w,h,new Date(),true);if(n.pin)drawFix(ctx,n);ctx.restore();return;}
   else if(n.k==='cal'){cardFrame(ctx,n,CARD.cal.pc);drawCal(ctx,w,h,n.mo||0,true);}
   drawFix(ctx,n);ctx.restore();}
