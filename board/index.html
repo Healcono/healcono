@@ -100,6 +100,10 @@ body.light .mi.danger{color:#c2453a}
 .help dd{margin:0;opacity:.85}
 .btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 22px;background:var(--acc);color:#1d1a16;cursor:pointer}
 @media (max-width:520px){.dock button{width:36px;height:36px}.dock{right:6px;padding:4px}}
+.credit{position:fixed;right:14px;bottom:10px;z-index:19;font-size:11px;letter-spacing:.2px;color:var(--uifg);opacity:.32;text-decoration:none;transition:opacity .2s}
+.credit b{font-weight:700;font-family:Vazirmatn,sans-serif}
+.credit:hover{opacity:.8}
+body.drawing .credit{opacity:.12;pointer-events:none}
 @media print{.dock,.pager,.show,#cur{display:none!important}}
 </style>
 </head>
@@ -140,6 +144,7 @@ body.light .mi.danger{color:#c2453a}
   <button id="addBtn" title="صفحهٔ تازه" aria-label="صفحهٔ تازه"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 
+<a class="credit" href="../" title="هاب هلکانو">حمایت‌شده توسط <b>Healcono</b></a>
 <div class="fly" id="flyShape" hidden>
   <button data-shape="line" title="خط (L)" aria-label="خط"><svg class="i" viewBox="0 0 24 24"><path d="M5 19L19 5"/></svg></button>
   <button data-shape="arrow" title="فلش (A)" aria-label="فلش"><svg class="i" viewBox="0 0 24 24"><path d="M5 19L19 5M10 5h9v9"/></svg></button>
