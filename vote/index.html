@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>رأی‌گیری زنده · کافه هلکانو</title>
-<meta name="description" content="رأی‌گیری زنده برای جلسه‌ها و کلاس‌ها: نظرسنجی با نمودار زنده و ابر کلمات؛ شرکت‌کنندگان با اسکن QR از گوشی پاسخ می‌دهند.">
+<title>پرسه · کافه هلکانو</title>
+<meta name="description" content="پرسه: رأی‌گیری زنده برای جلسه‌ها و کلاس‌ها؛ نظرسنجی، ابر کلمات، مقیاس ۱ تا ۵، کوییز و پرسش و پاسخ؛ شرکت‌کنندگان با اسکن QR از گوشی پاسخ می‌دهند.">
 <meta name="theme-color" content="#1c1915">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%231c1915'/%3E%3Crect x='7' y='8' width='12' height='4' rx='2' fill='%23e8b86a'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%2389b6a5'/%3E%3Crect x='7' y='20' width='8' height='4' rx='2' fill='%23e58f6f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,7 +219,7 @@ body{background:var(--bg)}
 .ctr{background:rgba(24,30,27,.88);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .ctr .ib.on{background:var(--acc);color:var(--accfg)}
 /* chalk grain over charts & words, keeps them readable */
-.bars,.cols,.cloud{-webkit-mask-image:var(--chalkmask);mask-image:var(--chalkmask);-webkit-mask-size:200px;mask-size:200px}
+.bars,.cols,.cloud,.qa .tx{-webkit-mask-image:var(--chalkmask);mask-image:var(--chalkmask);-webkit-mask-size:200px;mask-size:200px}
 :root{--chalkmask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 .bar .tr,.col .tr{background:rgba(255,255,255,.035);border:1.5px dashed rgba(243,239,228,.18);border-radius:6px}
 .bar .fl,.col .fl{border-radius:4px;background:
@@ -258,6 +258,60 @@ body.isPart::before{content:"";position:fixed;inset:0;pointer-events:none;opacit
 .wf input,.codef input{background:rgba(0,0,0,.2);border:1.5px dashed rgba(243,239,228,.28)}
 .mine span{background:rgba(0,0,0,.2);border:1.5px dashed rgba(243,239,228,.25)}
 .note.ok{color:#a8e69c}
+
+/* ---- types: scale cups, quiz, Q&A ---- */
+.adds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.adds .btn{flex-direction:column;justify-content:center;gap:3px;padding:8px 4px;font-size:12.5px;white-space:normal;line-height:1.3}
+.adds .btn:nth-child(4),.adds .btn:nth-child(5){grid-column:span 1}
+.cup{display:block}
+.opt .cup.sm{width:26px;height:26px;flex:none}
+.opt .sc{font-size:12px;color:var(--mut);width:16px;text-align:center}
+.opt .ok{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px dashed var(--line);background:transparent;color:transparent;font-size:13px;font-weight:800;display:grid;place-items:center;padding:0;margin-inline:2px}
+.opt .ok:hover{color:var(--mut)}
+.opt .ok.on{border:0;background:#a8e69c;color:#1d1a16}
+.hint{font-size:11.5px;color:var(--mut);padding:2px 8px}
+.cols.scale{gap:clamp(8px,2.4vw,40px)}
+.cols.scale .col{max-width:170px}
+.cols.scale .cup{width:clamp(46px,5.2vw,92px);height:auto}
+.bar.dim,.col.dim{opacity:.32;transition:opacity .6s}
+.bar.right .lb::after,.col.right .lb::after{content:" ✓";color:#a8e69c}
+.bar.right .tr,.col.right .tr{border:2px solid #a8e69c}
+#qs .avg{color:var(--acc);font-weight:700}
+#qs .avg b{font-size:1.25em}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:inherit;padding:0}
+.qa{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 4px 8px;scrollbar-width:thin}
+.qi{display:flex;align-items:center;gap:14px;padding:clamp(8px,1.2vh,14px) 16px;border:1.5px dashed rgba(243,239,228,.22);border-radius:8px;font-size:clamp(16px,1.45vw,24px);font-weight:600;line-height:1.6;flex:none}
+.qi .up{flex:none;min-width:70px;text-align:center;color:var(--acc);font-weight:800}
+.qi .tx{flex:1;text-shadow:0 0 1px rgba(243,239,228,.45)}
+.qi.top{border-style:solid;border-color:var(--acc);background:rgba(255,225,122,.06)}
+.qi.done{opacity:.38}.qi.done .tx{text-decoration:line-through}
+.qi .act{display:flex;gap:2px;opacity:0;transition:opacity .2s}.qi:hover .act{opacity:1}
+.qi .act .ib{width:32px;height:32px;font-size:16px}
+.bravo{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;z-index:40;text-align:center}
+body>.bravo{position:fixed}
+.bravo .bw{display:block;font-size:clamp(54px,9vw,140px);font-weight:800;color:var(--acc);text-shadow:0 0 2px rgba(255,225,122,.6),0 8px 30px rgba(0,0,0,.55);animation:bravo 2.6s cubic-bezier(.2,1.4,.4,1) both}
+.bravo small{display:block;font-size:clamp(18px,2vw,30px);color:var(--fg);font-weight:700;animation:bravo 2.6s .08s both}
+@keyframes bravo{0%{opacity:0;transform:scale(.3) rotate(-8deg)}16%{opacity:1;transform:scale(1.12) rotate(3deg)}28%{transform:scale(1) rotate(0)}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px)}}
+.conf{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:3px;opacity:0;animation:conf 1.5s ease-out both}
+@keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}}
+/* phone */
+.cups{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cups button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;border-radius:14px;border:1.5px dashed rgba(243,239,228,.22);background:rgba(0,0,0,.15);font-size:12px;font-weight:700;transition:transform .15s,background .15s}
+.cups .cup{width:100%;max-width:58px;height:auto}
+.cups span{color:var(--c)}
+.cups button.sel{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);transform:translateY(-4px) scale(1.05)}
+.ch button.right{border:2px solid #a8e69c;opacity:1}
+.ch button.right::after{content:"✓";margin-inline-start:auto;color:#a8e69c;font-weight:800}
+.ch button.wrong{border:2px solid #ff8a80;opacity:1}
+.qf2 textarea{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1.5px dashed rgba(243,239,228,.28);background:rgba(0,0,0,.2);font-size:16px;outline:none;resize:none;line-height:1.6}
+.qf2 textarea:focus{border-color:var(--acc)}
+.qf2 .btn{align-self:stretch}
+.qal{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qp{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px dashed rgba(243,239,228,.2);background:rgba(0,0,0,.15)}
+.qp .tx{flex:1;line-height:1.7;font-size:15px}
+.qp button{flex:none;border:1.5px solid rgba(243,239,228,.25);background:transparent;border-radius:10px;padding:6px 10px;color:var(--mut);font-weight:700;min-width:58px}
+.qp button.on{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.qp.done{opacity:.45}.qp.done .tx{text-decoration:line-through}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -268,11 +322,14 @@ body.isPart::before{content:"";position:fixed;inset:0;pointer-events:none;opacit
  <aside id="side" aria-label="سؤال‌ها">
   <div class="sh">
    <a class="home" href="../" title="هاب هلکانو" aria-label="هاب هلکانو"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></a>
-   <h1>رأی‌گیری زنده<small>سؤال بسازید، روی «نمایش» بزنید، صفحه را share کنید</small></h1>
+   <h1>پرسه<small>رأی‌گیری زنده؛ سؤال بسازید، «نمایش» بزنید، صفحه را share کنید</small></h1>
   </div>
   <div class="adds">
-   <button class="btn" id="addPoll"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h9M4 12h15M4 18h6"/></svg>نظرسنجی</button>
-   <button class="btn" id="addCloud"><svg class="i" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 8.5a4.8 4.8 0 0 1 .5 9.5z"/></svg>ابر کلمات</button>
+   <button class="btn" data-t="poll"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h9M4 12h15M4 18h6"/></svg>نظرسنجی</button>
+   <button class="btn" data-t="cloud"><svg class="i" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 8.5a4.8 4.8 0 0 1 .5 9.5z"/></svg>ابر کلمات</button>
+   <button class="btn" data-t="scale"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h12v5a6 6 0 0 1-12 0zM17 9.5h1.5a2.5 2.5 0 0 1 0 5H17M9 11h.01M13 11h.01M9.5 14q1.5 1.3 3 0"/></svg>مقیاس ۱–۵</button>
+   <button class="btn" data-t="quiz"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>کوییز</button>
+   <button class="btn" data-t="qa"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM12 13V8M9.5 10.5 12 8l2.5 2.5"/></svg>پرسش و پاسخ</button>
   </div>
   <div id="qlist"></div>
   <div class="sf">
@@ -310,7 +367,9 @@ body.isPart::before{content:"";position:fixed;inset:0;pointer-events:none;opacit
    <span class="sep"></span>
    <button class="ib" id="lockBtn" title="بستن / باز کردن رأی‌گیری (L)" aria-label="بستن رأی‌گیری"></button>
    <button class="ib" id="eyeBtn" title="پنهان / آشکار کردن نتایج (H)" aria-label="پنهان کردن نتایج"></button>
+   <button class="ib" id="revealBtn" title="اعلام پاسخ درست (R)" aria-label="اعلام پاسخ درست"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.7 2.7L16 9.5"/></svg></button>
    <button class="ib" id="chartBtn" title="نمودار ستونی / میله‌ای (C)" aria-label="نوع نمودار"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5M3 20h18"/></svg></button>
+   <button class="ib" id="imgBtn" title="دانلود تصویر نتایج برای گزارش جلسه" aria-label="دانلود تصویر"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9h.01"/></svg></button>
    <button class="ib" id="resetBtn" title="پاک کردن پاسخ‌های این سؤال" aria-label="پاک کردن پاسخ‌ها"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
    <span class="sep"></span>
    <button class="ib" id="qrBtn" title="نمایش / پنهان کردن QR (Q)" aria-label="QR"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></button>
@@ -411,6 +470,34 @@ const AR={'ي':'ی','ى':'ی','ك':'ک','ة':'ه','أ':'ا','إ':'ا','ؤ':'و'}
 function cleanWord(s){return String(s).replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').replace(/^[\s.,!?؟،؛:;"'«»()\-_]+|[\s.,!?؟،؛:;"'«»()\-_]+$/g,'').slice(0,40).trim()}
 function wkey(s){return cleanWord(s).normalize('NFKC').replace(/[يىكةأإؤ]/g,c=>AR[c]).replace(/[ً-ٰٟـ]/g,'').replace(/[\s‌‏‎]+/g,'').toLowerCase()}
 
+const TYPES={poll:'نظرسنجی',cloud:'ابر کلمات',scale:'مقیاس ۱ تا ۵',quiz:'کوییز',qa:'پرسش و پاسخ'};
+const CHOICE=t=>t==='poll'||t==='scale'||t==='quiz';
+const SCALE_LB=['عالی','خوب','معمولی','ناراضی','عصبانی'];
+const SCALE_C=['#a8e69c','#7fe0d0','#ffe17a','#ffb46b','#ff8a80'];
+const optColor=(q,i)=>q.type==='scale'?SCALE_C[i]:COLORS[i%8];
+function cleanQ(s){return String(s).replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim().slice(0,200)}
+/* coffee-cup faces: 0 = very happy … 4 = angry */
+function cup(l,c){
+ const steam=['M23 15c-3-3 3-5 0-9M31 15c-3-3 3-5 0-9M39 15c-3-3 3-5 0-9','M27 15c-3-3 3-5 0-9M35 15c-3-3 3-5 0-9','M31 15c-3-3 3-5 0-9','','M20 14l3-5 3 4 3-6 3 6 3-4 3 5 3-5'][l];
+ const eyes=(y=31)=>`<circle cx="25" cy="${y}" r="2.2" fill="${c}" stroke="none"/><circle cx="37" cy="${y}" r="2.2" fill="${c}" stroke="none"/>`;
+ const face=[
+  `<path d="M21 31q3.5-4.5 7 0M34 31q3.5-4.5 7 0"/><path d="M23 36h16q-1 8.5-8 8.5T23 36z" fill="${c}"/><circle cx="18.5" cy="37" r="2.4" fill="${c}" opacity=".4" stroke="none"/><circle cx="43.5" cy="37" r="2.4" fill="${c}" opacity=".4" stroke="none"/>`,
+  eyes()+`<path d="M24 37q7 6.5 14 0"/>`,
+  eyes()+`<path d="M25 40h12"/>`,
+  eyes()+`<path d="M24 43q7-6 14 0"/><path d="M22 27.5l5-1.5M40 27.5l-5-1.5" stroke-width="2"/>`,
+  `<path d="M20 26l7.5 3.5M42 26l-7.5 3.5"/>`+eyes(32)+`<path d="M24 44q7-7.5 14 0"/>`
+ ][l];
+ return `<svg viewBox="0 0 64 64" class="cup" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${steam?`<path d="${steam}" stroke-width="2.2" opacity=".8"/>`:''}<path d="M10 19h42v13c0 11-9 19.5-21 19.5S10 43 10 32z" fill="${c}" fill-opacity=".13"/><path d="M52 23h3a6.5 6.5 0 0 1 0 13h-4"/><path d="M5 57h52"/>${face}</svg>`;
+}
+const PRAISE=['آفرین!','آفرین!','عالی!','باریکلا!','درسته!'];
+function bravo(host,word,sub){
+ const b=document.createElement('div');b.className='bravo';b.innerHTML='<div><span class="bw"></span><small></small></div>';
+ b.querySelector('.bw').textContent=word;b.querySelector('small').textContent=sub||'';
+ for(let i=0;i<28;i++){const c=document.createElement('i');c.className='conf';const a=Math.random()*Math.PI*2,r=110+Math.random()*280;
+  c.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${Math.random()*720-360}deg;background:${COLORS[i%8]};animation-delay:${Math.random()*.2}s`;b.appendChild(c)}
+ host.appendChild(b);setTimeout(()=>b.remove(),2800);
+}
+
 const room=(urlP.get('r')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(room||urlP.has('join'))participant();else host();
 
@@ -422,21 +509,35 @@ function host(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(!S||!S.room)S=fresh();
  function fresh(){return{room:rid(6),qs:[],active:null,ppl:{},cols:false,light:false,noqr:false}}
- const seen=new Set();let pool,saveT,pubT,drawT;
+ for(const q of S.qs){q.asks=q.asks||{};q.colors=q.colors||{};q.hidden=q.hidden||[]}
+ const seen=new Set();let pool,saveT,pubT=0,drawT;
  const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
  const A=()=>S.qs.find(q=>q.id===S.active);
  const joinURL=()=>location.origin+location.pathname+'?r='+S.room;
  const now=()=>Date.now();
  let tick=0;const stamp=()=>now()*100+(tick=(tick+1)%100);
 
- function stateMsg(){const q=A();return{t:stamp(),q:q?{id:q.id,type:q.type,title:q.title,options:q.type==='poll'?q.options:undefined,open:q.open,max:q.max||3}:null}}
- function publish(){clearTimeout(pubT);pubT=setTimeout(()=>pool&&pool.pub(TOPIC(S.room)+'/s',JSON.stringify(stateMsg()),true),120)}
+ function qaItems(q){return Object.entries(q.asks||{}).map(([id,a])=>({id,...a,n:Object.keys(a.ups).length})).sort((a,b)=>((a.done?1:0)-(b.done?1:0))||(b.n-a.n)||(a.t-b.t))}
+ function stateMsg(){
+  const q=A();if(!q)return{t:stamp(),q:null};
+  const o={id:q.id,type:q.type,title:q.title,open:q.open,max:q.max||3};
+  if(CHOICE(q.type))o.options=q.options;
+  if(q.type==='quiz'&&q.rev){o.rev=1;o.correct=q.correct}
+  if(q.type==='qa')o.items=qaItems(q).filter(a=>!a.hid).slice(0,40).map(a=>({id:a.id,x:a.x,n:a.n,d:a.done?1:0}));
+  return{t:stamp(),q:o};
+ }
+ function publish(){if(pubT)return;pubT=setTimeout(()=>{pubT=0;pool&&pool.pub(TOPIC(S.room)+'/s',JSON.stringify(stateMsg()),true)},150)}
  function connect(){
   if(pool)pool.cs.forEach(c=>{clearTimeout(c.rt);clearInterval(c.ping);const w=c.ws;c.ws=null;c.up=false;try{w&&w.close()}catch(e){}});
   pool=new Pool([TOPIC(S.room)+'/i'],onIn,c=>c.pub(TOPIC(S.room)+'/s',JSON.stringify(stateMsg()),true));
   setStatus(0);
  }
- function mineOf(q,c){if(!q)return null;return q.type==='poll'?(q.votes[c]?q.votes[c].i:null):(q.words[c]||[]).map(w=>w.x)}
+ function mineOf(q,c){
+  if(!q)return null;
+  if(CHOICE(q.type))return q.votes[c]?q.votes[c].i:null;
+  if(q.type==='cloud')return (q.words[c]||[]).map(w=>w.x);
+  const a=q.asks||{};return{ups:Object.keys(a).filter(id=>a[id].ups[c]),asked:Object.values(a).filter(x=>x.by===c).length};
+ }
  function ack(c,extra){pool.pub(TOPIC(S.room)+'/a/'+c,JSON.stringify({n:stamp(),...extra}),false)}
  function onIn(topic,raw){
   let m;try{m=JSON.parse(raw)}catch(e){return}
@@ -446,47 +547,62 @@ function host(){
   if(!S.ppl[c]){S.ppl[c]=1;updPpl()}
   if(m.k==='hi'){ack(c,{s:stateMsg(),q:q&&q.id,mine:mineOf(q,c)});save();return}
   if(!q||m.q!==q.id){ack(c,{s:stateMsg()});return}
-  if(!q.open){ack(c,{q:q.id,mine:mineOf(q,c),closed:1});return}
-  if(q.type==='poll'&&m.k==='v'){
+  if(!q.open||(q.type==='quiz'&&q.rev)){ack(c,{q:q.id,mine:mineOf(q,c),closed:1});return}
+  if(CHOICE(q.type)&&m.k==='v'){
    const i=m.a;
    if(i===null){if(q.votes[c]&&q.votes[c].t<m.t)delete q.votes[c]}
    else if(Number.isInteger(i)&&i>=0&&i<q.options.length&&(!q.votes[c]||q.votes[c].t<m.t))q.votes[c]={i,t:m.t||0};
   }else if(q.type==='cloud'&&m.k==='w'){
    const x=cleanWord(m.a||'');const list=q.words[c]||(q.words[c]=[]);
    if(x&&list.length<(q.max||3)&&!list.some(w=>wkey(w.x)===wkey(x)))list.push({x,t:now()});
+  }else if(q.type==='qa'&&m.k==='ask'){
+   const x=cleanQ(m.a||''),asks=q.asks,mineA=Object.values(asks).filter(a=>a.by===c);
+   if(x&&mineA.length<(q.max||3)&&!mineA.some(a=>a.x===x))asks[rid(6)]={x,by:c,t:now(),ups:{},done:false,hid:false};
+   publish();
+  }else if(q.type==='qa'&&m.k==='up'){
+   const a=q.asks[m.a];if(a&&!a.done){if(m.on)a.ups[c]=1;else delete a.ups[c]}
+   publish();
   }
   ack(c,{q:q.id,mine:mineOf(q,c)});save();draw();renderList(true);
  }
  function updPpl(){$('ppl').textContent=fa(Object.keys(S.ppl).length)}
 
  /* ---- question list (sidebar) ---- */
+ const PH={poll:'سؤال نظرسنجی را بنویسید…',cloud:'سؤال را بنویسید؛ مثلاً: در یک کلمه، امروز چه حسی دارید؟',scale:'مثلاً: این جلسه برایتان چطور بود؟',quiz:'سؤال کوییز را بنویسید…',qa:'عنوان؛ مثلاً: سؤال‌هایتان از سخنران'};
  function addQ(type){
-  const q={id:rid(8),type,title:'',options:type==='poll'?['','']:undefined,max:3,votes:{},words:{},hidden:[],open:true,hide:false};
+  const q={id:rid(8),type,title:'',max:3,votes:{},words:{},asks:{},hidden:[],colors:{},open:true,hide:type==='quiz',rev:false,correct:0};
+  if(type==='poll')q.options=['',''];if(type==='quiz')q.options=['','',''];if(type==='scale')q.options=SCALE_LB.slice();
   S.qs.push(q);if(!S.active)S.active=q.id;
   save();renderList();draw();publish();
-  setTimeout(()=>{const t=document.querySelector(`.q[data-id="${q.id}"] textarea`);t&&t.focus()},30);
+  setTimeout(()=>{const t=document.querySelector(`.q[data-id="${q.id}"] textarea`);t&&t.focus();t&&t.scrollIntoView({block:'nearest'})},30);
  }
- const nResp=q=>q.type==='poll'?Object.keys(q.votes).length:Object.values(q.words).reduce((a,l)=>a+l.length,0);
+ const nResp=q=>CHOICE(q.type)?Object.keys(q.votes).length:q.type==='cloud'?Object.values(q.words).reduce((a,l)=>a+l.length,0):Object.keys(q.asks||{}).length;
+ const unit=q=>CHOICE(q.type)?'رأی':q.type==='qa'?'سؤال':'پاسخ';
  function wordsAgg(q){
   const m=new Map();
   for(const l of Object.values(q.words))for(const w of l){const k=wkey(w.x);if(!k)continue;const e=m.get(k);if(e)e.n++;else m.set(k,{k,x:w.x,n:1})}
   return [...m.values()].sort((a,b)=>b.n-a.n||a.k.localeCompare(b.k));
  }
+ function optsHTML(q){
+  if(q.type==='scale')return q.options.map((o,i)=>`<div class="opt">${cup(i,SCALE_C[i]).replace('class="cup"','class="cup sm"')}<input type="text" data-o="${i}" value="${esc(o)}" placeholder="${SCALE_LB[i]}" maxlength="40"><span class="sc num">${fa(5-i)}</span></div>`).join('');
+  if(q.type!=='poll'&&q.type!=='quiz')return '';
+  return q.options.map((o,i)=>`<div class="opt">${q.type==='quiz'?`<button class="ok${q.correct===i?' on':''}" data-a="correct" data-i="${i}" title="${q.correct===i?'پاسخ درست':'این را پاسخ درست کن'}">✓</button>`:`<i style="background:${COLORS[i%8]}"></i>`}<input type="text" data-o="${i}" value="${esc(o)}" placeholder="گزینهٔ ${fa(i+1)}" maxlength="80"><button class="ib" data-a="rmopt" data-i="${i}" title="حذف گزینه" ${q.options.length>2?'':'disabled'}>${ico('x')}</button></div>`).join('')+(q.options.length<8?'<button class="addopt" data-a="addopt">+ افزودن گزینه</button>':'')+(q.type==='quiz'?'<div class="hint">با ✓ پاسخ درست را مشخص کنید</div>':'');
+ }
  function renderList(soft){
   const L=$('qlist');
   if(soft){ // update counts only, keep inputs untouched while typing
-   for(const q of S.qs){const el=L.querySelector(`.q[data-id="${q.id}"]`);if(!el)continue;el.querySelector('.cnt').textContent=fa(nResp(q))+' پاسخ';if(q.type==='cloud')el.querySelector('.wl').innerHTML=wlHTML(q)}
+   for(const q of S.qs){const el=L.querySelector(`.q[data-id="${q.id}"]`);if(!el)continue;el.querySelector('.cnt').textContent=fa(nResp(q))+' '+unit(q);if(q.type==='cloud')el.querySelector('.wl').innerHTML=wlHTML(q)}
    return;
   }
-  if(!S.qs.length){L.innerHTML='<div class="empty">هنوز سؤالی نساخته‌اید.<br>یک <b>نظرسنجی</b> (گزینه‌ای با نمودار) یا <b>ابر کلمات</b> (پاسخ کوتاه آزاد) بسازید.<br>سؤال‌ها در همین مرورگر می‌مانند و می‌توانید پیش از جلسه آماده کنید.</div>';return}
+  if(!S.qs.length){L.innerHTML='<div class="empty">هنوز سؤالی نساخته‌اید.<br>یکی از پنج نوع بالا را انتخاب کنید.<br>سؤال‌ها در همین مرورگر می‌مانند و می‌توانید پیش از جلسه آماده کنید.</div>';return}
   L.innerHTML=S.qs.map((q,qi)=>`<div class="q${q.id===S.active?' act':''}" data-id="${q.id}">
-   <div class="qh"><span class="tag${q.id===S.active?' live':''}">${q.id===S.active?'● در حال نمایش · ':''}${q.type==='poll'?'نظرسنجی':'ابر کلمات'}</span><span class="sp"></span>
+   <div class="qh"><span class="tag${q.id===S.active?' live':''}">${q.id===S.active?'● در حال نمایش · ':''}${TYPES[q.type]}</span><span class="sp"></span>
     <button class="ib" data-a="up" title="بالا" ${qi?'':'disabled'}>${ico('up')}</button><button class="ib" data-a="down" title="پایین" ${qi<S.qs.length-1?'':'disabled'}>${ico('down')}</button><button class="ib" data-a="del" title="حذف سؤال">${ico('trash')}</button></div>
-   <textarea rows="1" data-f="title" placeholder="${q.type==='poll'?'سؤال نظرسنجی را بنویسید…':'سؤال را بنویسید؛ مثلاً: در یک کلمه، امروز چه حسی دارید؟'}">${esc(q.title)}</textarea>
-   ${q.type==='poll'?q.options.map((o,i)=>`<div class="opt"><i style="background:${COLORS[i%8]}"></i><input type="text" data-o="${i}" value="${esc(o)}" placeholder="گزینهٔ ${fa(i+1)}" maxlength="80"><button class="ib" data-a="rmopt" data-i="${i}" title="حذف گزینه" ${q.options.length>2?'':'disabled'}>${ico('x')}</button></div>`).join('')+(q.options.length<8?'<button class="addopt" data-a="addopt">+ افزودن گزینه</button>':''):''}
+   <textarea rows="1" data-f="title" placeholder="${PH[q.type]}">${esc(q.title)}</textarea>
+   ${optsHTML(q)}
    <div class="qf">${q.id===S.active?'':`<button class="btn" data-a="show">${ico('play')}نمایش</button>`}
-    ${q.type==='cloud'?`<label>پاسخ برای هر نفر <select data-f="max">${[1,2,3,4,5].map(n=>`<option value="${n}"${(q.max||3)===n?' selected':''}>${fa(n)}</option>`).join('')}</select></label>`:''}
-    <span class="cnt num">${fa(nResp(q))} پاسخ</span></div>
+    ${q.type==='cloud'||q.type==='qa'?`<label>${q.type==='qa'?'سؤال':'پاسخ'} برای هر نفر <select data-f="max">${[1,2,3,4,5].map(n=>`<option value="${n}"${(q.max||3)===n?' selected':''}>${fa(n)}</option>`).join('')}</select></label>`:''}
+    <span class="cnt num">${fa(nResp(q))} ${unit(q)}</span></div>
    ${q.type==='cloud'?`<div class="wl">${wlHTML(q)}</div>`:''}
   </div>`).join('');
  }
@@ -505,34 +621,52 @@ function host(){
   else if(a==='del'){if(nResp(q)&&!confirm('این سؤال و پاسخ‌هایش حذف شود؟'))return;S.qs.splice(qi,1);if(S.active===q.id)S.active=(S.qs[qi]||S.qs[qi-1]||{}).id||null}
   else if(a==='up'||a==='down'){const j=qi+(a==='up'?-1:1);[S.qs[qi],S.qs[j]]=[S.qs[j],S.qs[qi]]}
   else if(a==='addopt'){q.options.push('')}
-  else if(a==='rmopt'){const i=+b.dataset.i;q.options.splice(i,1);for(const c in q.votes){const v=q.votes[c];if(v.i===i)delete q.votes[c];else if(v.i>i)v.i--}}
+  else if(a==='correct'){q.correct=+b.dataset.i;lastKind=''}
+  else if(a==='rmopt'){const i=+b.dataset.i;q.options.splice(i,1);for(const c in q.votes){const v=q.votes[c];if(v.i===i)delete q.votes[c];else if(v.i>i)v.i--}if(q.correct===i)q.correct=0;else if(q.correct>i)q.correct--}
   else if(a==='hidew'){const k=b.dataset.k,h=q.hidden.indexOf(k);h<0?q.hidden.push(k):q.hidden.splice(h,1);save();draw();renderList(true);return}
   save();renderList();draw();publish();
   if(a==='addopt'){const ins=$('qlist').querySelectorAll(`.q[data-id="${q.id}"] .opt input`);ins[ins.length-1].focus()}
  });
- $('addPoll').onclick=()=>addQ('poll');
- $('addCloud').onclick=()=>addQ('cloud');
+ document.querySelectorAll('.adds [data-t]').forEach(b=>b.onclick=()=>addQ(b.dataset.t));
 
  /* ---- stage ---- */
  function stageHero(){
   $('qt').textContent='';$('qs').innerHTML='';
-  $('viz').innerHTML=`<div class="hero"><div><h2>نظر جمع را زنده ببینید</h2><p>از ستون کناری یک سؤال بسازید. شرکت‌کنندگان QR را با گوشی اسکن می‌کنند (یا لینک را در چت جلسه می‌گیرند) و پاسخ‌ها همان لحظه این‌جا نمودار می‌شوند.</p><div class="row"><button class="btn" onclick="document.getElementById('addPoll').click()">ساخت نظرسنجی</button><button class="btn ghost" onclick="document.getElementById('addCloud').click()">ساخت ابر کلمات</button></div></div></div>`;
+  $('viz').innerHTML=`<div class="hero"><div><h2>نظر جمع را زنده ببینید</h2><p>از ستون کناری یک سؤال بسازید. شرکت‌کنندگان QR را با گوشی اسکن می‌کنند (یا لینک را در چت جلسه می‌گیرند) و پاسخ‌ها همان لحظه روی تخته می‌آید.</p><div class="row"><button class="btn" data-hero="poll">نظرسنجی</button><button class="btn ghost" data-hero="cloud">ابر کلمات</button><button class="btn ghost" data-hero="scale">مقیاس ۱ تا ۵</button><button class="btn ghost" data-hero="quiz">کوییز</button><button class="btn ghost" data-hero="qa">پرسش و پاسخ</button></div></div></div>`;
  }
+ $('viz').addEventListener('click',e=>{
+  const h=e.target.closest('[data-hero]');if(h)return addQ(h.dataset.hero);
+  const b=e.target.closest('[data-qa]');if(!b)return;const q=A();if(!q||q.type!=='qa')return;
+  const it=q.asks[b.closest('.qi').dataset.id];if(!it)return;
+  if(b.dataset.qa==='done')it.done=!it.done;else it.hid=true;
+  save();draw();publish();
+ });
+ $('qs').addEventListener('click',e=>{if(!e.target.closest('[data-unhide]'))return;const q=A();for(const a of Object.values(q.asks))a.hid=false;save();draw();publish()});
  function draw(){cancelAnimationFrame(drawT);drawT=requestAnimationFrame(drawNow)}
  let lastKind='';
+ function counts(q){const cnt=q.options.map(()=>0);for(const v of Object.values(q.votes))if(cnt[v.i]!=null)cnt[v.i]++;return cnt}
+ const avgOf=cnt=>{const t=cnt.reduce((a,b)=>a+b,0);return t?cnt.reduce((a,n,i)=>a+n*(5-i),0)/t:0};
+ const fa1=x=>Number(x.toFixed(1)).toLocaleString('fa-IR');
+ function subline(q){
+  const n=nResp(q);let s=`<span class="num">${fa(n)} ${unit(q)}</span>`;
+  if(q.type==='cloud')s+=`<span>هر نفر تا ${fa(q.max||3)} پاسخ</span>`;
+  if(q.type==='scale'&&n)s+=`<span class="avg">میانگین <b class="num">${fa1(avgOf(counts(q)))}</b> از ۵</span>`;
+  if(q.type==='quiz'&&q.rev&&n){const r=counts(q)[q.correct]||0;s+=`<span class="avg"><b class="num">${fa(Math.round(r/n*100))}٪</b> درست</span>`}
+  if(q.type==='qa'){const h=Object.values(q.asks).filter(a=>a.hid).length;s+='<span>گوشی‌ها به سؤال‌های هم رأی می‌دهند</span>';if(h)s+=`<button class="lnk" data-unhide>${fa(h)} پنهان · نمایش</button>`}
+  if(!q.open)s+=`<span class="lock">${q.type==='quiz'&&q.rev?'پاسخ درست اعلام شد':'رأی‌گیری بسته شد'}</span>`;
+  return s;
+ }
  function drawNow(){
   const q=A();updCtr();
   if(!q){lastKind='';return stageHero()}
-  $('qt').textContent=q.title||(q.type==='poll'?'سؤال نظرسنجی':'سؤال ابر کلمات');
-  const n=nResp(q);
-  $('qs').innerHTML=`<span class="num">${fa(n)} ${q.type==='poll'?'رأی':'پاسخ'}</span>${q.type==='cloud'?`<span>هر نفر تا ${fa(q.max||3)} پاسخ</span>`:''}${q.open?'':'<span class="lock">رأی‌گیری بسته شد</span>'}`;
-  const V=$('viz');
-  if(q.hide){lastKind='hide';V.innerHTML=`<div class="hidden-res"><div><b class="num">${fa(n)}</b>${q.type==='poll'?'رأی':'پاسخ'} رسیده · نتایج فعلاً پنهان است</div></div>`;return}
-  if(q.type==='poll')drawPoll(q,V);else drawCloud(q,V);
+  $('qt').textContent=q.title||TYPES[q.type];
+  $('qs').innerHTML=subline(q);
+  const V=$('viz'),n=nResp(q);
+  if(q.hide){lastKind='hide';V.innerHTML=`<div class="hidden-res"><div><b class="num">${fa(n)}</b>${unit(q)} رسیده · ${q.type==='quiz'?'برای اعلام پاسخ درست، دکمهٔ ✓ پایین را بزنید':'نتایج فعلاً پنهان است'}</div></div>`;return}
+  if(q.type==='poll'||q.type==='quiz')drawPoll(q,V);else if(q.type==='scale')drawScale(q,V);else if(q.type==='qa')drawQA(q,V);else drawCloud(q,V);
  }
  function drawPoll(q,V){
-  const cnt=q.options.map(()=>0);for(const v of Object.values(q.votes))if(cnt[v.i]!=null)cnt[v.i]++;
-  const tot=cnt.reduce((a,b)=>a+b,0),mx=Math.max(1,...cnt),best=tot?Math.max(...cnt):-1;
+  const cnt=counts(q),tot=cnt.reduce((a,b)=>a+b,0),mx=Math.max(1,...cnt),best=tot?Math.max(...cnt):-1;
   const kind=(S.cols?'cols':'bars')+q.id+q.options.length;
   if(lastKind!==kind){
    lastKind=kind;
@@ -540,34 +674,61 @@ function host(){
     :`<div class="bars">${q.options.map((o,i)=>`<div class="bar" style="--c:${COLORS[i%8]}"><div class="lb"></div><div class="vl"></div><div class="tr"><div class="fl"></div></div></div>`).join('')}</div>`;
    V.offsetWidth; // let the bars grow from zero
   }
+  const rev=q.type==='quiz'&&q.rev;
   V.querySelectorAll(S.cols?'.col':'.bar').forEach((el,i)=>{
    const pct=tot?Math.round(cnt[i]/tot*100):0;
    el.querySelector('.lb').textContent=q.options[i]||('گزینهٔ '+fa(i+1));
    el.querySelector('.vl').innerHTML=S.cols?`${fa(pct)}٪<small>${fa(cnt[i])} رأی</small>`:`${fa(pct)}٪<small>${fa(cnt[i])}</small>`;
    el.querySelector('.fl').style[S.cols?'height':'width']=(cnt[i]/mx*100)+'%';
-   el.classList.toggle('win',cnt[i]===best&&best>0);
+   el.classList.toggle('win',q.type==='poll'&&cnt[i]===best&&best>0);
+   el.classList.toggle('right',rev&&i===q.correct);el.classList.toggle('dim',rev&&i!==q.correct);
   });
+ }
+ function drawScale(q,V){
+  const cnt=counts(q),tot=cnt.reduce((a,b)=>a+b,0),mx=Math.max(1,...cnt);
+  if(lastKind!=='scale'+q.id){
+   lastKind='scale'+q.id;
+   V.innerHTML=`<div class="cols scale">${q.options.map((o,i)=>`<div class="col" style="--c:${SCALE_C[i]}"><div class="vl"></div><div class="tr"><div class="fl"></div></div>${cup(i,SCALE_C[i])}<div class="lb"></div></div>`).join('')}</div>`;
+   V.offsetWidth;
+  }
+  V.querySelectorAll('.col').forEach((el,i)=>{
+   const pct=tot?Math.round(cnt[i]/tot*100):0;
+   el.querySelector('.lb').textContent=fa(5-i)+' · '+(q.options[i]||SCALE_LB[i]);
+   el.querySelector('.vl').innerHTML=`${fa(pct)}٪<small>${fa(cnt[i])} رأی</small>`;
+   el.querySelector('.fl').style.height=(cnt[i]/mx*100)+'%';
+  });
+ }
+ function drawQA(q,V){
+  lastKind='qa'+q.id;
+  const items=qaItems(q).filter(a=>!a.hid);
+  if(!items.length){V.innerHTML=`<div class="hidden-res"><div>منتظر سؤال‌ها…<br><small>از گوشی سؤال بفرستید و به سؤال‌های دیگران رأی بدهید</small></div></div>`;return}
+  const sc=V.firstChild&&V.firstChild.scrollTop||0;
+  V.innerHTML=`<div class="qa">${items.slice(0,40).map((a,i)=>`<div class="qi${a.done?' done':''}${i===0&&!a.done&&a.n>0?' top':''}" data-id="${a.id}"><span class="up num">▲ ${fa(a.n)}</span><span class="tx"></span><span class="act"><button class="ib" data-qa="done" title="${a.done?'برگرداندن':'پاسخ داده شد'}">✓</button><button class="ib" data-qa="hid" title="پنهان کردن">✕</button></span></div>`).join('')}</div>`;
+  V.querySelectorAll('.qi .tx').forEach((t,i)=>t.textContent=items[i].x);
+  V.firstChild.scrollTop=sc;
  }
  /* word cloud: spiral placement, sizes by sqrt(count), stable order so words glide */
  const mctx=document.createElement('canvas').getContext('2d');
+ function cloudColor(q,k){const cm=q.colors||(q.colors={});if(cm[k]==null){cm[k]=Object.keys(cm).length%COLORS.length;save()}return COLORS[cm[k]]}
+ function fitCloud(ws,W,H){
+  const mx=ws[0].n,base=Math.min(W,H);let scale=Math.min(1,0.9+12/(ws.length+8)),placed;
+  for(let attempt=0;attempt<8;attempt++){placed=layout(ws,W,H,base,mx,scale);if(placed.every(p=>p.ok))break;scale*=.86}
+  return placed;
+ }
  function drawCloud(q,V){
   if(lastKind!=='cloud'+q.id){lastKind='cloud'+q.id;V.innerHTML='<div class="cloud"></div>'}
   const box=V.firstChild,W=box.clientWidth,H=box.clientHeight;
   const ws=wordsAgg(q).filter(w=>!q.hidden.includes(w.k)).slice(0,90);
   if(!ws.length){box.innerHTML=`<div class="hidden-res"><div>منتظر پاسخ‌ها…<br><small>QR را اسکن کنید و بنویسید</small></div></div>`;box.dataset.e=1;return}
   if(box.dataset.e){box.innerHTML='';delete box.dataset.e}
-  const mx=ws[0].n,base=Math.min(W,H);
-  let scale=Math.min(1,0.9+12/(ws.length+8)),placed;
-  for(let attempt=0;attempt<8;attempt++){
-   placed=layout(ws,W,H,base,mx,scale);if(placed.every(p=>p.ok))break;scale*=.86;
-  }
+  const mx=ws[0].n,placed=fitCloud(ws,W,H);
   const have=new Map([...box.children].map(e=>[e.dataset.k,e]));
   ws.forEach((w,i)=>{
    const p=placed[i];let el=have.get(w.k);have.delete(w.k);
    if(!p.ok){if(el)el.remove();return}
    if(!el){el=document.createElement('span');el.className='w new';el.dataset.k=w.k;el.style.transform=`translate(${W/2-p.w/2}px,${H/2-p.h/2}px) scale(.3)`;box.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.remove('new');el.style.transform=`translate(${p.x}px,${p.y}px)`}))}
    else el.style.transform=`translate(${p.x}px,${p.y}px)`;
-   el.textContent=w.x;el.style.fontSize=p.fs+'px';const cm=q.colors||(q.colors={});if(cm[w.k]==null){cm[w.k]=Object.keys(cm).length%COLORS.length;save()}el.style.color=COLORS[cm[w.k]];
+   el.textContent=w.x;el.style.fontSize=p.fs+'px';el.style.color=cloudColor(q,w.k);
    el.title=fa(w.n)+' بار';el.style.opacity=w.n===mx||ws.length<12?1:Math.min(1,.62+.38*w.n/mx);
   });
   have.forEach(e=>e.remove());
@@ -592,11 +753,97 @@ function host(){
   return out;
  }
 
+ /* ---- image export: a chalkboard snapshot with the Healcono logo ---- */
+ const logo=new Image();logo.src='logo.png';
+ const svgImg=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))});
+ function wrap(g,t,w,maxL){const words=String(t).split(' '),L=[];let cur='';for(const x of words){const tr=cur?cur+' '+x:x;if(g.measureText(tr).width>w&&cur){L.push(cur);cur=x}else cur=tr}if(cur)L.push(cur);if(L.length>maxL){L.length=maxL;L[maxL-1]+='…'}return L}
+ function hatch(g,c){const p=document.createElement('canvas');p.width=p.height=12;const x=p.getContext('2d');x.globalAlpha=.5;x.fillStyle=c;x.fillRect(0,0,12,12);x.globalAlpha=1;x.strokeStyle=c;x.lineWidth=3;x.beginPath();for(let k=-12;k<=24;k+=6){x.moveTo(k,12);x.lineTo(k+12,0)}x.stroke();return g.createPattern(p,'repeat')}
+ async function exportImg(){
+  const q=A();if(!q)return;
+  try{await Promise.all([document.fonts.load('800 40px Vazirmatn'),document.fonts.load('500 20px Vazirmatn')])}catch(e){}
+  if(!logo.complete)await new Promise(r=>{logo.onload=logo.onerror=r});
+  const W=1600,H=1000,F=34,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const wg=g.createLinearGradient(0,0,0,H);wg.addColorStop(0,'#8e5f38');wg.addColorStop(.6,'#6c4324');wg.addColorStop(1,'#5a3519');g.fillStyle=wg;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(0,0,0,.14)';for(let x=0;x<W;x+=5+rnd()*9){g.lineWidth=1+rnd()*1.5;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+rnd()*8,H*.3,x-rnd()*8,H*.7,x+rnd()*6,H);g.stroke()}
+  const sx=F,sy=F,sw=W-2*F,sh=H-2*F-12,slate=getComputedStyle(document.body).getPropertyValue('--slate').trim()||'#25362e';
+  g.fillStyle=slate;g.fillRect(sx,sy,sw,sh);
+  g.save();g.beginPath();g.rect(sx,sy,sw,sh);g.clip();
+  for(let i=0;i<16;i++){const x=sx+rnd()*sw,y=sy+rnd()*sh,r=(.12+rnd()*.33)*sw,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(255,255,255,${.035*rnd()+.01})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(sx,sy,sw,sh)}
+  const v=g.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.7);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=v;g.fillRect(sx,sy,sw,sh);
+  g.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<14000;i++)g.fillRect(sx+rnd()*sw,sy+rnd()*sh,1.2,1.2);
+  // header
+  const R=sx+sw-56,noteW=210;g.direction='rtl';g.textAlign='right';g.textBaseline='alphabetic';
+  g.fillStyle='#f3efe4';g.shadowColor='rgba(243,239,228,.35)';g.shadowBlur=2;g.font='800 50px Vazirmatn,Tahoma';
+  const tl=wrap(g,q.title||TYPES[q.type],sw-noteW-150,2);tl.forEach((l,i)=>g.fillText(l,R,sy+92+i*68));
+  let y=sy+92+(tl.length-1)*68+52;g.shadowBlur=0;
+  const n=nResp(q);let sub=`${TYPES[q.type]} · ${fa(n)} ${unit(q)}`;
+  if(q.type==='scale'&&n)sub+=` · میانگین ${fa1(avgOf(counts(q)))} از ۵`;
+  if(q.type==='quiz'&&n)sub+=` · ${fa(Math.round((counts(q)[q.correct]||0)/n*100))}٪ پاسخ درست`;
+  g.font='500 24px Vazirmatn,Tahoma';g.fillStyle='rgba(243,239,228,.65)';g.fillText(sub,R,y);
+  g.fillStyle='#ffe17a';g.globalAlpha=.55;g.fillRect(R-260,y+18,260,3);g.globalAlpha=1;
+  // chart area
+  const ax=sx+60,ay=Math.max(y+60,sy+300),aw=sw-120,ah=sy+sh-ay-60;
+  g.textBaseline='middle';
+  if(q.type==='poll'||q.type==='quiz'){
+   const cnt=counts(q),tot=cnt.reduce((a,b)=>a+b,0),mx=Math.max(1,...cnt),k=q.options.length,row=Math.min(118,ah/k),rev=q.type==='quiz';
+   q.options.forEach((o,i)=>{
+    const c=COLORS[i%8],ry=ay+i*row+(ah-row*k)/2,bh=row*.36,pct=tot?Math.round(cnt[i]/tot*100):0;
+    g.globalAlpha=rev&&i!==q.correct?.35:1;
+    g.font='700 28px Vazirmatn,Tahoma';g.fillStyle='#f3efe4';g.textAlign='right';g.fillText((o||'گزینهٔ '+fa(i+1))+(rev&&i===q.correct?'  ✓':''),ax+aw,ry+row*.25);
+    g.textAlign='left';g.font='800 28px Vazirmatn,Tahoma';g.fillStyle=c;g.fillText(`${fa(pct)}٪  (${fa(cnt[i])})`,ax,ry+row*.25);
+    const by=ry+row*.45;g.setLineDash([7,6]);g.strokeStyle='rgba(243,239,228,.22)';g.lineWidth=2;g.strokeRect(ax,by,aw,bh);g.setLineDash([]);
+    const fw=aw*cnt[i]/mx;if(fw>0){g.fillStyle=hatch(g,c);g.fillRect(ax+aw-fw,by,fw,bh);g.strokeStyle=c;g.lineWidth=2.5;g.strokeRect(ax+aw-fw,by,fw,bh)}
+    g.globalAlpha=1;
+   });
+  }else if(q.type==='scale'){
+   const cnt=counts(q),tot=cnt.reduce((a,b)=>a+b,0),mx=Math.max(1,...cnt),cw=aw/5,imgs=await Promise.all([0,1,2,3,4].map(i=>svgImg(cup(i,SCALE_C[i]))));
+   for(let i=0;i<5;i++){
+    const c=SCALE_C[i],cx=ax+aw-cw*(i+.5),bw=Math.min(150,cw*.62),top=ay+50,bot=ay+ah-150,fh=(bot-top)*cnt[i]/mx,pct=tot?Math.round(cnt[i]/tot*100):0;
+    g.setLineDash([7,6]);g.strokeStyle='rgba(243,239,228,.22)';g.lineWidth=2;g.strokeRect(cx-bw/2,top,bw,bot-top);g.setLineDash([]);
+    if(fh>0){g.fillStyle=hatch(g,c);g.fillRect(cx-bw/2,bot-fh,bw,fh);g.strokeStyle=c;g.lineWidth=2.5;g.strokeRect(cx-bw/2,bot-fh,bw,fh)}
+    g.textAlign='center';g.font='800 32px Vazirmatn,Tahoma';g.fillStyle=c;g.fillText(`${fa(pct)}٪`,cx,top-26);
+    if(imgs[i])g.drawImage(imgs[i],cx-45,bot+8,90,90);
+    g.font='700 24px Vazirmatn,Tahoma';g.fillStyle='#f3efe4';g.fillText(`${fa(5-i)} · ${q.options[i]||SCALE_LB[i]}  (${fa(cnt[i])})`,cx,bot+122);
+   }
+  }else if(q.type==='cloud'){
+   const ws=wordsAgg(q).filter(w=>!q.hidden.includes(w.k)).slice(0,90);
+   if(ws.length){const pl=fitCloud(ws,aw,ah);g.textAlign='center';
+    ws.forEach((w,i)=>{const p=pl[i];if(!p.ok)return;g.font=`800 ${p.fs}px Vazirmatn,Tahoma`;g.fillStyle=cloudColor(q,w.k);g.fillText(w.x,ax+p.x-p.fs*.17+p.w/2,ay+p.y-p.fs*.12+p.h/2)})}
+  }else{
+   const items=qaItems(q).filter(a=>!a.hid).slice(0,9),rh=Math.min(70,ah/Math.max(1,items.length));
+   items.forEach((a,i)=>{const ry=ay+i*rh;g.globalAlpha=a.done?.45:1;
+    g.setLineDash([7,6]);g.strokeStyle=i===0&&!a.done?'#ffe17a':'rgba(243,239,228,.22)';g.lineWidth=2;g.strokeRect(ax,ry+4,aw,rh-12);g.setLineDash([]);
+    g.textAlign='right';g.font='800 26px Vazirmatn,Tahoma';g.fillStyle='#ffe17a';g.fillText('▲ '+fa(a.n),ax+aw-20,ry+rh/2-2);
+    g.font='600 26px Vazirmatn,Tahoma';g.fillStyle='#f3efe4';g.fillText(wrap(g,a.x,aw-180,1)[0],ax+aw-130,ry+rh/2-2);g.globalAlpha=1});
+  }
+  // chalk dust over the drawing
+  g.fillStyle=slate;g.globalAlpha=.45;for(let i=0;i<26000;i++)g.fillRect(ax-20+rnd()*(aw+40),ay-80+rnd()*(ah+100),1.4,1.4);g.globalAlpha=1;
+  g.font='500 20px Vazirmatn,Tahoma';g.textAlign='right';g.fillStyle='rgba(243,239,228,.45)';g.fillText('پرسه · رأی‌گیری زنده · cafehealcono.vercel.app',R,sy+sh-28);
+  g.restore();
+  // paper note with logo, taped top-left
+  g.save();g.translate(sx+48+noteW/2,sy+40+130);g.rotate(-.035);
+  g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=18;g.shadowOffsetY=8;g.fillStyle='#efe2bd';g.fillRect(-noteW/2,-130,noteW,260);g.shadowColor='transparent';
+  const pg=g.createRadialGradient(-50,-90,0,-50,-90,200);pg.addColorStop(0,'rgba(255,255,255,.4)');pg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=pg;g.fillRect(-noteW/2,-130,noteW,260);
+  if(logo.naturalWidth)g.drawImage(logo,-66,-112,132,172);
+  g.direction='rtl';g.textAlign='center';g.fillStyle='#5a3f26';g.font='500 17px Vazirmatn,Tahoma';g.textBaseline='middle';
+  g.fillText(new Date().toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'}),0,96);
+  g.rotate(.06);g.fillStyle='rgba(255,250,235,.7)';g.fillRect(-48,-144,96,26);
+  g.restore();
+  // chalk sticks on the ledge
+  [['#fffdf6',W*.7,40],['#fff1a8',W*.7-60,26],['#ffd0da',W*.7-104,32]].forEach(([c,x,w])=>{g.fillStyle=c;g.fillRect(x,H-F+6,w,8)});
+  g.fillStyle='#b88a5a';g.fillRect(W*.2,H-F+1,74,10);g.fillStyle='#3c3a38';g.fillRect(W*.2,H-F+11,74,6);
+  cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='parseh-'+(q.title||TYPES[q.type]).replace(/[\\/:*?"<>|\s]+/g,'-').slice(0,40)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
+  toast('تصویر نتایج دانلود شد');
+ }
+
  /* ---- controls ---- */
  function updCtr(){
   const q=A(),has=!!q;
-  for(const id of ['lockBtn','eyeBtn','resetBtn'])$(id).disabled=!has;
-  $('chartBtn').hidden=!(q&&q.type==='poll');
+  for(const id of ['lockBtn','eyeBtn','resetBtn','imgBtn'])$(id).disabled=!has;
+  $('chartBtn').hidden=!(q&&(q.type==='poll'||q.type==='quiz'));
+  $('revealBtn').hidden=!(q&&q.type==='quiz');$('revealBtn').classList.toggle('on',!!(q&&q.rev));
+  $('eyeBtn').hidden=!!(q&&q.type==='qa');
   $('lockBtn').innerHTML=ico(q&&!q.open?'lock':'unlock');$('lockBtn').classList.toggle('on',!!(q&&!q.open));
   $('lockBtn').title=q&&!q.open?'باز کردن دوبارهٔ رأی‌گیری (L)':'بستن رأی‌گیری (L)';
   $('eyeBtn').innerHTML=ico(q&&q.hide?'eyeoff':'eye');$('eyeBtn').classList.toggle('on',!!(q&&q.hide));
@@ -607,10 +854,17 @@ function host(){
  }
  function go(d){const i=S.qs.findIndex(x=>x.id===S.active)+d;if(S.qs[i]){S.active=S.qs[i].id;save();renderList();draw();publish()}}
  $('prevQ').onclick=()=>go(-1);$('nextQ').onclick=()=>go(1);
- $('lockBtn').onclick=()=>{const q=A();if(!q)return;q.open=!q.open;save();draw();publish();toast(q.open?'رأی‌گیری باز شد':'رأی‌گیری بسته شد')};
+ $('lockBtn').onclick=()=>{const q=A();if(!q)return;q.open=!q.open;if(q.open)q.rev=false;lastKind='';save();draw();publish();toast(q.open?'رأی‌گیری باز شد':'رأی‌گیری بسته شد')};
  $('eyeBtn').onclick=()=>{const q=A();if(!q)return;q.hide=!q.hide;lastKind='';save();draw()};
+ $('revealBtn').onclick=()=>{
+  const q=A();if(!q||q.type!=='quiz')return;q.rev=!q.rev;lastKind='';
+  if(q.rev){q.open=false;q.hide=false;const n=nResp(q),r=counts(q)[q.correct]||0;setTimeout(()=>bravo($('slate'),PRAISE[Math.random()*PRAISE.length|0],n?`${fa(Math.round(r/n*100))}٪ درست پاسخ دادند`:''),500)}
+  else q.open=true;
+  save();draw();publish();
+ };
+ $('imgBtn').onclick=()=>exportImg().catch(e=>{console.error(e);toast('ساخت تصویر نشد')});
  $('chartBtn').onclick=()=>{S.cols=!S.cols;lastKind='';save();draw()};
- $('resetBtn').onclick=()=>{const q=A();if(!q||!nResp(q))return;if(!confirm('همهٔ پاسخ‌های این سؤال پاک شود؟'))return;q.votes={};q.words={};q.hidden=[];q.colors={};q.id=rid(8);S.active=q.id;lastKind='';save();renderList();draw();publish()};
+ $('resetBtn').onclick=()=>{const q=A();if(!q||!nResp(q))return;if(!confirm('همهٔ پاسخ‌های این سؤال پاک شود؟'))return;q.votes={};q.words={};q.asks={};q.hidden=[];q.colors={};q.rev=false;q.open=true;q.hide=q.type==='quiz';q.id=rid(8);S.active=q.id;lastKind='';save();renderList();draw();publish()};
  $('qrBtn').onclick=()=>{S.noqr=!S.noqr;document.body.classList.toggle('noqr',S.noqr);save();updCtr();setTimeout(draw,50)};
  $('presBtn').onclick=()=>{document.body.classList.toggle('present');updCtr();setTimeout(()=>{lastKind=lastKind.startsWith('cloud')?lastKind:'';draw()},60)};
  $('fullBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
@@ -619,21 +873,22 @@ function host(){
  $('newBtn').onclick=()=>{
   if(!confirm('جلسهٔ تازه با کد تازه شروع شود؟ سؤال‌ها می‌مانند ولی همهٔ پاسخ‌ها و شرکت‌کنندگان پاک می‌شوند. (پیش از آن می‌توانید نتایج را دانلود کنید.)'))return;
   pool&&pool.pub(TOPIC(S.room)+'/s','',true); // clear retained state of old room
-  S.room=rid(6);S.ppl={};for(const q of S.qs){q.votes={};q.words={};q.hidden=[];q.colors={};q.open=true;q.hide=false;q.id=rid(8)}S.active=S.qs[0]?S.qs[0].id:null;
+  S.room=rid(6);S.ppl={};for(const q of S.qs){q.votes={};q.words={};q.asks={};q.hidden=[];q.colors={};q.open=true;q.rev=false;q.hide=q.type==='quiz';q.id=rid(8)}S.active=S.qs[0]?S.qs[0].id:null;
   lastKind='';save();setJoin();updPpl();renderList();draw();setTimeout(connect,200);
  };
  $('csvBtn').onclick=()=>{
-  const rows=[['سؤال','نوع','گزینه / پاسخ','تعداد','درصد']];
+  const rows=[['سؤال','نوع','گزینه / پاسخ','تعداد','درصد','توضیح']];
   for(const q of S.qs){
-   if(q.type==='poll'){const cnt=q.options.map(()=>0);for(const v of Object.values(q.votes))if(cnt[v.i]!=null)cnt[v.i]++;const tot=cnt.reduce((a,b)=>a+b,0);q.options.forEach((o,i)=>rows.push([q.title,'نظرسنجی',o,cnt[i],tot?Math.round(cnt[i]/tot*100)+'%':'0%']))}
-   else wordsAgg(q).forEach(w=>rows.push([q.title,'ابر کلمات',w.x,w.n,'']));
+   if(CHOICE(q.type)){const cnt=counts(q),tot=cnt.reduce((a,b)=>a+b,0);q.options.forEach((o,i)=>rows.push([q.title,TYPES[q.type],(q.type==='scale'?(5-i)+' - ':'')+(o||''),cnt[i],tot?Math.round(cnt[i]/tot*100)+'%':'0%',q.type==='quiz'&&i===q.correct?'پاسخ درست':'']));if(q.type==='scale'&&tot)rows.push([q.title,TYPES[q.type],'میانگین',avgOf(cnt).toFixed(2),'',''])}
+   else if(q.type==='cloud')wordsAgg(q).forEach(w=>rows.push([q.title,TYPES[q.type],w.x,w.n,'',q.hidden.includes(w.k)?'پنهان':'']));
+   else qaItems(q).forEach(a=>rows.push([q.title,TYPES[q.type],a.x,a.n,'',a.done?'پاسخ داده شد':a.hid?'پنهان':'']));
   }
   const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='healcono-vote-'+S.room+'.csv';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='parseh-'+S.room+'.csv';a.click();
  };
  addEventListener('keydown',e=>{
   if(e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;
-  const k=e.key.toLowerCase(),m={'arrowleft':()=>go(1),'arrowright':()=>go(-1),'l':()=>$('lockBtn').click(),'h':()=>$('eyeBtn').click(),'c':()=>A()&&A().type==='poll'&&$('chartBtn').click(),'q':()=>$('qrBtn').click(),'p':()=>$('presBtn').click(),'f':()=>$('fullBtn').click(),'escape':()=>document.body.classList.contains('present')&&$('presBtn').click()}[k];
+  const k=e.key.toLowerCase(),m={'arrowleft':()=>go(1),'arrowright':()=>go(-1),'l':()=>$('lockBtn').click(),'h':()=>$('eyeBtn').click(),'c':()=>!$('chartBtn').hidden&&$('chartBtn').click(),'r':()=>!$('revealBtn').hidden&&$('revealBtn').click(),'q':()=>$('qrBtn').click(),'p':()=>$('presBtn').click(),'f':()=>$('fullBtn').click(),'escape':()=>document.body.classList.contains('present')&&$('presBtn').click()}[k];
   if(m){e.preventDefault();m()}
  });
  let idleT;addEventListener('pointermove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)});
@@ -648,7 +903,7 @@ function host(){
  }
  document.body.classList.toggle('black',!!S.light);document.body.classList.toggle('noqr',!!S.noqr);
  setJoin();updPpl();renderList();draw();connect();
- window.__vote={S,draw,onIn}; // for debugging in console
+ window.__vote={S,draw,onIn,exportImg}; // for debugging in console
 }
 
 /* ================= PARTICIPANT ================= */
@@ -656,7 +911,7 @@ function participant(){
  $('part').hidden=false;document.body.classList.add('isPart');
  const B=$('pBody');
  if(!room){
-  $('pCode').parentNode.hidden=true;$('pNet').textContent='ورود به رأی‌گیری';$('pDot').hidden=true;
+  $('pCode').parentNode.hidden=true;$('pNet').textContent='ورود به پرسه';$('pDot').hidden=true;
   B.innerHTML=`<h2 style="margin:10px 0 4px">کد جلسه را وارد کنید</h2><div style="color:var(--mut)">کد شش‌حرفی روی صفحهٔ ارائه‌دهنده است.</div><form class="codef" id="cf"><input id="ci" maxlength="6" autocomplete="off" autocapitalize="characters" inputmode="text" placeholder="------" required><button class="btn">ورود</button></form>`;
   $('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length>=4)location.href='?r='+v};
   $('ci').focus();return;
@@ -665,7 +920,7 @@ function participant(){
  const CK='healcono-vote-cid';let cid=localStorage.getItem(CK);if(!cid){cid=rid(12);try{localStorage.setItem(CK,cid)}catch(e){}}
  const MK='healcono-vote-mine-'+room;let mine={};try{mine=JSON.parse(sessionStorage.getItem(MK))||{}}catch(e){}
  const saveMine=()=>{try{sessionStorage.setItem(MK,JSON.stringify(mine))}catch(e){}};
- let st=null,stT=0,ackN=0,pending=null,status='',hiT;
+ let st=null,stT=0,ackN=0,pending=null,status='',hiT;const cheered=new Set();
  const pool=new Pool([TOPIC(room)+'/s',TOPIC(room)+'/a/'+cid],onMsg,()=>{send({k:'hi'});if(pending)resend()});
  setStatus(0);
  let seq=0;const mid=()=>cid+'.'+Date.now().toString(36)+'.'+(seq++);
@@ -692,26 +947,51 @@ function participant(){
  }
  clearInterval(hiT);hiT=setInterval(()=>{if(!st)send({k:'hi'})},4000);
  function render(){
+  const I0=$('wi'),draft=I0?I0.value:'',foc=!!I0&&document.activeElement===I0;
+  renderBody();
+  const I=$('wi');if(I){I.value=draft;if(foc)I.focus()}
+ }
+ function renderBody(){
   const q=st&&st.q;
   if(!st){B.innerHTML='<div class="wait"><div><div class="pulse"></div>در حال وصل شدن به جلسه…</div></div>';return}
   if(!q){B.innerHTML=`<div class="wait"><div><div class="pulse"></div>${st.ended?'این جلسه تمام شده است.':'وارد جلسه شدید ✓<br>منتظر سؤال ارائه‌دهنده بمانید…'}</div></div>`;return}
-  const my=mine[q.id],closed=!q.open;
-  const note=status==='sending'?'در حال ارسال…':status==='err'?'ارسال نشد؛ اتصال را بررسی و دوباره امتحان کنید':closed?'رأی‌گیری بسته شده است':status==='ok'?(q.type==='poll'?'رأی شما ثبت شد ✓ (تا وقتی باز است می‌توانید عوضش کنید)':'پاسخ شما روی صفحه رفت ✓'):'';
+  const my=mine[q.id],closed=!q.open,rev=q.type==='quiz'&&q.rev;
+  const okTxt={poll:'رأی شما ثبت شد ✓ (تا وقتی باز است می‌توانید عوضش کنید)',scale:'نظر شما ثبت شد ✓',quiz:'پاسخ شما ثبت شد ✓ منتظر اعلام پاسخ درست باشید',cloud:'پاسخ شما روی صفحه رفت ✓',qa:'سؤال شما ثبت شد ✓'}[q.type];
+  const note=status==='sending'?'در حال ارسال…':status==='err'?'ارسال نشد؛ اتصال را بررسی و دوباره امتحان کنید':rev?'':closed?'رأی‌گیری بسته شده است':status==='ok'?okTxt:'';
   const ncls=status==='ok'?'note ok':'note';
-  if(q.type==='poll'){
-   const keep=document.activeElement;
-   B.innerHTML=`<h1 id="pq"></h1><div class="ch">${(q.options||[]).map((o,i)=>`<button data-i="${i}" style="--c:${COLORS[i%8]}" class="${my===i?'sel':''}" ${closed?'disabled':''}><i></i><span></span></button>`).join('')}</div><div class="${ncls}">${esc(note)}</div>`;
-   $('pq').textContent=q.title||'سؤال';
+  const head=`<h1 id="pq"></h1>`;
+  if(q.type==='poll'||q.type==='quiz'){
+   B.innerHTML=head+`<div class="ch">${(q.options||[]).map((o,i)=>`<button data-i="${i}" style="--c:${COLORS[i%8]}" class="${my===i?'sel':''}${rev&&i===q.correct?' right':''}${rev&&my===i&&i!==q.correct?' wrong':''}" ${closed||rev?'disabled':''}><i></i><span></span></button>`).join('')}</div><div class="${ncls}" id="pn"></div>`;
    B.querySelectorAll('.ch button').forEach((b,i)=>{b.querySelector('span').textContent=q.options[i]||('گزینهٔ '+fa(i+1));b.onclick=()=>{const v=my===i?null:i;mine[q.id]=v;saveMine();submit({k:'v',a:v})}});
-  }else{
+   $('pn').textContent=note;
+   if(rev){
+    const right=my===q.correct,ans=q.options[q.correct]||('گزینهٔ '+fa(q.correct+1));
+    $('pn').className='note '+(right?'ok':'');$('pn').textContent=right?'آفرین! پاسخ شما درست بود 🎉':my==null?'پاسخ درست: '+ans:'این بار نشد؛ پاسخ درست: '+ans;
+    if(right&&!cheered.has(q.id)){cheered.add(q.id);bravo(document.body,PRAISE[Math.random()*PRAISE.length|0],'پاسخ شما درست بود')}
+   }
+  }else if(q.type==='scale'){
+   B.innerHTML=head+`<div class="cups">${[0,1,2,3,4].map(i=>`<button data-i="${i}" style="--c:${SCALE_C[i]}" class="${my===i?'sel':''}" ${closed?'disabled':''} aria-label="${fa(5-i)}">${cup(i,SCALE_C[i])}<span></span></button>`).join('')}</div><div class="${ncls}" id="pn"></div>`;
+   B.querySelectorAll('.cups button').forEach((b,i)=>{b.querySelector('span').textContent=(q.options&&q.options[i])||SCALE_LB[i];b.onclick=()=>{const v=my===i?null:i;mine[q.id]=v;saveMine();submit({k:'v',a:v})}});
+   $('pn').textContent=note;
+  }else if(q.type==='cloud'){
    const list=Array.isArray(my)?my:[],max=q.max||3,left=max-list.length;
-   const inp=document.getElementById('wi'),draft=inp?inp.value:'',foc=document.activeElement===inp;
-   B.innerHTML=`<h1 id="pq"></h1>${left>0&&!closed?`<form class="wf" id="wfm"><input id="wi" maxlength="40" autocomplete="off" enterkeyhint="send" placeholder="پاسخ کوتاه…"><button class="btn">ارسال</button></form><div class="note" style="margin-top:8px">${list.length?`${fa(left)} پاسخ دیگر می‌توانید بفرستید`:max>1?`تا ${fa(max)} پاسخ کوتاه می‌توانید بفرستید`:'یک پاسخ کوتاه بفرستید'}</div>`:''}<div class="mine">${list.map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="${ncls}">${esc(left<=0&&!closed&&status!=='sending'?'ممنون! همهٔ پاسخ‌هایتان ثبت شد ✓':note)}</div>`;
-   $('pq').textContent=q.title||'سؤال';
+   B.innerHTML=head+`${left>0&&!closed?`<form class="wf" id="wfm"><input id="wi" maxlength="40" autocomplete="off" enterkeyhint="send" placeholder="پاسخ کوتاه…"><button class="btn">ارسال</button></form><div class="note" style="margin-top:8px">${list.length?`${fa(left)} پاسخ دیگر می‌توانید بفرستید`:max>1?`تا ${fa(max)} پاسخ کوتاه می‌توانید بفرستید`:'یک پاسخ کوتاه بفرستید'}</div>`:''}<div class="mine">${list.map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="${ncls}">${esc(left<=0&&!closed&&status!=='sending'?'ممنون! همهٔ پاسخ‌هایتان ثبت شد ✓':note)}</div>`;
    const f=$('wfm');
-   if(f){const I=$('wi');I.value=draft;if(foc||!list.length)I.focus();
+   if(f){const I=$('wi');if(!list.length&&!st._f){st._f=1;I.focus()}
     f.onsubmit=e=>{e.preventDefault();const v=cleanWord(I.value);if(!v)return;if(list.some(w=>wkey(w)===wkey(v))){I.value='';return}I.value='';submit({k:'w',a:v})}}
+  }else{
+   const mm=my&&typeof my==='object'&&!Array.isArray(my)?my:{ups:[],asked:0},max=q.max||3,left=max-(mm.asked||0);
+   const items=q.items||[];
+   B.innerHTML=head+`${left>0&&!closed?`<form class="wf qf2" id="wfm"><textarea id="wi" maxlength="200" rows="2" placeholder="سؤالتان را بنویسید…"></textarea><button class="btn">ارسال</button></form>`:''}<div class="${ncls}" id="pn"></div>
+    <div class="qal">${items.length?items.map(it=>`<div class="qp${it.d?' done':''}"><span class="tx"></span><button data-id="${esc(it.id)}" class="${mm.ups.includes(it.id)?'on':''}" ${closed||it.d?'disabled':''} aria-label="رأی موافق">▲ <b class="num">${fa(it.n)}</b></button></div>`).join(''):'<div class="note">هنوز سؤالی نیامده؛ اولین نفر باشید.</div>'}</div>`;
+   $('pn').textContent=note||(left>0&&!closed?(items.length?'به سؤال‌هایی که برایتان مهم است ▲ بدهید':''):'');
+   B.querySelectorAll('.qp .tx').forEach((t,i)=>t.textContent=items[i].x);
+   B.querySelectorAll('.qp button').forEach(b=>b.onclick=()=>{const id=b.dataset.id,on=!mm.ups.includes(id);mm.ups=on?[...mm.ups,id]:mm.ups.filter(x=>x!==id);const it=items.find(x=>x.id===id);if(it)it.n+=on?1:-1;mine[q.id]=mm;saveMine();send({k:'up',a:id,on});render()});
+   const f=$('wfm');
+   if(f){const I=$('wi');I.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit()}};
+    f.onsubmit=e=>{e.preventDefault();const v=cleanQ(I.value);if(v.length<2)return;I.value='';submit({k:'ask',a:v})}}
   }
+  $('pq').textContent=q.title||TYPES[q.type];
  }
  render();
 }
