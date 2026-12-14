@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>تخته‌سیاه آنلاین · کافه هلکانو</title>
-<meta name="description" content="تختهٔ گچی برای جلسه‌های آنلاین: با قلم دیجیتال بنویسید، شکل و یادداشت چسبان بگذارید، چند صفحه بسازید و PDF بگیرید.">
+<title>تخته‌سیاه · کافه هلکانو</title>
+<meta name="description" content="تختهٔ گچی برای جلسه‌ها و کلاس‌ها: با قلم دیجیتال بنویسید، شکل و یادداشت چسبان بگذارید، چند صفحه بسازید و PDF بگیرید.">
 <meta name="theme-color" content="#25362e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='20' rx='3' fill='%2325362e' stroke='%238a5a35' stroke-width='2'/%3E%3Cpath d='M8 17l4-5 4 3 6-6' stroke='%23f3efe4' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 28l4-4 4 4' stroke='%238a5a35' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,16 +29,27 @@ body[data-tool=note] #board{cursor:copy}
 body[data-tool=hl] #cur{opacity:.5;border-radius:4px}
 #txt{position:absolute;min-width:30px;padding:4px 6px;outline:1.5px dashed var(--acc);border-radius:6px;white-space:pre;line-height:1.5;font-family:Vazirmatn,Tahoma,sans-serif;font-weight:500;user-select:text;-webkit-user-select:text;z-index:6;cursor:text}
 #txt:empty::before{content:"بنویسید…";opacity:.45}
-.note{position:absolute;pointer-events:auto;border-radius:6px;box-shadow:0 10px 22px -8px rgba(0,0,0,.55);display:flex;flex-direction:column;color:#2a2a2a;z-index:4}
-.nh{height:26px;display:flex;align-items:center;gap:2px;padding:0 3px;cursor:grab;background:rgba(0,0,0,.07);border-radius:6px 6px 0 0;touch-action:none;flex:none}
+.note{position:absolute;pointer-events:auto;z-index:4;color:#3b2a1a;transform:rotate(var(--rot,0deg));transform-origin:50% 0;filter:drop-shadow(0 7px 7px rgba(0,0,0,.32)) drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.paper{position:absolute;inset:0;clip-path:var(--clip);background-color:var(--pc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 25% 15%,rgba(255,255,255,.4),transparent 60%),radial-gradient(ellipse at 85% 95%,rgba(130,85,35,.22),transparent 55%),radial-gradient(circle at 12% 80%,rgba(130,85,35,.12) 0 6%,transparent 14%),repeating-linear-gradient(180deg,transparent 0 26.2px,rgba(90,60,30,.13) 26.2px 27.2px);background-position:0 0,0 0,0 0,0 0,0 28px;background-repeat:repeat,no-repeat,no-repeat,no-repeat,repeat}
+.nh{position:absolute;top:0;left:0;right:0;height:26px;display:flex;align-items:center;gap:2px;padding:2px 6px 0;cursor:grab;touch-action:none;z-index:2}
 .nh:active{cursor:grabbing}
+.note.pinned .nh{cursor:default}
 .nh i{flex:1}
-.nh button{width:24px;height:22px;border:0;border-radius:6px;background:transparent;cursor:pointer;color:#3a3a3a;font-size:18px;line-height:1;display:grid;place-items:center;padding:0}
-.nh button:hover{background:rgba(0,0,0,.08)}
-.nc::before{content:"";width:12px;height:12px;border-radius:50%;background:conic-gradient(#fde68a,#fbcfe8,#bae6fd,#bbf7d0,#fed7aa,#fde68a);border:1px solid rgba(0,0,0,.3)}
-.note textarea{flex:1;min-height:0;border:0;background:transparent;resize:none;font:17px/1.6 Vazirmatn,Tahoma,sans-serif;color:inherit;padding:4px 12px 12px;outline:none;user-select:text;-webkit-user-select:text}
-.note textarea::placeholder{color:rgba(0,0,0,.35)}
-.nr{position:absolute;left:0;bottom:0;width:18px;height:18px;cursor:nesw-resize;touch-action:none;background:linear-gradient(45deg,rgba(0,0,0,.2) 50%,transparent 50%);border-radius:0 0 0 6px}
+.nh button{width:24px;height:22px;border:0;border-radius:6px;background:transparent;cursor:pointer;color:#5a4028;font-size:18px;line-height:1;display:grid;place-items:center;padding:0;opacity:0;transition:opacity .15s}
+.note:hover .nh button,.note:focus-within .nh button{opacity:.85}
+@media (hover:none){.nh button{opacity:.7}}
+.nh button:hover{background:rgba(90,60,30,.12);opacity:1}
+.nh svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nc::before{content:"";width:12px;height:12px;border-radius:50%;background:conic-gradient(#efe2bd,#ecc9b9,#d5dcbc,#cbd8da,#dcc095,#efe2bd);border:1px solid rgba(60,40,20,.45)}
+.note textarea{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;resize:none;font:17px/1.6 Vazirmatn,Tahoma,sans-serif;color:inherit;padding:28px 14px 18px;outline:none;user-select:text;-webkit-user-select:text;clip-path:var(--clip)}
+.note textarea::placeholder{color:rgba(80,55,30,.4)}
+.nr{position:absolute;left:-4px;bottom:-4px;width:22px;height:22px;cursor:nesw-resize;touch-action:none;z-index:2;opacity:0;transition:opacity .15s;background:radial-gradient(circle at 35% 65%,rgba(90,60,30,.45) 0 2px,transparent 2.5px),radial-gradient(circle at 60% 65%,rgba(90,60,30,.45) 0 2px,transparent 2.5px),radial-gradient(circle at 35% 40%,rgba(90,60,30,.45) 0 2px,transparent 2.5px)}
+.note:hover .nr{opacity:1}
+.note.pinned .nr{display:none}
+.tape{position:absolute;top:-11px;left:50%;width:86px;height:24px;margin-left:-43px;transform:rotate(var(--trot,-3deg));background:linear-gradient(180deg,rgba(255,250,235,.62),rgba(235,225,195,.55));clip-path:polygon(2% 8%,7% 0,12% 10%,18% 2%,82% 0,88% 9%,93% 1%,100% 12%,97% 50%,100% 90%,93% 100%,87% 91%,80% 100%,18% 98%,12% 90%,6% 100%,0 88%,3% 48%);pointer-events:none;z-index:3}
+.pin{position:absolute;top:-6px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffb3a8 0 2.5px,#e04a3a 4px,#9e2016 9px);box-shadow:2px 4px 3px rgba(0,0,0,.35);z-index:3;pointer-events:none}
+.note:not(.pinned) .pin,.note.pinned .tape{display:none}
+.note.pinned .np{color:#b3261e}
 .dock{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:16px;background:var(--uibg);border:1px solid var(--brd);box-shadow:0 14px 34px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:20;max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-width:none;transition:opacity .25s}
 .dock::-webkit-scrollbar{display:none}
 .dock button,.pager button{width:40px;height:40px;border:0;border-radius:11px;background:transparent;color:var(--uifg);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
@@ -101,7 +112,7 @@ body.light .mi.danger{color:#c2453a}
 <div id="cur" hidden></div>
 
 <nav class="dock" id="dock" aria-label="ابزارها">
-  <button data-tool="select" title="انتخاب و جابه‌جایی (V)" aria-label="انتخاب"><svg class="i" viewBox="0 0 24 24"><path d="M6 3l13 7.5-5.6 1.6L10.6 18z"/></svg></button>
+  <button data-tool="select" title="انتخاب و جابه‌جایی (V): دور نوشته‌ها کمند بکشید و جابه‌جا کنید" aria-label="انتخاب"><svg class="i" viewBox="0 0 24 24"><path d="M6 3l13 7.5-5.6 1.6L10.6 18z"/></svg></button>
   <button data-tool="pen" title="قلم (P)" aria-label="قلم"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.2-4.8L16 4.4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8zM14 6.5l3.5 3.5"/></svg></button>
   <button data-tool="hl" title="ماژیک هایلایت (H)" aria-label="هایلایت"><svg class="i" viewBox="0 0 24 24"><path d="M14.5 4l5.5 5.5-7.5 7.5H9.5l-2-2V12zM7.5 15l-3.5 3.5V20h5l1.5-1.5M10 9.5l4.5 4.5"/></svg></button>
   <button data-tool="eraser" title="پاک‌کن (E) · دکمهٔ پشت قلم یا کلیک راست هم پاک می‌کند" aria-label="پاک‌کن"><svg class="i" viewBox="0 0 24 24"><path d="M9 20h11M5.5 15.5l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 20H9.5zM9.5 11.5l5 5"/></svg></button>
@@ -157,7 +168,7 @@ body.light .mi.danger{color:#c2453a}
 
 <div class="help" id="help" hidden>
   <div class="card" role="dialog" aria-label="راهنما">
-    <h2>تخته‌سیاه آنلاین</h2>
+    <h2>تخته‌سیاه</h2>
     <p>صفحه را در جلسه به اشتراک بگذارید و با قلم دیجیتال، ماوس یا انگشت بنویسید. همه‌چیز خودکار در همین مرورگر ذخیره می‌شود. با قلم، فشار دست ضخامت خط را تغییر می‌دهد و دکمهٔ پشت قلم پاک‌کن است. اگر قلم بزنید، لمس کف دست خودکار نادیده گرفته می‌شود.</p>
     <dl>
       <dt><kbd>P</kbd></dt><dd>قلم</dd>
@@ -165,9 +176,9 @@ body.light .mi.danger{color:#c2453a}
       <dt><kbd>E</kbd></dt><dd>پاک‌کن (کلیک راست هم پاک می‌کند)</dd>
       <dt><kbd>L</kbd> <kbd>A</kbd> <kbd>R</kbd> <kbd>O</kbd></dt><dd>خط، فلش، مستطیل، دایره (با Shift صاف و منظم)</dd>
       <dt><kbd>T</kbd></dt><dd>متن (روی متن قبلی بزنید تا ویرایش شود)</dd>
-      <dt><kbd>N</kbd></dt><dd>یادداشت چسبان؛ از نوار بالایش بکشید، از گوشه بزرگ کنید</dd>
+      <dt><kbd>N</kbd></dt><dd>یادداشت چسبان؛ از لبهٔ بالایش بکشید و از گوشه بزرگ کنید. با دکمهٔ سنجاق ثابت می‌شود و دیگر جابه‌جا نمی‌شود</dd>
       <dt><kbd>K</kbd></dt><dd>لیزر اشاره‌گر برای نشان دادن، بدون نوشتن</dd>
-      <dt><kbd>V</kbd></dt><dd>انتخاب و جابه‌جایی؛ Delete حذف می‌کند، دوبار زدن روی متن ویرایشش می‌کند</dd>
+      <dt><kbd>V</kbd></dt><dd>انتخاب و جابه‌جایی: دور نوشته‌ها کمند بکشید، بعد بکشید و بالا و پایین ببرید. کلیدهای جهت هم جابه‌جا می‌کنند، Delete حذف می‌کند و دوبار زدن روی متن ویرایشش می‌کند</dd>
       <dt><kbd>1</kbd>…<kbd>6</kbd></dt><dd>رنگ‌ها</dd>
       <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>نازک‌تر و ضخیم‌تر</dd>
       <dt><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>برگرد و دوباره</dd>
@@ -186,11 +197,11 @@ const $=s=>document.querySelector(s);
 const KEY='healcono-board-v1';
 const PAL={chalk:['#f3efe4','#ffe17a','#ff9fb4','#8fd4ff','#a8e69c','#ffb46b'],black:['#f3f1ec','#ffe17a','#ff9fb4','#8fd4ff','#a8e69c','#ffb46b'],light:['#22262b','#1f5fd0','#d2352f','#1d8a4b','#8a4fd1','#e07a00']};
 const BG={chalk:'#25362e',black:'#1b1d1e',light:'#fbfaf6'};
-const NC=['#fde68a','#fbcfe8','#bae6fd','#bbf7d0','#fed7aa'];
+const NC=['#efe2bd','#ecc9b9','#d5dcbc','#cbd8da','#dcc095'];
 const SZ=[2,4,7,12],ER=[8,14,24,40],HW=[10,16,24,34],FS=[20,28,40,60];
 const SHAPES={line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',ell:'M12 5c4.4 0 8 3.1 8 7s-3.6 7-8 7-8-3.1-8-7 3.6-7 8-7z'};
 const S={pages:[],cur:0,theme:'chalk',pat:'none',tool:'pen',prevTool:'pen',shape:'rect',color:0,size:1,noteC:0,palm:false,dockHidden:false};
-let W=0,H=0,DPR=1,act=null,sel=null,TE=null,lastTap={t:0,o:null};
+let W=0,H=0,DPR=1,act=null,sels=[],TE=null,lastTap={t:0,o:null};
 const board=$('#board'),txt=$('#txt'),notesEl=$('#notes'),curEl=$('#cur');
 const cv={bg:$('#bg'),hl:$('#hl'),ink:$('#ink'),live:$('#live'),lz:$('#lz')},cx={};
 for(const k in cv)cx[k]=cv[k].getContext('2d');
@@ -236,8 +247,12 @@ function drawText(ctx,o){ctx.font=FONT(o.fs);ctx.textBaseline='middle';const lh=
 function redraw(){clear(cx.hl);clear(cx.ink);for(const o of page().objs)drawObj(o.t==='h'?cx.hl:cx.ink,o);if(grainOn())grain(cx.ink);drawLive();}
 let rq=0;function redrawSoon(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;redraw();});}
 let lq=0;function liveSoon(){if(!lq)lq=requestAnimationFrame(()=>{lq=0;drawLive();});}
-function drawLive(){const c=cx.live;clear(c);if(act&&act.o){drawObj(c,act.o);if(grainOn()&&act.o.t!=='h')grain(c);}if(sel&&page().objs.includes(sel))drawSel(c,sel);}
-function drawSel(c,o){const b=bbox(o);c.save();c.setLineDash([6,5]);c.lineWidth=1.5;c.strokeStyle=S.theme==='light'?'#b9783f':'#e8b86a';c.strokeRect(b.x-6,b.y-6,b.w+12,b.h+12);c.restore();}
+function drawLive(){const c=cx.live;clear(c);if(act&&act.o){drawObj(c,act.o);if(grainOn()&&act.o.t!=='h')grain(c);}if(act&&act.t==='lasso')drawLasso(c,act.pts);sels=sels.filter(o=>page().objs.includes(o));if(sels.length)drawSel(c);}
+function drawLasso(c,p){c.save();c.setLineDash([5,5]);c.lineWidth=1.5;c.strokeStyle=S.theme==='light'?'#b9783f':'#e8b86a';c.fillStyle=S.theme==='light'?'rgba(185,120,63,.08)':'rgba(232,184,106,.08)';c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill();c.stroke();c.restore();}
+function selBox(){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const o of sels){const q=bbox(o);a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x+q.w);d=Math.max(d,q.y+q.h);}return{x:a,y:b,w:c-a,h:d-b};}
+function inPoly(x,y,p){let r=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],yi=p[i+1],xj=p[j],yj=p[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)r=!r;}return r;}
+function samplePts(o){if(o.p){const a=[],k=Math.max(1,Math.floor(o.p.length/3/40));for(let i=0;i<o.p.length;i+=3*k)a.push([o.p[i],o.p[i+1]]);return a;}const b=bbox(o);return[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h],[b.x+b.w/2,b.y+b.h/2]];}
+function drawSel(c){const b=selBox();c.save();c.setLineDash([6,5]);c.lineWidth=1.5;c.strokeStyle=S.theme==='light'?'#b9783f':'#e8b86a';c.strokeRect(b.x-6,b.y-6,b.w+12,b.h+12);c.restore();}
 
 /* ---------- geometry ---------- */
 function dseg(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=t<0?0:t>1?1:t;return Math.hypot(px-ax-t*dx,py-ay-t*dy);}
@@ -257,7 +272,7 @@ function roundObj(o){if(o.p)o.p=o.p.map(r1);else if(o.t==='x'){o.x=r1(o.x);o.y=r
 /* ---------- history ---------- */
 const ser=()=>JSON.stringify({o:page().objs,n:page().notes});
 function pushHist(snap){const p=page();p.hist.push(snap);if(p.hist.length>60)p.hist.shift();p.fut.length=0;save();updUndo();}
-function loadSnap(s){const d=JSON.parse(s),p=page();p.objs=d.o;p.notes=d.n;sel=null;renderNotes();redraw();save();updUndo();}
+function loadSnap(s){const d=JSON.parse(s),p=page();p.objs=d.o;p.notes=d.n;sels=[];renderNotes();redraw();save();updUndo();}
 function undo(){commitText();const p=page();if(!p.hist.length)return;p.fut.push(ser());loadSnap(p.hist.pop());}
 function redo(){commitText();const p=page();if(!p.fut.length)return;p.hist.push(ser());loadSnap(p.fut.pop());}
 function updUndo(){$('#undoBtn').disabled=!page().hist.length;$('#redoBtn').disabled=!page().fut.length;}
@@ -277,12 +292,16 @@ board.addEventListener('pointerdown',e=>{
   blurActive();e.preventDefault();
   const x=e.clientX,y=e.clientY,pid=e.pointerId;let tool=S.tool;
   if(e.button===2||e.button===5||(e.buttons&32))tool='eraser';
-  if(tool!=='select'&&sel){sel=null;drawLive();}
+  if(tool!=='select'&&sels.length){sels=[];drawLive();}
   if(tool==='text'){openText(x,y,topHit(x,y,6,'x'));return;}
   if(tool==='note'){addNote(x,y);setTool(S.prevTool);return;}
-  if(tool==='select'){const o=topHit(x,y,8),now=performance.now();
-    if(o&&o.t==='x'&&lastTap.o===o&&now-lastTap.t<450){sel=null;lastTap={t:0,o:null};openText(0,0,o);return;}
-    lastTap={t:now,o};sel=o;drawLive();if(!o)return;act={pid,t:'move',snap:ser(),lx:x,ly:y,moved:false};}
+  if(tool==='select'){const o=topHit(x,y,8),now=performance.now();let inBox=false;if(sels.length){const b=selBox();inBox=x>=b.x-8&&x<=b.x+b.w+8&&y>=b.y-8&&y<=b.y+b.h+8;}
+    if(o&&o.t==='x'&&lastTap.o===o&&now-lastTap.t<450){sels=[];lastTap={t:0,o:null};openText(0,0,o);return;}
+    lastTap={t:now,o};
+    if(inBox||(o&&sels.includes(o)))act={pid,t:'move',snap:ser(),lx:x,ly:y,moved:false};
+    else if(o){sels=[o];act={pid,t:'move',snap:ser(),lx:x,ly:y,moved:false};}
+    else{sels=[];act={pid,t:'lasso',pts:[x,y]};}
+    drawLive();}
   else if(tool==='pen'||tool==='hl'){const pr=press(e);act={pid,t:'draw',pr,o:{t:tool==='pen'?'s':'h',c:S.color,p:[x,y,tool==='pen'?penW(pr):HW[S.size]]}};cv.live.classList.toggle('hlm',tool==='hl');liveSoon();}
   else if(tool==='shape'){act={pid,t:'shape',o:{t:S.shape,c:S.color,w:SZ[S.size]*1.2+.5,x1:x,y1:y,x2:x,y2:y}};cv.live.classList.remove('hlm');}
   else if(tool==='eraser'){act={pid,t:'erase',snap:ser(),hit:false,r:ER[S.size]};erase(x,y);}
@@ -302,13 +321,15 @@ board.addEventListener('pointermove',e=>{
     o.x2=x;o.y2=y;liveSoon();}
   else if(act.t==='erase'){for(const ev of evs)erase(ev.clientX,ev.clientY);}
   else if(act.t==='laser'){lzPos={x:e.clientX,y:e.clientY};for(const ev of evs)laser(ev.clientX,ev.clientY);}
-  else if(act.t==='move'){const dx=e.clientX-act.lx,dy=e.clientY-act.ly;act.lx=e.clientX;act.ly=e.clientY;if(dx||dy){shiftObj(sel,dx,dy);act.moved=true;redrawSoon();}}
+  else if(act.t==='move'){const dx=e.clientX-act.lx,dy=e.clientY-act.ly;act.lx=e.clientX;act.ly=e.clientY;if(dx||dy){sels.forEach(o=>shiftObj(o,dx,dy));act.moved=true;redrawSoon();}}
+  else if(act.t==='lasso'){for(const ev of evs){const p=act.pts,l=p.length;if(Math.hypot(ev.clientX-p[l-2],ev.clientY-p[l-1])>3)p.push(ev.clientX,ev.clientY);}liveSoon();}
 });
 function endPointer(e){if(!act||e.pointerId!==act.pid)return;const a=act;act=null;document.body.classList.remove('drawing');
   if(a.t==='draw')commitLive(a.o);
   else if(a.t==='shape'){if(Math.hypot(a.o.x2-a.o.x1,a.o.y2-a.o.y1)<3)clear(cx.live);else commitLive(a.o);}
   else if(a.t==='erase'){if(a.hit)pushHist(a.snap);}
-  else if(a.t==='move'){if(a.moved){roundObj(sel);redraw();pushHist(a.snap);}}
+  else if(a.t==='move'){if(a.moved){sels.forEach(roundObj);redraw();pushHist(a.snap);}}
+  else if(a.t==='lasso'){const p=a.pts;if(p.length>=8)sels=page().objs.filter(o=>{const q=samplePts(o);return q.filter(([x,y])=>inPoly(x,y,p)).length>=q.length*.5;});if(sels.length)toast(`${fa(sels.length)} مورد انتخاب شد؛ بکشید تا جابه‌جا شود · Delete حذف`);}
   cursor(e.clientX,e.clientY);drawLive();}
 board.addEventListener('pointerup',endPointer);board.addEventListener('pointercancel',endPointer);
 board.addEventListener('pointerleave',e=>{if(!act){curEl.hidden=true;lzPos=null;laserKick();}});
@@ -347,22 +368,38 @@ txt.addEventListener('keydown',e=>{if(e.key==='Escape'||(e.key==='Enter'&&(e.ctr
 txt.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t);});
 
 /* ---------- sticky notes ---------- */
-function placeN(d,n){Object.assign(d.style,{left:n.x+'px',top:n.y+'px',width:n.w+'px',height:n.h+'px',background:NC[n.c%NC.length]});}
+function hseed(id){let h=2166136261;for(const ch of String(id))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0;}
+function rng(seed){let s=seed||1;return()=>(s=Math.imul(s^(s>>>15),2246822507)^Math.imul(s^(s>>>13),3266489909),s^=s>>>16,(s>>>0)/4294967296);}
+const TORN={};
+function torn(id){if(TORN[id])return TORN[id];const r=rng(hseed(id)),p=[];
+  for(let i=0;i<=8;i++)p.push([i/8,(r()*.012)]);
+  for(let i=1;i<=6;i++)p.push([1-r()*.012,i/7]);
+  let x=1;while(x>0){p.push([x,1-r()*.07]);x-=.015+r()*.035;if(x>0)p.push([x,1-.01-r()*.02]);x-=.01+r()*.03;}
+  p.push([0,1-r()*.05]);
+  for(let i=6;i>=1;i--)p.push([r()*.012,i/7]);
+  return TORN[id]=p;}
+const nrot=id=>((hseed(id)%9)-4)*.45;
+function placeN(d,n){const p=torn(n.id);Object.assign(d.style,{left:n.x+'px',top:n.y+'px',width:n.w+'px',height:n.h+'px'});
+  d.style.setProperty('--pc',NC[n.c%NC.length]);d.style.setProperty('--rot',nrot(n.id)+'deg');d.style.setProperty('--trot',(((hseed(n.id)>>4)%7)-3)+'deg');
+  d.style.setProperty('--clip','polygon('+p.map(([a,b])=>`${(a*100).toFixed(2)}% ${(b*100).toFixed(2)}%`).join(',')+')');d.classList.toggle('pinned',!!n.pin);
+  const b=d.querySelector('.np');if(b)b.title=b.ariaLabel=n.pin?'برداشتن سنجاق (آزاد کردن)':'سنجاق کردن (ثابت شود)';}
 function renderNotes(){notesEl.textContent='';for(const n of page().notes)notesEl.appendChild(noteEl(n));}
-function noteEl(n){const d=document.createElement('div');d.className='note';placeN(d,n);
-  d.innerHTML='<div class="nh"><button class="nc" title="تغییر رنگ" aria-label="تغییر رنگ"></button><i></i><button class="nx" title="حذف یادداشت" aria-label="حذف یادداشت">×</button></div><textarea dir="auto" placeholder="یادداشت…"></textarea><b class="nr" title="تغییر اندازه"></b>';
+function noteEl(n){const d=document.createElement('div');d.className='note';
+  d.innerHTML='<div class="paper"></div><i class="tape"></i><i class="pin"></i><textarea dir="auto" placeholder="یادداشت…"></textarea><div class="nh"><button class="np"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg></button><button class="nc" title="تغییر رنگ کاغذ" aria-label="تغییر رنگ کاغذ"></button><i></i><button class="nx" title="حذف یادداشت" aria-label="حذف یادداشت">×</button></div><b class="nr" title="تغییر اندازه"></b>';
+  placeN(d,n);
   const ta=d.querySelector('textarea');ta.value=n.s||'';let fsnap=null;
   ta.addEventListener('focus',()=>{fsnap=ser();});
   ta.addEventListener('input',()=>{n.s=ta.value;save();});
   ta.addEventListener('blur',()=>{if(fsnap&&fsnap!==ser())pushHist(fsnap);fsnap=null;});
   ta.addEventListener('keydown',e=>{if(e.key==='Escape')ta.blur();});
-  dragify(d.querySelector('.nh'),(dx,dy)=>{n.x+=dx;n.y+=dy;placeN(d,n);});
-  dragify(d.querySelector('.nr'),(dx,dy)=>{const w=Math.max(150,n.w-dx);n.x+=n.w-w;n.w=w;n.h=Math.max(110,n.h+dy);placeN(d,n);});
+  dragify(d.querySelector('.nh'),(dx,dy)=>{n.x+=dx;n.y+=dy;placeN(d,n);},()=>!n.pin);
+  dragify(d.querySelector('.nr'),(dx,dy)=>{const w=Math.max(150,n.w-dx);n.x+=n.w-w;n.w=w;n.h=Math.max(110,n.h+dy);placeN(d,n);},()=>!n.pin);
+  d.querySelector('.np').onclick=()=>{const s=ser();n.pin=!n.pin;placeN(d,n);pushHist(s);toast(n.pin?'یادداشت سنجاق شد و جابه‌جا نمی‌شود':'سنجاق برداشته شد؛ می‌توانید جابه‌جایش کنید');};
   d.querySelector('.nc').onclick=()=>{const s=ser();n.c=(n.c+1)%NC.length;S.noteC=n.c;placeN(d,n);pushHist(s);};
   d.querySelector('.nx').onclick=()=>{const s=ser();page().notes.splice(page().notes.indexOf(n),1);d.remove();pushHist(s);};
   d.addEventListener('pointerdown',()=>{closeFly();if(TE)commitText();});
   return d;}
-function dragify(el,fn){el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();e.stopPropagation();closeFly();blurActive();
+function dragify(el,fn,ok){el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(ok&&!ok()){e.stopPropagation();return;}e.preventDefault();e.stopPropagation();closeFly();blurActive();
   const snap=ser(),n=page().notes;let lx=e.clientX,ly=e.clientY,moved=false;try{el.setPointerCapture(e.pointerId);}catch(_){}
   const mv=ev=>{fn(ev.clientX-lx,ev.clientY-ly);lx=ev.clientX;ly=ev.clientY;moved=true;};
   const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);if(moved){n.forEach(x=>{x.x=Math.round(x.x);x.y=Math.round(x.y);x.w=Math.round(x.w);x.h=Math.round(x.h);});pushHist(snap);}};
@@ -371,16 +408,17 @@ function addNote(x,y){const s=ser(),n={id:uid(),x:Math.round(Math.max(8,Math.min
   page().notes.push(n);const d=noteEl(n);notesEl.appendChild(d);pushHist(s);const ta=d.querySelector('textarea');ta.focus();setTimeout(()=>{if(document.activeElement!==ta)ta.focus();},0);}
 
 /* ---------- UI ---------- */
-function setTool(t){if(t!=='note'&&t!=='shape')S.prevTool=t;else if(t==='shape')S.prevTool='shape';
+let selTip=false;
+function setTool(t){if(t==='select'&&!selTip&&W){selTip=true;toast('دور نوشته‌ها کمند بکشید، بعد آن‌ها را بکشید و بالا و پایین ببرید');}if(t!=='note'&&t!=='shape')S.prevTool=t;else if(t==='shape')S.prevTool='shape';
   S.tool=t;document.body.dataset.tool=t;
   document.querySelectorAll('.dock [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===t));
-  if(t!=='select'&&sel){sel=null;drawLive();}if(t!=='laser'){lzPos=null;LZ.length=0;clear(cx.lz);}
+  if(t!=='select'&&sels.length){sels=[];drawLive();}if(t!=='laser'){lzPos=null;LZ.length=0;clear(cx.lz);}
   if(TE&&t!=='text')commitText();curEl.hidden=true;save();}
 function setShape(s){S.shape=s;$('#shapeIco').setAttribute('d',SHAPES[s]);document.querySelectorAll('#flyShape [data-shape]').forEach(b=>b.classList.toggle('on',b.dataset.shape===s));setTool('shape');}
 function updColor(){$('#swatch').style.background=col(S.color);}
 function updSize(){const d=[6,10,15,21][S.size];const e=$('#szdot');e.style.width=e.style.height=d+'px';}
 function pickColor(c){S.color=c;updColor();closeFly();
-  if(sel&&page().objs.includes(sel)){const s=ser();sel.c=c;redraw();pushHist(s);}
+  if(sels.length){const s=ser();sels.forEach(o=>o.c=c);redraw();pushHist(s);}
   else if(['eraser','laser','select'].includes(S.tool))setTool('pen');save();}
 function pickSize(i){S.size=Math.max(0,Math.min(3,i));updSize();save();}
 function openFly(id,btn){const f=$(id),was=!f.hidden;closeFly();if(was)return;f.hidden=false;const r=btn.getBoundingClientRect();
@@ -396,8 +434,8 @@ function applyTheme(){document.body.classList.toggle('light',S.theme==='light');
   document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S[g.dataset.k])));
   if(W){drawBg(cx.bg,W,H);redraw();}updColor();}
 function updPager(){$('#pageNo').textContent=`${fa(S.cur+1)} / ${fa(S.pages.length)}`;$('#prevBtn').disabled=S.cur===0;$('#nextBtn').disabled=S.cur===S.pages.length-1;}
-function goto(i){commitText();blurActive();i=Math.max(0,Math.min(S.pages.length-1,i));if(i===S.cur)return;S.cur=i;sel=null;renderNotes();redraw();updPager();updUndo();save();}
-function addPage(){commitText();S.pages.splice(S.cur+1,0,newPage());S.cur++;sel=null;renderNotes();redraw();updPager();updUndo();save();toast(`صفحهٔ ${fa(S.cur+1)} ساخته شد`);}
+function goto(i){commitText();blurActive();i=Math.max(0,Math.min(S.pages.length-1,i));if(i===S.cur)return;S.cur=i;sels=[];renderNotes();redraw();updPager();updUndo();save();}
+function addPage(){commitText();S.pages.splice(S.cur+1,0,newPage());S.cur++;sels=[];renderNotes();redraw();updPager();updUndo();save();toast(`صفحهٔ ${fa(S.cur+1)} ساخته شد`);}
 function setDock(h){S.dockHidden=h;$('#dock').hidden=h;$('#pager').hidden=h;$('#showBtn').hidden=!h;closeFly();save();}
 function toggleFull(){const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);}
   else{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>toast('مرورگر اجازهٔ تمام‌صفحه نداد'));}else toast('این مرورگر تمام‌صفحه را پشتیبانی نمی‌کند');}}
@@ -419,9 +457,9 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S[b.parentNod
 let delArm=0;
 document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act;
   if(a==='delpage'){if(Date.now()-delArm>3000){delArm=Date.now();b.textContent='برای حذف، دوباره بزنید';setTimeout(()=>b.textContent='حذف این صفحه',3000);return;}
-    delArm=0;b.textContent='حذف این صفحه';closeFly();if(S.pages.length===1){S.pages[0]=newPage();}else{S.pages.splice(S.cur,1);S.cur=Math.min(S.cur,S.pages.length-1);}sel=null;renderNotes();redraw();updPager();updUndo();save();toast('صفحه حذف شد');return;}
+    delArm=0;b.textContent='حذف این صفحه';closeFly();if(S.pages.length===1){S.pages[0]=newPage();}else{S.pages.splice(S.cur,1);S.cur=Math.min(S.cur,S.pages.length-1);}sels=[];renderNotes();redraw();updPager();updUndo();save();toast('صفحه حذف شد');return;}
   closeFly();
-  if(a==='clear'){const s=ser();page().objs=[];page().notes=[];sel=null;renderNotes();redraw();pushHist(s);toast('صفحه پاک شد؛ با «برگرد» برمی‌گردد');}
+  if(a==='clear'){const s=ser();page().objs=[];page().notes=[];sels=[];renderNotes();redraw();pushHist(s);toast('صفحه پاک شد؛ با «برگرد» برمی‌گردد');}
   else if(a==='png')exportPng();else if(a==='pdf')exportPdf();else if(a==='share')sharePdf();else if(a==='copy')copyImg();
   else if(a==='help')$('#help').hidden=false;}));
 
@@ -438,8 +476,9 @@ addEventListener('keydown',e=>{const tg=e.target;
   else if(c==='KeyS'){const k=Object.keys(SHAPES);setShape(S.tool==='shape'?k[(k.indexOf(S.shape)+1)%k.length]:S.shape);}
   else if(/^Digit[1-6]$/.test(c))pickColor(+c[5]-1);
   else if(c==='BracketLeft')pickSize(S.size-1);else if(c==='BracketRight')pickSize(S.size+1);
-  else if((c==='Delete'||c==='Backspace')&&sel){const s=ser();page().objs.splice(page().objs.indexOf(sel),1);sel=null;redraw();pushHist(s);}
-  else if(c==='Escape'){closeFly();sel=null;drawLive();}
+  else if((c==='Delete'||c==='Backspace')&&sels.length){const s=ser();page().objs=page().objs.filter(o=>!sels.includes(o));sels=[];redraw();pushHist(s);}
+  else if((c==='ArrowUp'||c==='ArrowDown'||c==='ArrowLeft'||c==='ArrowRight')&&sels.length){const s=ser(),d=e.shiftKey?40:10,dx=c==='ArrowLeft'?-d:c==='ArrowRight'?d:0,dy=c==='ArrowUp'?-d:c==='ArrowDown'?d:0;sels.forEach(o=>shiftObj(o,dx,dy));redraw();pushHist(s);}
+  else if(c==='Escape'){closeFly();sels=[];drawLive();}
   else if(c==='PageDown')goto(S.cur+1);else if(c==='PageUp')goto(S.cur-1);
   else if(c==='KeyF')toggleFull();
   else if(c==='Backslash'||c==='IntlBackslash')setDock(!S.dockHidden);
@@ -450,10 +489,17 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 
 /* ---------- export ---------- */
 function wrapLines(ctx,text,maxW){const out=[];for(const para of text.split('\n')){let line='';for(const w of para.split(' ')){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w;}else line=t;}out.push(line);}return out;}
-function drawNote(ctx,n){ctx.save();ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=16;ctx.shadowOffsetY=6;ctx.fillStyle=NC[n.c%NC.length];ctx.beginPath();ctx.roundRect?ctx.roundRect(n.x,n.y,n.w,n.h,6):ctx.rect(n.x,n.y,n.w,n.h);ctx.fill();ctx.restore();
-  ctx.save();ctx.beginPath();ctx.rect(n.x,n.y,n.w,n.h);ctx.clip();ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(n.x,n.y,n.w,26);
-  ctx.font='17px Vazirmatn, Tahoma, sans-serif';ctx.fillStyle='#2a2a2a';ctx.textBaseline='middle';const lh=27.2;
-  wrapLines(ctx,n.s||'',n.w-24).forEach((l,i)=>{const y=n.y+30+i*lh+lh/2;if(isRtl(l)){ctx.direction='rtl';ctx.textAlign='right';ctx.fillText(l,n.x+n.w-12,y);}else{ctx.direction='ltr';ctx.textAlign='left';ctx.fillText(l,n.x+12,y);}});ctx.restore();}
+function drawNote(ctx,n){const pts=torn(n.id),w=n.w,h=n.h;ctx.save();ctx.translate(n.x+w/2,n.y);ctx.rotate(nrot(n.id)*Math.PI/180);ctx.translate(-w/2,0);
+  const path=()=>{ctx.beginPath();pts.forEach(([a,b])=>ctx.lineTo(a*w,b*h));ctx.closePath();};
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=10;ctx.shadowOffsetY=6;ctx.fillStyle=NC[n.c%NC.length];path();ctx.fill();ctx.restore();
+  ctx.save();path();ctx.clip();let g=ctx.createRadialGradient(w*.25,h*.15,0,w*.25,h*.15,Math.max(w,h)*.7);g.addColorStop(0,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  g=ctx.createRadialGradient(w*.85,h*.95,0,w*.85,h*.95,Math.max(w,h)*.6);g.addColorStop(0,'rgba(130,85,35,.22)');g.addColorStop(1,'rgba(130,85,35,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='rgba(90,60,30,.13)';ctx.lineWidth=1;ctx.beginPath();for(let y=28+26.7;y<h;y+=27.2){ctx.moveTo(0,y);ctx.lineTo(w,y);}ctx.stroke();
+  ctx.font='17px Vazirmatn, Tahoma, sans-serif';ctx.fillStyle='#3b2a1a';ctx.textBaseline='middle';const lh=27.2;
+  wrapLines(ctx,n.s||'',w-28).forEach((l,i)=>{const y=28+i*lh+lh/2;if(isRtl(l)){ctx.direction='rtl';ctx.textAlign='right';ctx.fillText(l,w-14,y);}else{ctx.direction='ltr';ctx.textAlign='left';ctx.fillText(l,14,y);}});ctx.restore();
+  if(n.pin){ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=3;ctx.shadowOffsetX=2;ctx.shadowOffsetY=4;const pg=ctx.createRadialGradient(w/2-3,0,1,w/2,3,9);pg.addColorStop(0,'#ffb3a8');pg.addColorStop(.3,'#e04a3a');pg.addColorStop(1,'#9e2016');ctx.fillStyle=pg;ctx.beginPath();ctx.arc(w/2,3,9,0,7);ctx.fill();ctx.restore();}
+  else{ctx.save();ctx.translate(w/2,1);ctx.rotate((((hseed(n.id)>>4)%7)-3)*Math.PI/180);ctx.fillStyle='rgba(250,244,225,.6)';ctx.fillRect(-43,-12,86,24);ctx.restore();}
+  ctx.restore();}
 function renderPage(p,scale){const c=document.createElement('canvas');c.width=Math.round(W*scale);c.height=Math.round(H*scale);const x=c.getContext('2d');x.setTransform(scale,0,0,scale,0,0);drawBg(x,W,H);
   const mk=()=>{const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const tx=t.getContext('2d');tx.setTransform(scale,0,0,scale,0,0);return[t,tx];};
   const[hc,hx]=mk(),[ic,ix]=mk();for(const o of p.objs)drawObj(o.t==='h'?hx:ix,o);if(grainOn())grain(ix);
