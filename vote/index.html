@@ -567,7 +567,7 @@ function host(){
    if(!p.ok){if(el)el.remove();return}
    if(!el){el=document.createElement('span');el.className='w new';el.dataset.k=w.k;el.style.transform=`translate(${W/2-p.w/2}px,${H/2-p.h/2}px) scale(.3)`;box.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.remove('new');el.style.transform=`translate(${p.x}px,${p.y}px)`}))}
    else el.style.transform=`translate(${p.x}px,${p.y}px)`;
-   el.textContent=w.x;el.style.fontSize=p.fs+'px';el.style.color=COLORS[[...w.k].reduce((a,c)=>a+c.charCodeAt(0),0)%8];
+   el.textContent=w.x;el.style.fontSize=p.fs+'px';const cm=q.colors||(q.colors={});if(cm[w.k]==null){cm[w.k]=Object.keys(cm).length%COLORS.length;save()}el.style.color=COLORS[cm[w.k]];
    el.title=fa(w.n)+' بار';el.style.opacity=w.n===mx||ws.length<12?1:Math.min(1,.62+.38*w.n/mx);
   });
   have.forEach(e=>e.remove());
@@ -610,7 +610,7 @@ function host(){
  $('lockBtn').onclick=()=>{const q=A();if(!q)return;q.open=!q.open;save();draw();publish();toast(q.open?'رأی‌گیری باز شد':'رأی‌گیری بسته شد')};
  $('eyeBtn').onclick=()=>{const q=A();if(!q)return;q.hide=!q.hide;lastKind='';save();draw()};
  $('chartBtn').onclick=()=>{S.cols=!S.cols;lastKind='';save();draw()};
- $('resetBtn').onclick=()=>{const q=A();if(!q||!nResp(q))return;if(!confirm('همهٔ پاسخ‌های این سؤال پاک شود؟'))return;q.votes={};q.words={};q.hidden=[];q.id=rid(8);S.active=q.id;lastKind='';save();renderList();draw();publish()};
+ $('resetBtn').onclick=()=>{const q=A();if(!q||!nResp(q))return;if(!confirm('همهٔ پاسخ‌های این سؤال پاک شود؟'))return;q.votes={};q.words={};q.hidden=[];q.colors={};q.id=rid(8);S.active=q.id;lastKind='';save();renderList();draw();publish()};
  $('qrBtn').onclick=()=>{S.noqr=!S.noqr;document.body.classList.toggle('noqr',S.noqr);save();updCtr();setTimeout(draw,50)};
  $('presBtn').onclick=()=>{document.body.classList.toggle('present');updCtr();setTimeout(()=>{lastKind=lastKind.startsWith('cloud')?lastKind:'';draw()},60)};
  $('fullBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
@@ -619,7 +619,7 @@ function host(){
  $('newBtn').onclick=()=>{
   if(!confirm('جلسهٔ تازه با کد تازه شروع شود؟ سؤال‌ها می‌مانند ولی همهٔ پاسخ‌ها و شرکت‌کنندگان پاک می‌شوند. (پیش از آن می‌توانید نتایج را دانلود کنید.)'))return;
   pool&&pool.pub(TOPIC(S.room)+'/s','',true); // clear retained state of old room
-  S.room=rid(6);S.ppl={};for(const q of S.qs){q.votes={};q.words={};q.hidden=[];q.open=true;q.hide=false;q.id=rid(8)}S.active=S.qs[0]?S.qs[0].id:null;
+  S.room=rid(6);S.ppl={};for(const q of S.qs){q.votes={};q.words={};q.hidden=[];q.colors={};q.open=true;q.hide=false;q.id=rid(8)}S.active=S.qs[0]?S.qs[0].id:null;
   lastKind='';save();setJoin();updPpl();renderList();draw();setTimeout(connect,200);
  };
  $('csvBtn').onclick=()=>{
