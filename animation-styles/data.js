@@ -376,5 +376,17 @@ uses:"توضیح مراحل تشخیص و درمان، آمار و عوامل خ
 pros:["شفاف‌ترین روش برای داده و مراحل بالینی","اعتبار علمی بالا"],
 cons:["بار عاطفی و همدلی ندارد","برای افراد مضطرب ممکن است خشک باشد"],
 prompt:"[SUBJECT], clean 2D medical infographic motion-graphics frame, segmented UI data cards, simple charts and icons, simplified cross-section diagram, step flowchart with arrows, crisp sans-serif layout, clinical palette of dark slate, medical cyan and white with orange alert accents",
-avoid:"gore, realistic blood, clutter, 3D, gibberish text"}
+avoid:"gore, realistic blood, clutter, 3D, gibberish text"},
+{id:"anatomynotebook",n:32,fa:"خطی علمی شب (دفترچهٔ آناتومی)",en:"Monochrome Scientific Line-art",aka:"Antique anatomy notebook, motion",group:"graphic",
+tags:["science","edu","social","data","sensitive"],
+extra:"افزودهٔ شما",
+desc:"موشن‌گرافیک تک‌رنگ با خطوط سفید ظریف روی زمینهٔ کاملاً سیاه، مثل دفترچهٔ آناتومی قدیمی که جان گرفته است.",
+visual:"زمینهٔ سیاه مطلق، خطوط نازک سفید و خاکستری روشن، سایه‌زنی فقط با هاشور و هاشور متقاطع (بدون رنگ پر)، ذرات نورانی سفید با درخشش ملایم، قاب‌های نشانه‌گیری، علامت مثلثی (crosshair) و خطوط یادداشت کوچک. حرکت: زوم آرام سینمایی روی جزئیات، خطوطی که خودشان کشیده می‌شوند، آشکارسازی با خط اسکن. زیرنویس کلمه‌به‌کلمه: کلمهٔ گفته‌شده سفید و بقیه خاکستری. پیشنهاد: عمودی 9:16 با 30fps.",
+palette:["#000000","#FFFFFF","#BFBFBF","#6B6B6B","#1A1A1A"],
+mood:"آرام، دقیق، علمی، باوقار و مینیمال",
+uses:"شورت و ریلز آموزشی سلامت، توضیح آناتومی و سازوکار بیماری، موضوع‌های حساس بدون تصویر زننده، محتوای علمی شیک",
+pros:["بدون رنگ و خون، پس برای موضوع‌های حساس هم آرام و محترمانه است","کنتراست بالا روی موبایل خیلی خوانا و چشم‌گیر است","هویت بصری ثابت و ممتاز برای یک مجموعه ویدیو می‌سازد"],
+cons:["هاشورهای ریز در فشرده‌سازی ویدیو ممکن است لرزش یا موج بیندازند","بدون رنگ، تفکیک چند بخش هم‌زمان سخت‌تر است","برای کودکان کم‌جذاب است"],
+prompt:"[SUBJECT], monochrome scientific line-art motion graphics, like an antique anatomy notebook brought to life. Pure black background (#000000), thin crisp white and light-gray linework (#FFFFFF, #BFBFBF), fine parallel hatching and cross-hatching for shading, no solid color fills. Subtle glowing white particles and soft light points (gentle bloom) drifting in space. Elegant technical-illustration aesthetic with thin targeting frames, crosshairs and small annotation lines. Slow cinematic camera push-ins and zooms onto key details, lines drawing themselves progressively, scan-line reveals, smooth ease-in-out motion, calm and precise pacing. Generous negative space, high contrast, minimal and refined. Word-by-word captions in a clean sans-serif: the spoken word turns white and the rest stay muted gray. Vertical 9:16, 30fps",
+avoid:"color, solid fills, gradients, gore, cartoon, 3D render, cluttered background, gibberish text"}
 ];
