@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1c1915;--bg2:#24201b;--card:#2c2721;--line:rgba(255,240,220,.1);--fg:#f3ece0;--mut:rgba(243,236,224,.6);--acc:#e8b86a;--accfg:#1d1a16;--hov:rgba(255,255,255,.06);--shadow:0 18px 40px -20px rgba(0,0,0,.8)}
-body.light{--bg:#f6f1e7;--bg2:#efe8da;--card:#fffdf8;--line:rgba(60,40,20,.12);--fg:#2b2119;--mut:rgba(43,33,25,.6);--acc:#d99a44;--accfg:#21170e;--hov:rgba(0,0,0,.05);--shadow:0 18px 40px -22px rgba(60,40,20,.45)}
+:root{--slate:#25362e;--bg:#121a16;--bg2:#17211c;--card:#1f2c26;--line:rgba(243,239,228,.13);--fg:#f3efe4;--mut:rgba(243,239,228,.62);--acc:#ffe17a;--accfg:#1d1a16;--hov:rgba(255,255,255,.07);--shadow:0 18px 40px -20px rgba(0,0,0,.85);--wood:#7a4e2c}
+body.black{--slate:#1d2021;--bg:#111213;--bg2:#161819;--card:#212426}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
@@ -173,6 +173,91 @@ body.noqr .join{display:none}
 .codef input:focus{border-color:var(--acc)}
 .codef .btn{justify-content:center;padding:13px;font-size:17px}
 #part .credit{position:static;margin:28px auto 0;display:block;text-align:center}
+
+/* ================= vintage chalkboard skin ================= */
+body{background:var(--bg)}
+#side{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent 30%),var(--bg2);border-left:0;box-shadow:inset 1px 0 0 rgba(0,0,0,.4)}
+.sh h1{font-weight:800;letter-spacing:.2px}
+.q{background:var(--card);border:1px dashed var(--line)}
+.q.act{border-style:solid}
+.btn{background:var(--acc);color:var(--accfg);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+/* wooden frame */
+#stage{padding:14px 14px 30px;background:
+ repeating-linear-gradient(92deg,rgba(0,0,0,.13) 0 2px,transparent 2px 9px,rgba(255,220,170,.06) 9px 11px,transparent 11px 23px),
+ linear-gradient(180deg,#8e5f38,#6c4324 60%,#5a3519);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,220,170,.18)}
+.slate{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;border-radius:3px;overflow:hidden;
+ background:
+  radial-gradient(ellipse 38% 22% at 22% 30%,rgba(255,255,255,.045),transparent 70%),
+  radial-gradient(ellipse 30% 18% at 74% 62%,rgba(255,255,255,.04),transparent 70%),
+  radial-gradient(ellipse 45% 10% at 60% 18%,rgba(255,255,255,.035),transparent 70%),
+  radial-gradient(ellipse 26% 30% at 12% 82%,rgba(255,255,255,.03),transparent 70%),
+  radial-gradient(ellipse 34% 14% at 88% 88%,rgba(255,255,255,.035),transparent 70%),
+  var(--slate);
+ box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 6px 14px rgba(0,0,0,.45),inset 0 0 120px rgba(0,0,0,.35)}
+.slate::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* faint old eraser swipes */
+.slate::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background:
+  linear-gradient(172deg,transparent 18%,rgba(255,255,255,.035) 19%,rgba(255,255,255,.02) 25%,transparent 26%),
+  linear-gradient(-8deg,transparent 64%,rgba(255,255,255,.03) 65%,rgba(255,255,255,.015) 71%,transparent 72%),
+  linear-gradient(176deg,transparent 80%,rgba(255,255,255,.025) 81%,transparent 86%)}
+.slate>*{position:relative;z-index:1}
+.slate .ctr{position:absolute;z-index:5}
+/* chalk ledge with chalk sticks */
+.ledge{position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none}
+.ledge::before{content:"";position:absolute;left:10px;right:10px;top:6px;height:10px;border-radius:2px;background:linear-gradient(180deg,#5a3519,#7a4e2c);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,220,170,.15)}
+.ck{position:absolute;top:1px;width:34px;height:7px;border-radius:3px;background:linear-gradient(180deg,#fffdf6,#d8d2c4);box-shadow:0 1px 1px rgba(0,0,0,.35);right:18%}
+.ck.y{right:calc(18% + 46px);width:22px;background:linear-gradient(180deg,#fff1a8,#d9bd52);transform:rotate(-4deg)}
+.ck.p{right:calc(18% + 80px);width:28px;background:linear-gradient(180deg,#ffd0da,#d98a9c)}
+.er{position:absolute;top:-6px;left:22%;width:62px;height:14px;border-radius:3px;background:linear-gradient(180deg,#b88a5a 0 55%,#3c3a38 55%);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+/* chalk text */
+#qt{color:var(--fg);text-shadow:0 0 1px rgba(243,239,228,.55),0 0 10px rgba(243,239,228,.08);font-weight:700}
+#qt::after{content:"";display:block;height:3px;width:min(220px,40%);margin-top:8px;border-radius:2px;background:var(--acc);opacity:.55;transform:rotate(-.6deg);
+ -webkit-mask:linear-gradient(90deg,#000 0 70%,transparent 70% 74%,#000 74%);mask:linear-gradient(90deg,#000 0 70%,transparent 70% 74%,#000 74%)}
+.pill{background:rgba(0,0,0,.22);border:1px dashed var(--line)}
+.ctr{background:rgba(24,30,27,.88);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ctr .ib.on{background:var(--acc);color:var(--accfg)}
+/* chalk grain over charts & words, keeps them readable */
+.bars,.cols,.cloud{-webkit-mask-image:var(--chalkmask);mask-image:var(--chalkmask);-webkit-mask-size:200px;mask-size:200px}
+:root{--chalkmask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bar .tr,.col .tr{background:rgba(255,255,255,.035);border:1.5px dashed rgba(243,239,228,.18);border-radius:6px}
+.bar .fl,.col .fl{border-radius:4px;background:
+ repeating-linear-gradient(-58deg,var(--c) 0 3px,color-mix(in srgb,var(--c) 55%,transparent) 3px 6px);
+ box-shadow:inset 0 0 0 2px var(--c)}
+.bar .fl{inset-block:-1.5px;right:-1.5px}
+.col .fl{inset-inline:-1.5px;bottom:-1.5px}
+.bar .lb,.col .lb,.bar .vl,.col .vl{text-shadow:0 0 1px rgba(243,239,228,.5)}
+.bar .vl,.col .vl{color:var(--c)}
+.bar.win .lb::after{content:" ✓";color:var(--acc)}
+.w{font-weight:700;text-shadow:0 0 1px currentColor}
+.hero h2{font-weight:700;text-shadow:0 0 1px rgba(243,239,228,.5)}
+/* join card = pinned paper note */
+.join{background:#efe2bd;color:#3b2a1a;border:0;border-radius:3px;transform:rotate(1.4deg);box-shadow:0 14px 22px -10px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.3);position:relative;
+ background-image:radial-gradient(ellipse at 25% 15%,rgba(255,255,255,.45),transparent 60%),radial-gradient(ellipse at 85% 95%,rgba(130,85,35,.22),transparent 55%)}
+.join::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;transform:rotate(-3deg);background:linear-gradient(180deg,rgba(255,250,235,.7),rgba(235,225,195,.6));box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.join .qr{background:transparent;padding:4px}
+.join p,.join .url{color:rgba(59,42,26,.7)}
+.join .code{color:#8a5a35}
+.join .copy{color:#3b2a1a;border-color:rgba(59,42,26,.25)}
+.join .copy:hover{background:rgba(59,42,26,.08)}
+body.present #stage{padding:12px 12px 28px}
+@media (max-width:820px){#stage{padding:8px 8px 26px}.slate .body{padding-bottom:80px}}
+/* phone */
+#part{background:transparent}
+body.isPart{background:
+ radial-gradient(ellipse 60% 30% at 20% 20%,rgba(255,255,255,.045),transparent 70%),
+ radial-gradient(ellipse 50% 25% at 80% 70%,rgba(255,255,255,.035),transparent 70%),
+ var(--slate);background-attachment:fixed;box-shadow:inset 0 0 0 10px #6c4324,inset 0 0 0 12px rgba(0,0,0,.4);min-height:100dvh}
+body.isPart::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:screen;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+#part{position:relative;z-index:1;padding:26px 26px 40px}
+#pq{text-shadow:0 0 1px rgba(243,239,228,.5);font-weight:700}
+.ch button{background:rgba(0,0,0,.18);border:1.5px dashed rgba(243,239,228,.25)}
+.ch button.sel{border-style:solid;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.wf input,.codef input{background:rgba(0,0,0,.2);border:1.5px dashed rgba(243,239,228,.28)}
+.mine span{background:rgba(0,0,0,.2);border:1.5px dashed rgba(243,239,228,.25)}
+.note.ok{color:#a8e69c}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -194,11 +279,12 @@ body.noqr .join{display:none}
    <button class="ib" id="csvBtn" title="دانلود نتایج (CSV برای اکسل)" aria-label="دانلود نتایج"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
    <button class="ib" id="newBtn" title="جلسهٔ تازه با کد تازه" aria-label="جلسهٔ تازه"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg></button>
    <span class="sp"></span>
-   <button class="ib" id="themeBtn" title="روشن / تیره" aria-label="روشن یا تیره"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+   <button class="ib" id="themeBtn" title="تختهٔ سبز / تختهٔ سیاه" aria-label="رنگ تخته"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
   </div>
  </aside>
 
  <main id="stage">
+ <div class="slate" id="slate">
   <div class="top">
    <span class="pill" id="netPill" title="اتصال به سرورهای همگام‌سازی"><span class="dot" id="netDot"></span><span id="netTxt">در حال اتصال…</span></span>
    <span class="pill num" title="تعداد گوشی‌هایی که وارد شده‌اند"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 .7 3 2.8 3 6"/></svg><span id="ppl">۰</span> نفر</span>
@@ -231,6 +317,8 @@ body.noqr .join{display:none}
    <button class="ib" id="presBtn" title="حالت ارائه: فقط نمودار برای share صفحه (P)" aria-label="حالت ارائه"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></button>
    <button class="ib" id="fullBtn" title="تمام‌صفحه (F)" aria-label="تمام‌صفحه"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
+ </div>
+ <div class="ledge" aria-hidden="true"><i class="ck"></i><i class="ck y"></i><i class="ck p"></i><i class="er"></i></div>
  </main>
 </div>
 
@@ -313,7 +401,7 @@ const $=id=>document.getElementById(id);
 const fa=n=>Number(n).toLocaleString('fa-IR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=a[x%a.length];return s};
-const COLORS=['#e8b86a','#89b6a5','#e58f6f','#9aa7e0','#d39bc6','#b7c46a','#6fb3d2','#e0a0a0'];
+const COLORS=['#ffe17a','#8fd4ff','#ff9fb4','#a8e69c','#ffb46b','#c9b3ff','#7fe0d0','#f3efe4'];
 const TOPIC=r=>'healcono/vote/1/'+r;
 const IC={lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',unlock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 6.8-1.2',eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2',x:'M6 6l12 12M18 6L6 18',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',play:'M7 4l13 8-13 8z',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13'};
 const ico=k=>`<svg class="i" viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
@@ -526,7 +614,7 @@ function host(){
  $('qrBtn').onclick=()=>{S.noqr=!S.noqr;document.body.classList.toggle('noqr',S.noqr);save();updCtr();setTimeout(draw,50)};
  $('presBtn').onclick=()=>{document.body.classList.toggle('present');updCtr();setTimeout(()=>{lastKind=lastKind.startsWith('cloud')?lastKind:'';draw()},60)};
  $('fullBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
- $('themeBtn').onclick=()=>{S.light=!S.light;document.body.classList.toggle('light',S.light);save()};
+ $('themeBtn').onclick=()=>{S.light=!S.light;document.body.classList.toggle('black',S.light);save()};
  $('copyBtn').onclick=()=>{const t=joinURL();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('لینک کپی شد؛ در چت جلسه بفرستید'),()=>prompt('لینک را کپی کنید:',t))};
  $('newBtn').onclick=()=>{
   if(!confirm('جلسهٔ تازه با کد تازه شروع شود؟ سؤال‌ها می‌مانند ولی همهٔ پاسخ‌ها و شرکت‌کنندگان پاک می‌شوند. (پیش از آن می‌توانید نتایج را دانلود کنید.)'))return;
@@ -556,16 +644,16 @@ function host(){
   const u=joinURL();$('jurl').textContent=u.replace(/^https?:\/\//,'').replace(/\?r=.*/,'');$('jcode').textContent=S.room;
   const qr=qrcode(0,'M');qr.addData(u);qr.make();const n=qr.getModuleCount();let d='';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))d+=`M${c},${r}h1v1h-1z`;
-  $('qr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#1c1915"/></svg>`;
+  $('qr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#2a2016"/></svg>`;
  }
- document.body.classList.toggle('light',!!S.light);document.body.classList.toggle('noqr',!!S.noqr);
+ document.body.classList.toggle('black',!!S.light);document.body.classList.toggle('noqr',!!S.noqr);
  setJoin();updPpl();renderList();draw();connect();
  window.__vote={S,draw,onIn}; // for debugging in console
 }
 
 /* ================= PARTICIPANT ================= */
 function participant(){
- $('part').hidden=false;
+ $('part').hidden=false;document.body.classList.add('isPart');
  const B=$('pBody');
  if(!room){
   $('pCode').parentNode.hidden=true;$('pNet').textContent='ورود به رأی‌گیری';$('pDot').hidden=true;
