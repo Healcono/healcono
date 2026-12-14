@@ -142,7 +142,7 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #empty::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(255,250,235,.7);rotate:-3deg}
 #empty h2{margin:6px 0 6px;font-size:21px}
 #empty p{margin:0;line-height:1.9;opacity:.75;font-size:14.5px}
-#empty svg{width:84px;height:84px}
+#empty svg{width:104px;height:104px}
 
 /* ---------- join card ---------- */
 #join{position:fixed;left:20px;bottom:24px;z-index:25;width:214px;color:var(--ink);background:#f4e9cf;padding:22px 16px 12px;rotate:-2deg;text-align:center;box-shadow:0 22px 36px -14px rgba(0,0,0,.85);background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.45),transparent 55%);transition:width .4s,rotate .3s,translate .45s cubic-bezier(.4,0,.2,1)}
@@ -252,10 +252,12 @@ body.present.idle{cursor:none}
 .codef{display:flex;gap:8px}
 .codef input{flex:1;min-width:0;font:800 22px/1 Vazirmatn,monospace;letter-spacing:4px;text-align:center;padding:14px;border-radius:14px;border:2px solid rgba(243,239,228,.3);background:rgba(0,0,0,.35);color:var(--chalk);text-transform:uppercase}
 .wait{text-align:center;padding:50px 10px;line-height:2;text-shadow:0 1px 3px #000}
-.cupw svg{width:72px;height:72px}
-.cupw .steam path{animation:steam 2.4s ease-in-out infinite}
-.cupw .steam path:nth-child(2){animation-delay:.4s}.cupw .steam path:nth-child(3){animation-delay:.8s}
-@keyframes steam{0%{opacity:0;translate:0 4px}40%{opacity:.8}100%{opacity:0;translate:0 -8px}}
+.cupw svg{width:104px;height:104px;overflow:visible}
+/* slow, soft steam: each wisp is drawn upward along its own path and fades out */
+.cupw .steam{filter:blur(.45px)}
+.cupw .steam path{stroke-dasharray:60 100;stroke-dashoffset:60;opacity:0;animation:wisp 6.5s cubic-bezier(.45,.05,.55,.95) infinite}
+.cupw .steam path:nth-child(2){animation-delay:-2.2s;animation-duration:7.2s}.cupw .steam path:nth-child(3){animation-delay:-4.4s;animation-duration:6.8s}
+@keyframes wisp{0%{stroke-dashoffset:60;opacity:0;translate:0 2px}25%{opacity:.8}60%{opacity:.55}100%{stroke-dashoffset:-100;opacity:0;translate:0 -5px}}
 .pcredit{margin-top:auto;text-align:center;font-size:11px;opacity:.45;color:inherit;text-decoration:none;text-shadow:0 1px 2px #000}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
@@ -291,7 +293,7 @@ body.present.idle{cursor:none}
   <div id="sign"><b id="signT"></b><small id="signS"></small></div>
   <div id="cols"></div>
   <div id="empty" hidden>
-   <div class="cupw"><svg viewBox="0 0 64 64" fill="none" stroke="#5a3a22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="steam"><path d="M23 15c-3-3 3-5 0-9"/><path d="M31 15c-3-3 3-5 0-9"/><path d="M39 15c-3-3 3-5 0-9"/></g><path d="M10 19h42v13c0 11-9 19.5-21 19.5S10 43 10 32z" fill="#c9a572" fill-opacity=".3"/><path d="M52 23h3a6.5 6.5 0 0 1 0 13h-4M5 57h52"/></svg></div>
+   <div class="cupw" id="emptyCup"></div>
    <h2>دیوار هنوز خالی است</h2>
    <p>حاضران QR گوشهٔ صفحه را با گوشی اسکن کنند و ایده‌هایشان را روی دیوار بچسبانند. شما هم با «ایده» یکی اضافه کنید.</p>
   </div>
@@ -350,6 +352,7 @@ const rng=seed=>{let s=(seed>>>0)||1;return()=>(s=Math.imul(s^(s>>>15),224682250
 const IC={x:'M6 6l12 12M18 6L6 18',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',edit:'M15 4l5 5-10 10H5v-5zM13 6l5 5',zoom:'M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4M8 11h6M11 8v6',grip:'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',unlock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 6.8-1.2',eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'};
 const ico=(k,st)=>`<svg class="i" viewBox="0 0 24 24"${st?` style="${st}"`:''}><path d="${IC[k]}"/></svg>`;
 const BEAN='<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(32 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor"/><path d="M12 2.8c-3 3.2 3 6.2 0 9.2s3 6 0 9.2" fill="none" stroke="#f4e9cf" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/></g></svg>';
+function cupSvg(ink){ink=ink||'#5a3a22';return`<svg viewBox="0 0 64 64" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="steam" stroke-width="2.2" stroke-opacity=".8"><path pathLength="100" d="M24 17c-3.5-3.5 3.5-5.5 0-9s3.5-5.5 0-9"/><path pathLength="100" d="M32 16c-3.5-3.5 3.5-5.5 0-9s3.5-5.5 0-9"/><path pathLength="100" d="M40 17c-3.5-3.5 3.5-5.5 0-9s3.5-5.5 0-9"/></g><path d="M52 24h3a6.5 6.5 0 0 1 0 13h-4" stroke-width="2.6"/><path d="M10 19h42v13c0 11-9 19.5-21 19.5S10 43 10 32z" fill="#f4e9cf" stroke-width="2.6"/><image href="../vote/logo.png" x="20.5" y="21" width="21" height="27.4" preserveAspectRatio="xMidYMid meet"/><path d="M5 57h52" stroke-width="2.6"/></svg>`}
 function toast(t,act,fn){document.querySelectorAll('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.innerHTML=`<span>${esc(t)}</span>`;
  if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{e.remove();fn()};e.appendChild(b)}
  document.body.appendChild(e);setTimeout(()=>e.remove(),act?6000:2400)}
@@ -381,7 +384,7 @@ if(room)participant();else host();
 
 /* ================================================================== HOST */
 function host(){
- $('host').hidden=false;$('hostCredit').hidden=false;
+ $('host').hidden=false;$('hostCredit').hidden=false;$('emptyCup').innerHTML=cupSvg();
  const KEY='healcono-wall-v1';
  let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  const fresh=()=>({room:rid(6),topic:'',open:true,voting:false,max:3,showV:true,names:true,sort:false,z:1,noqr:false,cats:[],ideas:{},ppl:{},ve:0,src:{}});
@@ -898,8 +901,8 @@ function participant(){
  function paintMsg(){const e=$('pmsg');if(e){e.textContent=msg.t;e.className='pmsg '+msg.c}}
  function render(){
   const t0=$('tx');if(t0)draft=t0.value;const foc=t0&&document.activeElement===t0;
-  if(!st){B.innerHTML='<div class="wait"><div class="cupw">'+cupSvg()+'</div>در حال وصل شدن به دیوار…</div>';return}
-  if(st.ended){B.innerHTML='<div class="wait"><div class="cupw">'+cupSvg()+'</div>این جلسه تمام شده است.<br>ممنون از ایده‌هایتان ☕</div>';return}
+  if(!st){B.innerHTML='<div class="wait"><div class="cupw">'+cupSvg('#f3efe4')+'</div>در حال وصل شدن به دیوار…</div>';return}
+  if(st.ended){B.innerHTML='<div class="wait"><div class="cupw">'+cupSvg('#f3efe4')+'</div>این جلسه تمام شده است.<br>ممنون از ایده‌هایتان ☕</div>';return}
   const sign=`<div class="psign"><small>دیوار ایده</small><b>${esc(st.topic||'بارش فکری')}</b></div>`;
   const myN=myVotes().length;
   const tabs=`<div class="tabs"><button data-t="write" class="${tab==='write'?'on':''}">✍️ ایده بنویس</button><button data-t="vote" class="${tab==='vote'?'on':''}" ${st.voting?'':'disabled'}>${BEAN.replace('<svg','<svg style="width:18px;height:18px"')} رأی بده ${st.voting&&tab!=='vote'?`<span class="bdg">${fa(Math.max(0,st.max-myN))}</span>`:''}</button></div>`;
@@ -925,7 +928,6 @@ function participant(){
  }
  B.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t&&!t.disabled){tab=t.dataset.t;msg={t:'',c:''};render();return}
   const v=e.target.closest('[data-v]');if(v)vote(v.dataset.v)});
- function cupSvg(){return'<svg viewBox="0 0 64 64" fill="none" stroke="#f3efe4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="steam"><path d="M23 15c-3-3 3-5 0-9"/><path d="M31 15c-3-3 3-5 0-9"/><path d="M39 15c-3-3 3-5 0-9"/></g><path d="M10 19h42v13c0 11-9 19.5-21 19.5S10 43 10 32z" fill="#c9a572" fill-opacity=".25"/><path d="M52 23h3a6.5 6.5 0 0 1 0 13h-4M5 57h52"/></svg>'}
  render();
  window.__wallP={onMsg,get st(){return st},get mine(){return mine}};
 }
