@@ -295,6 +295,53 @@ body.noen .it .en{display:none}
 .rep .grid span{font-size:11.5px;color:#7d6858}
 @media(max-width:600px){.outbar{position:static}.it{grid-template-columns:34px minmax(0,1fr);padding:10px}.it .no{width:32px;height:32px;font-size:13px}.ans,.others,.skip{grid-column:1/-1}.rep{padding:18px 14px}.rep .grid{grid-template-columns:repeat(2,1fr)}}
 @media print{#p-report{display:block!important}}
+/* ---- invite & reviewer mode ---- */
+.inv textarea{direction:rtl;font-family:inherit;font-size:14px;white-space:pre-wrap;min-height:190px}
+.linkbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.linkbox input{flex:1 1 300px;direction:ltr;font-size:13px}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:16px}
+.steps3 div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px}
+.steps3 b{display:block;color:var(--brown);font-size:15.5px;margin-bottom:2px}
+.steps3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brown);color:#fff;font-weight:800;margin-inline-end:6px}
+body.rv header.hero,body.rv nav.tabs,body.rv main,body.rv .credit{display:none!important}
+#rv{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px;font-size:17px}
+#rv .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#rv .top svg{width:52px;flex:none}
+#rv .top b{color:var(--brown);font-size:22px;display:block;line-height:1.3}
+#rv .top span{color:var(--soft);font-size:14px}
+#rv .box{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 40px -30px #3a2a1f88}
+#rv h2{font-size:24px}
+#rv p{line-height:1.95}
+#rv input[type=text]{width:100%;font-size:18px;min-height:52px;padding:8px 14px;border-radius:14px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:16px;border:2px solid var(--brown);background:var(--brown);color:#fff;font-size:19px;font-weight:700;text-decoration:none;margin-top:12px;cursor:pointer}
+.big.ghost{background:#fff;color:var(--brown);border-color:#dcc8b1}
+.big:disabled{opacity:.45;cursor:default}
+.rvprog{height:10px;background:#efe3d4;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.rvprog i{display:block;height:100%;background:linear-gradient(90deg,#b8834a,#7a5236);border-radius:9px;transition:width .3s}
+.rvmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:14px;flex-wrap:wrap;gap:6px}
+.rvq{font-size:21px;font-weight:700;line-height:1.8;margin:4px 0 6px;color:var(--ink)}
+.rven{direction:ltr;text-align:left;font-size:13.5px;color:var(--soft);font-family:Georgia,serif;margin-bottom:8px}
+.rvh{font-size:15px;color:var(--soft);background:#fbf6ef;border-radius:12px;padding:8px 12px;margin:8px 0}
+.rvans{display:grid;gap:10px;margin-top:14px}
+.rvans button{min-height:62px;border-radius:16px;border:2px solid #e3d3c0;background:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.rvans button.y[aria-pressed=true]{background:var(--okb);border-color:#7fa35f;color:var(--ok)}
+.rvans button.n[aria-pressed=true]{background:var(--badb);border-color:#d99382;color:var(--bad)}
+.rvans button.na{font-size:16px;font-weight:500}
+.rvans button.na[aria-pressed=true]{background:var(--nab);border-color:#a99b8f;color:var(--na)}
+.rvans.five{grid-template-columns:repeat(5,1fr)}
+.rvans.five button{flex-direction:column;gap:0;min-height:72px;font-size:22px}
+.rvans.five button small{font-size:12.5px;font-weight:500;color:var(--soft)}
+.rvans.five button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
+.rvans.five button[aria-pressed=true] small{color:#f3e2cf}
+.rvnav{display:flex;gap:10px;margin-top:16px}
+.rvnav button{flex:1;min-height:50px;font-size:16px;border-radius:14px}
+.rvsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.rvsum div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.rvsum b{display:block;font-size:26px;color:var(--brown)}
+.rvsum span{font-size:13px;color:var(--soft)}
+#rvPrint{display:none}
+@media print{body.rv #rv{display:none!important}body.rv #rvPrint{display:block!important}body.rv #tour,body.rv .toast{display:none!important}}
+@media(max-width:600px){#rv{font-size:16px}.rvq{font-size:19px}.rvans.five{gap:5px}.rvans.five button{font-size:19px;min-height:66px}.rvans.five button small{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -329,6 +376,7 @@ body.noen .it .en{display:none}
  <button class="tab" role="tab" data-tab="eval" aria-selected="true"><span class="dot" id="d-eval"></span>ارزیابی</button>
  <button class="tab" role="tab" data-tab="res"><span class="dot" id="d-res"></span>نتیجه و توافق</button>
  <button class="tab" role="tab" data-tab="shelf">قفسهٔ محتواها</button>
+ <button class="tab" role="tab" data-tab="invite">داوری از راه دور</button>
  <span class="grp">یادگیری</span>
  <button class="tab" role="tab" data-tab="learn">مفاهیم و منابع</button>
  <span class="grp">خروجی</span>
@@ -361,7 +409,7 @@ body.noen .it .en{display:none}
  <div class="card" id="raterCard">
   <div class="row" style="justify-content:space-between"><h3 style="margin:0">ارزیاب‌ها</h3>
    <label class="chk"><input type="checkbox" id="showOthers"> نمایش جواب ارزیاب‌های دیگر</label></div>
-  <p class="hint" style="margin:4px 0 10px">ارزیابی که فعال است (قهوه‌ای) جواب می‌دهد. AHRQ توصیه می‌کند دست‌کم دو نفر مستقل ارزیابی کنند و سپس دربارهٔ اختلاف‌ها گفت‌وگو کنند. برای مستقل ماندن، جواب دیگران را تا پایان کار پنهان نگه دارید.</p>
+  <p class="hint" style="margin:4px 0 10px">ارزیابی که فعال است (قهوه‌ای) جواب می‌دهد. AHRQ توصیه می‌کند دست‌کم دو نفر مستقل ارزیابی کنند و سپس دربارهٔ اختلاف‌ها گفت‌وگو کنند. برای مستقل ماندن، جواب دیگران را تا پایان کار پنهان نگه دارید. اگر داورها در جاهای مختلف‌اند، از <button class="lnk" data-go="invite">داوری از راه دور</button> پیوند بفرستید.</p>
   <div class="raters" id="raters"></div>
  </div>
 
@@ -391,6 +439,39 @@ body.noen .it .en{display:none}
  <div class="tw"><table class="shelf" id="shelf"></table></div>
  <p class="hint">نمرهٔ PEMAT و DISCERN در این جدول میانگین ارزیاب‌هایی است که ارزیابی را کامل کرده‌اند. فایل پشتیبان (JSON) را برای انتقال به رایانهٔ دیگر یا جمع کردن ارزیابی‌های همکاران به کار ببرید.</p>
  <div class="outbar noprint"><b>خروجی</b><button class="btn sm ghost" data-exp="xlsx">اکسل همهٔ محتواها</button></div>
+</section>
+
+<!-- INVITE -->
+<section class="panel" id="p-invite">
+ <h2>داوری از راه دور</h2>
+ <p class="lead">وقتی داورها در جاهای مختلف‌اند (مثلاً دو استاد در دو دانشگاه)، برای هر محتوا یک «پیوند داوری» بسازید و با ایمیل یا پیام‌رسان بفرستید. هر داور با باز کردن پیوند، صفحه‌ای خیلی ساده می‌بیند: پرسش‌ها یکی‌یکی با دکمه‌های بزرگ می‌آیند. در پایان، داور با یک دکمه نتیجه را برایتان می‌فرستد و شما آن را اینجا وارد می‌کنید تا نمره‌ها و توافق داورها حساب شود.</p>
+ <div class="steps3"><div><b><i>۱</i>پیوند بسازید</b>عنوان و پیوند محتوا را بنویسید (یا بگویید فایل پیوست ایمیل است).</div><div><b><i>۲</i>بفرستید</b>متن آمادهٔ ایمیل را کپی کنید و برای هر داور بفرستید؛ برای همه همان پیوند.</div><div><b><i>۳</i>نتیجه را وارد کنید</b>داور یک پیوند نتیجه برایتان می‌فرستد؛ روی آن بزنید یا اینجا بچسبانید.</div></div>
+ <div class="card inv" id="invCard"><span class="ring"></span>
+  <h3>۱. ساخت پیوند داوری برای محتوای فعلی</h3>
+  <p class="hint">مشخصات از بخش «ارزیابی» برداشته می‌شود؛ اگر لازم است آنجا اصلاح کنید. <button class="lnk" data-go="eval">ویرایش مشخصات</button></p>
+  <div class="mat">
+   <label class="f wide">عنوان محتوا<input type="text" id="iv-title"></label>
+   <label class="f wide">پیوند محتوا (اپ، ویدیو، فایل در فضای ابری). اگر فایل را پیوست ایمیل می‌کنید، خالی بگذارید.<input type="text" id="iv-link" dir="ltr" placeholder="https://..."></label>
+   <label class="f">نام شما (در صفحهٔ داور دیده می‌شود)<input type="text" id="iv-from" placeholder="مثلاً دکتر زارعی"></label>
+   <label class="f">ایمیل شما برای دریافت نتیجه (اختیاری)<input type="text" id="iv-mail" dir="ltr" placeholder="name@example.com"></label>
+  </div>
+  <p class="hint" id="iv-info"></p>
+  <div class="row"><button class="btn" id="iv-make" type="button">ساخت پیوند داوری</button></div>
+  <div id="iv-out" hidden>
+   <h3 style="margin-top:16px">پیوند داوری</h3>
+   <div class="linkbox"><input type="text" id="iv-url" readonly><button class="btn sm" id="iv-copyurl" type="button">کپی پیوند</button><a class="btn sm ghost" id="iv-try" target="_blank" rel="noopener">پیش‌نمایش صفحهٔ داور</a></div>
+   <h3 style="margin-top:16px">متن آمادهٔ ایمیل</h3>
+   <textarea id="iv-mailtxt"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn" id="iv-copymail" type="button">کپی متن</button><a class="btn ghost" id="iv-mailto">باز کردن در برنامهٔ ایمیل</a></div>
+   <p class="hint">همین متن را می‌توانید در واتس‌اپ، تلگرام یا ایتا هم بفرستید. برای همهٔ داورها همین یک پیوند کافی است؛ هر داور نام خودش را وارد می‌کند.</p>
+  </div>
+ </div>
+ <div class="card" id="impCard">
+  <h3>۲. وارد کردن نتیجهٔ داورها</h3>
+  <p class="hint">پیوند نتیجه‌ای را که داور فرستاده (یا «کد نتیجه» در پایین PDF او) اینجا بچسبانید. می‌توانید چند پیوند را با هم، هر کدام در یک خط، بچسبانید. اگر روی پیوند نتیجه بزنید، خودش وارد می‌شود.</p>
+  <textarea id="imp-txt" style="direction:ltr;min-height:90px" placeholder="https://.../mahak/#r=..."></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn" id="imp-go" type="button">وارد کردن</button></div>
+ </div>
 </section>
 
 <!-- LEARN -->
@@ -430,6 +511,8 @@ body.noen .it .en{display:none}
 </section>
 
 </div></main>
+<section id="rv" hidden></section>
+<div id="rvPrint" class="rep"></div>
 <a class="credit" id="hostCredit" href="../" title="هاب هلکانو">از کافهٔ <b>Healcono</b></a>
 <div id="tour" hidden><div class="shade"></div><div id="tourHi"></div><div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="th"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#c9a884" stroke-width="2" stroke-linecap="round"><path d="M18 9c-3-3 3-5 0-8"/><path d="M26 9c-3-3 3-5 0-8"/></g><path d="M36 20c7-1 8 11 1 13" fill="none" stroke="#d9c6b1" stroke-width="3.5"/><path d="M8 14h30l-3 24c-.5 4-3 6-7 6H18c-4 0-6.5-2-7-6z" fill="#f7eee3" stroke="#7a5236" stroke-width="2"/><circle cx="18" cy="26" r="2" fill="#3a2a1f"/><circle cx="28" cy="26" r="2" fill="#3a2a1f"/><path d="M19 32c2.5 2.5 6.5 2.5 9 0" fill="none" stroke="#3a2a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="30" r="1.8" fill="#e8b5a0"/><circle cx="31" cy="30" r="1.8" fill="#e8b5a0"/></svg><div style="flex:1"><small>باریستای راهنما <span id="tourN" class="tn"></span></small><b id="tourT"></b></div><button id="tourClose" type="button" aria-label="بستن راهنما">✕</button></div><p id="tourX"></p><div class="tf"><button id="tourPrev" class="btn sm ghost" type="button">قبلی</button><button id="tourNext" class="btn sm" type="button">بعدی</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -609,7 +692,7 @@ function diAgree(m){const its=diItems(m).filter(i=>i.n<=15);const rs=m.raters;if
 
 /* ---- tabs ---- */
 function go(t){S.tab=t;for(const b of $$('.tab'))b.setAttribute('aria-selected',b.dataset.tab===t);for(const p of $$('.panel'))p.classList.toggle('on',p.id==='p-'+t);
- if(t==='res')renderRes();if(t==='report')renderReport();if(t==='shelf')renderShelf();save();scrollTo({top:Math.min(scrollY,$('nav.tabs').offsetTop),behavior:'smooth'})}
+ if(t==='res')renderRes();if(t==='report')renderReport();if(t==='shelf')renderShelf();if(t==='invite')renderInv();save();scrollTo({top:Math.min(scrollY,$('nav.tabs').offsetTop),behavior:'smooth'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-go]');if(b){e.preventDefault();go(b.dataset.tab||b.dataset.go)}});
 
 /* ---- material form ---- */
@@ -879,6 +962,7 @@ const TOURS={main:[
  {s:'#resBox .cups',tab:'res',demo:true,t:'نتیجه در فنجان',x:'برای اینکه ببینید، یک نمونهٔ ساختگی با دو ارزیاب باز کردم. قابلیت فهم و قابلیت اجرا جدا نمره می‌گیرند و هرگز با هم جمع نمی‌شوند؛ DISCERN هم جمع ۱۵ پرسش و کیفیت کلی را نشان می‌دهد.'},
  {s:'#agreeCard',tab:'res',t:'توافق ارزیاب‌ها',x:'کاپای فلیس برای PEMAT و ICC برای DISCERN. پایین‌تر، گویه‌هایی که ارزیاب‌ها دربارهٔ آن‌ها اختلاف دارند فهرست شده‌اند تا دربارهٔشان گفت‌وگو کنید و به اجماع برسید.'},
  {s:'.tab[data-tab="shelf"]',t:'قفسهٔ محتواها',x:'چند جزوه یا ویدیو را جدا ارزیابی کنید و در یک جدول کنار هم ببینید. با فایل پشتیبان، ارزیابی همکاران را از رایانه‌های دیگر ادغام کنید.'},
+ {s:'.tab[data-tab="invite"]',t:'داورها در جاهای مختلف؟',x:'اگر داورها هر کدام در دانشگاه یا شهر دیگری هستند، اینجا یک پیوند داوری بسازید و با ایمیل بفرستید. داور صفحه‌ای خیلی ساده می‌بیند و نتیجه را با یک دکمه برایتان می‌فرستد.'},
  {s:'.tab[data-tab="learn"]',t:'مفاهیم و منابع',x:'تعریف هر مفهوم با مثال و منبع، قاعده‌های N/A، اشتباه‌های رایج و یادداشتی دربارهٔ ترجمهٔ فارسی گویه‌ها.'},
  {s:'#p-res .outbar',tab:'res',t:'خروجی',x:'گزارش PDF، فایل اکسل (جواب‌ها، نمره‌ها و توافق) و فایل Word با متن آماده برای بخش روش پژوهش.'},
  {s:'#tourBtn',t:'هر وقت گیر کردید',x:'این دکمه راهنما را دوباره باز می‌کند. نمونهٔ ساختگی را می‌توانید از قفسه پاک کنید. ارزیابی خوبی داشته باشید! ☕'}]};
@@ -910,9 +994,128 @@ addEventListener('keydown',e=>{if(!TR)return;if(e.key==='Escape')tourEnd();else 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b){e.preventDefault();tourStart(b.dataset.tour)}});
 $('#tourNext').onclick=()=>tourStep(1);$('#tourPrev').onclick=()=>tourStep(-1);$('#tourClose').onclick=tourEnd;$('#tour .shade').onclick=tourEnd;
 
+/* ================= REMOTE REVIEW: invitation & reviewer mode ================= */
+const b64e=s=>{const u=new TextEncoder().encode(s);let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))};
+const enc=o=>b64e(JSON.stringify(o));const dec=s=>{try{return JSON.parse(b64d(s))}catch(e){return null}};
+const BASE=()=>location.href.split('#')[0];
+const useStr=m=>(m.use.pemat?'p':'')+(m.use.discern?'d':'');
+S.inv=S.inv||{from:'',mail:''};
+function invObj(){const m=M();return{v:1,k:'i',id:m.id,t:m.title,l:m.link,ty:m.type,sh:m.short?1:0,u:useStr(m),s2:m.noS2?0:1,f:S.inv.from,e:S.inv.mail}}
+function invCount(o){const pm={type:o.ty,short:!!o.sh};let n=0;if(o.u.includes('p'))n+=peItems(pm).filter(i=>!(o.sh&&i.sh)).length;if(o.u.includes('d'))n+=DI.filter(i=>!(o.s2===0&&i.s===2)).length;return n}
+function renderInv(){const m=M();$('#iv-title').value=m.title||'';$('#iv-link').value=m.link||'';$('#iv-from').value=S.inv.from||'';$('#iv-mail').value=S.inv.mail||'';
+ const o=invObj();const n=invCount(o);$('#iv-info').textContent=`داوری با ${[m.use.pemat?verName(m):'',m.use.discern?'DISCERN':''].filter(Boolean).join(' و ')}${m.noS2&&m.use.discern?' (بدون بخش ۲)':''} · ${fd(n)} پرسش · حدود ${fd(Math.max(5,Math.round(n*0.6)))} دقیقه. ابزار و نوع محتوا را در بخش «ارزیابی» عوض کنید.`;$('#iv-out').hidden=true}
+$('#iv-title').oninput=e=>{M().title=e.target.value;save()};$('#iv-link').oninput=e=>{M().link=e.target.value.trim();save()};
+$('#iv-from').oninput=e=>{S.inv.from=e.target.value;save()};$('#iv-mail').oninput=e=>{S.inv.mail=e.target.value.trim();save()};
+function mailText(url,o){const n=invCount(o);return`سلام و وقت بخیر،
+
+از شما سپاسگزارم که داوری محتوای آموزشی «${o.t||'—'}» را پذیرفتید.
+
+۱. محتوا: ${o.l?o.l:'فایل پیوست همین ایمیل'}
+۲. پیوند داوری: ${url}
+
+روی پیوند داوری بزنید. پرسش‌ها یکی‌یکی می‌آیند و فقط کافی است یکی از گزینه‌ها را انتخاب کنید (${fd(n)} پرسش، حدود ${fd(Math.max(5,Math.round(n*0.6)))} دقیقه). نیازی به ثبت‌نام یا نصب برنامه نیست و با گوشی هم کار می‌کند.
+در پایان، دکمهٔ «ارسال نتیجه» را بزنید${o.e?' تا نتیجه با ایمیل برای من فرستاده شود':' و نتیجه را برای من بفرستید'}. اگر ترجیح می‌دهید، PDF نتیجه را هم می‌توانید بفرستید.
+
+با سپاس
+${o.f||''}`.trim()}
+$('#iv-make').onclick=()=>{const m=M();if(!m.title.trim()){toast('اول عنوان محتوا را بنویسید');$('#iv-title').focus();return}
+ const o=invObj();const url=BASE()+'#i='+enc(o);$('#iv-url').value=url;$('#iv-try').href=url;const t=mailText(url,o);$('#iv-mailtxt').value=t;
+ $('#iv-mailto').href=`mailto:?subject=${encodeURIComponent('درخواست داوری محتوای آموزشی: '+o.t)}&body=${encodeURIComponent(t)}`;$('#iv-out').hidden=false;$('#iv-out').scrollIntoView({behavior:'smooth',block:'start'})};
+async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast(msg||'کپی شد')}
+$('#iv-copyurl').onclick=()=>copyTxt($('#iv-url').value,'پیوند کپی شد');$('#iv-copymail').onclick=()=>copyTxt($('#iv-mailtxt').value,'متن کپی شد؛ در ایمیل یا پیام‌رسان بچسبانید');
+
+/* ---- results import ---- */
+const PEC={'1':'1','0':'0','na':'n'};
+function importResult(o){if(!o||o.k!=='r'||!o.id)return null;let m=S.mats.find(x=>x.id===o.id);
+ if(!m){m=newMat();m.id=o.id;m.raters=[];Object.assign(m,{title:o.t||'',link:o.l||'',type:o.ty==='av'?'av':'p',short:!!o.sh,noS2:o.s2===0,use:{pemat:(o.u||'').includes('p'),discern:(o.u||'').includes('d')}});S.mats.push(m)}
+ const pe={},di={};[...(o.pe||'')].forEach((c,j)=>{if(c==='1'||c==='0')pe[j+1]=c;else if(c==='n')pe[j+1]='na'});[...(o.di||'')].forEach((c,j)=>{if(/[1-5]/.test(c))di[j+1]=+c});
+ const name=(o.n||'داور').trim();let r=m.raters.find(x=>x.name===name);
+ if(r){r.pe=pe;r.di=di}else{r={id:uid(),name,pe,di};const empty=m.raters.findIndex(x=>!Object.keys(x.pe).length&&!Object.keys(x.di).length&&/^ارزیاب [۰-۹]+$/.test(x.name));if(empty>=0)m.raters[empty]=r;else m.raters.push(r)}
+ if(o.c)r.note=o.c;S.cur=m.id;save();return{m,name}}
+function codesIn(t){return[...String(t).matchAll(/(?:#r=)?([A-Za-z0-9_-]{40,})/g)].map(x=>x[1])}
+$('#imp-go').onclick=()=>{const cs=codesIn($('#imp-txt').value);let ok=[];for(const c of cs){const r=importResult(dec(c));if(r)ok.push(r.name)}
+ if(!ok.length){toast('نتیجه‌ای پیدا نشد؛ پیوند را کامل کپی کنید');return}$('#imp-txt').value='';renderEval();go('res');toast(`نتیجهٔ ${ok.join('، ')} وارد شد`)};
+
+/* ---- reviewer mode ---- */
+let RV=null;
+function rvSteps(o){const pm={type:o.ty,short:!!o.sh};const st=[{k:'hello'},{k:'content'}];
+ if(o.u.includes('p'))for(const i of peItems(pm))if(!(o.sh&&i.sh))st.push({k:'pe',i});
+ if(o.u.includes('d'))for(const i of DI)if(!(o.s2===0&&i.s===2))st.push({k:'di',i});
+ st.push({k:'note'},{k:'done'});return st}
+function rvSave(){try{localStorage.setItem('mahak-rv-'+RV.o.id,JSON.stringify(RV.a))}catch(e){}}
+function startReviewer(o){RV={o,st:rvSteps(o),a:{name:'',pe:{},di:{},note:'',i:0}};
+ try{const s=JSON.parse(localStorage.getItem('mahak-rv-'+o.id)||'null');if(s)RV.a=Object.assign(RV.a,s)}catch(e){}
+ if(o.sh)for(const i of PE.filter(i=>i.sh))RV.a.pe[i.n]='na';
+ document.body.classList.add('rv');$('#rv').hidden=false;document.title='داوری «'+(o.t||'محتوا')+'» · محک';rvShow()}
+const rvQn=()=>RV.st.filter(s=>s.k==='pe'||s.k==='di');
+function rvShow(){const {o,st,a}=RV;const s=st[a.i];const qs=rvQn();const qi=qs.indexOf(s);const done=qs.filter(x=>x.k==='pe'?a.pe[x.i.n]!=null:(x.i.n===2&&a.di[1]===1)||a.di[x.i.n]!=null).length;
+ const top=`<div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 20c7-1 8 11 1 13" fill="none" stroke="#d9c6b1" stroke-width="3.5"/><path d="M8 14h30l-3 24c-.5 4-3 6-7 6H18c-4 0-6.5-2-7-6z" fill="#f7eee3" stroke="#7a5236" stroke-width="2"/><circle cx="18" cy="26" r="2" fill="#3a2a1f"/><circle cx="28" cy="26" r="2" fill="#3a2a1f"/><path d="M19 32c2.5 2.5 6.5 2.5 9 0" fill="none" stroke="#3a2a1f" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>داوری محتوای آموزشی</b><span>«${esc(o.t||'—')}»${o.f?' · به درخواست '+esc(o.f):''}</span></div></div>`;
+ const prog=`<div class="rvprog"><i style="width:${qs.length?done/qs.length*100:0}%"></i></div>`;
+ let h='';
+ if(s.k==='hello'){h=`<div class="box"><h2>سلام 👋</h2><p>از شما خواسته شده محتوای آموزشی «<b>${esc(o.t||'—')}</b>» را داوری کنید. ${fd(qs.length)} پرسش کوتاه یکی‌یکی می‌آیند و برای هر کدام فقط یک گزینه را می‌زنید. حدود ${fd(Math.max(5,Math.round(qs.length*0.6)))} دقیقه طول می‌کشد. جواب‌هایتان در همین دستگاه نگه داشته می‌شود؛ اگر صفحه بسته شد، با باز کردن دوبارهٔ همان پیوند ادامه دهید.</p>
+  <label style="display:block;font-weight:700;margin:14px 0 6px" for="rvName">نام و نام خانوادگی شما</label><input type="text" id="rvName" value="${esc(a.name)}" placeholder="مثلاً دکتر احمدی" autocomplete="name">
+  <button class="big" id="rvGo" type="button">شروع داوری</button></div>`}
+ else if(s.k==='content'){h=`<div class="box"><h2>۱. محتوا را ببینید</h2><p>پیش از جواب دادن، محتوا را کامل ببینید یا بخوانید. ${o.l?'با دکمهٔ زیر محتوا در صفحهٔ جدیدی باز می‌شود؛ این صفحه باز می‌ماند.':'محتوا به‌صورت فایل پیوست ایمیل یا پیام برایتان فرستاده شده است.'}</p>
+  ${o.l?`<a class="big ghost" href="${esc(/^https?:\/\//i.test(o.l)?o.l:'https://'+o.l)}" target="_blank" rel="noopener">باز کردن محتوا ↗</a>`:''}
+  <div class="rvh">راهنما: جواب «موافقم» یعنی آن ویژگی تقریباً همیشه در محتوا رعایت شده است. داوری را از دید یک بیمار یا مخاطب عام انجام دهید. اگر ویژگی‌ای در محتوا وجود ندارد (مثلاً جدول ندارد)، گزینهٔ خاکستری «ندارد» را بزنید.</div>
+  <button class="big" id="rvNext" type="button">رفتن به پرسش‌ها</button><div class="rvnav"><button class="btn ghost" id="rvPrev" type="button">قبلی</button></div></div>`}
+ else if(s.k==='pe'||s.k==='di'){const i=s.i;const tool=s.k==='pe'?(o.ty==='av'?'PEMAT-A/V':'PEMAT-P')+' · '+(i.d==='u'?'قابلیت فهم':'قابلیت اجرا'):'DISCERN · '+DSEC[i.s][0].split(':')[0];
+  let ans='';if(s.k==='pe'){const v=a.pe[i.n];const na=naOf(i,{type:o.ty,short:!!o.sh});
+   ans=`<div class="rvans"><button type="button" class="y" data-a="1" aria-pressed="${v==='1'}">✓ موافقم</button><button type="button" class="n" data-a="0" aria-pressed="${v==='0'}">✕ مخالفم</button>${na?`<button type="button" class="na" data-a="na" aria-pressed="${v==='na'}">${esc(na)} (N/A)</button>`:''}</div>`}
+  else{const v=a.di[i.n];const sc=i.n===16?DSCALE16:DSCALE;ans=`<p style="margin:10px 0 0;font-size:15px;color:var(--soft)">۱ یعنی «${i.n===16?'کیفیت پایین':'خیر'}» و ۵ یعنی «${i.n===16?'کیفیت بالا':'بله'}»؛ ۲ تا ۴ یعنی «${i.n===16?'بینابین':'تا حدی'}».</p><div class="rvans five">${[1,2,3,4,5].map(k=>`<button type="button" data-a="${k}" aria-pressed="${v===k}">${fd(k)}<small>${sc[k]||'&nbsp;'}</small></button>`).join('')}</div>`}
+  h=`<div class="box">${prog}<div class="rvmeta"><span>پرسش ${fd(qi+1)} از ${fd(qs.length)}</span><span>${tool}</span></div><div class="rvq">${esc(i.fa)}</div><div class="rven">${esc(i.en)}</div><details><summary style="cursor:pointer;color:var(--car);font-weight:700;font-size:15px">توضیح بیشتر</summary><div class="rvh">${esc(i.h)}</div></details>${ans}
+  <div class="rvnav"><button class="btn ghost" id="rvPrev" type="button">→ قبلی</button><button class="btn ghost" id="rvNext" type="button">بعدی ←</button></div></div>`}
+ else if(s.k==='note'){h=`<div class="box">${prog}<h2>یادداشت (اختیاری)</h2><p>اگر نکته‌ای دربارهٔ این محتوا دارید، اینجا بنویسید.</p><textarea id="rvNote" style="direction:rtl;font-family:inherit;font-size:16px;white-space:pre-wrap;min-height:120px">${esc(a.note)}</textarea><button class="big" id="rvNext" type="button">پایان و دیدن نتیجه</button><div class="rvnav"><button class="btn ghost" id="rvPrev" type="button">قبلی</button></div></div>`}
+ else if(s.k==='done'){const miss=qs.filter(x=>x.k==='pe'?a.pe[x.i.n]==null:!(x.i.n===2&&a.di[1]===1)&&a.di[x.i.n]==null);
+  if(miss.length){h=`<div class="box"><h2>${fd(miss.length)} پرسش بی‌جواب مانده</h2><p>برای ثبت نتیجه، لطفاً به همهٔ پرسش‌ها جواب دهید.</p><button class="big" id="rvMiss" type="button">رفتن به اولین پرسش بی‌جواب</button></div>`}
+  else{const fm=rvMat();const r=fm.raters[0];const sums=[];if(fm.use.pemat){const p=peScore(r,fm);sums.push(['قابلیت فهم',fd(p.u.pct)+'٪'],['قابلیت اجرا',fd(p.a.pct)+'٪'])}if(fm.use.discern){const d=diScore(r,fm);if(!fm.noS2)sums.push(['DISCERN (از ۷۵)',fd(d.tot)]);else sums.push(['DISCERN بخش ۱ (از ۴۰)',fd(d.s1)]);sums.push(['کیفیت کلی (از ۵)',fd(d.q16)])}
+   h=`<div class="box"><h2>سپاس از داوری شما ☕</h2><p>داوری کامل شد. حالا با <b>یکی</b> از دکمه‌های زیر نتیجه را برای ${o.f?esc(o.f):'درخواست‌کننده'} بفرستید.</p><div class="rvsum">${sums.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+   ${o.e?`<a class="big" id="rvMail" href="${rvMailto()}">✉️ ارسال نتیجه با ایمیل</a>`:''}
+   <button class="big ${o.e?'ghost':''}" id="rvShare" type="button">📱 ارسال در واتس‌اپ، تلگرام یا ایتا</button>
+   <button class="big ghost" id="rvPdf" type="button">📄 دریافت PDF نتیجه</button>
+   ${o.e?'':`<a class="big ghost" href="${rvMailto()}">✉️ ارسال با ایمیل</a>`}
+   <p class="hint" style="margin-top:14px">ارسال با ایمیل یا پیام‌رسان یک پیوند کوتاه نتیجه می‌فرستد که مستقیم در محک وارد می‌شود. PDF برای بایگانی است و کد نتیجه هم در پایین آن چاپ می‌شود. اگر در صفحهٔ چاپ گزینه‌ای خواستید، «ذخیره به‌صورت PDF» (Save as PDF) را انتخاب کنید.</p>
+   <div class="rvnav"><button class="btn ghost" id="rvEdit" type="button">بازبینی جواب‌ها</button></div></div>`}}
+ $('#rv').innerHTML=top+h;scrollTo({top:0});
+ const nm=$('#rvName');if(nm){nm.oninput=()=>{a.name=nm.value;rvSave()};}
+ const nt=$('#rvNote');if(nt)nt.oninput=()=>{a.note=nt.value;rvSave()}}
+function rvGoTo(i){const {st,a}=RV;i=Math.max(0,Math.min(st.length-1,i));const s=st[i];
+ if(s.k==='di'&&s.i.n===2&&a.di[1]===1)i+=(i>a.i?1:-1);a.i=i;rvSave();rvShow()}
+function rvMat(){const o=RV.o;const m=newMat();Object.assign(m,{id:o.id,title:o.t,link:o.l,type:o.ty==='av'?'av':'p',short:!!o.sh,noS2:o.s2===0,use:{pemat:o.u.includes('p'),discern:o.u.includes('d')}});m.raters=[{id:'x',name:RV.a.name,pe:RV.a.pe,di:RV.a.di}];return m}
+function rvCode(){const {o,a}=RV;const pe=PE.map(i=>{const v=a.pe[i.n];return v==null?'-':PEC[v]}).join('');const di=DI.map(i=>{const v=i.n===2&&a.di[1]===1?1:a.di[i.n];return v==null?'-':String(v)}).join('');
+ return enc({v:1,k:'r',id:o.id,t:o.t,l:o.l,ty:o.ty,sh:o.sh,u:o.u,s2:o.s2,n:a.name.trim(),pe,di,c:a.note.trim().slice(0,600)})}
+const rvLink=()=>BASE()+'#r='+rvCode();
+function rvMsg(){return`نتیجهٔ داوری محتوای «${RV.o.t||'—'}» از ${RV.a.name.trim()}:\n${rvLink()}\n(با باز کردن این پیوند، نتیجه در «محک» وارد می‌شود.)`}
+function rvMailto(){return`mailto:${encodeURIComponent(RV.o.e||'')}?subject=${encodeURIComponent('نتیجهٔ داوری: '+(RV.o.t||'')+' · '+RV.a.name.trim())}&body=${encodeURIComponent(rvMsg())}`}
+function rvPrintHtml(){const fm=rvMat();const r=fm.raters[0];const today=new Intl.DateTimeFormat('fa-IR',{dateStyle:'long'}).format(new Date());
+ let h=`<h1>نتیجهٔ داوری محتوای آموزشی</h1><div class="sub">${esc(RV.a.name)} · ${today} · محک، کافهٔ Healcono</div><table><tbody><tr><th style="width:30%;text-align:right">محتوا</th><td class="t">${esc(fm.title)}</td></tr>${fm.link?`<tr><th style="text-align:right">پیوند</th><td class="t" style="direction:ltr;text-align:left">${esc(fm.link)}</td></tr>`:''}<tr><th style="text-align:right">داور</th><td class="t">${esc(RV.a.name)}</td></tr></tbody></table>`;
+ if(fm.use.pemat){const p=peScore(r,fm);h+=`<h2>${verName(fm)}: قابلیت فهم ${fd(p.u.pct)}٪ · قابلیت اجرا ${fd(p.a.pct)}٪</h2><table><thead><tr><th style="width:34px">#</th><th>گویه</th><th style="width:80px">جواب</th></tr></thead><tbody>${peItems(fm).map(i=>`<tr><td>${fd(i.n)}</td><td class="t">${esc(i.fa)}</td><td>${ansTxt(r.pe[i.n])}</td></tr>`).join('')}</tbody></table>`}
+ if(fm.use.discern){const d=diScore(r,fm);h+=`<h2>DISCERN: ${fm.noS2?`بخش ۱ ${fd(d.s1)} از ۴۰`:`جمع ${fd(d.tot)} از ۷۵`} · کیفیت کلی ${fd(d.q16)} از ۵</h2><table><thead><tr><th style="width:34px">#</th><th>پرسش</th><th style="width:80px">نمره</th></tr></thead><tbody>${diItems(fm).map(i=>`<tr><td>${fd(i.n)}</td><td class="t">${esc(i.fa)}</td><td>${diVal(r,i.n)==null?'—':fd(diVal(r,i.n))}</td></tr>`).join('')}</tbody></table>`}
+ if(RV.a.note.trim())h+=`<h2>یادداشت داور</h2><p>${esc(RV.a.note).replace(/\n/g,'<br>')}</p>`;
+ h+=`<h2>کد نتیجه (برای وارد کردن در محک)</h2><p style="direction:ltr;text-align:left;font-family:monospace;font-size:9px;word-break:break-all;background:#fbf8f4;padding:6px;border-radius:6px">${esc(rvCode())}</p>`;
+ return h}
+$('#rv').addEventListener('click',async e=>{const {st,a}=RV;const t=e.target;
+ if(t.closest('#rvGo')){if(!a.name.trim()){toast('لطفاً نام خود را بنویسید');$('#rvName').focus();return}rvGoTo(1);return}
+ if(t.closest('#rvNext')){const s=st[a.i];if(s.k==='pe'&&a.pe[s.i.n]==null||s.k==='di'&&a.di[s.i.n]==null){toast('یکی از گزینه‌ها را بزنید');return}rvGoTo(a.i+1);return}
+ if(t.closest('#rvPrev')){rvGoTo(a.i-1);return}
+ if(t.closest('#rvEdit')){rvGoTo(2);return}
+ if(t.closest('#rvMiss')){const qs=rvQn();const m=qs.find(x=>x.k==='pe'?a.pe[x.i.n]==null:!(x.i.n===2&&a.di[1]===1)&&a.di[x.i.n]==null);rvGoTo(st.indexOf(m));return}
+ const b=t.closest('[data-a]');if(b){const s=st[a.i];if(s.k==='pe')a.pe[s.i.n]=b.dataset.a;else a.di[s.i.n]=+b.dataset.a;rvSave();
+  $$('#rv [data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b));setTimeout(()=>rvGoTo(a.i+1),280);return}
+ if(t.closest('#rvShare')){const txt=rvMsg();if(navigator.share){try{await navigator.share({title:'نتیجهٔ داوری',text:txt});return}catch(err){if(err&&err.name==='AbortError')return}}copyTxt(txt,'متن نتیجه کپی شد؛ در پیام‌رسان بچسبانید و بفرستید');return}
+ if(t.closest('#rvPdf')){$('#rvPrint').innerHTML=rvPrintHtml();setTimeout(()=>print(),100);return}});
+
+function route(){const h=location.hash;let m;
+ if((m=/^#i=([A-Za-z0-9_-]+)/.exec(h))){const o=dec(m[1]);if(o&&o.k==='i'){startReviewer(o);return true}toast('پیوند داوری ناقص است؛ آن را کامل کپی کنید')}
+ if((m=/^#r=([A-Za-z0-9_-]+)/.exec(h))){const r=importResult(dec(m[1]));history.replaceState(null,'',BASE());if(r){renderEval();go('res');setTimeout(()=>toast(`نتیجهٔ داوری «${r.name}» برای «${r.m.title||'محتوا'}» وارد شد`),300);return 'r'}toast('پیوند نتیجه ناقص است')}
+ return false}
+addEventListener('hashchange',()=>{if(!document.body.classList.contains('rv'))route()});
+
 /* ---- init ---- */
-renderLearn();renderEval();go(S.tab||'eval');
-try{if(!localStorage.getItem('mahak-tour'))setTimeout(()=>{if(!TR)tourStart('main')},900)}catch(e){}
+renderLearn();renderEval();
+const RT=route();if(RT!==true){if(RT!=='r')go(S.tab||'eval');
+ try{if(!RT&&!localStorage.getItem('mahak-tour'))setTimeout(()=>{if(!TR)tourStart('main')},900)}catch(e){}}
 </script>
 </body>
 </html>
