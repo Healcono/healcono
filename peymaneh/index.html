@@ -159,6 +159,9 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 #tourCard .tf button:disabled{opacity:.4;cursor:default}
 #tourClose{border:0;background:#f3e9dd;color:var(--brown);width:32px;height:32px;border-radius:50%;flex:none}
 @media print{#tour{display:none!important}}
+.advice{margin-top:12px;background:#f6eadb;border-inline-start:4px solid var(--car);border-radius:10px;padding:9px 12px;font-size:14px}
+tr.sel td{background:#fbf1e2!important}tr.sel td:first-child{box-shadow:inset -4px 0 0 var(--car)}
+td.diag{background:var(--okb);font-weight:700;color:var(--ok)}
 /* learn */
 .lnk{border:0;background:none;color:var(--car);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;padding:0;font-size:inherit}
 .flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
@@ -248,6 +251,7 @@ ol.refs li{margin-bottom:4px}
  <button class="tab" role="tab" data-tab="cv"><span class="dot" id="d-cv"></span>روایی محتوا: CVR، CVI، کاپا</button>
  <span class="grp">پایایی</span>
  <button class="tab" role="tab" data-tab="rel"><span class="dot" id="d-rel"></span>همسانی درونی: آلفای کرونباخ</button>
+ <button class="tab" role="tab" data-tab="agr"><span class="dot" id="d-agr"></span>توافق ارزیابان: کاپا و ICC</button>
  <span class="grp">ویژگی توزیع</span>
  <button class="tab" role="tab" data-tab="cf"><span class="dot" id="d-cf"></span>اثر سقف و کف</button>
  <span class="grp">خروجی</span>
@@ -265,6 +269,7 @@ ol.refs li{margin-bottom:4px}
   <button class="ic" data-go="face"><span class="k">گام ۱ · گروه هدف</span><h4>روایی صوری کمّی</h4><p>نمرهٔ تأثیر هر گویه از روی اهمیت پنج‌قسمتی. معیار حفظ: ۱٫۵ یا بیشتر.</p></button>
   <button class="ic" data-go="cv"><span class="k">گام ۲ · متخصصان</span><h4>روایی محتوا</h4><p>CVR سخت‌گیرانه و آسان‌گیر با مقدار بحرانی دقیق، I-CVI، S-CVI/Ave، S-CVI/UA و کاپای اصلاح‌شده.</p></button>
   <button class="ic" data-go="rel"><span class="k">گام ۳ · نمونهٔ پژوهش</span><h4>آلفای کرونباخ</h4><p>آلفا با فاصلهٔ اطمینان ۹۵٪، آلفا در صورت حذف هر گویه، همبستگی اصلاح‌شدهٔ گویه با کل، به تفکیک ابعاد.</p></button>
+  <button class="ic" data-go="agr"><span class="k">پایایی · ارزیابان یا دو بار اجرا</span><h4>توافق ارزیابان و ثبات</h4><p>کاپای کوهن و وزنی، کاپای فلایس و شش نوع ICC با فاصلهٔ اطمینان، SEM و SDC.</p></button>
   <button class="ic" data-go="cf"><span class="k">گام ۴ · نمونهٔ پژوهش</span><h4>اثر سقف و کف</h4><p>درصد پاسخ‌دهندگانی که کمترین یا بیشترین نمرهٔ ممکن را گرفته‌اند. معیار: بیش از ۱۵٪.</p></button>
  </div>
  <div class="card" style="margin-top:18px"><span class="ring"></span>
@@ -283,6 +288,8 @@ ol.refs li{margin-bottom:4px}
   <details><summary>معکوس نکردن گویه‌های منفی پیش از آلفا</summary><p>اگر گویه‌ای منفی نوشته شده باشد و نمره‌اش معکوس نشود، همبستگی‌اش با کل منفی می‌شود و آلفا را پایین می‌کشد. پیمانه گویه‌های با همبستگی منفی را نشان می‌دهد و پیشنهاد معکوس کردن می‌دهد.</p></details>
   <details><summary>یک آلفا برای پرسشنامهٔ چندبعدی</summary><p>آلفا فرض می‌کند گویه‌ها یک سازه را می‌سنجند. برای ابزار چندبعدی، آلفای هر بُعد را جدا گزارش کنید. ستون «بُعد» در بخش پایایی برای همین است.</p></details>
   <details><summary>آلفای خیلی بالا را نشانهٔ کیفیت دانستن</summary><p>آلفای بالاتر از ۰٫۹۵ معمولاً یعنی گویه‌های تکراری یا خیلی شبیه به هم (Streiner، ۲۰۰۳). چنین ابزاری را می‌شود کوتاه‌تر کرد.</p></details>
+  <details><summary>همبستگی پیرسون به‌جای ICC برای آزمون‌بازآزمون</summary><p>همبستگی پیرسون فقط هم‌جهتی را می‌سنجد. اگر همهٔ نمره‌ها در اجرای دوم ۱۰ واحد بالاتر باشند، پیرسون ۱ می‌شود ولی توافقی وجود ندارد. برای پایایی ICC با توافق مطلق را گزارش کنید و مدل، نوع و تعریف آن را بنویسید (Koo و Li، ۲۰۱۶).</p></details>
+  <details><summary>کاپای ساده برای داده‌های رتبه‌ای</summary><p>در کاپای ساده، اختلاف «خفیف» و «متوسط» با اختلاف «خفیف» و «شدید» یکسان حساب می‌شود. برای رده‌های ترتیبی کاپای وزنی مناسب‌تر است. برای بیش از دو ارزیاب هم کاپای کوهن کاربرد ندارد و باید کاپای فلایس به کار رود.</p></details>
   <details><summary>سنجیدن سقف و کف در سطح گویه به‌جای نمرهٔ کل</summary><p>معیار ۱۵٪ (Terwee و همکاران، ۲۰۰۷) برای نمرهٔ کل مقیاس یا زیرمقیاس است. درصد گویه‌ای را پیمانه فقط برای اطلاع نشان می‌دهد.</p></details>
  </div>
 </section>
@@ -352,7 +359,7 @@ ol.refs li{margin-bottom:4px}
    <h3>پایایی</h3>
    <p><b>چرا؟</b> ابزاری که هر بار عدد متفاوتی بدهد قابل اعتماد نیست، حتی اگر محتوایش درست باشد.</p>
    <p><b>چه می‌کنید؟</b> <a href="#" data-go="learn" data-a="g-ic">همسانی درونی</a> با <a href="#" data-go="learn" data-a="g-alpha">آلفای کرونباخ</a> برای کل ابزار و هر بُعد. <a href="#" data-go="learn" data-a="g-icc">ثبات</a> با آزمون‌بازآزمون و ضریب همبستگی درون‌رده‌ای (ICC)، معمولاً با فاصلهٔ دو هفته.</p>
-   <p class="out"><b>خروجی:</b> آلفای کل و ابعاد با فاصلهٔ اطمینان. <button class="pill ok go-btn" data-go="rel">در پیمانه: آلفای کرونباخ ←</button> <span class="pill na">ICC: بیرون از پیمانه</span></p>
+   <p class="out"><b>خروجی:</b> آلفای کل و ابعاد با فاصلهٔ اطمینان. <button class="pill ok go-btn" data-go="rel">در پیمانه: آلفای کرونباخ ←</button> <button class="pill ok go-btn" data-go="agr">در پیمانه: ICC و کاپا ←</button></p>
   </div></article>
   <article class="st" id="st9"><div class="bn">۹</div><div>
    <h3>روایی سازه و تفسیرپذیری</h3>
@@ -510,6 +517,64 @@ ol.refs li{margin-bottom:4px}
  </details>
 </section>
 
+<!-- AGREEMENT -->
+<section class="panel" id="p-agr">
+ <h2>توافق ارزیابان و ثبات: کاپا و ICC</h2>
+ <p class="lead">وقتی دو یا چند ارزیاب یک چیز را می‌سنجند، یا یک ابزار در دو زمان اجرا می‌شود، باید نشان دهید نتیجه‌ها با هم می‌خوانند. برای دادهٔ طبقه‌ای از کاپا و برای دادهٔ کمّی از ضریب همبستگی درون‌رده‌ای (ICC) استفاده می‌شود. <button class="lnk" data-go="learn" data-a="g-icc">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st8">جایش در نقشهٔ راه</button> · <button class="lnk" data-tour="agr">☕ راهنمای قدم‌به‌قدم</button></p>
+ <div class="card" id="agr-pick"><span class="ring"></span>
+  <h3>۱. چه چیزی را می‌سنجید؟</h3>
+  <div class="row">
+   <label class="f">هدف
+    <select id="agr-purpose"><option value="inter">توافق بین ارزیابان (Inter-rater)</option><option value="retest">آزمون‌بازآزمون (Test-retest)</option><option value="intra">توافق درون ارزیاب (Intra-rater)</option></select></label>
+   <label class="f">نوع داده
+    <select id="agr-dtype"><option value="cont">کمّی: نمره، اندازه یا نمرهٔ کل پرسشنامه</option><option value="ord">رتبه‌ای: رده‌هایی که ترتیب دارند (مثلاً خفیف، متوسط، شدید)</option><option value="nom">اسمی: رده‌های بدون ترتیب (مثلاً بله و خیر، نوع تشخیص)</option></select></label>
+   <label class="f">روش
+    <select id="agr-method"><option value="auto">پیشنهاد خودکار</option><option value="cohen">کاپای کوهن</option><option value="wlin">کاپای وزنی خطی</option><option value="wquad">کاپای وزنی درجه‌دو</option><option value="fleiss">کاپای فلایس</option><option value="icc">ICC</option></select></label>
+  </div>
+  <div class="row" id="agr-iccopts" style="margin-top:10px">
+   <label class="f">مدل ICC
+    <select id="agr-model"><option value="auto">پیشنهاد خودکار</option><option value="random2">دوطرفهٔ تصادفی (ارزیابان نمونه‌ای از ارزیابان ممکن‌اند)</option><option value="mixed2">دوطرفهٔ ثابت (فقط همین ارزیابان یا همین دو زمان مهم‌اند)</option><option value="one">یک‌طرفهٔ تصادفی (هر آزمودنی را ارزیاب‌های متفاوتی سنجیده‌اند)</option></select></label>
+   <label class="f">نوع
+    <select id="agr-type"><option value="single">تک‌اندازه (در عمل یک ارزیاب یا یک بار اندازه می‌گیرد)</option><option value="avg">میانگین اندازه‌ها (در عمل میانگین چند ارزیاب گزارش می‌شود)</option></select></label>
+   <label class="f">تعریف
+    <select id="agr-def"><option value="auto">پیشنهاد خودکار</option><option value="abs">توافق مطلق (خود عددها باید یکی باشند)</option><option value="con">سازگاری (فقط ترتیب و فاصله مهم است)</option></select></label>
+  </div>
+  <div class="advice" id="agr-advice"></div>
+ </div>
+ <div class="card">
+  <h3>۲. داده‌ها</h3>
+  <p class="hint">هر سطر یک آزمودنی (بیمار، پرونده، تصویر) و هر ستون یک ارزیاب یا یک زمان اندازه‌گیری است. برای کاپا، رده‌ها را با عدد کدگذاری کنید، مثلاً ۱ = بله و ۲ = خیر. برای کاپای وزنی، کدها باید به ترتیب رده‌ها باشند.</p>
+  <div class="row noprint" style="margin-bottom:10px">
+   <label class="btn ghost sm"><input type="file" accept=".xlsx,.csv,.tsv,.txt" hidden data-up="agr">بارگذاری اکسل یا CSV</label>
+   <button class="btn ghost sm" data-tpl="agr">دانلود قالب</button>
+   <button class="btn ghost sm" data-demo="agr">دادهٔ نمونه</button>
+   <button class="btn ghost sm" data-tr="agr">جابه‌جایی سطر و ستون</button>
+   <label class="f" style="flex-direction:row;align-items:center;gap:6px">ستون اول:
+    <select data-idcol="agr"><option value="auto">تشخیص خودکار</option><option value="1">شناسهٔ آزمودنی است</option><option value="0">ارزیاب است</option></select></label>
+  </div>
+  <div class="drop" data-drop="agr"><textarea id="agr-txt" spellcheck="false" placeholder="داده‌ها را از اکسل کپی کنید و اینجا بچسبانید. سطر اول می‌تواند نام ارزیابان یا زمان‌ها باشد."></textarea></div>
+  <ul class="msgs" id="agr-msgs"></ul>
+ </div>
+ <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:agr">PDF</button><button class="btn sm ghost" data-exp="xlsx:agr">اکسل</button><button class="btn sm ghost" data-exp="word:agr">کپی برای Word</button><span class="sp"></span><button class="btn sm ghost danger" data-clear="agr">پاک کردن داده‌ها</button><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
+ <div id="agr-out"></div>
+ <details class="fx"><summary>فرمول‌ها و معیارها</summary>
+  <p><b>کاپای کوهن</b> (Cohen، ۱۹۶۰): P<sub>o</sub> نسبت توافق مشاهده‌شده و P<sub>e</sub> توافق مورد انتظار از روی شانس است. خطای معیار و فاصلهٔ اطمینان به روش Fleiss، Cohen و Everitt (۱۹۶۹) محاسبه می‌شود.</p>
+  <div class="eq">κ = (P<sub>o</sub> − P<sub>e</sub>) / (1 − P<sub>e</sub>)</div>
+  <p><b>کاپای وزنی</b> (Cohen، ۱۹۶۸) برای رده‌های ترتیبی: اختلاف یک رده‌ای کمتر از اختلاف دو رده‌ای جریمه می‌شود. وزن خطی w = 1 − |i−j|/(K−1) و وزن درجه‌دو w = 1 − (i−j)²/(K−1)² است. کاپای وزنی درجه‌دو با ICC هم‌ارز است.</p>
+  <p><b>کاپای فلایس</b> (Fleiss، ۱۹۷۱) برای سه ارزیاب یا بیشتر. آزمون z با خطای معیار Fleiss، Nee و Landis (۱۹۷۹) انجام می‌شود.</p>
+  <div class="eq">κ = (P̄ − P̄<sub>e</sub>) / (1 − P̄<sub>e</sub>)</div>
+  <p><b>ICC</b> از تحلیل واریانس دوطرفه یا یک‌طرفه به دست می‌آید (Shrout و Fleiss، ۱۹۷۹؛ McGraw و Wong، ۱۹۹۶). MS<sub>R</sub> میانگین مربعات آزمودنی‌ها، MS<sub>C</sub> ارزیابان، MS<sub>E</sub> خطا، MS<sub>W</sub> درون آزمودنی، k تعداد ارزیابان و n تعداد آزمودنی‌هاست.</p>
+  <div class="eq">ICC(A,1) = (MS<sub>R</sub> − MS<sub>E</sub>) / [MS<sub>R</sub> + (k−1)MS<sub>E</sub> + k(MS<sub>C</sub> − MS<sub>E</sub>)/n]<br>ICC(C,1) = (MS<sub>R</sub> − MS<sub>E</sub>) / [MS<sub>R</sub> + (k−1)MS<sub>E</sub>] &nbsp;&nbsp; ICC(1,1) = (MS<sub>R</sub> − MS<sub>W</sub>) / [MS<sub>R</sub> + (k−1)MS<sub>W</sub>]</div>
+  <p><b>خطای معیار اندازه‌گیری و کمترین تغییر قابل تشخیص</b> (de Vet و همکاران، ۲۰۰۶):</p>
+  <div class="eq">SEM<sub>agreement</sub> = √(σ²<sub>rater</sub> + σ²<sub>error</sub>) &nbsp;&nbsp; SDC = 1.96 × √2 × SEM</div>
+  <ul>
+   <li>کاپا (Landis و Koch، ۱۹۷۷): کمتر از ۰ ضعیف، ۰ تا ۰٫۲۰ جزئی، ۰٫۲۱ تا ۰٫۴۰ کم، ۰٫۴۱ تا ۰٫۶۰ متوسط، ۰٫۶۱ تا ۰٫۸۰ قابل توجه و ۰٫۸۱ تا ۱ تقریباً کامل.</li>
+   <li>ICC (Koo و Li، ۲۰۱۶): کمتر از ۰٫۵۰ ضعیف، ۰٫۵۰ تا ۰٫۷۵ متوسط، ۰٫۷۵ تا ۰٫۹۰ خوب و بیشتر از ۰٫۹۰ عالی. تفسیر بهتر است بر پایهٔ فاصلهٔ اطمینان باشد، نه فقط عدد ICC. COSMIN مقدار ICC ۰٫۷۰ یا بیشتر را مناسب می‌داند.</li>
+   <li>Koo و Li (۲۰۱۶) برای مطالعهٔ پایایی دست‌کم ۳۰ آزمودنی و، در صورت امکان، دست‌کم ۳ ارزیاب را توصیه می‌کنند.</li>
+  </ul>
+ </details>
+</section>
+
 <!-- CEILING / FLOOR -->
 <section class="panel" id="p-cf">
  <h2>اثر سقف و کف</h2>
@@ -619,7 +684,60 @@ const Psy=(()=>{
   const n=vals.length;if(!n)return null;const f=vals.filter(v=>v>=4).length/n,m=mean(vals);return{n,freq:f,mean:m,impact:f*m,status:f*m>=1.5-1e-9?'ok':'warn'}}
  function ceilFloor(tot,minP,maxP){const n=tot.length;if(!n)return null;const fl=tot.filter(t=>Math.abs(t-minP)<1e-9).length/n,ce=tot.filter(t=>Math.abs(t-maxP)<1e-9).length/n;
   return{n,floor:fl,ceil:ce,status:(fl>0.15||ce>0.15)?'bad':'ok',min:Math.min(...tot),max:Math.max(...tot),mean:mean(tot),sd:n>1?Math.sqrt(variance(tot)):NaN}}
- return{binomPmf,binomUpper,critAyre,critLawshe,LAWSHE,cvRow,cvSummary,alpha,alphaLabel,itemLabel,cosmin,impact,ceilFloor,fquant,fcdf,pearson,kLabel,round2}
+ // ---- agreement ----
+ const ncdf=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2);const p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p};
+ function cohen(pairs,wt){// pairs: [[a,b]...] numeric codes; wt: null|'linear'|'quadratic'
+  const cats=[...new Set(pairs.flat())].sort((a,b)=>a-b),K=cats.length,n=pairs.length;if(n<2||K<2)return null;
+  const ix=new Map(cats.map((c,i)=>[c,i]));const T=[...Array(K)].map(()=>new Array(K).fill(0));for(const [a,b] of pairs)T[ix.get(a)][ix.get(b)]++;
+  const P=T.map(r=>r.map(v=>v/n)),fr=P.map(r=>r.reduce((s,v)=>s+v,0)),fc=cats.map((_,j)=>P.reduce((s,r)=>s+r[j],0));
+  const po=cats.reduce((s,_,i)=>s+P[i][i],0),pe=cats.reduce((s,_,i)=>s+fr[i]*fc[i],0);
+  let kappa,se,se0;
+  if(!wt){kappa=(po-pe)/(1-pe);
+   let a=0,b=0;for(let i=0;i<K;i++){a+=P[i][i]*(1-(fr[i]+fc[i])*(1-kappa))**2;for(let j=0;j<K;j++)if(i!==j)b+=P[i][j]*(fc[i]+fr[j])**2}
+   const v=(a+(1-kappa)**2*b-(kappa-pe*(1-kappa))**2)/(1-pe)**2/n;let c=0;for(let i=0;i<K;i++)c+=fc[i]*fr[i]*(fc[i]+fr[i]);
+   const v0=(pe+pe*pe-c)/((1-pe)**2*n);se=Math.sqrt(v);se0=Math.sqrt(v0)}
+  else{const w=cats.map((_,i)=>cats.map((_,j)=>{const d=Math.abs(i-j)/(K-1);return 1-(wt==='quadratic'?d*d:d)}));
+   let pow=0,pew=0;for(let i=0;i<K;i++)for(let j=0;j<K;j++){pow+=w[i][j]*P[i][j];pew+=w[i][j]*fr[i]*fc[j]}
+   kappa=(pow-pew)/(1-pew);
+   const wr=cats.map((_,i)=>cats.reduce((s,_,j)=>s+fc[j]*w[i][j],0)),wc=cats.map((_,j)=>cats.reduce((s,_,i)=>s+fr[i]*w[i][j],0));
+   let ta=0,t0=0;for(let i=0;i<K;i++)for(let j=0;j<K;j++){ta+=P[i][j]*(w[i][j]-(wc[j]+wr[i])*(1-kappa))**2;t0+=fr[i]*fc[j]*(w[i][j]-(wc[j]+wr[i]))**2}
+   const fac=1/((1-pew)**2*n);se=Math.sqrt((ta-(kappa-pew*(1-kappa))**2)*fac);se0=Math.sqrt((t0-pew*pew)*fac)}
+  const z=kappa/se0;return{kappa,se,ci:[kappa-1.959964*se,kappa+1.959964*se],z,p:2*(1-ncdf(Math.abs(z))),po,pe,n,cats,table:T}}
+ function fleiss(M){// rows subjects, cols raters; complete rows
+  const N=M.length,m=M[0].length;const cats=[...new Set(M.flat())].sort((a,b)=>a-b),K=cats.length;if(N<2||m<2||K<2)return null;
+  const ix=new Map(cats.map((c,i)=>[c,i]));const C=M.map(r=>{const c=new Array(K).fill(0);for(const v of r)c[ix.get(v)]++;return c});
+  const pj=cats.map((_,j)=>C.reduce((s,r)=>s+r[j],0)/(N*m)),qj=pj.map(p=>1-p);
+  const Pi=C.map(r=>(r.reduce((s,v)=>s+v*v,0)-m)/(m*(m-1))),Pbar=Pi.reduce((s,v)=>s+v,0)/N,Pe=pj.reduce((s,p)=>s+p*p,0);
+  const kappa=(Pbar-Pe)/(1-Pe);const spq=pj.reduce((s,p,j)=>s+p*qj[j],0);
+  const v=2/(spq*spq*N*m*(m-1))*(spq*spq-pj.reduce((s,p,j)=>s+p*qj[j]*(qj[j]-p),0));const se0=Math.sqrt(v),z=kappa/se0;
+  const perCat=cats.map((c,j)=>{const kj=1-C.reduce((s,r)=>s+r[j]*(m-r[j]),0)/(N*m*(m-1)*pj[j]*qj[j]);const vj=(2/(N*m*(m-1)))/1;return{cat:c,p:pj[j],kappa:kj}});
+  return{kappa,se0,z,p:2*(1-ncdf(Math.abs(z))),Pbar,Pe,N,m,cats,perCat}}
+ function icc(M){const n=M.length,k=M[0].length;if(n<2||k<2)return null;
+  const g=M.flat().reduce((s,v)=>s+v,0)/(n*k);const rm=M.map(r=>r.reduce((s,v)=>s+v,0)/k),cm=[...Array(k)].map((_,j)=>M.reduce((s,r)=>s+r[j],0)/n);
+  let sst=0;for(const r of M)for(const v of r)sst+=(v-g)**2;const ssr=k*rm.reduce((s,v)=>s+(v-g)**2,0),ssc=n*cm.reduce((s,v)=>s+(v-g)**2,0),sse=sst-ssr-ssc;
+  const msb=ssr/(n-1),msj=ssc/(k-1),mse=sse/((n-1)*(k-1)),msw=(ssc+sse)/(n*(k-1));
+  const q=(p,a,b)=>fquant(p,a,b),A=0.05;
+  const icc1=(msb-msw)/(msb+(k-1)*msw),icc2=(msb-mse)/(msb+(k-1)*mse+k*(msj-mse)/n),icc3=(msb-mse)/(msb+(k-1)*mse);
+  const icc1k=(msb-msw)/msb,icc2k=(msb-mse)/(msb+(msj-mse)/n),icc3k=(msb-mse)/msb;
+  const f1=msb/msw,d1=n-1,d1k=n*(k-1),f3=msb/mse,d2=(n-1)*(k-1);
+  const sf=(f,a,b)=>1-fcdf(f,a,b);
+  const f1l=f1/q(1-A/2,d1,d1k),f1u=f1*q(1-A/2,d1k,d1),f3l=f3/q(1-A/2,d1,d2),f3u=f3*q(1-A/2,d2,d1);
+  const fj=msj/mse,vn=d2*(k*icc2*fj+n*(1+(k-1)*icc2)-k*icc2)**2,vd=d1*k*k*icc2*icc2*fj*fj+(n*(1+(k-1)*icc2)-k*icc2)**2,v=vn/vd;
+  const f2u=q(1-A/2,n-1,v),f2l=q(1-A/2,v,n-1);
+  const l2=n*(msb-f2u*mse)/(f2u*(k*msj+(k*n-k-n)*mse)+n*msb),u2=n*(f2l*msb-mse)/(k*msj+(k*n-k-n)*mse+n*f2l*msb);
+  const p1=sf(f1,d1,d1k),p3=sf(f3,d1,d2);
+  const rows={
+   '1,1':{icc:icc1,ci:[(f1l-1)/(f1l+k-1),(f1u-1)/(f1u+k-1)],F:f1,df1:d1,df2:d1k,p:p1},
+   'A,1':{icc:icc2,ci:[l2,u2],F:f3,df1:d1,df2:d2,p:p3},
+   'C,1':{icc:icc3,ci:[(f3l-1)/(f3l+k-1),(f3u-1)/(f3u+k-1)],F:f3,df1:d1,df2:d2,p:p3},
+   '1,k':{icc:icc1k,ci:[1-1/f1l,1-1/f1u],F:f1,df1:d1,df2:d1k,p:p1},
+   'A,k':{icc:icc2k,ci:[l2*k/(1+l2*(k-1)),u2*k/(1+u2*(k-1))],F:f3,df1:d1,df2:d2,p:p3},
+   'C,k':{icc:icc3k,ci:[1-1/f3l,1-1/f3u],F:f3,df1:d1,df2:d2,p:p3}};
+  const semAgr=Math.sqrt(Math.max(0,(msj-mse)/n)+mse),semCon=Math.sqrt(mse);
+  return{rows,n,k,msb,msj,mse,msw,semAgr,semCon,sdcAgr:1.959964*Math.SQRT2*semAgr,sdcCon:1.959964*Math.SQRT2*semCon,means:cm}}
+ const kapLabel=k=>!isFinite(k)?{t:'—',s:'na'}:k>0.80?{t:'تقریباً کامل',s:'ok'}:k>0.60?{t:'قابل توجه',s:'ok'}:k>0.40?{t:'متوسط',s:'warn'}:k>0.20?{t:'کم',s:'bad'}:k>=0?{t:'جزئی',s:'bad'}:{t:'ضعیف (کمتر از شانس)',s:'bad'};
+ const iccLabel=x=>!isFinite(x)?{t:'—',s:'na'}:x>0.90?{t:'عالی',s:'ok'}:x>=0.75?{t:'خوب',s:'ok'}:x>=0.50?{t:'متوسط',s:'warn'}:{t:'ضعیف',s:'bad'};
+ return{cohen,fleiss,icc,ncdf,kapLabel,iccLabel,binomPmf,binomUpper,critAyre,critLawshe,LAWSHE,cvRow,cvSummary,alpha,alphaLabel,itemLabel,cosmin,impact,ceilFloor,fquant,fcdf,pearson,kLabel,round2}
 })();
 /*PSY-END*/
 
@@ -685,7 +803,7 @@ async function readFile(file){
 const KEY='peymaneh-v1';
 const blankRow=()=>({t:'',e:'',u:'',n:'',r4:'',r3:'',r2:'',r1:''});
 let S={cv:{rows:[...Array(10)].map(blankRow),mode:'count',crit:'ayre',basis:'strict',crit2:'مربوط بودن',raw1:'',raw2:'',rev3:false},
- face:{txt:'',idcol:'auto'},rel:{txt:'',idcol:'auto',min:'',max:'',rev:{},dim:{}},rp:{title:'',who:'',digits:'fa'},tab:'intro'};
+ face:{txt:'',idcol:'auto'},rel:{txt:'',idcol:'auto',min:'',max:'',rev:{},dim:{}},agr:{txt:'',idcol:'auto',purpose:'inter',dtype:'cont',method:'auto',model:'auto',type:'single',def:'auto'},rp:{title:'',who:'',digits:'fa'},tab:'intro'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.cv)S=Object.assign(S,s)}catch(e){}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)};
 
@@ -904,6 +1022,83 @@ $('#rel-revneg').onclick=()=>{if(!REL||!REL.R[0].a)return;let c=0;REL.R[0].a.ite
 $('#rel-dimfill').onclick=()=>{if(!REL)return;const s=prompt('برای هر بُعد، شمارهٔ گویه‌ها را بنویسید. نمونه:\nجسمی: 1-5; روانی: 6-10, 12','');if(!s)return;
  const k=REL.D.k;for(const part of s.split(/[;؛\n]/)){const [name,list]=part.split(/[:：]/);if(!list)continue;for(const seg of list.split(/[,،\s]+/).filter(Boolean)){const m=seg.replace(/[۰-۹]/g,d=>FA.indexOf(d)).match(/^(\d+)(?:-(\d+))?$/);if(!m)continue;const a=+m[1],b=+(m[2]||m[1]);for(let i=a;i<=b;i++)if(i>=1&&i<=k)S.rel.dim[i-1]=name.trim()}}save();renderRel()};
 
+/* ================= AGREEMENT ================= */
+let AGR=null;
+const AGR_M={cohen:'کاپای کوهن',wlin:'کاپای وزنی خطی',wquad:'کاپای وزنی درجه‌دو',fleiss:'کاپای فلایس',icc:'ICC'};
+const ICC_NAME={'1,1':'ICC(1,1): یک‌طرفهٔ تصادفی، تک‌اندازه','1,k':'ICC(1,k): یک‌طرفهٔ تصادفی، میانگین','A,1':'ICC(A,1): دوطرفه، توافق مطلق، تک‌اندازه','A,k':'ICC(A,k): دوطرفه، توافق مطلق، میانگین','C,1':'ICC(C,1): دوطرفه، سازگاری، تک‌اندازه','C,k':'ICC(C,k): دوطرفه، سازگاری، میانگین'};
+function agrChoice(k){const a=S.agr;let m=a.method;let why='';
+ if(m==='auto'){if(a.dtype==='cont'){m='icc';why='دادهٔ کمّی است، پس ICC مناسب است.'}
+  else if(k>2){m='fleiss';why=`${nI(k)} ارزیاب دارید و داده طبقه‌ای است، پس کاپای فلایس مناسب است.${a.dtype==='ord'?' کاپای فلایس ترتیب رده‌ها را در نظر نمی‌گیرد؛ اگر ترتیب مهم است، ICC روی کدهای رتبه‌ای هم گزینهٔ پذیرفته‌شده‌ای است.':''}`}
+  else if(a.dtype==='ord'){m='wquad';why='دو ارزیاب و دادهٔ رتبه‌ای دارید، پس کاپای وزنی مناسب است. وزن درجه‌دو رایج‌تر است و با ICC هم‌ارز است.'}
+  else{m='cohen';why='دو ارزیاب و دادهٔ اسمی دارید، پس کاپای کوهن مناسب است.'}}
+ let model=a.model,def=a.def;
+ if(model==='auto')model=a.purpose==='inter'?'random2':'mixed2';
+ if(def==='auto')def='abs';
+ const key=model==='one'?`1,${a.type==='avg'?'k':'1'}`:`${def==='abs'?'A':'C'},${a.type==='avg'?'k':'1'}`;
+ let iccWhy=a.purpose==='inter'?'برای توافق بین ارزیابان، اگر ارزیابان نمونه‌ای از ارزیابان ممکن باشند، مدل دوطرفهٔ تصادفی با توافق مطلق پیشنهاد می‌شود.':'برای آزمون‌بازآزمون و توافق درون ارزیاب، مدل دوطرفهٔ ثابت با توافق مطلق پیشنهاد می‌شود، چون دو زمان اندازه‌گیری را نمی‌شود نمونه‌ای تصادفی از زمان‌ها دانست.';
+ iccWhy+=' (Koo و Li، ۲۰۱۶)';
+ return{m,why,model,def,key,iccWhy}}
+function renderAgr(){
+ const a=S.agr;const mx=readMatrix(a.txt,a.idcol);const out=$('#agr-out'),msgs=[];
+ $('#d-agr').classList.toggle('has',!!mx);
+ const k=mx?mx.k:(a.dtype==='cont'?3:2);const ch=agrChoice(k);
+ $('#agr-iccopts').hidden=ch.m!=='icc';$('#agr-def').disabled=ch.model==='one';
+ $('#agr-advice').innerHTML=`<b>روش انتخاب‌شده: ${esc(AGR_M[ch.m])}${ch.m==='icc'?' · '+esc(ICC_NAME[ch.key]):''}</b><br>${a.method==='auto'?esc(ch.why):'روش را خودتان انتخاب کرده‌اید.'}${ch.m==='icc'?'<br>'+esc(a.model==='auto'?ch.iccWhy:'مدل ICC را خودتان انتخاب کرده‌اید.'):''}`;
+ if(!mx){out.innerHTML='';$('#agr-msgs').innerHTML='';AGR=null;return}
+ let drop=0,inv=0;const rows=[];for(const r of mx.values){if(r.some(v=>v!=null&&isNaN(v)))inv++;if(r.some(v=>v==null||isNaN(v))){drop++;continue}rows.push(r)}
+ msgs.push(['info',`${nI(mx.n)} آزمودنی و ${nI(mx.k)} ${a.purpose==='inter'?'ارزیاب':'ستون (زمان یا ارزیاب)'} خوانده شد${mx.id?'؛ ستون اول شناسه در نظر گرفته شد':''}.`]);
+ if(inv)msgs.push(['bad',`${nI(inv)} سطر خانهٔ غیرعددی دارد. رده‌ها را با عدد کدگذاری کنید.`]);
+ if(drop)msgs.push(['',`${nI(drop)} آزمودنی به‌دلیل دادهٔ ناقص کنار گذاشته شد.`]);
+ const nU=new Set(rows.flat()).size;
+ let res=null;
+ if(ch.m==='cohen'||ch.m==='wlin'||ch.m==='wquad'){
+  if(mx.k!==2)msgs.push(['bad',`کاپای کوهن فقط برای دو ستون است و شما ${nI(mx.k)} ستون دارید. ${mx.k>2?'کاپای فلایس یا ICC را انتخاب کنید. فعلاً دو ستون اول محاسبه شد.':''}`]);
+  if(nU>10)msgs.push(['',`${nI(nU)} مقدار متفاوت در داده هست. اگر داده کمّی است، ICC مناسب‌تر است.`]);
+  if(mx.k>=2&&rows.length>=2){res=Psy.cohen(rows.map(r=>[r[0],r[1]]),ch.m==='wlin'?'linear':ch.m==='wquad'?'quadratic':null);
+   if(res&&res.po>=0.85&&res.kappa<0.6)msgs.push(['',`توافق خام ${pctT(res.po)} است ولی کاپا پایین است. این «پارادوکس کاپا» وقتی رخ می‌دهد که یکی از رده‌ها خیلی شایع باشد (Feinstein و Cicchetti، ۱۹۹۰). درصد توافق و جدول توافق را هم گزارش کنید.`])}}
+ else if(ch.m==='fleiss'){if(mx.k<2)msgs.push(['bad','دست‌کم دو ستون لازم است.']);if(nU>10)msgs.push(['',`${nI(nU)} مقدار متفاوت در داده هست. اگر داده کمّی است، ICC مناسب‌تر است.`]);if(rows.length>=2&&mx.k>=2)res=Psy.fleiss(rows)}
+ else{if(nU<=5&&rows.length>10)msgs.push(['',`داده فقط ${nI(nU)} مقدار متفاوت دارد و به نظر طبقه‌ای است. اگر رده‌ها ترتیب ندارند، کاپا مناسب‌تر است.`]);
+  if(rows.length>=2&&mx.k>=2)res=Psy.icc(rows)}
+ if(rows.length&&rows.length<30)msgs.push(['',`${nI(rows.length)} آزمودنی کامل دارید. Koo و Li (۲۰۱۶) دست‌کم ۳۰ آزمودنی را توصیه می‌کنند؛ فاصلهٔ اطمینان پهن خواهد بود.`]);
+ $('#agr-msgs').innerHTML=msgs.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
+ AGR={ch,res,mx,n:rows.length};
+ if(!res){out.innerHTML='<div class="card">برای محاسبه دادهٔ کافی نیست.</div>';return}
+ const pv=p=>p<0.001?'< ۰٫۰۰۱':'= '+fmtT(p,3);
+ if(ch.m==='icc'){const r=res.rows[ch.key],L=Psy.iccLabel(r.icc),Ll=Psy.iccLabel(r.ci[0]);
+  out.innerHTML=`<div class="card"><span class="ring"></span><h3>${esc(ICC_NAME[ch.key])}</h3><div class="stats">
+   <div class="stat"><span>ICC</span><div class="hero-num">${fmt(r.icc,3)}</div>${pill(L.s,L.t)}</div>
+   <div class="stat"><b>${fmt(r.ci[0],3)} تا ${fmt(r.ci[1],3)}</b><span>فاصلهٔ اطمینان ۹۵٪؛ با حد پایین، پایایی دست‌کم «${esc(Ll.t)}» است</span></div>
+   <div class="stat"><b><span class="n">F(${fd(r.df1)}, ${fd(+r.df2.toFixed(1))}) = ${fmtT(r.F,2)}</span></b><span>p ${pv(r.p)}</span></div>
+   <div class="stat"><b>${nI(res.n)} · ${nI(res.k)}</b><span>آزمودنی · ارزیاب یا زمان</span></div>
+   ${a.purpose!=='inter'||true?`<div class="stat"><b>${fmt(ch.def==='con'?res.semCon:res.semAgr,2)}</b><span>خطای معیار اندازه‌گیری (SEM، ${ch.def==='con'?'سازگاری':'توافق'})، به واحد داده</span></div>
+   <div class="stat"><b>${fmt(ch.def==='con'?res.sdcCon:res.sdcAgr,2)}</b><span>کمترین تغییر قابل تشخیص (SDC) برای یک فرد</span></div>`:''}
+  </div></div>
+  <div class="card"><h3>همهٔ انواع ICC</h3><p class="hint">نوعی که با تنظیمات شما انتخاب شده پررنگ است. در گزارش، مدل، نوع و تعریف را صریح بنویسید؛ مثلاً «ICC دوطرفهٔ تصادفی، توافق مطلق، تک‌اندازه».</p><div class="tw"><table><thead><tr><th style="text-align:right">نوع</th><th>ICC</th><th>فاصلهٔ اطمینان ۹۵٪</th><th>F</th><th>df</th><th>p</th><th>تفسیر</th></tr></thead><tbody>
+  ${Object.keys(ICC_NAME).map(kk=>{const x=res.rows[kk],l=Psy.iccLabel(x.icc);return`<tr${kk===ch.key?' class="sel"':''}><td class="t">${esc(ICC_NAME[kk])}</td><td class="c"><b>${fmt(x.icc,3)}</b></td><td class="c">${fmt(x.ci[0],3)} تا ${fmt(x.ci[1],3)}</td><td class="c">${fmt(x.F,2)}</td><td class="c"><span class="n">${fd(x.df1)}, ${fd(+x.df2.toFixed(1))}</span></td><td class="c">${pv(x.p)}</td><td>${pill(l.s,l.t)}</td></tr>`}).join('')}</tbody></table></div>
+  <h3 style="margin-top:14px">میانگین هر ستون</h3><div class="legend">${mx.labels.map((l,j)=>`<span class="pill na" style="font-weight:500">${esc(l)}: ${fmtT(res.means[j],2)}</span>`).join('')}</div>
+  <p class="hint" style="margin-bottom:0">اگر میانگین ستون‌ها فرق زیادی داشته باشد، ICC توافق مطلق از ICC سازگاری کمتر می‌شود. این یعنی یک ارزیاب یا یک زمان به‌طور نظام‌مند بالاتر یا پایین‌تر نمره داده است.</p></div>`}
+ else if(ch.m==='fleiss'){const L=Psy.kapLabel(res.kappa);
+  out.innerHTML=`<div class="card"><span class="ring"></span><h3>کاپای فلایس</h3><div class="stats">
+   <div class="stat"><span>κ</span><div class="hero-num">${fmt(res.kappa,3)}</div>${pill(L.s,L.t)}</div>
+   <div class="stat"><b><span class="n">z = ${fmtT(res.z,2)}</span></b><span>p ${pv(res.p)}</span></div>
+   <div class="stat"><b>${pct(res.Pbar)}</b><span>میانگین توافق مشاهده‌شده (P̄)</span></div>
+   <div class="stat"><b>${pct(res.Pe)}</b><span>توافق مورد انتظار از شانس</span></div>
+   <div class="stat"><b>${nI(res.N)} · ${nI(res.m)}</b><span>آزمودنی · ارزیاب</span></div></div></div>
+  <div class="card"><h3>کاپا برای هر رده</h3><div class="tw"><table><thead><tr><th>رده (کد)</th><th>نسبت در کل ارزیابی‌ها</th><th>κ</th><th>تفسیر</th></tr></thead><tbody>${res.perCat.map(c=>{const l=Psy.kapLabel(c.kappa);return`<tr><td>${fmt(c.cat,0)}</td><td class="c">${pct(c.p)}</td><td class="c"><b>${fmt(c.kappa,3)}</b></td><td>${pill(l.s,l.t)}</td></tr>`}).join('')}</tbody></table></div></div>`}
+ else{const L=Psy.kapLabel(res.kappa);const T=res.table,cs=res.cats;
+  out.innerHTML=`<div class="card"><span class="ring"></span><h3>${esc(AGR_M[ch.m])}</h3><div class="stats">
+   <div class="stat"><span>κ</span><div class="hero-num">${fmt(res.kappa,3)}</div>${pill(L.s,L.t)}</div>
+   <div class="stat"><b>${fmt(res.ci[0],3)} تا ${fmt(res.ci[1],3)}</b><span>فاصلهٔ اطمینان ۹۵٪ (خطای معیار ${fmtT(res.se,3)})</span></div>
+   <div class="stat"><b><span class="n">z = ${fmtT(res.z,2)}</span></b><span>p ${pv(res.p)}</span></div>
+   <div class="stat"><b>${pct(res.po)}</b><span>درصد توافق خام</span></div>
+   <div class="stat"><b>${pct(res.pe)}</b><span>توافق مورد انتظار از شانس</span></div></div></div>
+  <div class="card"><h3>جدول توافق</h3><p class="hint">سطرها: ${esc(mx.labels[0])} · ستون‌ها: ${esc(mx.labels[1])}. خانه‌های قطر اصلی توافق‌اند.</p><div class="tw" style="max-width:640px"><table><thead><tr><th></th>${cs.map(c=>`<th>${fmt(c,0)}</th>`).join('')}<th>جمع</th></tr></thead><tbody>
+  ${T.map((r,i)=>`<tr><th>${fmt(cs[i],0)}</th>${r.map((v,j)=>`<td class="${i===j?'diag':''}">${nI(v)}</td>`).join('')}<td class="c">${nI(r.reduce((s,v)=>s+v,0))}</td></tr>`).join('')}
+  <tr><th>جمع</th>${cs.map((_,j)=>`<td class="c">${nI(T.reduce((s,r)=>s+r[j],0))}</td>`).join('')}<td class="c">${nI(res.n)}</td></tr></tbody></table></div></div>`}
+}
+for(const id of ['purpose','dtype','method','model','type','def'])$('#agr-'+id).onchange=e=>{S.agr[id]=e.target.value;save();renderAgr()};
+$('#agr-txt').oninput=e=>{S.agr.txt=e.target.value;save();clearTimeout(renderAgr.t);renderAgr.t=setTimeout(renderAgr,300)};
+
 /* ================= CEILING / FLOOR ================= */
 let CF=null;
 function hist(tot,minP,maxP){const W=640,H=130,P=28;const span=maxP-minP;const bins=Math.min(span+1,40);const bw=(span+1)/bins;const c=new Array(bins).fill(0);
@@ -927,7 +1122,7 @@ function renderCF(){
  ${items.map((it,j)=>`<tr><td>${nI(j+1)}</td><td class="t">${esc(it.l)}${S.rel.rev[j]?' <small class="hint">(معکوس)</small>':''}</td><td>${nI(it.n)}</td><td class="c">${pct(it.lo)}</td><td class="c">${pct(it.hi)}</td></tr>`).join('')}</tbody></table></div></div>`}
 
 /* ================= DATA LOADING ================= */
-function setTxt(id,t){S[id].txt=t;$('#'+id+'-txt').value=t;if(id==='rel'){S.rel.rev={};S.rel.dim={};S.rel.min='';S.rel.max='';$('#rel-min').value='';$('#rel-max').value='';renderRel()}else renderFace();save()}
+function setTxt(id,t){S[id].txt=t;$('#'+id+'-txt').value=t;if(id==='rel'){S.rel.rev={};S.rel.dim={};S.rel.min='';S.rel.max='';$('#rel-min').value='';$('#rel-max').value='';renderRel()}else if(id==='agr')renderAgr();else renderFace();save()}
 async function handleFile(kind,file){if(!file)return;
  try{const rows=await readFile(file);
   if(kind==='cv'){const n=loadCVRows(rows);if(n>0)toast(`${nI(n)} گویه از «${file.name}» خوانده شد`);else toast('سرستون‌های «ضروری است» یا «کاملاً مرتبط» پیدا نشد. از قالب استفاده کنید.')}
@@ -937,7 +1132,7 @@ for(const inp of $$('[data-up]'))inp.onchange=e=>{handleFile(inp.dataset.up,e.ta
 for(const d of $$('[data-drop]')){d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});d.addEventListener('dragleave',()=>d.classList.remove('over'));d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');handleFile(d.dataset.drop,e.dataTransfer.files[0])})}
 $('#face-txt').oninput=e=>{S.face.txt=e.target.value;save();clearTimeout(renderFace.t);renderFace.t=setTimeout(renderFace,250)};
 $('#rel-txt').oninput=e=>{S.rel.txt=e.target.value;save();clearTimeout(renderRel.t);renderRel.t=setTimeout(()=>renderRel(),300)};
-for(const s of $$('[data-idcol]'))s.onchange=()=>{S[s.dataset.idcol].idcol=s.value;save();s.dataset.idcol==='rel'?renderRel():renderFace()};
+for(const s of $$('[data-idcol]'))s.onchange=()=>{S[s.dataset.idcol].idcol=s.value;save();({rel:renderRel,agr:renderAgr}[s.dataset.idcol]||renderFace)()};
 for(const b of $$('[data-tr]'))b.onclick=()=>transposeTxt(b.dataset.tr);
 for(const b of $$('[data-clear]'))b.onclick=()=>{const k=b.dataset.clear;if(!confirmClear())return;if(k==='cv'){S.cv.rows=[...Array(10)].map(blankRow);S.cv.raw1=S.cv.raw2='';syncCVControls();renderCVTable()}else setTxt(k,'');save()};
 function confirmClear(){return window.confirm?confirm('همهٔ داده‌های این بخش پاک شود؟'):true}
@@ -945,11 +1140,16 @@ const dl=(name,text,type='text/csv;charset=utf-8')=>{const a=document.createElem
 const csv=rows=>'﻿'+rows.map(r=>r.map(c=>{c=String(c??'');return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\r\n');
 for(const b of $$('[data-tpl]'))b.onclick=()=>{const k=b.dataset.tpl;
  if(k==='cv')dl('peymaneh-cv-template.csv',csv([['ردیف','سوال','ضروری است','مفید است ولی ضروری نیست','ضروری نیست','کاملا مرتبط','مرتبط ولی نیاز به بازبینی دارد','نیاز به اصلاحات اساسی دارد','مرتبط نیست'],...[1,2,3].map(i=>[i,'متن گویهٔ '+i,'','','','','','',''])]));
+ else if(k==='agr')dl('peymaneh-agreement-template.csv',csv([['شناسه','ارزیاب ۱','ارزیاب ۲','ارزیاب ۳'],...[1,2,3].map(i=>[i,'','',''])]));
  else dl(`peymaneh-${k}-template.csv`,csv([['شناسه',...[1,2,3,4,5].map(i=>'گویه '+i)],...[1,2,3].map(i=>[i,'','','','',''])]))};
 
 /* ---- demo data (synthetic) ---- */
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const demo={
+ agr(){const r=rng(23),d=S.agr.dtype;const nrm=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};let rows;
+  if(d==='cont'){rows=[['شناسه','ارزیاب ۱','ارزیاب ۲','ارزیاب ۳']];for(let i=0;i<30;i++){const t=60+12*nrm();rows.push([i+1,...[0,2.5,-1].map(b=>+(t+b+4*nrm()).toFixed(1))])}}
+  else{const K=d==='ord'?4:3;rows=[['شناسه','ارزیاب ۱','ارزیاب ۲']];for(let i=0;i<60;i++){const t=1+Math.floor(r()*K);const o=r()<0.75?t:d==='ord'?Math.max(1,Math.min(K,t+(r()<.5?-1:1))):1+Math.floor(r()*K);rows.push([i+1,t,o])}}
+  setTxt('agr',toTSV(rows))},
  cv(){const pat=[[10,0,0,9,1,0,0],[9,1,0,8,2,0,0],[8,2,0,7,2,1,0],[9,0,1,9,0,1,0],[6,3,1,5,2,2,1],[10,0,0,10,0,0,0],[7,3,0,6,2,1,1],[9,1,0,10,0,0,0],[4,4,2,3,3,2,2],[9,1,0,7,3,0,0],[8,1,0,8,1,0,0],[10,0,0,9,1,0,0]];
   S.cv.rows=pat.map((p,i)=>({t:'گویهٔ نمونهٔ '+fd(i+1),e:String(p[0]),u:String(p[1]),n:String(p[2]),r4:String(p[3]),r3:String(p[4]),r2:String(p[5]),r1:String(p[6])}));S.cv.mode='count';syncCVControls();renderCVTable();save()},
  face(){const r=rng(7),k=8,n=15;const lean=[4.4,4.1,3.6,4.6,2.6,4.0,3.2,4.3];const rows=[['شناسه',...[...Array(k)].map((_,j)=>'گویهٔ '+(j+1))]];
@@ -960,7 +1160,7 @@ const demo={
    if(i===17)row[6]='';rows.push(row)}
   setTxt('rel',toTSV(rows));S.rel.min='1';S.rel.max='5';$('#rel-min').value='1';$('#rel-max').value='5';for(let j=0;j<k;j++)S.rel.dim[j]=j<5?'بُعد الف':'بُعد ب';save();renderRel()}};
 for(const b of $$('[data-demo]'))b.onclick=()=>{demo[b.dataset.demo]();toast('دادهٔ نمونهٔ ساختگی بارگذاری شد')};
-$('#demoAll').onclick=()=>{demo.cv();demo.face();demo.rel();toast('دادهٔ نمونهٔ ساختگی در همهٔ بخش‌ها بارگذاری شد');go('cv')};
+$('#demoAll').onclick=()=>{demo.cv();demo.face();demo.rel();demo.agr();toast('دادهٔ نمونهٔ ساختگی در همهٔ بخش‌ها بارگذاری شد');go('cv')};
 
 /* ================= REPORT ================= */
 const REFS={
@@ -980,6 +1180,17 @@ const REFS={
  streiner15:'Streiner DL, Norman GR, Cairney J. Health Measurement Scales: A Practical Guide to Their Development and Use. 5th ed. Oxford: Oxford University Press; 2015.',
  cosmin:'Mokkink LB, de Vet HCW, Prinsen CAC, et al. COSMIN Risk of Bias checklist for systematic reviews of patient-reported outcome measures. Quality of Life Research. 2018;27(5):1171–1179.',
  terwee:'Terwee CB, Bot SDM, de Boer MR, et al. Quality criteria were proposed for measurement properties of health status questionnaires. Journal of Clinical Epidemiology. 2007;60(1):34–42.',
+ cohen60:'Cohen J. A coefficient of agreement for nominal scales. Educational and Psychological Measurement. 1960;20(1):37–46.',
+ cohen68:'Cohen J. Weighted kappa: nominal scale agreement with provision for scaled disagreement or partial credit. Psychological Bulletin. 1968;70(4):213–220.',
+ fce69:'Fleiss JL, Cohen J, Everitt BS. Large sample standard errors of kappa and weighted kappa. Psychological Bulletin. 1969;72(5):323–327.',
+ fleiss71:'Fleiss JL. Measuring nominal scale agreement among many raters. Psychological Bulletin. 1971;76(5):378–382.',
+ fnl79:'Fleiss JL, Nee JCM, Landis JR. Large sample variance of kappa in the case of different sets of raters. Psychological Bulletin. 1979;86(5):974–977.',
+ landis:'Landis JR, Koch GG. The measurement of observer agreement for categorical data. Biometrics. 1977;33(1):159–174.',
+ feinstein:'Feinstein AR, Cicchetti DV. High agreement but low kappa: I. The problems of two paradoxes. Journal of Clinical Epidemiology. 1990;43(6):543–549.',
+ shrout:'Shrout PE, Fleiss JL. Intraclass correlations: uses in assessing rater reliability. Psychological Bulletin. 1979;86(2):420–428.',
+ mcgraw:'McGraw KO, Wong SP. Forming inferences about some intraclass correlation coefficients. Psychological Methods. 1996;1(1):30–46.',
+ koo:'Koo TK, Li MY. A guideline of selecting and reporting intraclass correlation coefficients for reliability research. Journal of Chiropractic Medicine. 2016;15(2):155–163.',
+ devet06:'de Vet HCW, Terwee CB, Knol DL, Bouter LM. When to use agreement versus reliability measures. Journal of Clinical Epidemiology. 2006;59(10):1033–1039.',
  mchorney:'McHorney CA, Tarlov AR. Individual-patient monitoring in clinical practice: are available health status surveys adequate? Quality of Life Research. 1995;4(4):293–307.'};
 let CSVROWS=[],SHEETS={};const addRows=(sh,...rows)=>{CSVROWS.push(...rows);(SHEETS[sh]=SHEETS[sh]||[]).push(...rows)};
 function renderReport(only){const want=k=>!only||only===k;SHEETS={};
@@ -1025,8 +1236,25 @@ function renderReport(only){const want=k=>!only||only===k;SHEETS={};
    parts.push(`<h2>${nI(sec)}. اثر سقف و کف</h2><p class="meth">اثر سقف و کف به‌صورت درصد پاسخ‌دهندگانی که کمترین یا بیشترین نمرهٔ ممکن را در کل مقیاس${rs.length>1?' و هر زیرمقیاس':''} گرفته‌اند محاسبه شد. وجود این اثر در صورتی پذیرفته شد که بیش از ۱۵٪ پاسخ‌دهندگان کمترین یا بیشترین نمره را گرفته باشند (McHorney و Tarlov، ۱۹۹۵؛ Terwee و همکاران، ۲۰۰۷). ${!fl.length&&!ce.length?'در هیچ‌یک از مقیاس‌ها اثر سقف یا کف مشاهده نشد.':`${fl.length?'اثر کف در '+fl.map(s=>'«'+esc(s.name)+'»').join('، '):''}${fl.length&&ce.length?' و ':''}${ce.length?'اثر سقف در '+ce.map(s=>'«'+esc(s.name)+'»').join('، '):''} مشاهده شد.`}</p>
    <table><caption>جدول ${nI(sec)}-۱. اثر سقف و کف</caption><thead><tr><th>مقیاس</th><th>n</th><th>بازهٔ ممکن</th><th>میانگین (انحراف معیار)</th><th>کف</th><th>سقف</th></tr></thead><tbody>${rs.map(s=>`<tr><td class="t">${esc(s.name)}</td><td>${nI(s.cf.n)}</td><td>${fmt(s.minP,0)} تا ${fmt(s.maxP,0)}</td><td>${fmt(s.cf.mean)} (${fmt(s.cf.sd)})</td><td>${pct(s.cf.floor)}</td><td>${pct(s.cf.ceil)}</td></tr>`).join('')}</tbody></table>`);
    addRows('سقف و کف',['اثر سقف و کف'],['مقیاس','n','کمینهٔ ممکن','بیشینهٔ ممکن','٪ کف','٪ سقف'],...rs.map(s=>[s.name,s.cf.n,s.minP,s.maxP,(s.cf.floor*100).toFixed(1),(s.cf.ceil*100).toFixed(1)]),[])}}
+ // agreement
+ if(AGR&&AGR.res&&want('agr')){sec++;const {ch,res,mx}=AGR,a=S.agr;const pur={inter:'توافق بین ارزیابان',retest:'پایایی آزمون‌بازآزمون',intra:'توافق درون ارزیاب'}[a.purpose];
+  const pv=p=>p<0.001?'p < ۰٫۰۰۱':'p = '+fmtT(p,3);let m='',tab='';
+  if(ch.m==='icc'){['shrout','mcgraw','koo','devet06'].forEach(r=>refs.add(r));const r=res.rows[ch.key],L=Psy.iccLabel(r.icc);
+   const mod={random2:'دوطرفهٔ تصادفی',mixed2:'دوطرفهٔ ثابت',one:'یک‌طرفهٔ تصادفی'}[ch.model],def=ch.model==='one'?'':(ch.def==='abs'?'، توافق مطلق':'، سازگاری'),typ=a.type==='avg'?'میانگین اندازه‌ها':'تک‌اندازه';
+   m=`${pur} با ضریب همبستگی درون‌رده‌ای (ICC) بررسی شد. ${nI(res.n)} آزمودنی را ${nI(res.k)} ${a.purpose==='inter'?'ارزیاب':'بار'} سنجیدند. بر اساس راهنمای Koo و Li (۲۰۱۶)، مدل ${mod}${def} و نوع ${typ} به کار رفت (<span class="n">${esc(ch.key.replace(',',', ').replace(/^/,'ICC('))+')'}</span>؛ McGraw و Wong، ۱۹۹۶). ICC برابر ${fmtT(r.icc,3)} با فاصلهٔ اطمینان ۹۵٪ ${fmtT(r.ci[0],3)} تا ${fmtT(r.ci[1],3)} بود (<span class="n">F(${fd(r.df1)}, ${fd(+r.df2.toFixed(1))}) = ${fmtT(r.F,2)}، ${pv(r.p)}</span>) که پایایی «${L.t}» را نشان می‌دهد. خطای معیار اندازه‌گیری (SEM) ${fmtT(ch.def==='con'?res.semCon:res.semAgr,2)} و کمترین تغییر قابل تشخیص (SDC) ${fmtT(ch.def==='con'?res.sdcCon:res.sdcAgr,2)} واحد به دست آمد (de Vet و همکاران، ۲۰۰۶).`;
+   tab=`<table><caption>جدول ${nI(sec)}-۱. ضرایب همبستگی درون‌رده‌ای</caption><thead><tr><th>نوع</th><th>ICC</th><th>فاصلهٔ اطمینان ۹۵٪</th><th>F</th><th>p</th></tr></thead><tbody>${Object.keys(ICC_NAME).map(kk=>{const x=res.rows[kk];return`<tr${kk===ch.key?' style="font-weight:700;background:#fbf1e2"':''}><td class="t">${esc(ICC_NAME[kk])}</td><td>${fmt(x.icc,3)}</td><td>${fmt(x.ci[0],3)} تا ${fmt(x.ci[1],3)}</td><td>${fmt(x.F,2)}</td><td>${x.p<0.001?'< ۰٫۰۰۱':fmt(x.p,3)}</td></tr>`}).join('')}</tbody></table>`;
+   addRows('توافق ارزیابان',['ICC: '+ICC_NAME[ch.key]],['نوع','ICC','CI پایین','CI بالا','F','df1','df2','p'],...Object.keys(ICC_NAME).map(kk=>{const x=res.rows[kk];return[ICC_NAME[kk],x.icc.toFixed(4),x.ci[0].toFixed(4),x.ci[1].toFixed(4),x.F.toFixed(4),x.df1,+x.df2.toFixed(2),Number(x.p.toPrecision(4))]}),['SEM',(ch.def==='con'?res.semCon:res.semAgr).toFixed(4)],['SDC',(ch.def==='con'?res.sdcCon:res.sdcAgr).toFixed(4)],[])}
+  else if(ch.m==='fleiss'){['fleiss71','fnl79','landis'].forEach(r=>refs.add(r));const L=Psy.kapLabel(res.kappa);
+   m=`${pur} برای ${nI(res.m)} ارزیاب و ${nI(res.N)} آزمودنی با کاپای فلایس (Fleiss، ۱۹۷۱) بررسی شد و معناداری آن با آزمون z و خطای معیار Fleiss و همکاران (۱۹۷۹) سنجیده شد. کاپای فلایس ${fmtT(res.kappa,3)} بود (<span class="n">z = ${fmtT(res.z,2)}، ${pv(res.p)}</span>) که بر اساس معیار Landis و Koch (۱۹۷۷) توافق «${L.t}» است.`;
+   tab=`<table><caption>جدول ${nI(sec)}-۱. کاپای فلایس برای هر رده</caption><thead><tr><th>رده</th><th>نسبت</th><th>κ</th></tr></thead><tbody>${res.perCat.map(c=>`<tr><td>${fmt(c.cat,0)}</td><td>${pct(c.p)}</td><td>${fmt(c.kappa,3)}</td></tr>`).join('')}<tr style="font-weight:700"><td>کل</td><td>—</td><td>${fmt(res.kappa,3)}</td></tr></tbody></table>`;
+   addRows('توافق ارزیابان',['کاپای فلایس'],['رده','نسبت','kappa'],...res.perCat.map(c=>[c.cat,c.p.toFixed(4),c.kappa.toFixed(4)]),['کل','',res.kappa.toFixed(4)],['z',res.z.toFixed(4)],['p',Number(res.p.toPrecision(4))],[])}
+  else{const w=ch.m==='wlin'?'وزنی خطی':ch.m==='wquad'?'وزنی درجه‌دو':'';['cohen60',w?'cohen68':null,'fce69','landis'].filter(Boolean).forEach(r=>refs.add(r));const L=Psy.kapLabel(res.kappa);
+   m=`${pur} میان دو ${a.purpose==='inter'?'ارزیاب':'اندازه‌گیری'} در ${nI(res.n)} آزمودنی با کاپای کوهن${w?' '+w+' (Cohen، ۱۹۶۸)':' (Cohen، ۱۹۶۰)'} بررسی شد. خطای معیار و فاصلهٔ اطمینان به روش Fleiss و همکاران (۱۹۶۹) محاسبه شد. درصد توافق خام ${pctT(res.po)} و کاپا ${fmtT(res.kappa,3)} با فاصلهٔ اطمینان ۹۵٪ ${fmtT(res.ci[0],3)} تا ${fmtT(res.ci[1],3)} بود (<span class="n">z = ${fmtT(res.z,2)}، ${pv(res.p)}</span>) که بر اساس معیار Landis و Koch (۱۹۷۷) توافق «${L.t}» است.`;
+   tab=`<table><caption>جدول ${nI(sec)}-۱. جدول توافق (سطر: ${esc(mx.labels[0])}، ستون: ${esc(mx.labels[1])})</caption><thead><tr><th></th>${res.cats.map(c=>`<th>${fmt(c,0)}</th>`).join('')}</tr></thead><tbody>${res.table.map((r,i)=>`<tr><th>${fmt(res.cats[i],0)}</th>${r.map(v=>`<td>${nI(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+   addRows('توافق ارزیابان',[AGR_M[ch.m]],['kappa','SE','CI پایین','CI بالا','z','p','توافق خام','توافق شانسی'],[res.kappa.toFixed(4),res.se.toFixed(4),res.ci[0].toFixed(4),res.ci[1].toFixed(4),res.z.toFixed(4),Number(res.p.toPrecision(4)),res.po.toFixed(4),res.pe.toFixed(4)],[],['جدول توافق'],['',...res.cats],...res.table.map((r,i)=>[res.cats[i],...r]),[])}
+  parts.push(`<h2>${nI(sec)}. ${pur}</h2><p class="meth">${m}</p>${tab}`)}
  const order=Object.keys(REFS).filter(k=>refs.has(k));
- const eqs=[];if(FACE&&want('face'))eqs.push('Impact Score = Frequency × Importance');if(CV&&CV.used.length&&want('cv'))eqs.push('CVR = (nₑ − N/2) / (N/2)','I-CVI = A / N;  Pc = C(N,A)·0.5ᴺ;  K* = (I-CVI − Pc) / (1 − Pc)','S-CVI/Ave = Σ I-CVI / k;  S-CVI/UA = items with I-CVI = 1 / k');if(REL&&REL.R[0].a&&want('rel'))eqs.push('α = [k/(k−1)]·[1 − Σσ²ᵢ / σ²ₜ];  95% CI (Feldt) = [1 − (1−α)·F₀.₉₇₅ , 1 − (1−α)·F₀.₀₂₅],  df = (n−1, (n−1)(k−1))');if(REL&&REL.R[0].a&&want('cf'))eqs.push('Floor/Ceiling (%) = respondents at min/max possible score / n × 100;  criterion > 15%');
+ const eqs=[];if(FACE&&want('face'))eqs.push('Impact Score = Frequency × Importance');if(CV&&CV.used.length&&want('cv'))eqs.push('CVR = (nₑ − N/2) / (N/2)','I-CVI = A / N;  Pc = C(N,A)·0.5ᴺ;  K* = (I-CVI − Pc) / (1 − Pc)','S-CVI/Ave = Σ I-CVI / k;  S-CVI/UA = items with I-CVI = 1 / k');if(REL&&REL.R[0].a&&want('rel'))eqs.push('α = [k/(k−1)]·[1 − Σσ²ᵢ / σ²ₜ];  95% CI (Feldt) = [1 − (1−α)·F₀.₉₇₅ , 1 − (1−α)·F₀.₀₂₅],  df = (n−1, (n−1)(k−1))');if(AGR&&AGR.res&&want('agr'))eqs.push(AGR.ch.m==='icc'?'ICC(A,1) = (MSR − MSE) / [MSR + (k−1)MSE + k(MSC − MSE)/n];  ICC(C,1) = (MSR − MSE) / [MSR + (k−1)MSE];  ICC(1,1) = (MSR − MSW) / [MSR + (k−1)MSW];  SDC = 1.96·√2·SEM':'κ = (Po − Pe) / (1 − Pe)');if(REL&&REL.R[0].a&&want('cf'))eqs.push('Floor/Ceiling (%) = respondents at min/max possible score / n × 100;  criterion > 15%');
  $('#report').innerHTML=parts.length?`<h1>${esc(title||'گزارش روایی و پایایی ابزار')}</h1><div class="sub">${who?esc(who)+' · ':''}${jd} · محاسبه با پیمانه، کافه هلکانو</div>${parts.join('')}
   <h2>فرمول‌ها</h2><div class="eqs">${eqs.map(esc).join('<br>')}</div><h2>منابع</h2><ol class="refs">${order.map(k=>`<li>${esc(REFS[k])}</li>`).join('')}</ol>`
   :`<p style="text-align:center;color:var(--soft)">هنوز داده‌ای وارد نشده است. یکی از بخش‌ها را پر کنید یا «بارگذاری دادهٔ نمونه» را بزنید.</p>`;
@@ -1061,7 +1289,7 @@ function xlsx(sheets){const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<
   ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="11"/><color rgb="FF7A5236"/><name val="Tahoma"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3EBE1"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
  return zipStore(files)}
 let printOnly=null;
-const SECNAME={face:'روایی صوری',cv:'روایی محتوا',rel:'پایایی',cf:'سقف و کف'};
+const SECNAME={face:'روایی صوری',cv:'روایی محتوا',rel:'پایایی',agr:'توافق ارزیابان',cf:'سقف و کف'};
 function exportPdf(only){renderReport(only);if(!$('#report table')){toast('هنوز نتیجه‌ای برای خروجی نیست');renderReport();return}printOnly=only||'all';print()}
 async function exportWord(only){renderReport(only);const el=$('#report');if(!el.querySelector('table')){toast('هنوز نتیجه‌ای برای خروجی نیست');renderReport();return}
  const html=`<div dir="rtl" style="font-family:Vazirmatn,Tahoma,sans-serif">${el.innerHTML}</div>`;
@@ -1099,7 +1327,10 @@ const GLOSS=[
  {id:'g-alpha',fa:'آلفای کرونباخ',en:"Cronbach's alpha",def:'رایج‌ترین شاخص همسانی درونی: {{α = [k/(k−1)]·[1 − Σσ²ᵢ/σ²ₜ]}}. مقدار ۰٫۷۰ یا بیشتر معمولاً قابل قبول است و بالاتر از ۰٫۹۵ ممکن است نشانهٔ گویه‌های تکراری باشد. آلفا ویژگی نمره‌ها در یک نمونهٔ مشخص است، نه ویژگی ثابت ابزار؛ پس باید در هر پژوهش دوباره گزارش شود. تعداد گویه‌ها هم آن را بالا می‌برد.',simple:'اگر همهٔ پرسش‌های «طعم» با هم بالا و پایین بروند، آلفا بالاست.',refs:['cronbach','tavakol','streiner03'],go:'rel'},
  {id:'g-itc',fa:'همبستگی اصلاح‌شدهٔ گویه با کل',en:'Corrected item-total correlation',def:'همبستگی پیرسون نمرهٔ یک گویه با جمع بقیهٔ گویه‌ها (بدون خود آن گویه). نشان می‌دهد گویه چقدر با بقیهٔ مقیاس هم‌جهت است. معمولاً ۰٫۳۰ یا بیشتر مطلوب است و همبستگی منفی اغلب یعنی گویه باید معکوس شود.',refs:['streiner15','nunnally'],go:'rel'},
  {id:'g-aid',fa:'آلفا در صورت حذف گویه',en:'Alpha if item deleted',def:'آلفایی که اگر آن گویه از مقیاس حذف شود به دست می‌آید. اگر بیشتر از آلفای فعلی باشد، گویه ممکن است با بقیه هم‌سو نباشد. با این حال حذف گویه نباید فقط بر پایهٔ آلفا باشد و محتوای آن هم باید سنجیده شود.',refs:['tavakol','streiner15'],go:'rel'},
- {id:'g-icc',fa:'پایایی آزمون‌بازآزمون و ICC',en:'Test-retest reliability, ICC',def:'ثبات نمره‌ها وقتی ابزار در دو زمان به افرادی داده می‌شود که در سازه تغییری نکرده‌اند. با ضریب همبستگی درون‌رده‌ای (ICC) گزارش می‌شود: کمتر از ۰٫۵۰ ضعیف، ۰٫۵۰ تا ۰٫۷۵ متوسط، ۰٫۷۵ تا ۰٫۹۰ خوب و بیشتر از ۰٫۹۰ عالی. نوع مدل ICC را هم باید گزارش کرد. این محاسبه هنوز در پیمانه نیست.',refs:['mokkink','koo']},
+ {id:'g-icc',fa:'پایایی آزمون‌بازآزمون و ICC',en:'Test-retest reliability, Intraclass correlation',def:'ثبات نمره‌ها وقتی ابزار در دو زمان به افرادی داده می‌شود که در سازه تغییری نکرده‌اند، یا وقتی چند ارزیاب یک آزمودنی را می‌سنجند. ضریب همبستگی درون‌رده‌ای (ICC) نسبت واریانس واقعی میان آزمودنی‌ها به کل واریانس است و ۱۰ شکل دارد که به مدل (یک‌طرفه، دوطرفهٔ تصادفی یا ثابت)، نوع (تک‌اندازه یا میانگین) و تعریف (توافق مطلق یا سازگاری) بستگی دارد. کمتر از ۰٫۵۰ ضعیف، ۰٫۵۰ تا ۰٫۷۵ متوسط، ۰٫۷۵ تا ۰٫۹۰ خوب و بیشتر از ۰٫۹۰ عالی است.',simple:'یک بستهٔ قهوه را امروز و هفتهٔ بعد وزن می‌کنید. اگر ترازو هر دو بار همان عدد را بدهد، ICC بالاست.',refs:['mokkink','shrout','mcgraw','koo'],go:'agr'},
+ {id:'g-cohen',fa:'کاپای کوهن و کاپای وزنی',en:"Cohen's kappa, weighted kappa",def:'شاخص توافق دو ارزیاب روی دادهٔ طبقه‌ای که توافق ناشی از شانس را کنار می‌گذارد: {{κ = (Po − Pe) / (1 − Pe)}}. کاپای وزنی برای رده‌های ترتیبی است و اختلاف‌های نزدیک را کمتر جریمه می‌کند. تفسیر رایج: ۰٫۴۱ تا ۰٫۶۰ متوسط، ۰٫۶۱ تا ۰٫۸۰ قابل توجه و بالاتر از ۰٫۸۰ تقریباً کامل. اگر یک رده خیلی شایع باشد، کاپا ممکن است با وجود توافق بالا پایین بیاید.',simple:'دو باریستا درجهٔ برشته‌شدن ۵۰ بسته دانه را تعیین می‌کنند. کاپا می‌گوید توافقشان چقدر بیشتر از حدس تصادفی است.',refs:['cohen60','cohen68','landis','feinstein'],go:'agr'},
+ {id:'g-fleiss',fa:'کاپای فلایس',en:"Fleiss' kappa",def:'تعمیم کاپا برای سه ارزیاب یا بیشتر روی دادهٔ طبقه‌ای. لازم نیست ارزیابان همهٔ آزمودنی‌ها یکی باشند، ولی تعداد ارزیابی هر آزمودنی باید برابر باشد. ترتیب رده‌ها را در نظر نمی‌گیرد.',refs:['fleiss71','fnl79'],go:'agr'},
+ {id:'g-sem',fa:'خطای معیار اندازه‌گیری و کمترین تغییر قابل تشخیص',en:'SEM, SDC',def:'SEM خطای اندازه‌گیری را به واحد خود ابزار نشان می‌دهد. SDC = 1.96 × √2 × SEM کوچک‌ترین تغییری در نمرهٔ یک فرد است که با ۹۵٪ اطمینان بیشتر از خطای اندازه‌گیری است. ICC می‌گوید ابزار افراد را چقدر خوب از هم جدا می‌کند و SEM می‌گوید نمرهٔ هر فرد چقدر دقیق است.',simple:'اگر SDC ترازوی شما ۵ گرم باشد، تفاوت ۳ گرمی دو وزن‌کشی را نباید تغییر واقعی حساب کرد.',refs:['devet06'],go:'agr'},
  {grp:'تفسیرپذیری'},
  {id:'g-cf',fa:'اثر سقف و کف',en:'Ceiling and floor effects',def:'وقتی بیش از ۱۵٪ پاسخ‌دهندگان بیشترین (سقف) یا کمترین (کف) نمرهٔ ممکن را بگیرند. در این حالت ابزار نمی‌تواند تفاوت افراد در آن انتهای طیف را نشان دهد و تغییر آنها در طول زمان هم دیده نمی‌شود.',simple:'لیوانی که تا لبه پر شده دیگر نشان نمی‌دهد چقدر قهوهٔ بیشتر ریخته‌اید.',refs:['terwee','mchorney'],go:'cf'},
  {id:'g-interp',fa:'تفسیرپذیری',en:'Interpretability',def:'میزانی که می‌شود به نمره‌ها یا تغییر نمره‌ها معنای کیفی داد. در COSMIN ویژگی اندازه‌گیری حساب نمی‌شود ولی برای استفادهٔ بالینی مهم است. توزیع نمره‌ها و اثر سقف و کف بخشی از آن است.',refs:['mokkink']},
@@ -1167,6 +1398,16 @@ const TOURS={
   {s:'#rel-out .card',t:'۴. آلفای کل مقیاس',x:'آلفا، فاصلهٔ اطمینان ۹۵٪ و کفایت حجم نمونه طبق COSMIN. ۰٫۷۰ یا بیشتر قابل قبول است. اگر بالای ۰٫۹۵ باشد، احتمالاً گویه‌های تکراری دارید.'},
   {s:'#rel-out .card:last-child .tw',t:'۵. آمار هر گویه',x:'همبستگی اصلاح‌شده کمتر از ۰٫۳۰ یا آلفایی که با حذف گویه بالا می‌رود (▲) یعنی گویه را بازبینی کنید. حذف را فقط بر پایهٔ آلفا انجام ندهید و به محتوای گویه هم توجه کنید.'},
   {s:'#p-rel .outbar',t:'۶. خروجی',x:'PDF، اکسل یا کپی برای Word.'}],
+ agr:[
+  {tab:'agr',demo:'agr',t:'راهنمای توافق ارزیابان و ثبات',x:'اگر داده‌ای نیست، دادهٔ نمونهٔ ساختگی می‌گذارم: ۳۰ آزمودنی که سه ارزیاب سنجیده‌اند.'},
+  {s:'#agr-purpose',t:'۱. هدف را مشخص کنید',x:'توافق بین ارزیابان یعنی چند نفر یک چیز را می‌سنجند. آزمون‌بازآزمون یعنی یک ابزار دو بار، معمولاً با فاصلهٔ حدود دو هفته، اجرا می‌شود. هدف روی مدل ICC پیشنهادی اثر می‌گذارد.'},
+  {s:'#agr-dtype',t:'۲. نوع داده',x:'نمره یا اندازه (مثل نمرهٔ کل پرسشنامه) کمّی است و ICC می‌خواهد. رده‌های بدون ترتیب کاپای کوهن یا فلایس می‌خواهند و رده‌های ترتیبی کاپای وزنی.'},
+  {s:'#agr-advice',t:'۳. پیشنهاد پیمانه',x:'پیمانه از روی هدف، نوع داده و تعداد ستون‌ها روش و مدل مناسب را پیشنهاد می‌دهد و دلیلش را هم می‌نویسد. اگر استادتان روش دیگری خواسته، از منوها عوضش کنید.'},
+  {s:'#agr-iccopts',t:'۴. سه تصمیم ICC',x:'مدل: آیا ارزیابان نمونه‌ای از ارزیابان ممکن‌اند (تصادفی) یا فقط همین‌ها مهم‌اند (ثابت)؟ نوع: در عمل یک نفر اندازه می‌گیرد یا میانگین چند نفر؟ تعریف: خود عددها باید یکی باشند (توافق مطلق) یا فقط ترتیبشان؟ برای پایایی معمولاً توافق مطلق درست است.'},
+  {s:'#agr-txt',t:'۵. داده‌ها',x:'هر سطر یک آزمودنی و هر ستون یک ارزیاب یا یک زمان است. برای کاپا، رده‌ها را عددی کدگذاری کنید.'},
+  {s:'#agr-out .card',t:'۶. نتیجهٔ اصلی',x:'عدد، فاصلهٔ اطمینان ۹۵٪ و تفسیر آن. Koo و Li توصیه می‌کنند تفسیر بر پایهٔ فاصلهٔ اطمینان باشد. SEM و SDC هم برای گزارش خطای اندازه‌گیری به کار می‌آیند.'},
+  {s:'#agr-out .card:nth-child(2) .tw',t:'۷. جدول تکمیلی',x:'برای ICC، هر شش نوع کنار هم آمده و نوع انتخابی شما پررنگ است. برای کاپا، جدول توافق می‌آید که در آن خانه‌های قطر اصلی توافق‌اند.'},
+  {s:'#p-agr .outbar',t:'۸. خروجی',x:'PDF، اکسل یا کپی برای Word. متن روش‌شناسی، مدل و نوع ICC را دقیق می‌نویسد.'}],
  cf:[
   {tab:'cf',demo:'rel',t:'راهنمای اثر سقف و کف',x:'این بخش از داده‌های بخش پایایی استفاده می‌کند.'},
   {s:'#cf-out .card .tw',t:'۱. درصد کف و سقف',x:'درصد کسانی که کمترین یا بیشترین نمرهٔ ممکن کل مقیاس یا هر بُعد را گرفته‌اند. اگر بیش از ۱۵٪ باشد، ابزار در آن انتهای طیف تمایز کافی نمی‌گذارد.'},
@@ -1204,7 +1445,8 @@ $('#tourNext').onclick=()=>tourStep(1);$('#tourPrev').onclick=()=>tourStep(-1);$
 $('#face-txt').value=S.face.txt;$('#rel-txt').value=S.rel.txt;$('#rel-min').value=S.rel.min;$('#rel-max').value=S.rel.max;
 for(const s of $$('[data-idcol]'))s.value=S[s.dataset.idcol].idcol;
 $('#rp-title').value=S.rp.title;$('#rp-who').value=S.rp.who;$('#rp-digits').value=S.rp.digits;
-syncCVControls();renderCVTable();renderFace();renderRel();renderLearn();go(S.tab||'intro');
+for(const id of ['purpose','dtype','method','model','type','def'])$('#agr-'+id).value=S.agr[id];$('#agr-txt').value=S.agr.txt;
+syncCVControls();renderCVTable();renderFace();renderRel();renderAgr();renderLearn();go(S.tab||'intro');
 try{if(!localStorage.getItem('peymaneh-tour'))setTimeout(()=>{if(!TR)tourStart('main')},900)}catch(e){}
 </script>
 </body>
