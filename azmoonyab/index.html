@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون‌یاب · انتخاب آزمون آماری درست · کافه هلکانو</title>
+<meta name="description" content="آزمون‌یاب: با چند پرسش ساده دربارهٔ هدف، نوع متغیرها، تعداد گروه‌ها و نرمال بودن، آزمون آماری درست را با دلیل، پیش‌فرض‌ها، جایگزین ناپارامتری، اندازهٔ اثر، مسیر SPSS و منابع معتبر پیشنهاد می‌دهد.">
+<meta name="theme-color" content="#f1e6d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237a5236'/%3E%3Cpath d='M8 10h16l-2 15a3 3 0 0 1-3 2.5h-6A3 3 0 0 1 10 25z' fill='%23f4e8da'/%3E%3Cpath d='M16 14v4M16 18l-4 4M16 18l4 4' stroke='%237a5236' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='22.5' r='1.6' fill='%23b8834a'/%3E%3Ccircle cx='20' cy='22.5' r='1.6' fill='%23b8834a'/%3E%3Ccircle cx='16' cy='13.5' r='1.6' fill='%23b8834a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful methods tutor in a warm café; IDEA: «آزمون‌یاب», the barista asks how you like it, then serves the right test with its reasons. */
+:root{color-scheme:light;--bg:#faf6f1;--paper:#fffdf9;--ink:#3a2a1f;--soft:#7d6858;--brown:#7a5236;--deep:#f1e6d9;--car:#b8834a;--line:#eadfd2;
+--ok:#3f6224;--okb:#e5eed8;--warn:#7a4f00;--warnb:#fbeecb;--bad:#962c1c;--badb:#f7ddd6;--na:#6f6259;--nab:#efe9e3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 85% 15%,#e8c9a440,transparent 70%),radial-gradient(45vw 45vw at 8% 80%,#d9b48a33,transparent 70%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brown)}
+:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,14px)}
+.n,.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+/* hero */
+header.hero{background:color-mix(in srgb,var(--deep) 75%,transparent);padding:22px 0 18px}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.cup{width:112px;flex:none}
+.steam path{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:steam 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px) scaleY(.7)}30%{opacity:.7}70%{opacity:.35}100%{opacity:0;transform:translate(5px,-14px) scaleY(1.1)}}
+.lvl{animation:fill 2.4s cubic-bezier(.3,.9,.3,1) both}
+@keyframes fill{from{transform:translateY(40px)}to{transform:none}}
+h1{margin:0;color:var(--brown);font-size:clamp(30px,4.4vw,44px);line-height:1.15;font-weight:800}
+h1 small{display:block;font-size:clamp(15px,1.8vw,19px);color:var(--ink);font-weight:500;margin-top:6px}
+.hero p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.hero .acts{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:720px){.hero .wrap{flex-wrap:wrap}.cup{width:76px}.hero .acts{margin:0;width:100%}}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(250,246,241,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none;align-items:center}
+.grp{flex:none;font-size:12px;color:var(--soft);padding-inline:8px 2px;white-space:nowrap}
+.grp:not(:first-child){border-inline-start:1px dotted #cdbba8;margin-inline-start:6px;padding-inline-start:12px}
+.tab{flex:none;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 4px 14px -10px #7a523666;border-radius:999px;padding:7px 15px;min-height:42px;white-space:nowrap;display:inline-flex;gap:7px;align-items:center;transition:background .25s,color .25s}
+.tab:hover{background:#fff}
+.tab[aria-selected=true]{background:linear-gradient(180deg,#8d6141,#6e4a30);color:#fff;border-color:transparent}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:#d8c6b2}
+.tab .dot.has{background:var(--car)}
+/* panels */
+main{padding:26px 0 40px}
+.panel{display:none}.panel.on{display:block;animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(22px,3vw,28px);color:var(--brown);margin:0 0 4px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;border-bottom:2px dotted var(--line)}
+h3{font-size:18px;margin:0 0 8px;color:var(--brown)}
+.lead{color:var(--soft);margin:0 0 18px;max-width:80ch}
+.card{background:rgba(255,253,249,.88);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 28px -24px #7a523680;margin-bottom:16px;position:relative}
+.ring{position:absolute;width:86px;height:86px;border-radius:50%;border:5px solid #b8834a1c;inset-inline-end:-18px;top:-22px;pointer-events:none;box-shadow:inset 0 0 0 2px #b8834a10}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border-radius:12px;border:1px solid var(--brown);background:var(--brown);color:#fff;font-weight:500;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#6a4630}
+.btn.ghost{background:#fff;color:var(--brown);border-color:var(--line)}
+.btn.ghost:hover{background:var(--deep)}
+.btn.sm{min-height:34px;padding:0 11px;font-size:13.5px;border-radius:10px}
+.btn svg{width:18px;height:18px;flex:none}
+label.f{display:inline-flex;flex-direction:column;gap:3px;font-size:13px;color:var(--soft)}
+select,input[type=text],input[type=number]{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;min-height:40px;color:var(--ink);font-size:14.5px}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;direction:ltr;white-space:pre;resize:vertical;tab-size:8}
+.hint{font-size:13px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;color:var(--brown);line-height:1.3}
+.stat span{font-size:13px;color:var(--soft)}
+.stat .pill{margin-top:6px}
+/* tables */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;max-height:70vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid #f0e7dc;text-align:center;vertical-align:middle}
+th{background:#f6eee5;color:var(--brown);font-weight:700;font-size:12.5px;line-height:1.5;position:sticky;top:0;z-index:2}
+thead tr:nth-child(2) th{top:var(--h1,33px)}
+th.g1{background:#efe2d3}th.g2{background:#e9ddd0}
+td.t{text-align:right;min-width:220px;max-width:380px}
+td.c{background:#fbf8f4;font-variant-numeric:tabular-nums}
+td.sep,th.sep{border-inline-start:2px solid #e2d3c2}
+.stk{position:sticky;right:0;z-index:1;background:#fff}
+th.stk,th.stkl{z-index:3}
+.stkl{position:sticky;left:0;z-index:1;background:#fff;box-shadow:6px 0 10px -8px #7a523655}
+.cv input{width:52px;text-align:center;border:1px solid transparent;background:#faf5ef;border-radius:8px;padding:5px 2px;min-height:34px}
+.cv input:focus{border-color:var(--car);background:#fff}
+.cv input.txt{width:100%;text-align:right;padding:5px 8px}
+.cv input.err{background:var(--badb);border-color:var(--bad)}
+tr.warnrow td.nn{color:var(--bad);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.warn{background:var(--warnb);color:var(--warn)}.pill.bad{background:var(--badb);color:var(--bad)}.pill.na{background:var(--nab);color:var(--na)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--soft);align-items:center}
+.msgs{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.msgs li{border-radius:10px;padding:7px 12px;font-size:14px;background:var(--warnb);color:#5d3c00}
+.msgs li.bad{background:var(--badb);color:#7a2213}
+.msgs li.info{background:#eef0f3;color:#3b4652}
+details.fx{border:1px dashed #d8c6b2;border-radius:14px;padding:4px 14px;background:#fffaf3;margin-top:14px}
+details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px 0}
+.fx .eq{direction:ltr;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:17px;background:#fff;border-radius:10px;padding:8px;margin:6px 0;border:1px solid var(--line)}
+.fx p,.fx li{font-size:14px}
+.seg{display:inline-flex;background:#f1e6d9;border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 12px;font-size:14px;min-height:36px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--brown);font-weight:700;box-shadow:0 2px 8px -4px #7a523666}
+.drop{border:2px dashed #d8c6b2;border-radius:14px;padding:10px;transition:background .2s}
+.drop.over{background:#f6eadb}
+.hero-num{font-size:46px;font-weight:800;color:var(--brown);line-height:1.1}
+.mist{display:grid;gap:10px}
+.mist details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+.mist summary{cursor:pointer;font-weight:700;padding:6px 0}
+.mist summary::marker{color:var(--car)}
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ic{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:right;transition:transform .2s,box-shadow .2s}
+.ic:hover{transform:translateY(-3px);box-shadow:0 14px 28px -20px #7a523688}
+.ic h4{margin:0 0 4px;color:var(--brown);font-size:16px}
+.ic p{margin:0;font-size:13.5px;color:var(--soft)}
+.ic .k{font-size:12px;color:var(--car);font-weight:700}
+.hist{width:100%;max-width:760px;height:auto;display:block;margin:0 auto;direction:ltr}
+.hist .bar{fill:#9a6b48}.hist .bar:hover{fill:#6e4a30}
+.hist .ax{stroke:#d8c6b2}.hist text{font-size:11px;fill:#7d6858;font-family:Vazirmatn,Tahoma,sans-serif}
+.toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:#3a2a1f;color:#fff;padding:9px 18px;border-radius:12px;z-index:100;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.credit{display:block;text-align:center;font-size:12.5px;color:var(--soft);padding:10px 0 26px;text-decoration:none}
+.credit b{color:var(--brown)}
+/* report */
+.rep{background:#fff;border:1px solid var(--line);border-radius:6px;padding:34px 38px;max-width:900px;margin:0 auto;box-shadow:0 18px 40px -30px #3a2a1f88;font-size:14.5px}
+.rep h1{font-size:24px;text-align:center;margin-bottom:2px}
+.rep .sub{text-align:center;color:var(--soft);font-size:13px;margin-bottom:18px}
+.rep h2{font-size:18px;margin:22px 0 8px}
+.rep table{font-size:12.5px;border:1px solid #e3d6c8}
+.rep th{position:static;background:#f3ebe1}
+.rep td,.rep th{border:1px solid #eadfd2;padding:4px 6px}
+.rep td.t{min-width:0}
+.rep .meth{background:#fbf6ef;border-inline-start:4px solid var(--car);padding:10px 14px;border-radius:6px;text-align:justify}
+.rep ol.refs{font-size:12.5px;direction:ltr;text-align:left;padding-left:22px}
+.rep .eqs{direction:ltr;text-align:left;font-family:"Cambria Math","Times New Roman",serif;font-size:13.5px;background:#fbf8f4;padding:8px 12px;border-radius:6px}
+.rep caption{caption-side:top;text-align:right;font-weight:700;color:var(--brown);padding:4px 0;font-size:13px}
+.outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(90deg,#f6eadb,#fbf5ec);border:1px solid #e6d5c1;border-radius:16px;padding:10px 14px;margin:0 0 16px;position:sticky;bottom:10px;z-index:15;box-shadow:0 10px 24px -18px #3a2a1f88}
+.outbar .danger{color:var(--bad);border-color:#e9c2b8}.outbar .danger:hover{background:var(--badb)}
+.outbar b{color:var(--brown);margin-inline-end:4px}.outbar .sp{flex:1}
+#tour .shade{position:fixed;inset:0;z-index:90}
+#tour.nobox .shade{background:rgba(42,27,16,.55)}
+#tourHi{position:fixed;z-index:91;border-radius:14px;box-shadow:0 0 0 3px var(--car),0 0 0 9999px rgba(42,27,16,.55);pointer-events:none;transition:all .3s cubic-bezier(.3,.9,.3,1)}
+#tourCard{position:fixed;z-index:92;background:#fffdf9;border-radius:18px;box-shadow:0 24px 50px -18px #1d120a;border:1px solid #ead8c3;padding:14px 16px 12px;transition:top .3s,left .3s;width:360px;max-width:calc(100vw - 24px)}
+#tourCard.mid{left:50%!important;top:50%!important;translate:-50% -50%;width:min(420px,calc(100vw - 24px))!important}
+#tourCard .th{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#tourCard .mascot{width:44px;height:44px;flex:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-3deg)}}
+#tourCard .tn{background:#f3e9dd;border-radius:999px;padding:0 8px;margin-inline-start:4px;color:var(--brown);font-weight:500}
+#tourCard small{display:block;color:var(--car);font-size:12px;font-weight:700}
+#tourCard b{display:block;color:var(--brown);font-size:16.5px;line-height:1.4}
+#tourCard p{margin:0 0 10px;font-size:14.3px;line-height:1.85}
+#tourCard .tf{display:flex;gap:8px;justify-content:flex-end}
+#tourCard .tf button:disabled{opacity:.4;cursor:default}
+#tourClose{border:0;background:#f3e9dd;color:var(--brown);width:32px;height:32px;border-radius:50%;flex:none}
+@media print{#tour{display:none!important}}
+/* learn */
+.lnk{border:0;background:none;color:var(--car);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;padding:0;font-size:inherit}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.fl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13.5px;position:relative}
+.fl i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:700}
+.fl.ph1 i{background:#a07a52}.fl.ph2 i{background:#7a5236}.fl.ph3 i{background:#4a3121}
+.fl:hover{background:var(--deep)}
+.phase{margin:18px 0 6px}
+.ph-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 16px;border-radius:14px 14px 0 0;color:#fff}
+.ph-h b{font-size:17px}.ph-h span{font-size:13.5px;opacity:.85}
+.ph-h.ph1{background:linear-gradient(90deg,#a07a52,#b8916a)}.ph-h.ph2{background:linear-gradient(90deg,#7a5236,#946a4a)}.ph-h.ph3{background:linear-gradient(90deg,#3f2a1c,#5c3f2b)}
+.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:rgba(255,253,249,.92);border:1px solid var(--line);border-top:0;padding:16px 18px;position:relative}
+.st:last-child{border-radius:0 0 18px 18px}
+.st::before{content:"";position:absolute;right:43px;top:0;bottom:0;border-right:2px dotted #d8c6b2}
+.st:first-of-type::before{top:30px}.st:last-child::before{bottom:calc(100% - 30px)}
+.bn{position:relative;z-index:1;width:46px;height:46px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 35% 30%,#a8754c,#5e3b24);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 6px 12px -6px #3a2a1f99}
+.bn::after{content:"";position:absolute;width:2px;height:60%;background:#3a2a1f55;border-radius:2px;transform:rotate(18deg)}
+.st h3{margin:2px 0 6px}.st p{margin:0 0 6px;font-size:14.5px}
+.st .out{background:#fbf6ef;border-radius:10px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.go-btn{border:1px solid transparent;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700}
+.go-btn:hover{border-color:currentColor}
+.st :target,.gc:target{outline:none}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px #b8834a88}100%{box-shadow:0 0 0 0 transparent}}
+.search2 input{min-width:min(80vw,360px);border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:#fff;font-size:15px}
+.g-grp{margin:22px 0 10px;font-size:19px;display:flex;align-items:center;gap:10px}.g-grp::after{content:"";flex:1;border-bottom:2px dotted var(--line)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.gc{background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;scroll-margin-top:90px}
+.gc h4{margin:0 0 6px;color:var(--brown);font-size:16.5px}.gc h4 .en{font-size:12.5px;color:var(--soft);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.gc p{margin:0 0 8px;font-size:14.3px}
+.fxi{font-family:"Cambria Math","Times New Roman",serif;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.gc .simple{background:#f8efe3;border-radius:10px;padding:6px 10px;font-size:13.8px}
+.gc .gf{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--soft)}
+.gc .src{direction:ltr;unicode-bidi:isolate}
+.analog{background:linear-gradient(135deg,#fffaf2,#f6ead9)}
+ol.refs{direction:ltr;text-align:left;font-size:13px;padding-left:22px;margin:0}
+ol.refs li{margin-bottom:4px}
+.newbie{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#7a5236,#9a6b48);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.newbie b{font-size:16px}.newbie .btn{background:#fff;color:var(--brown);border-color:#fff}
+@media(max-width:600px){.st{grid-template-columns:40px minmax(0,1fr);padding:14px 12px}.bn{width:38px;height:38px;font-size:15px}.st::before{right:31px}}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ body{background:#fff;font-size:12px}
+ body::before,header.hero,nav.tabs,.noprint,.credit,.toast{display:none!important}
+ main{padding:0}.panel{display:none!important}#p-report{display:block!important}
+ .rep{border:0;box-shadow:none;padding:0;max-width:none}
+ .rep table{page-break-inside:auto}.rep tr{page-break-inside:avoid}
+ .rep h2{page-break-after:avoid}
+ .pill{border:1px solid currentColor}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+/* ---- آزمون‌یاب ---- */
+.wiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media(max-width:980px){.wiz{grid-template-columns:minmax(0,1fr)}}
+.qs{display:grid;gap:12px}
+.q{background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:18px;padding:12px 14px;animation:fadein .35s ease both;scroll-margin-top:90px}
+.q.cur{border-color:#d9b88f;box-shadow:0 14px 30px -24px #7a5236aa}
+.qh{display:flex;gap:10px;align-items:center}
+.qh .bn{width:36px;height:36px;font-size:14px;flex:none}
+.qh h3{margin:0;font-size:16px;flex:1;line-height:1.6}
+.q .sub{margin:6px 0 0;font-size:13px;color:var(--warn);background:var(--warnb);border-radius:10px;padding:5px 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin-top:10px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:1px;transition:background .2s,transform .2s,box-shadow .2s}
+.opt:hover{background:#fbf5ee;transform:translateY(-2px);box-shadow:0 10px 20px -16px #7a523688}
+.opt b{color:var(--ink);font-size:14.5px}.opt span{font-size:12.3px;color:var(--soft);line-height:1.65}
+.opt[aria-pressed=true]{background:linear-gradient(180deg,#8d6141,#6e4a30);border-color:transparent}
+.opt[aria-pressed=true] b,.opt[aria-pressed=true] span{color:#fff}
+.q.done:not(.open) .opts,.q.done:not(.open) .whyq,.q.done:not(.open) .sub{display:none}
+.ans{display:none;font-size:13px;background:#f3e9dd;color:var(--brown);border-radius:999px;padding:2px 12px;font-weight:700;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.q.done:not(.open) .ans{display:inline-block}
+.edit{border:0;background:none;color:var(--car);font-weight:700;font-size:12.5px;text-decoration:underline dotted;text-underline-offset:4px;padding:0}
+.q:not(.done) .edit,.q.open .edit{display:none}
+details.whyq{margin-top:8px;font-size:13.5px}
+details.whyq summary{cursor:pointer;color:var(--car);font-weight:700;list-style:none;display:inline-flex;gap:6px;align-items:center}
+details.whyq summary::-webkit-details-marker{display:none}
+details.whyq p{margin:6px 0 0;background:#fbf6ef;border-radius:10px;padding:8px 12px;line-height:1.85}
+.res{position:sticky;top:76px}
+@media(max-width:980px){.res{position:static}}
+.wait{text-align:center;color:var(--soft);padding:30px 18px}
+.wait svg{width:120px;margin:0 auto 8px;display:block}
+.prog{height:8px;background:#efe3d5;border-radius:99px;overflow:hidden;margin:10px auto 0;max-width:280px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#b8834a,#7a5236);border-radius:99px;transition:width .4s}
+.receipt{background:#fffdf8;border:1px dashed #cdb59a;border-radius:8px;padding:12px 16px;font-size:13.3px;margin-bottom:14px}
+.receipt h4{margin:0 0 6px;color:var(--brown);font-size:13.5px;letter-spacing:.3px;display:flex;justify-content:space-between}
+.receipt .ln{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted #e3d3bf;padding:3px 0}
+.receipt .ln:last-child{border:0}
+.receipt .ln span{color:var(--soft)}.receipt .ln b{text-align:left;font-weight:700;color:var(--ink)}
+.rec{border-radius:20px;overflow:hidden;border:1px solid #e3cfb8;background:#fffdf9;box-shadow:0 18px 40px -30px #3a2a1f99;animation:fadein .4s ease both}
+.rec-h{background:linear-gradient(120deg,#6e4a30,#9a6b48);color:#fff;padding:16px 18px;position:relative}
+.rec-h small{display:block;font-size:12.5px;opacity:.85;font-weight:700}
+.rec-h h2{color:#fff;font-size:clamp(20px,2.6vw,25px);margin:2px 0 0;display:block}
+.rec-h h2::after{display:none}
+.rec-h .en{direction:ltr;unicode-bidi:isolate;display:block;font-size:13.5px;opacity:.9;margin-top:2px}
+.rec-h .pill{margin-top:8px}
+.rec-b{padding:14px 18px 6px}
+.rec-b h3{font-size:15.5px;margin:14px 0 6px;display:flex;gap:8px;align-items:center}
+.rec-b h3:first-child{margin-top:0}
+.rec-b p{margin:0 0 8px;font-size:14.3px}
+ol.why{margin:0;padding-inline-start:20px;font-size:14.2px}
+ol.why li{margin-bottom:3px}
+.pill.info{background:#e8edf3;color:#34506b}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chk li{background:#fbf8f4;border:1px solid #f0e6da;border-radius:12px;padding:7px 10px;font-size:13.8px;display:flex;gap:8px;align-items:flex-start}
+.chk input{margin-top:6px;accent-color:var(--brown);width:17px;height:17px;flex:none}
+.chk small{display:block;color:var(--soft);font-size:12.5px}
+.chk li.on{background:var(--okb);border-color:#cfe0bb}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.8px;margin:0}
+.kv dt{color:var(--brown);font-weight:700;white-space:nowrap}.kv dd{margin:0}
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:left;display:inline-block}
+pre.code{direction:ltr;text-align:left;background:#3a2a1f;color:#f7eee3;padding:9px 12px;border-radius:10px;overflow:auto;font-size:12.5px;margin:4px 0 8px;white-space:pre-wrap}
+.spss{direction:ltr;text-align:left;background:#f6eee5;border-radius:10px;padding:7px 12px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;margin:4px 0 8px;line-height:1.7}
+.tmpl{background:#fbf6ef;border-inline-start:4px solid var(--car);padding:8px 12px;border-radius:8px;font-size:13.8px;margin:4px 0 8px}
+.alts{display:grid;gap:8px}
+.altc{display:flex;gap:10px;align-items:center;text-align:right;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.altc:hover{background:#fbf5ee}
+.altc b{display:block;color:var(--brown);font-size:14.5px}.altc span{font-size:12.5px;color:var(--soft)}
+.altc .ar{margin-inline-start:auto;color:var(--car);font-weight:800}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+@media(max-width:560px){.twin{grid-template-columns:1fr}}
+.twin button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;text-align:right}
+.twin button[aria-pressed=true]{border-color:var(--brown);box-shadow:0 0 0 2px #7a523633;background:#fbf5ee}
+.twin small{display:block;color:var(--car);font-weight:700;font-size:12px}.twin b{color:var(--brown);font-size:14.5px}
+.refs-s{font-size:12.3px}
+.rec-f{padding:0 18px 14px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--brown)}
+.chip:hover{background:var(--deep)}
+/* cheat */
+.tw:has(.cheat){max-height:none}
+.cheat td{vertical-align:top;text-align:right;min-width:130px}
+.cheat th.rh{text-align:right;background:#f3ebe1;position:sticky;right:0;z-index:3;min-width:150px}
+.tb{border:0;background:#f6eee5;border-radius:8px;padding:3px 8px;margin:2px;font-size:13px;color:var(--brown);font-weight:700;display:inline-block;text-align:right}
+.tb:hover{background:#ead8c3}
+.tb.np{background:#fbeecb;color:#6b4500}.tb.m{background:#e8edf3;color:#34506b}
+.cheat .none{color:#bfb0a2}
+dialog#td{border:0;border-radius:22px;padding:0;width:min(760px,calc(100vw - 20px));max-height:calc(100vh - 30px);box-shadow:0 30px 70px -20px #1d120a}
+dialog#td::backdrop{background:rgba(42,27,16,.55)}
+dialog#td .rec{border:0;box-shadow:none;border-radius:0}
+dialog#td .x{position:absolute;inset-inline-end:12px;top:12px;border:0;background:#ffffff33;color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px}
+@media print{
+ body::before,header.hero,nav.tabs,.noprint,.credit,.toast,#tour,dialog{display:none!important}
+ .panel{display:none!important}#p-report{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <svg class="cup" viewBox="0 0 120 120" aria-hidden="true">
+   <g class="steam" fill="none" stroke="#c9a884" stroke-width="4" stroke-linecap="round"><path d="M44 30c-8-7 8-12 0-20"/><path d="M60 28c-8-7 8-12 0-20"/><path d="M76 30c-8-7 8-12 0-20"/></g>
+   <ellipse cx="58" cy="108" rx="48" ry="8" fill="#e2d3c2"/>
+   <path d="M90 52c18-2 20 26 2 30" fill="none" stroke="#d9c6b1" stroke-width="7"/>
+   <clipPath id="cupc"><path d="M22 40h72l-7 56c-1 7-6 11-13 11H42c-7 0-12-4-13-11z"/></clipPath>
+   <path d="M22 40h72l-7 56c-1 7-6 11-13 11H42c-7 0-12-4-13-11z" fill="#f7eee3"/>
+   <g clip-path="url(#cupc)"><g class="lvl"><rect x="10" y="74" width="100" height="50" fill="#8a5a38"/><path d="M10 74c12-4 22 4 34 0s22-4 34 0 22 4 32 0v6H10z" fill="#c89466"/></g></g>
+   <g fill="none" stroke="#7a5236" stroke-width="2.6" stroke-linecap="round"><path d="M58 52v10M58 62l-14 12M58 62l14 12"/></g>
+   <g fill="#b8834a" stroke="#7a5236" stroke-width="1.6"><circle cx="58" cy="50" r="4.5"/><circle cx="44" cy="76" r="4.5"/><circle cx="72" cy="76" r="4.5" fill="#f7eee3"/></g>
+   <path d="M22 40h72l-7 56c-1 7-6 11-13 11H42c-7 0-12-4-13-11z" fill="none" stroke="#7a5236" stroke-width="2.4"/>
+   <ellipse cx="58" cy="40" rx="36" ry="5" fill="none" stroke="#7a5236" stroke-width="2.4"/>
+  </svg>
+  <div>
+   <h1>آزمون‌یاب<small>انتخاب آزمون آماری درست، با دلیلش</small></h1>
+   <p>چند پرسش ساده دربارهٔ داده‌هایتان جواب دهید تا آزمون مناسب را همراه با پیش‌فرض‌ها، جایگزین ناپارامتری، اندازهٔ اثر، مسیر SPSS و منبع علمی ببینید.</p>
+  </div>
+  <div class="acts">
+   <button class="btn ghost" id="tourBtn" type="button" data-tour="main">☕ راهنما</button>
+   <button class="btn ghost" id="resetBtn" type="button">شروع دوباره</button>
+   <button class="btn" type="button" data-go="report">گزارش PDF</button>
+  </div>
+ </div>
+</header>
+<nav class="tabs" aria-label="بخش‌ها"><div class="wrap" role="tablist">
+ <button class="tab" role="tab" data-tab="wiz" aria-selected="true"><span class="dot" id="d-wiz"></span>انتخاب آزمون</button>
+ <span class="grp">یادگیری</span>
+ <button class="tab" role="tab" data-tab="cheat">جدول راهنمای آزمون‌ها</button>
+ <button class="tab" role="tab" data-tab="learn">مفاهیم و اشتباه‌های رایج</button>
+ <span class="grp">خروجی</span>
+ <button class="tab" role="tab" data-tab="report">گزارش نهایی</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- WIZARD -->
+<section class="panel on" id="p-wiz">
+ <h2>کدام آزمون؟</h2>
+ <p class="lead">به ترتیب به پرسش‌ها جواب دهید؛ هر پرسش فقط وقتی می‌آید که لازم باشد. زیر هر پرسش «چرا این را می‌پرسیم؟» دلیل علمی‌اش را می‌گوید. هر جوابی را بعداً می‌توانید عوض کنید. <button class="lnk" data-go="learn">مفاهیم پایه</button> · <button class="lnk" data-tour="main">☕ راهنمای قدم‌به‌قدم</button></p>
+ <div class="demo-row noprint" id="demoRow"><span class="hint">یا یک نمونهٔ آماده را ببینید:</span></div>
+ <div class="wiz">
+  <div class="qs" id="qs"></div>
+  <div class="res" id="res"></div>
+ </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section class="panel" id="p-cheat">
+ <h2>جدول راهنمای آزمون‌ها</h2>
+ <p class="lead">نقشهٔ کلی انتخاب آزمون در یک نگاه: سطرها نوع پیامد و ستون‌ها طرح پژوهش‌اند. روی نام هر آزمون بزنید تا پیش‌فرض‌ها، اندازهٔ اثر، مسیر SPSS و منابعش را ببینید. رنگ قهوه‌ای پارامتری، زرد ناپارامتری یا دقیق و آبی مدل رگرسیونی است.</p>
+ <div class="card"><h3>مقایسه و رابطه</h3><div class="tw"><table class="cheat" id="cheat1"></table></div></div>
+ <div class="grid2">
+  <div class="card"><h3>پیش‌بینی و کنترل مخدوش‌کننده‌ها (رگرسیون)</h3><div class="tw"><table class="cheat" id="cheat2"></table></div></div>
+  <div class="card"><h3>توافق ارزیابان و پایایی</h3><div class="tw"><table class="cheat" id="cheat3"></table></div></div>
+ </div>
+ <p class="hint">این جدول بر پایهٔ منابع پایهٔ آمار پزشکی (Altman، ۱۹۹۱؛ Field، ۲۰۱۸؛ Mishra و همکاران، ۲۰۱۹) تنظیم شده و برای حالت‌های پیچیده‌تر جایگزین مشورت با آمارگر نیست.</p>
+</section>
+
+<!-- LEARN -->
+<section class="panel" id="p-learn">
+ <h2>مفاهیم و اشتباه‌های رایج</h2>
+ <p class="lead">پیش از انتخاب آزمون، این چند مفهوم را بشناسید. هر تعریف یک توضیح ساده و یک منبع دارد.</p>
+ <div class="gl" id="gloss"></div>
+ <h3 class="g-grp">اشتباه‌های رایج در پایان‌نامه‌ها</h3>
+ <div class="mist" id="mist"></div>
+</section>
+
+<!-- REPORT -->
+<section class="panel" id="p-report">
+ <div class="noprint">
+  <h2>گزارش نهایی</h2>
+  <p class="lead">این گزارش جواب‌های شما، آزمون پیشنهادی، دلیل انتخاب، فهرست پیش‌فرض‌ها، جایگزین‌ها و یک متن آماده برای بخش «روش تجزیه و تحلیل داده‌ها» در فصل سوم پایان‌نامه را دارد. نام متغیرها را بنویسید تا در متن قرار بگیرند.</p>
+  <div class="card">
+   <div class="row">
+    <label class="f" style="flex:1 1 260px">عنوان پژوهش (اختیاری)<input type="text" id="rp-title" placeholder="مثلاً اثر آموزش بر اضطراب بیماران"></label>
+    <label class="f" style="flex:1 1 200px">پژوهشگر (اختیاری)<input type="text" id="rp-who"></label>
+   </div>
+   <div class="row" style="margin-top:10px">
+    <label class="f" style="flex:1 1 220px">نام متغیر پیامد (وابسته)<input type="text" id="rp-y" placeholder="مثلاً نمرهٔ اضطراب"></label>
+    <label class="f" style="flex:1 1 220px">نام متغیر گروه یا مستقل<input type="text" id="rp-x" placeholder="مثلاً گروه مداخله و کنترل"></label>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <button class="btn" id="rp-print">چاپ یا ذخیرهٔ PDF</button>
+    <button class="btn ghost" id="rp-doc">دانلود Word</button>
+    <button class="btn ghost" id="rp-copy">کپی برای Word</button>
+   </div>
+   <p class="hint" style="margin-bottom:0">در پنجرهٔ چاپ، مقصد را «Save as PDF» بگذارید.</p>
+  </div>
+ </div>
+ <div class="rep" id="report"></div>
+</section>
+
+</div></main>
+<a class="credit" id="hostCredit" href="../" title="هاب هلکانو">از کافهٔ <b>Healcono</b></a>
+<dialog id="td" aria-label="جزئیات آزمون"></dialog>
+<div id="tour" hidden><div class="shade"></div><div id="tourHi"></div><div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="th"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#c9a884" stroke-width="2" stroke-linecap="round"><path d="M18 9c-3-3 3-5 0-8"/><path d="M26 9c-3-3 3-5 0-8"/></g><path d="M36 20c7-1 8 11 1 13" fill="none" stroke="#d9c6b1" stroke-width="3.5"/><path d="M8 14h30l-3 24c-.5 4-3 6-7 6H18c-4 0-6.5-2-7-6z" fill="#f7eee3" stroke="#7a5236" stroke-width="2"/><circle cx="18" cy="26" r="2" fill="#3a2a1f"/><circle cx="28" cy="26" r="2" fill="#3a2a1f"/><path d="M19 32c2.5 2.5 6.5 2.5 9 0" fill="none" stroke="#3a2a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="30" r="1.8" fill="#e8b5a0"/><circle cx="31" cy="30" r="1.8" fill="#e8b5a0"/></svg><div style="flex:1"><small>باریستای راهنما <span id="tourN" class="tn"></span></small><b id="tourT"></b></div><button id="tourClose" type="button" aria-label="بستن راهنما">✕</button></div><p id="tourX"></p><div class="tf"><button id="tourPrev" class="btn sm ghost" type="button">قبلی</button><button id="tourNext" class="btn sm" type="button">بعدی</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/*DATA-START*/
+const REFS={
+ welch47:'Welch BL. The generalization of "Student\'s" problem when several different population variances are involved. Biometrika. 1947;34(1–2):28–35.',
+ welch51:'Welch BL. On the comparison of several mean values: an alternative approach. Biometrika. 1951;38(3–4):330–336.',
+ student:'Student. The probable error of a mean. Biometrika. 1908;6(1):1–25.',
+ delacre:'Delacre M, Lakens D, Leys C. Why psychologists should by default use Welch\'s t-test instead of Student\'s t-test. International Review of Social Psychology. 2017;30(1):92–101.',
+ delacre19:'Delacre M, Leys C, Mora YL, Lakens D. Taking parametric assumptions seriously: arguments for the use of Welch\'s F-test instead of the classical F-test in one-way ANOVA. International Review of Social Psychology. 2019;32(1):13.',
+ ruxton:'Ruxton GD. The unequal variance t-test is an underused alternative to Student\'s t-test and the Mann–Whitney U test. Behavioral Ecology. 2006;17(4):688–690.',
+ zimmerman:'Zimmerman DW. A note on preliminary tests of equality of variances. British Journal of Mathematical and Statistical Psychology. 2004;57(1):173–181.',
+ shapiro:'Shapiro SS, Wilk MB. An analysis of variance test for normality (complete samples). Biometrika. 1965;52(3–4):591–611.',
+ ghasemi:'Ghasemi A, Zahediasl S. Normality tests for statistical analysis: a guide for non-statisticians. International Journal of Endocrinology and Metabolism. 2012;10(2):486–489.',
+ lumley:'Lumley T, Diehr P, Emerson S, Chen L. The importance of the normality assumption in large public health data sets. Annual Review of Public Health. 2002;23:151–169.',
+ fagerland12:'Fagerland MW. t-tests, non-parametric tests, and large studies—a paradox of statistical practice? BMC Medical Research Methodology. 2012;12:78.',
+ norman:'Norman G. Likert scales, levels of measurement and the "laws" of statistics. Advances in Health Sciences Education. 2010;15(5):625–632.',
+ field:'Field A. Discovering Statistics Using IBM SPSS Statistics. 5th ed. London: SAGE; 2018.',
+ altman91:'Altman DG. Practical Statistics for Medical Research. London: Chapman & Hall; 1991.',
+ mishra:'Mishra P, Pandey CM, Singh U, Keshri A, Sabaretnam M. Selection of appropriate statistical methods for data analysis. Annals of Cardiac Anaesthesia. 2019;22(3):297–301.',
+ tukey:'Tukey JW. Comparing individual means in the analysis of variance. Biometrics. 1949;5(2):99–114.',
+ gameshowell:'Games PA, Howell JF. Pairwise multiple comparison procedures with unequal n\'s and/or variances: a Monte Carlo study. Journal of Educational Statistics. 1976;1(2):113–125.',
+ greenhouse:'Greenhouse SW, Geisser S. On methods in the analysis of profile data. Psychometrika. 1959;24(2):95–112.',
+ mauchly:'Mauchly JW. Significance test for sphericity of a normal n-variate distribution. Annals of Mathematical Statistics. 1940;11(2):204–209.',
+ holm:'Holm S. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics. 1979;6(2):65–70.',
+ mannwhitney:'Mann HB, Whitney DR. On a test of whether one of two random variables is stochastically larger than the other. Annals of Mathematical Statistics. 1947;18(1):50–60.',
+ hart:'Hart A. Mann–Whitney test is not just a test of medians: differences in spread can be important. BMJ. 2001;323(7309):391–393.',
+ wilcoxon:'Wilcoxon F. Individual comparisons by ranking methods. Biometrics Bulletin. 1945;1(6):80–83.',
+ dixonmood:'Dixon WJ, Mood AM. The statistical sign test. Journal of the American Statistical Association. 1946;41(236):557–566.',
+ kruskal:'Kruskal WH, Wallis WA. Use of ranks in one-criterion variance analysis. Journal of the American Statistical Association. 1952;47(260):583–621.',
+ dunn:'Dunn OJ. Multiple comparisons using rank sums. Technometrics. 1964;6(3):241–252.',
+ friedman:'Friedman M. The use of ranks to avoid the assumption of normality implicit in the analysis of variance. Journal of the American Statistical Association. 1937;32(200):675–701.',
+ tomczak:'Tomczak M, Tomczak E. The need to report effect size estimates revisited. An overview of some recommended measures of effect size. Trends in Sport Sciences. 2014;1(21):19–25.',
+ pearson1900:'Pearson K. On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. Philosophical Magazine. 1900;50(302):157–175.',
+ cochran54:'Cochran WG. Some methods for strengthening the common χ² tests. Biometrics. 1954;10(4):417–451.',
+ kim17:'Kim HY. Statistical notes for clinical researchers: chi-squared test and Fisher\'s exact test. Restorative Dentistry & Endodontics. 2017;42(2):152–155.',
+ fisher34:'Fisher RA. Statistical Methods for Research Workers. 5th ed. Edinburgh: Oliver and Boyd; 1934.',
+ freemanhalton:'Freeman GH, Halton JH. Note on an exact treatment of contingency, goodness of fit and other problems of significance. Biometrika. 1951;38(1–2):141–149.',
+ mcnemar:'McNemar Q. Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika. 1947;12(2):153–157.',
+ fagerland13:'Fagerland MW, Lydersen S, Laake P. The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional. BMC Medical Research Methodology. 2013;13:91.',
+ bowker:'Bowker AH. A test for symmetry in contingency tables. Journal of the American Statistical Association. 1948;43(244):572–574.',
+ stuart:'Stuart A. A test for homogeneity of the marginal distributions in a two-way classification. Biometrika. 1955;42(3–4):412–416.',
+ cochran50:'Cochran WG. The comparison of percentages in matched samples. Biometrika. 1950;37(3–4):256–266.',
+ clopper:'Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika. 1934;26(4):404–413.',
+ schober:'Schober P, Boer C, Schwarte LA. Correlation coefficients: appropriate use and interpretation. Anesthesia & Analgesia. 2018;126(5):1763–1768.',
+ spearman:'Spearman C. The proof and measurement of association between two things. American Journal of Psychology. 1904;15(1):72–101.',
+ kendall:'Kendall MG. A new measure of rank correlation. Biometrika. 1938;30(1–2):81–93.',
+ bland86:'Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. Lancet. 1986;1(8476):307–310.',
+ kaplanmeier:'Kaplan EL, Meier P. Nonparametric estimation from incomplete observations. Journal of the American Statistical Association. 1958;53(282):457–481.',
+ mantel:'Mantel N. Evaluation of survival data and two new rank order statistics arising in its consideration. Cancer Chemotherapy Reports. 1966;50(3):163–170.',
+ bland04:'Bland JM, Altman DG. The logrank test. BMJ. 2004;328(7447):1073.',
+ cox72:'Cox DR. Regression models and life-tables. Journal of the Royal Statistical Society: Series B. 1972;34(2):187–220.',
+ peduzzi95:'Peduzzi P, Concato J, Feinstein AR, Holford TR. Importance of events per independent variable in proportional hazards regression analysis. II. Accuracy and precision of regression estimates. Journal of Clinical Epidemiology. 1995;48(12):1503–1510.',
+ peduzzi96:'Peduzzi P, Concato J, Kemper E, Holford TR, Feinstein AR. A simulation study of the number of events per variable in logistic regression analysis. Journal of Clinical Epidemiology. 1996;49(12):1373–1379.',
+ riley20:'Riley RD, Ensor J, Snell KIE, Harrell FE, Martin GP, Reitsma JB, et al. Calculating the sample size required for developing a clinical prediction model. BMJ. 2020;368:m441.',
+ green91:'Green SB. How many subjects does it take to do a regression analysis? Multivariate Behavioral Research. 1991;26(3):499–510.',
+ hosmer:'Hosmer DW, Lemeshow S, Sturdivant RX. Applied Logistic Regression. 3rd ed. Hoboken: Wiley; 2013.',
+ mccullagh:'McCullagh P. Regression models for ordinal data. Journal of the Royal Statistical Society: Series B. 1980;42(2):109–142.',
+ coxe09:'Coxe S, West SG, Aiken LS. The analysis of count data: a gentle introduction to Poisson regression and its alternatives. Journal of Personality Assessment. 2009;91(2):121–136.',
+ brown15:'Brown H, Prescott R. Applied Mixed Models in Medicine. 3rd ed. Chichester: Wiley; 2015.',
+ liangzeger:'Liang KY, Zeger SL. Longitudinal data analysis using generalized linear models. Biometrika. 1986;73(1):13–22.',
+ cohen60:'Cohen J. A coefficient of agreement for nominal scales. Educational and Psychological Measurement. 1960;20(1):37–46.',
+ cohen68:'Cohen J. Weighted kappa: nominal scale agreement with provision for scaled disagreement or partial credit. Psychological Bulletin. 1968;70(4):213–220.',
+ landis:'Landis JR, Koch GG. The measurement of observer agreement for categorical data. Biometrics. 1977;33(1):159–174.',
+ fleiss71:'Fleiss JL. Measuring nominal scale agreement among many raters. Psychological Bulletin. 1971;76(5):378–382.',
+ hayes07:'Hayes AF, Krippendorff K. Answering the call for a standard reliability measure for coding data. Communication Methods and Measures. 2007;1(1):77–89.',
+ koo:'Koo TK, Li MY. A guideline of selecting and reporting intraclass correlation coefficients for reliability research. Journal of Chiropractic Medicine. 2016;15(2):155–163.',
+ shrout:'Shrout PE, Fleiss JL. Intraclass correlations: uses in assessing rater reliability. Psychological Bulletin. 1979;86(2):420–428.'
+};
+
+/* fam: p پارامتری، np ناپارامتری، ex دقیق، m مدل، ag توافق
+   as: [پیش‌فرض، راه بررسی] */
+const T={
+ welch_t:{fa:'آزمون t دو نمونهٔ مستقل (ولچ)',en:"Welch's independent-samples t-test",fam:'p',
+  what:'میانگین یک متغیر کمّی را بین دو گروه مستقل مقایسه می‌کند و برابری واریانس دو گروه را فرض نمی‌کند.',
+  as:[['هر فرد فقط در یک گروه است و مشاهده‌ها از هم مستقل‌اند','از طراحی پژوهش معلوم است؛ اگر همان افراد دو بار سنجیده شده‌اند، t زوجی لازم است'],
+   ['پیامد کمّی (فاصله‌ای یا نسبی) است','نمرهٔ کل پرسشنامهٔ چندگویه‌ای معمولاً کمّی حساب می‌شود'],
+   ['توزیع پیامد در هر گروه تقریباً نرمال است، یا هر گروه حدود ۳۰ نفر یا بیشتر دارد و چولگی شدید یا دادهٔ پرت ندارد','آزمون شاپیرو-ویلک و نمودار Q-Q جداگانه برای هر گروه']],
+  note:'برابری واریانس لازم نیست. اگر واریانس‌ها و حجم گروه‌ها برابر باشند، t استیودنت تقریباً همین نتیجه را می‌دهد. انتخاب بین این دو با پیش‌آزمون لون توصیه نمی‌شود، چون خطای کلی را بالا می‌برد.',
+  eff:'d کوهن (یا g هجز برای نمونهٔ کوچک) و تفاوت میانگین‌ها، هر دو با فاصلهٔ اطمینان ۹۵٪',
+  spss:'Analyze › Compare Means › Independent-Samples T Test (سطر Equal variances not assumed را گزارش کنید)',
+  r:'t.test(y ~ group, data = d)   # R uses Welch by default',
+  rep:'میانگین «پیامد» در گروه الف (M = …، SD = …) با گروه ب (M = …، SD = …) تفاوت معنادار داشت؛ t(df) = …، p = …، d = … (CI ۹۵٪: … تا …).',
+  m:'نرمال بودن توزیع در هر گروه با آزمون شاپیرو-ویلک و نمودار Q-Q بررسی شد و چون این نسخه به فرض برابری واریانس‌ها نیاز ندارد، آزمون t ولچ به کار رفت.',
+  refs:['welch47','delacre','ruxton','zimmerman','shapiro']},
+ paired_t:{fa:'آزمون t زوجی (وابسته)',en:'Paired-samples t-test',fam:'p',
+  what:'میانگین یک متغیر کمّی را در دو اندازه‌گیری از همان افراد (مثلاً پیش و پس از مداخله) یا در جفت‌های همسان‌شده مقایسه می‌کند.',
+  as:[['هر مشاهده در اندازه‌گیری اول دقیقاً با یک مشاهده در اندازه‌گیری دوم جفت است و جفت‌ها از هم مستقل‌اند','از طراحی پژوهش'],
+   ['تفاضل دو اندازه‌گیری تقریباً نرمال است (نه خود داده‌ها)','ستون «پس منهای پیش» را بسازید و شاپیرو-ویلک و Q-Q را روی آن اجرا کنید'],
+   ['تفاضل‌ها دادهٔ پرت شدید ندارند','نمودار جعبه‌ای ستون تفاضل']],
+  eff:'میانگین تفاضل با CI ۹۵٪ و d_z (میانگین تفاضل تقسیم بر انحراف معیار تفاضل)',
+  spss:'Analyze › Compare Means › Paired-Samples T Test',
+  r:'t.test(d$post, d$pre, paired = TRUE)',
+  rep:'میانگین «پیامد» پس از مداخله (M = …، SD = …) نسبت به پیش از آن (M = …، SD = …) به طور معنادار تغییر کرد؛ t(df) = …، p = …، d_z = ….',
+  m:'نرمال بودن توزیع تفاضل دو اندازه‌گیری با آزمون شاپیرو-ویلک و نمودار Q-Q بررسی شد.',
+  refs:['student','field','shapiro']},
+ one_t:{fa:'آزمون t تک‌نمونه‌ای',en:'One-sample t-test',fam:'p',
+  what:'میانگین یک نمونه را با یک عدد معین (نقطهٔ برش، میانگین کشوری یا وسط طیف) مقایسه می‌کند.',
+  as:[['مشاهده‌ها از هم مستقل‌اند','از طراحی پژوهش'],['توزیع پیامد تقریباً نرمال است یا حجم نمونه حدود ۳۰ یا بیشتر است و چولگی شدید ندارد','شاپیرو-ویلک و نمودار Q-Q']],
+  eff:'d = (میانگین منهای مقدار معیار) تقسیم بر انحراف معیار؛ تفاوت میانگین با مقدار معیار با CI ۹۵٪',
+  spss:'Analyze › Compare Means › One-Sample T Test (مقدار معیار را در Test Value بنویسید)',
+  r:'t.test(d$y, mu = 50)',
+  rep:'میانگین «پیامد» (M = …، SD = …) با مقدار معیار … تفاوت معنادار داشت؛ t(df) = …، p = …، d = ….',
+  m:'نرمال بودن توزیع با آزمون شاپیرو-ویلک بررسی شد.',
+  refs:['student','field']},
+ anova:{fa:'تحلیل واریانس یک‌طرفه (ANOVA)',en:'One-way ANOVA',fam:'p',
+  what:'میانگین یک متغیر کمّی را بین سه گروه مستقل یا بیشتر مقایسه می‌کند. آزمون کلی است؛ اگر معنادار شد، آزمون تعقیبی نشان می‌دهد کدام گروه‌ها با هم فرق دارند.',
+  as:[['هر فرد فقط در یک گروه است','از طراحی پژوهش'],['توزیع پیامد در هر گروه تقریباً نرمال است','شاپیرو-ویلک و Q-Q برای هر گروه، یا روی باقیمانده‌ها'],
+   ['واریانس گروه‌ها تقریباً برابر است','بزرگ‌ترین انحراف معیار کمتر از دو برابر کوچک‌ترین باشد؛ اگر حجم گروه‌ها نابرابر است، با کمترین تردید ANOVA ولچ را انتخاب کنید']],
+  post:'آزمون تعقیبی توکی (Tukey HSD)',
+  eff:'اِتا مجذور (η²)، یا اُمگا مجذور (ω²) که در نمونهٔ کوچک سوگیری کمتری دارد',
+  spss:'Analyze › Compare Means › One-Way ANOVA (Post Hoc: Tukey؛ Options: Descriptive و Welch)',
+  r:'fit <- aov(y ~ group, data = d); summary(fit); TukeyHSD(fit)',
+  rep:'میانگین «پیامد» بین گروه‌ها تفاوت معنادار داشت؛ F(df1، df2) = …، p = …، ω² = …. آزمون تعقیبی توکی نشان داد گروه … با گروه … تفاوت دارد (p = …).',
+  m:'نرمال بودن توزیع در هر گروه با آزمون شاپیرو-ویلک و همگنی واریانس‌ها با مقایسهٔ انحراف معیارها بررسی شد و مقایسه‌های دوبه‌دو با آزمون تعقیبی توکی انجام شد.',
+  refs:['field','tukey','delacre19']},
+ welch_anova:{fa:'تحلیل واریانس ولچ',en:"Welch's ANOVA (Welch's F-test)",fam:'p',
+  what:'مثل ANOVA یک‌طرفه میانگین سه گروه یا بیشتر را مقایسه می‌کند، اما برابری واریانس گروه‌ها را فرض نمی‌کند. وقتی واریانس‌ها یا حجم گروه‌ها نابرابر است، انتخاب امن‌تری است.',
+  as:[['هر فرد فقط در یک گروه است','از طراحی پژوهش'],['توزیع پیامد در هر گروه تقریباً نرمال است','شاپیرو-ویلک و Q-Q برای هر گروه']],
+  post:'آزمون تعقیبی گیمز-هاول (Games-Howell)',
+  eff:'ω² یا η² تقریبی',
+  spss:'Analyze › Compare Means › One-Way ANOVA (Options: Welch؛ Post Hoc: Games-Howell)',
+  r:'oneway.test(y ~ group, data = d, var.equal = FALSE)\nrstatix::games_howell_test(d, y ~ group)',
+  rep:'میانگین «پیامد» بین گروه‌ها تفاوت معنادار داشت؛ F ولچ(df1، df2) = …، p = …. آزمون گیمز-هاول نشان داد …',
+  m:'نرمال بودن توزیع در هر گروه با آزمون شاپیرو-ویلک بررسی شد. به دلیل نابرابری واریانس‌ها از تحلیل واریانس ولچ و آزمون تعقیبی گیمز-هاول استفاده شد.',
+  refs:['welch51','delacre19','gameshowell']},
+ rm_anova:{fa:'تحلیل واریانس با اندازه‌گیری‌های مکرر',en:'Repeated-measures ANOVA',fam:'p',
+  what:'میانگین یک متغیر کمّی را در سه نوبت اندازه‌گیری یا بیشتر از همان افراد مقایسه می‌کند.',
+  as:[['توزیع پیامد در هر نوبت (یا باقیمانده‌ها) تقریباً نرمال است','شاپیرو-ویلک و Q-Q'],
+   ['کرویت: واریانس تفاضل هر جفت از نوبت‌ها تقریباً برابر است','آزمون ماچلی؛ اگر برقرار نبود، نتیجه را با تصحیح گرین‌هاوس-گیسر گزارش کنید'],
+   ['همهٔ افراد در همهٔ نوبت‌ها داده دارند','فردی که یک نوبت را ندارد کنار گذاشته می‌شود؛ با دادهٔ گم‌شدهٔ زیاد، مدل خطی آمیخته بهتر است']],
+  post:'مقایسهٔ زوجی نوبت‌ها با تصحیح بونفرونی یا هولم',
+  eff:'اِتا مجذور تفکیکی (partial η²) یا اتای تعمیم‌یافته',
+  spss:'Analyze › General Linear Model › Repeated Measures (Options: Compare main effects با Bonferroni)',
+  r:'afex::aov_ez(id = "id", dv = "y", data = d, within = "time")',
+  rep:'میانگین «پیامد» در طول زمان تغییر معنادار داشت؛ F(df1، df2) = …، p = …، partial η² = … (با تصحیح گرین‌هاوس-گیسر، ε = …).',
+  m:'کرویت با آزمون ماچلی بررسی شد و در صورت برقرار نبودن، تصحیح گرین‌هاوس-گیسر به کار رفت. مقایسه‌های زوجی با تصحیح بونفرونی انجام شد.',
+  refs:['greenhouse','mauchly','field','holm']},
+ mann_whitney:{fa:'آزمون من-ویتنی (U)',en:'Mann–Whitney U test (Wilcoxon rank-sum)',fam:'np',
+  what:'دو گروه مستقل را بر اساس رتبهٔ داده‌ها مقایسه می‌کند. برای پیامد رتبه‌ای یا کمّیِ غیرنرمال مناسب است.',
+  as:[['هر فرد فقط در یک گروه است و مشاهده‌ها مستقل‌اند','از طراحی پژوهش'],['پیامد دست‌کم رتبه‌ای است','از نوع متغیر'],
+   ['برای اینکه نتیجه را «تفاوت میانه‌ها» بخوانید، شکل توزیع دو گروه باید مشابه باشد؛ وگرنه نتیجه دربارهٔ احتمال بزرگ‌تر بودن مقدارهای یک گروه است','هیستوگرام دو گروه را کنار هم ببینید']],
+  eff:'r = Z تقسیم بر جذر N، یا همبستگی رتبه‌ای دورشته‌ای (rank-biserial)',
+  spss:'Analyze › Nonparametric Tests › Legacy Dialogs › 2 Independent Samples (Mann-Whitney U)',
+  r:'wilcox.test(y ~ group, data = d)',
+  rep:'«پیامد» در گروه الف (میانه = …، دامنهٔ میان‌چارکی = …) با گروه ب (میانه = …، IQR = …) تفاوت معنادار داشت؛ U = …، Z = …، p = …، r = ….',
+  m:'به دلیل نرمال نبودن توزیع (یا رتبه‌ای بودن پیامد)، دو گروه با آزمون من-ویتنی مقایسه شدند و میانه و دامنهٔ میان‌چارکی گزارش شد.',
+  refs:['mannwhitney','hart','tomczak']},
+ wilcoxon_sr:{fa:'آزمون رتبه‌های علامت‌دار ویلکاکسون',en:'Wilcoxon signed-rank test',fam:'np',
+  what:'دو اندازه‌گیری وابسته (پیش و پس، یا جفت‌های همسان) را بدون فرض نرمال بودن مقایسه می‌کند.',
+  as:[['جفت‌ها از هم مستقل‌اند','از طراحی پژوهش'],
+   ['تفاضل‌ها را می‌توان رتبه‌بندی کرد و توزیعشان تقریباً متقارن است','هیستوگرام تفاضل‌ها؛ اگر خیلی نامتقارن است یا پیامد فقط چند سطح رتبه‌ای دارد، آزمون علامت مطمئن‌تر است']],
+  eff:'r = Z تقسیم بر جذر N (N تعداد جفت‌ها)',
+  spss:'Analyze › Nonparametric Tests › Legacy Dialogs › 2 Related Samples (Wilcoxon)',
+  r:'wilcox.test(d$post, d$pre, paired = TRUE)',
+  rep:'میانهٔ «پیامد» پس از مداخله (…، IQR = …) نسبت به پیش از آن (…، IQR = …) تغییر معنادار داشت؛ Z = …، p = …، r = ….',
+  m:'به دلیل نرمال نبودن توزیع تفاضل‌ها، دو اندازه‌گیری با آزمون رتبه‌های علامت‌دار ویلکاکسون مقایسه شدند.',
+  refs:['wilcoxon','tomczak']},
+ wilcoxon_1:{fa:'آزمون ویلکاکسون تک‌نمونه‌ای',en:'One-sample Wilcoxon signed-rank test',fam:'np',
+  what:'میانهٔ یک نمونه را با یک عدد معین مقایسه می‌کند، بدون فرض نرمال بودن.',
+  as:[['مشاهده‌ها مستقل‌اند','از طراحی پژوهش'],['توزیع حول میانه تقریباً متقارن است','هیستوگرام؛ اگر خیلی نامتقارن است، آزمون علامت']],
+  eff:'r = Z تقسیم بر جذر N',
+  spss:'Analyze › Nonparametric Tests › One Sample (Compare median to hypothesized)',
+  r:'wilcox.test(d$y, mu = 3)',
+  rep:'میانهٔ «پیامد» (… ، IQR = …) با مقدار معیار … تفاوت معنادار داشت؛ Z = …، p = …، r = ….',
+  m:'به دلیل نرمال نبودن توزیع، میانه با آزمون ویلکاکسون تک‌نمونه‌ای با مقدار معیار مقایسه شد.',
+  refs:['wilcoxon']},
+ sign_test:{fa:'آزمون علامت',en:'Sign test',fam:'np',
+  what:'فقط جهت تغییر (مثبت یا منفی) را می‌شمارد. کمترین پیش‌فرض را دارد و برای داده‌های رتبه‌ای با چند سطح محدود یا تفاضل‌های نامتقارن مناسب است.',
+  as:[['جفت‌ها از هم مستقل‌اند','از طراحی پژوهش'],['جفت‌های بدون تغییر (گره‌ها) کنار گذاشته می‌شوند','تعدادشان را گزارش کنید']],
+  eff:'نسبت تغییرهای مثبت با CI ۹۵٪',
+  spss:'Analyze › Nonparametric Tests › Legacy Dialogs › 2 Related Samples (Sign)',
+  r:'binom.test(sum(diff > 0), sum(diff != 0))',
+  rep:'از … جفتِ دارای تغییر، … مورد افزایش داشتند؛ آزمون علامت p = ….',
+  m:'تغییرها با آزمون علامت بررسی شد.',
+  refs:['dixonmood']},
+ kruskal:{fa:'آزمون کروسکال-والیس',en:'Kruskal–Wallis H test',fam:'np',
+  what:'سه گروه مستقل یا بیشتر را بر اساس رتبه مقایسه می‌کند؛ همتای ناپارامتری ANOVA یک‌طرفه.',
+  as:[['هر فرد فقط در یک گروه است','از طراحی پژوهش'],['پیامد دست‌کم رتبه‌ای است','از نوع متغیر'],['برای تفسیر به عنوان تفاوت میانه‌ها، شکل توزیع گروه‌ها مشابه باشد','هیستوگرام یا نمودار جعبه‌ای گروه‌ها']],
+  post:'آزمون دان (Dunn) با تصحیح بونفرونی یا هولم',
+  eff:'اپسیلون مجذور (ε²) یا η²_H',
+  spss:'Analyze › Nonparametric Tests › Independent Samples (مقایسه‌های زوجی دان را خودش می‌دهد) یا Legacy Dialogs › K Independent Samples',
+  r:'kruskal.test(y ~ group, data = d)\nrstatix::dunn_test(d, y ~ group, p.adjust.method = "holm")',
+  rep:'«پیامد» بین گروه‌ها تفاوت معنادار داشت؛ H(df) = …، p = …، ε² = …. آزمون دان با تصحیح هولم نشان داد …',
+  m:'به دلیل نرمال نبودن توزیع (یا رتبه‌ای بودن پیامد) از آزمون کروسکال-والیس و برای مقایسه‌های دوبه‌دو از آزمون دان با تصحیح هولم استفاده شد.',
+  refs:['kruskal','dunn','holm','tomczak']},
+ friedman:{fa:'آزمون فریدمن',en:'Friedman test',fam:'np',
+  what:'سه اندازه‌گیری وابسته یا بیشتر از همان افراد را بر اساس رتبه مقایسه می‌کند؛ همتای ناپارامتری ANOVA مکرر.',
+  as:[['افراد از هم مستقل‌اند و هر فرد در همهٔ نوبت‌ها داده دارد','از طراحی پژوهش'],['پیامد دست‌کم رتبه‌ای است','از نوع متغیر']],
+  post:'ویلکاکسون زوجی با تصحیح هولم',
+  eff:'ضریب هماهنگی کندال (W)',
+  spss:"Analyze › Nonparametric Tests › Legacy Dialogs › K Related Samples (Friedman و Kendall's W)",
+  r:'friedman.test(y ~ time | id, data = d)',
+  rep:'«پیامد» در طول زمان تغییر معنادار داشت؛ χ²F(df) = …، p = …، W کندال = ….',
+  m:'به دلیل نرمال نبودن توزیع، نوبت‌ها با آزمون فریدمن و مقایسه‌های زوجی با آزمون ویلکاکسون و تصحیح هولم مقایسه شدند.',
+  refs:['friedman','holm','tomczak']},
+ chi2:{fa:'آزمون خی‌دو استقلال',en:'Pearson chi-square test of independence',fam:'np',
+  what:'بررسی می‌کند توزیع یک متغیر کیفی در گروه‌های مختلف یکسان است یا نه (جدول توافقی).',
+  as:[['هر فرد فقط در یک خانهٔ جدول شمرده می‌شود','از طراحی پژوهش؛ برای داده‌های زوجی آزمون مک‌نمار لازم است'],
+   ['هیچ خانه‌ای فراوانی مورد انتظار کمتر از ۱ ندارد و حداکثر ۲۰٪ خانه‌ها کمتر از ۵ دارند (در جدول ۲×۲ همهٔ خانه‌ها ۵ یا بیشتر)','SPSS زیر جدول خی‌دو درصد خانه‌های با فراوانی مورد انتظار کمتر از ۵ را می‌نویسد'],
+   ['داده‌ها فراوانی خام‌اند، نه درصد یا میانگین','از جدول داده']],
+  post:'برای جدول بزرگ‌تر از ۲×۲: خانه‌هایی که باقیماندهٔ استانداردشدهٔ تعدیل‌شده‌شان در قدر مطلق بیشتر از ۱٫۹۶ است',
+  eff:'فی (φ) برای ۲×۲ و V کرامر برای جدول بزرگ‌تر؛ در ۲×۲ نسبت شانس یا خطر نسبی با CI ۹۵٪',
+  note:'تصحیح پیوستگی یتس محافظه‌کار است؛ وقتی فراوانی کم است، به جای آن آزمون دقیق فیشر را گزارش کنید.',
+  spss:"Analyze › Descriptive Statistics › Crosstabs (Statistics: Chi-square و Phi and Cramer's V؛ Cells: Expected و Adjusted standardized)",
+  r:'chisq.test(table(d$group, d$y), correct = FALSE)',
+  rep:'بین «گروه» و «پیامد» رابطهٔ معنادار وجود داشت؛ χ²(df، N = …) = …، p = …، V کرامر = ….',
+  m:'رابطهٔ متغیرهای کیفی با آزمون خی‌دو بررسی شد و شرط فراوانی مورد انتظار کنترل شد.',
+  refs:['pearson1900','cochran54','kim17']},
+ fisher:{fa:'آزمون دقیق فیشر',en:"Fisher's exact test",fam:'ex',
+  what:'همان پرسش خی‌دو برای جدول ۲×۲، اما احتمال را دقیق حساب می‌کند و با فراوانی‌های کم هم معتبر است.',
+  as:[['هر فرد فقط در یک خانهٔ جدول است','از طراحی پژوهش'],['آزمون مشروط به جمع‌های حاشیه‌ای است و کمی محافظه‌کار است','نیازی به بررسی ندارد؛ فقط در تفسیر به خاطر داشته باشید']],
+  eff:'نسبت شانس با CI ۹۵٪',
+  spss:"Analyze › Descriptive Statistics › Crosstabs › Statistics: Chi-square (برای ۲×۲ سطر Fisher's Exact Test خودکار می‌آید)",
+  r:'fisher.test(table(d$group, d$y))',
+  rep:'نسبت «پیامد» در دو گروه تفاوت معنادار داشت (آزمون دقیق فیشر، p = …؛ OR = …، CI ۹۵٪: …).',
+  m:'به دلیل فراوانی مورد انتظار کمتر از ۵ در برخی خانه‌ها، از آزمون دقیق فیشر استفاده شد.',
+  refs:['fisher34','kim17']},
+ fisher_fh:{fa:'آزمون دقیق فیشر-فریمن-هالتون',en:'Fisher–Freeman–Halton exact test',fam:'ex',
+  what:'تعمیم آزمون دقیق فیشر برای جدول‌های بزرگ‌تر از ۲×۲ وقتی فراوانی‌ها کم است.',
+  as:[['هر فرد فقط در یک خانهٔ جدول است','از طراحی پژوهش']],
+  eff:'V کرامر',
+  spss:'Analyze › Descriptive Statistics › Crosstabs › Exact… › Exact (به ماژول Exact Tests نیاز دارد)',
+  r:'fisher.test(tab)   # large tables: simulate.p.value = TRUE',
+  rep:'بین «گروه» و «پیامد» رابطهٔ معنادار وجود داشت (آزمون دقیق فیشر-فریمن-هالتون، p = …؛ V کرامر = …).',
+  m:'به دلیل فراوانی کم در خانه‌های جدول، آزمون دقیق فیشر-فریمن-هالتون به کار رفت.',
+  refs:['freemanhalton','kim17']},
+ mcnemar:{fa:'آزمون مک‌نمار',en:"McNemar's test",fam:'np',
+  what:'یک پیامد دوحالته را در دو اندازه‌گیری وابسته (پیش و پس، یا جفت‌های همسان) مقایسه می‌کند.',
+  as:[['هر جفت یک واحد است و جفت‌ها از هم مستقل‌اند','از طراحی پژوهش'],
+   ['فقط جفت‌های ناهمسو (کسانی که تغییر کرده‌اند) در آزمون نقش دارند؛ اگر کمتر از حدود ۲۵ جفت ناهمسو دارید، نسخهٔ دقیق یا mid-p را گزارش کنید','خانه‌های b و c جدول ۲×۲ را جمع بزنید؛ SPSS در این حالت خودش p دقیق دوجمله‌ای می‌دهد']],
+  eff:'تفاضل دو نسبت با CI ۹۵٪ و نسبت شانس زوجی (b تقسیم بر c)',
+  spss:'Analyze › Descriptive Statistics › Crosstabs › Statistics: McNemar',
+  r:'mcnemar.test(table(d$pre, d$post))',
+  rep:'نسبت «پیامد» از …٪ پیش از مداخله به …٪ پس از آن تغییر کرد؛ آزمون مک‌نمار χ²(1) = …، p = ….',
+  m:'تغییر نسبت‌ها در دو اندازه‌گیری وابسته با آزمون مک‌نمار بررسی شد.',
+  refs:['mcnemar','fagerland13']},
+ mcnemar_bowker:{fa:'آزمون مک‌نمار-بوکر یا استوارت-ماکسول',en:'McNemar–Bowker symmetry / Stuart–Maxwell test',fam:'np',
+  what:'تعمیم مک‌نمار برای پیامد کیفی با بیش از دو طبقه در دو اندازه‌گیری وابسته.',
+  as:[['جدول مربعی است (همان طبقه‌ها در هر دو نوبت)','از جدول داده'],['جفت‌ها مستقل‌اند','از طراحی پژوهش']],
+  eff:'درصد تغییر هر طبقه؛ در صورت معناداری، مک‌نمار برای هر طبقه با تصحیح',
+  spss:'Analyze › Descriptive Statistics › Crosstabs › Statistics: McNemar (برای جدول k×k آزمون بوکر را می‌دهد)',
+  r:'mcnemar.test(tab)          # Bowker\ncoin::mh_test(as.table(tab))  # Stuart-Maxwell',
+  rep:'توزیع «پیامد» در دو نوبت تفاوت معنادار داشت؛ آزمون … χ²(df) = …، p = ….',
+  m:'تغییر توزیع طبقه‌ها در دو اندازه‌گیری وابسته با آزمون مک‌نمار-بوکر بررسی شد.',
+  refs:['bowker','stuart']},
+ cochran_q:{fa:'آزمون Q کوکران',en:"Cochran's Q test",fam:'np',
+  what:'یک پیامد دوحالته را در سه اندازه‌گیری وابسته یا بیشتر از همان افراد مقایسه می‌کند.',
+  as:[['افراد از هم مستقل‌اند و همه در همهٔ نوبت‌ها داده دارند','از طراحی پژوهش']],
+  post:'مک‌نمار زوجی با تصحیح هولم',
+  eff:'نسبت‌ها در هر نوبت با CI ۹۵٪',
+  spss:"Analyze › Nonparametric Tests › Legacy Dialogs › K Related Samples (Cochran's Q)",
+  r:'rstatix::cochran_qtest(d, y ~ time | id)',
+  rep:'نسبت «پیامد» در نوبت‌ها تفاوت معنادار داشت؛ Q(df) = …، p = ….',
+  m:'تغییر نسبت‌ها در نوبت‌های وابسته با آزمون Q کوکران و مقایسه‌های زوجی با آزمون مک‌نمار و تصحیح هولم بررسی شد.',
+  refs:['cochran50','holm']},
+ chi2_gof:{fa:'آزمون خی‌دو نیکویی برازش',en:'Chi-square goodness-of-fit test',fam:'np',
+  what:'بررسی می‌کند فراوانی طبقه‌های یک متغیر کیفی با یک توزیع مورد انتظار (سهم برابر یا سهم جمعیت کشور) جور است یا نه.',
+  as:[['مشاهده‌ها مستقل‌اند','از طراحی پژوهش'],['فراوانی مورد انتظار هر طبقه دست‌کم ۵ است','تعداد کل ضرب در سهم مورد انتظار هر طبقه']],
+  eff:'w کوهن',
+  spss:'Analyze › Nonparametric Tests › Legacy Dialogs › Chi-square',
+  r:'chisq.test(table(d$y), p = c(.25, .25, .50))',
+  rep:'توزیع «پیامد» با توزیع مورد انتظار تفاوت معنادار داشت؛ χ²(df، N = …) = …، p = ….',
+  m:'تطابق توزیع مشاهده‌شده با توزیع مورد انتظار با آزمون خی‌دو نیکویی برازش بررسی شد.',
+  refs:['pearson1900','cochran54']},
+ binomial:{fa:'آزمون دوجمله‌ای دقیق',en:'Exact binomial test',fam:'ex',
+  what:'نسبت یک پیامد دوحالته را با یک نسبت معین (مثلاً ۵۰٪ یا شیوع گزارش‌شده) مقایسه می‌کند.',
+  as:[['مشاهده‌ها مستقل‌اند','از طراحی پژوهش']],
+  eff:'نسبت مشاهده‌شده با CI ۹۵٪ (کلاپر-پیرسون یا ویلسون)',
+  spss:'Analyze › Nonparametric Tests › Legacy Dialogs › Binomial (نسبت معیار را در Test Proportion بنویسید)',
+  r:'binom.test(x = 42, n = 120, p = 0.25)',
+  rep:'نسبت «پیامد» در نمونه …٪ (CI ۹۵٪: … تا …) بود که با نسبت معیار …٪ تفاوت معنادار داشت (آزمون دوجمله‌ای، p = …).',
+  m:'نسبت مشاهده‌شده با آزمون دوجمله‌ای دقیق با نسبت معیار مقایسه شد.',
+  refs:['clopper','altman91']},
+ pearson:{fa:'ضریب همبستگی پیرسون',en:"Pearson's correlation coefficient (r)",fam:'p',
+  what:'شدت و جهت رابطهٔ خطی بین دو متغیر کمّی را از ۱− تا ۱+ نشان می‌دهد.',
+  as:[['رابطه خطی است','نمودار پراکنش'],['هر دو متغیر تقریباً نرمال‌اند (برای آزمون معناداری و فاصلهٔ اطمینان)','شاپیرو-ویلک و Q-Q'],
+   ['دادهٔ پرت تأثیرگذار ندارد','نمودار پراکنش؛ یک نقطهٔ پرت می‌تواند r را کاملاً عوض کند'],['جفت مشاهده‌ها از هم مستقل‌اند','از طراحی پژوهش']],
+  note:'همبستگی به معنی علیت نیست و برای سنجش توافق دو روش یا دو ارزیاب مناسب نیست.',
+  eff:'خود r با CI ۹۵٪؛ r² سهم واریانس مشترک است',
+  spss:'Analyze › Correlate › Bivariate (Pearson)',
+  r:'cor.test(d$x, d$y)',
+  rep:'بین «متغیر ۱» و «متغیر ۲» همبستگی مثبت و معنادار وجود داشت؛ r(df) = …، p = …، CI ۹۵٪: … تا ….',
+  m:'خطی بودن رابطه با نمودار پراکنش و نرمال بودن متغیرها با آزمون شاپیرو-ویلک بررسی شد.',
+  refs:['schober','field']},
+ spearman:{fa:'ضریب همبستگی رتبه‌ای اسپیرمن',en:"Spearman's rank correlation (ρ)",fam:'np',
+  what:'رابطهٔ یکنوا (همیشه افزایشی یا همیشه کاهشی، نه لزوماً خطی) بین دو متغیر رتبه‌ای یا کمّیِ غیرنرمال را می‌سنجد.',
+  as:[['رابطه یکنواست','نمودار پراکنش؛ رابطهٔ U شکل را نمی‌سنجد'],['جفت مشاهده‌ها مستقل‌اند','از طراحی پژوهش']],
+  eff:'خود ρ با CI ۹۵٪',
+  spss:'Analyze › Correlate › Bivariate (Spearman)',
+  r:'cor.test(d$x, d$y, method = "spearman")',
+  rep:'بین «متغیر ۱» و «متغیر ۲» همبستگی معنادار وجود داشت؛ ρ اسپیرمن = …، p = …، n = ….',
+  m:'به دلیل نرمال نبودن توزیع (یا رتبه‌ای بودن متغیرها)، از ضریب همبستگی اسپیرمن استفاده شد.',
+  refs:['spearman','schober']},
+ kendall:{fa:'ضریب تاو-بی کندال',en:"Kendall's tau-b (τb)",fam:'np',
+  what:'همبستگی رتبه‌ای که با نمونهٔ کوچک و رتبه‌های تکراری (گره‌ها، مثل پاسخ‌های لیکرت) رفتار بهتری دارد.',
+  as:[['رابطه یکنواست','نمودار پراکنش'],['جفت مشاهده‌ها مستقل‌اند','از طراحی پژوهش']],
+  eff:'خود τb؛ معمولاً از ρ کوچک‌تر است و با آن قابل مقایسه نیست',
+  spss:"Analyze › Correlate › Bivariate (Kendall's tau-b)",
+  r:'cor.test(d$x, d$y, method = "kendall")',
+  rep:'بین «متغیر ۱» و «متغیر ۲» همبستگی معنادار وجود داشت؛ τb = …، p = ….',
+  m:'به دلیل حجم نمونهٔ کم و رتبه‌های تکراری، از ضریب تاو-بی کندال استفاده شد.',
+  refs:['kendall','schober']},
+ point_biserial:{fa:'همبستگی دورشته‌ای نقطه‌ای',en:'Point-biserial correlation',fam:'p',
+  what:'رابطهٔ یک متغیر کمّی با یک متغیر دوحالته (مثل جنس) را نشان می‌دهد. از نظر ریاضی با آزمون t استیودنت معادل است.',
+  as:[['متغیر کمّی در هر دو گروه تقریباً نرمال است','شاپیرو-ویلک برای هر گروه'],['واریانس دو گروه تقریباً برابر است','مقایسهٔ انحراف معیارها']],
+  eff:'خود r_pb',
+  spss:'Analyze › Correlate › Bivariate (متغیر دوحالته را ۰ و ۱ کد کنید و Pearson را بزنید)',
+  r:'cor.test(d$y, as.numeric(d$sex == "F"))',
+  rep:'بین «متغیر دوحالته» و «متغیر کمّی» همبستگی معنادار وجود داشت؛ r_pb = …، p = ….',
+  m:'رابطهٔ متغیر کمّی با متغیر دوحالته با ضریب همبستگی دورشته‌ای نقطه‌ای بررسی شد.',
+  refs:['field','schober']},
+ logrank:{fa:'منحنی کاپلان-مایر و آزمون لگ-رتبه',en:'Kaplan–Meier curves with log-rank test',fam:'np',
+  what:'زمان تا رخداد یک پیامد (مرگ، عود، بهبود) را بین گروه‌ها مقایسه می‌کند و افرادی را که تا پایان پیگیری رخداد نداشتند (سانسورشده) کنار نمی‌گذارد.',
+  as:[['سانسور غیرآگاهی‌بخش است: دلیل خروج افراد از پیگیری با احتمال رخداد ربطی ندارد','دلایل خروج از مطالعه را در هر گروه مقایسه کنید'],
+   ['خطرها در طول زمان تقریباً متناسب‌اند؛ اگر منحنی‌ها همدیگر را قطع کنند، لگ-رتبه توان کمی دارد','نمودار کاپلان-مایر']],
+  eff:'میانهٔ زمان بقا در هر گروه با CI ۹۵٪؛ نسبت خطر از مدل کاکس',
+  spss:'Analyze › Survival › Kaplan-Meier (Compare Factor: Log rank)',
+  r:'library(survival); survdiff(Surv(time, event) ~ group, data = d)',
+  rep:'میانهٔ زمان تا «رخداد» در گروه الف … ماه (CI ۹۵٪: …) و در گروه ب … ماه بود؛ آزمون لگ-رتبه χ²(df) = …، p = ….',
+  m:'بقای گروه‌ها با روش کاپلان-مایر برآورد و با آزمون لگ-رتبه مقایسه شد.',
+  refs:['kaplanmeier','mantel','bland04']},
+ cox:{fa:'رگرسیون خطرهای متناسب کاکس',en:'Cox proportional hazards regression',fam:'m',
+  what:'اثر یک یا چند متغیر را بر زمان تا رخداد، با کنترل مخدوش‌کننده‌ها، به صورت نسبت خطر (HR) برآورد می‌کند.',
+  as:[['خطرها متناسب‌اند (اثر هر متغیر در طول زمان ثابت است)','باقیمانده‌های شونفلد (cox.zph در R) یا نمودار log-minus-log'],
+   ['سانسور غیرآگاهی‌بخش است','دلایل خروج از مطالعه'],['تعداد رخداد کافی است؛ قاعدهٔ رایج حدود ۱۰ رخداد به ازای هر متغیر پیش‌بین','تعداد رخدادها (نه کل افراد) را بشمارید']],
+  eff:'نسبت خطر (HR) با CI ۹۵٪',
+  spss:'Analyze › Survival › Cox Regression',
+  r:'fit <- coxph(Surv(time, event) ~ group + age, data = d); summary(fit); cox.zph(fit)',
+  rep:'پس از تعدیل برای …، «متغیر» با خطر بیشتر «رخداد» همراه بود؛ HR = …، CI ۹۵٪: … تا …، p = ….',
+  m:'اثر متغیرها بر زمان تا رخداد با رگرسیون کاکس برآورد شد و فرض خطرهای متناسب با باقیمانده‌های شونفلد بررسی شد.',
+  refs:['cox72','peduzzi95']},
+ linreg:{fa:'رگرسیون خطی (چندگانه)',en:'Multiple linear regression',fam:'m',
+  what:'تغییر یک پیامد کمّی را بر اساس یک یا چند متغیر پیش‌بین (کمّی یا کیفی) توضیح می‌دهد و اثر هر متغیر را با ثابت نگه داشتن بقیه برآورد می‌کند.',
+  as:[['رابطه خطی است','نمودار باقیمانده‌ها در برابر مقادیر پیش‌بینی‌شده؛ نباید الگوی منحنی ببینید'],['باقیمانده‌ها (نه خود پیامد) تقریباً نرمال‌اند','هیستوگرام و Q-Q باقیمانده‌ها'],
+   ['واریانس باقیمانده‌ها ثابت است','همان نمودار باقیمانده؛ الگوی قیفی یعنی ناهمسانی واریانس'],['هم‌خطی شدید بین پیش‌بین‌ها نیست','VIF کمتر از ۵ (حداکثر ۱۰)'],['مشاهده‌ها مستقل‌اند','از طراحی پژوهش']],
+  note:'برای حجم نمونه، قاعدهٔ گرین: دست‌کم ۵۰ به علاوهٔ ۸ برابر تعداد پیش‌بین‌ها برای آزمون کل مدل، و ۱۰۴ به علاوهٔ تعداد پیش‌بین‌ها برای آزمون تک‌تک ضرایب.',
+  eff:'ضریب B با CI ۹۵٪، ضریب استاندارد β، و R² و R² تعدیل‌شده',
+  spss:'Analyze › Regression › Linear (Statistics: Collinearity diagnostics؛ Plots: ZRESID در برابر ZPRED)',
+  r:'fit <- lm(y ~ x1 + x2, data = d); summary(fit); plot(fit)',
+  rep:'مدل …٪ از واریانس «پیامد» را تبیین کرد (R² تعدیل‌شده = …، F(df1، df2) = …، p = …). «متغیر» پیش‌بین معنادار بود؛ B = …، CI ۹۵٪: …، β = …، p = ….',
+  m:'پیش‌فرض‌های رگرسیون شامل خطی بودن، نرمال بودن و همسانی واریانس باقیمانده‌ها و نبود هم‌خطی (VIF) بررسی شد.',
+  refs:['green91','field']},
+ logreg:{fa:'رگرسیون لجستیک دوحالته',en:'Binary logistic regression',fam:'m',
+  what:'احتمال رخداد یک پیامد دوحالته (بیمار یا سالم، بله یا خیر) را بر اساس یک یا چند متغیر پیش‌بین برآورد می‌کند.',
+  as:[['مشاهده‌ها مستقل‌اند','از طراحی پژوهش'],['رابطهٔ پیش‌بین‌های کمّی با لوجیت پیامد خطی است','آزمون باکس-تیدول یا وارد کردن جملهٔ غیرخطی'],
+   ['هم‌خطی شدید نیست','VIF'],['رخداد کافی: قاعدهٔ رایج دست‌کم ۱۰ رخداد به ازای هر پیش‌بین (EPV ≥ ۱۰)؛ برای مدل پیش‌بینی بالینی، روش رایلی دقیق‌تر است','تعداد افراد در طبقهٔ کم‌تکرار پیامد را تقسیم بر تعداد پیش‌بین‌ها کنید']],
+  eff:'نسبت شانس (OR) با CI ۹۵٪؛ برازش با آزمون هاسمر-لمشو و سطح زیر منحنی ROC',
+  spss:'Analyze › Regression › Binary Logistic (Options: CI for exp(B) و Hosmer-Lemeshow)',
+  r:'fit <- glm(y ~ x1 + x2, family = binomial, data = d); exp(cbind(OR = coef(fit), confint(fit)))',
+  rep:'پس از تعدیل برای …، «متغیر» با شانس بیشتر «پیامد» همراه بود؛ OR = …، CI ۹۵٪: … تا …، p = ….',
+  m:'عوامل مرتبط با پیامد با رگرسیون لجستیک دوحالته بررسی و برازش مدل با آزمون هاسمر-لمشو ارزیابی شد.',
+  refs:['hosmer','peduzzi96','riley20']},
+ ordreg:{fa:'رگرسیون لجستیک ترتیبی',en:'Ordinal (proportional-odds) logistic regression',fam:'m',
+  what:'برای پیامد رتبه‌ای (مثلاً خفیف، متوسط، شدید) که می‌خواهید اثر چند متغیر را با هم ببینید.',
+  as:[['شانس‌های متناسب: اثر هر پیش‌بین در همهٔ نقطه‌های برش طبقه‌ها یکسان است','آزمون خطوط موازی (Test of parallel lines) در SPSS'],['مشاهده‌ها مستقل‌اند','از طراحی پژوهش'],['هم‌خطی شدید نیست','VIF']],
+  eff:'نسبت شانس تجمعی با CI ۹۵٪',
+  spss:'Analyze › Regression › Ordinal (Output: Test of parallel lines)',
+  r:'MASS::polr(factor(y, ordered = TRUE) ~ x1 + x2, data = d, Hess = TRUE)',
+  rep:'«متغیر» با شانس قرار گرفتن در طبقهٔ بالاتر «پیامد» همراه بود؛ OR = …، CI ۹۵٪: …، p = ….',
+  m:'عوامل مرتبط با پیامد رتبه‌ای با رگرسیون لجستیک ترتیبی بررسی و فرض شانس‌های متناسب با آزمون خطوط موازی کنترل شد.',
+  refs:['mccullagh','hosmer']},
+ mlogit:{fa:'رگرسیون لجستیک چندحالته (اسمی)',en:'Multinomial logistic regression',fam:'m',
+  what:'برای پیامد اسمی با بیش از دو طبقهٔ بدون ترتیب؛ هر طبقه با یک طبقهٔ مرجع مقایسه می‌شود.',
+  as:[['مشاهده‌ها مستقل‌اند','از طراحی پژوهش'],['در هر طبقهٔ پیامد تعداد کافی فرد هست','جدول فراوانی پیامد'],['هم‌خطی شدید نیست','VIF']],
+  eff:'نسبت شانس هر طبقه در برابر طبقهٔ مرجع با CI ۹۵٪',
+  spss:'Analyze › Regression › Multinomial Logistic',
+  r:'nnet::multinom(y ~ x1 + x2, data = d)',
+  rep:'در مقایسه با طبقهٔ مرجع …، «متغیر» با شانس بیشتر قرار گرفتن در طبقهٔ … همراه بود؛ OR = …، CI ۹۵٪: …، p = ….',
+  m:'عوامل مرتبط با پیامد اسمی چندحالته با رگرسیون لجستیک چندحالته بررسی شد.',
+  refs:['hosmer']},
+ poisson_nb:{fa:'رگرسیون پواسون یا دوجملهٔ منفی',en:'Poisson / negative binomial regression',fam:'m',
+  what:'برای پیامد شمارشی (تعداد بستری، تعداد پوسیدگی، تعداد حمله) که عدد صحیح نامنفی است. متغیر گروه یا هر پیش‌بین دیگری وارد مدل می‌شود.',
+  as:[['در پواسون میانگین و واریانس برابرند؛ اگر واریانس خیلی بیشتر است (بیش‌پراکنش)، دوجملهٔ منفی را به کار ببرید','نسبت انحراف یا خی‌دوی پیرسون به درجهٔ آزادی باید نزدیک ۱ باشد'],
+   ['اگر مدت پیگیری افراد متفاوت است، لگاریتم زمان به عنوان offset وارد شود','از طراحی پژوهش'],['صفرهای خیلی زیاد ممکن است مدل صفر-متورم بخواهد','جدول فراوانی پیامد']],
+  eff:'نسبت نرخ رخداد (IRR) با CI ۹۵٪',
+  spss:'Analyze › Generalized Linear Models › Generalized Linear Models (Type of Model: Poisson loglinear یا Negative binomial with log link)',
+  r:'glm(y ~ group, family = poisson, data = d)\nMASS::glm.nb(y ~ group, data = d)',
+  rep:'نرخ «پیامد» در گروه الف … برابر گروه ب بود؛ IRR = …، CI ۹۵٪: …، p = ….',
+  m:'به دلیل شمارشی بودن پیامد از رگرسیون پواسون استفاده شد و در صورت بیش‌پراکنش، مدل دوجملهٔ منفی به کار رفت.',
+  refs:['coxe09']},
+ lmm:{fa:'مدل خطی آمیخته',en:'Linear mixed-effects model',fam:'m',
+  what:'برای پیامد کمّی وقتی مشاهده‌ها مستقل نیستند: اندازه‌گیری‌های مکرر از همان افراد، یا افراد درون خوشه‌ها (بیمارستان، کلاس، خانواده). دادهٔ گم‌شده را بهتر از ANOVA مکرر تحمل می‌کند.',
+  as:[['باقیمانده‌ها تقریباً نرمال‌اند','هیستوگرام و Q-Q باقیمانده‌ها'],['دادهٔ گم‌شده تصادفی است (MAR)','الگوی ریزش را بین گروه‌ها مقایسه کنید'],['ساختار اثرهای تصادفی درست انتخاب شده است','مقایسهٔ مدل‌ها با AIC یا آزمون نسبت درست‌نمایی']],
+  eff:'ضرایب ثابت با CI ۹۵٪ و ضریب همبستگی درون‌خوشه‌ای',
+  note:'این مدل‌ها تصمیم‌های فنی زیادی دارند؛ پیش از تحلیل با یک آمارگر مشورت کنید.',
+  spss:'Analyze › Mixed Models › Linear',
+  r:'lme4::lmer(y ~ time * group + (1 | id), data = d)',
+  rep:'اثر متقابل زمان و گروه معنادار بود؛ B = …، CI ۹۵٪: …، p = ….',
+  m:'به دلیل اندازه‌گیری‌های تکراری، داده‌ها با مدل خطی آمیخته با اثر تصادفی برای افراد تحلیل شد.',
+  refs:['brown15']},
+ glmm_gee:{fa:'معادلات برآورد تعمیم‌یافته (GEE) یا مدل آمیختهٔ تعمیم‌یافته (GLMM)',en:'GEE / Generalized linear mixed model',fam:'m',
+  what:'برای پیامد دوحالته، ترتیبی، اسمی یا شمارشی وقتی مشاهده‌ها تکراری یا خوشه‌ای‌اند. GEE اثر میانگین جمعیت را برآورد می‌کند و GLMM اثر در سطح فرد را.',
+  as:[['خوشه‌ها (افراد یا مراکز) از هم مستقل‌اند','از طراحی پژوهش'],['تعداد خوشه‌ها کافی است (برای GEE ترجیحاً ۴۰ یا بیشتر)','تعداد افراد یا مراکز را بشمارید'],['ساختار همبستگی کاری مناسب انتخاب شده است','در GEE برآورد خطای استاندارد مقاوم (robust) را گزارش کنید']],
+  eff:'نسبت شانس یا نسبت نرخ با CI ۹۵٪',
+  note:'این مدل‌ها تصمیم‌های فنی زیادی دارند؛ پیش از تحلیل با یک آمارگر مشورت کنید.',
+  spss:'Analyze › Generalized Linear Models › Generalized Estimating Equations (یا Mixed Models › Generalized Linear)',
+  r:'geepack::geeglm(y ~ time, id = id, family = binomial, corstr = "exchangeable", data = d)',
+  rep:'شانس «پیامد» در طول زمان تغییر معنادار داشت؛ OR = …، CI ۹۵٪: …، p = ….',
+  m:'به دلیل تکراری بودن اندازه‌گیری‌ها، داده‌ها با معادلات برآورد تعمیم‌یافته و خطای استاندارد مقاوم تحلیل شد.',
+  refs:['liangzeger']},
+ cohen_kappa:{fa:'ضریب کاپای کوهن',en:"Cohen's kappa",fam:'ag',
+  what:'توافق دو ارزیاب روی یک متغیر اسمی را، پس از کنار گذاشتن توافق تصادفی، می‌سنجد.',
+  as:[['همان افراد یا نمونه‌ها را هر دو ارزیاب مستقل از هم ارزیابی کرده‌اند','از طراحی پژوهش'],['هر دو ارزیاب از همان طبقه‌ها استفاده می‌کنند','جدول توافقی مربعی باشد']],
+  eff:'κ با CI ۹۵٪؛ تفسیر لندیس و کخ: ۰٫۴۱ تا ۰٫۶۰ متوسط، ۰٫۶۱ تا ۰٫۸۰ قابل‌توجه، بالای ۰٫۸۰ تقریباً کامل',
+  spss:'Analyze › Descriptive Statistics › Crosstabs › Statistics: Kappa',
+  r:'irr::kappa2(d[, c("r1", "r2")])',
+  rep:'توافق دو ارزیاب قابل‌توجه بود؛ κ = …، CI ۹۵٪: … تا …، p = ….',
+  m:'توافق بین دو ارزیاب با ضریب کاپای کوهن سنجیده و بر اساس معیار لندیس و کخ تفسیر شد.',
+  refs:['cohen60','landis']},
+ weighted_kappa:{fa:'کاپای وزنی',en:'Weighted kappa (linear or quadratic)',fam:'ag',
+  what:'برای دو ارزیاب روی مقیاس رتبه‌ای. اختلاف یک‌درجه‌ای را کمتر از اختلاف چنددرجه‌ای جریمه می‌کند. کاپای وزنی درجه‌دوم تقریباً با ICC برابر است.',
+  as:[['دو ارزیاب مستقل از هم همان نمونه‌ها را ارزیابی کرده‌اند','از طراحی پژوهش'],['طبقه‌ها ترتیب واقعی دارند','از نوع متغیر']],
+  eff:'κ وزنی با CI ۹۵٪ (نوع وزن را گزارش کنید: خطی یا درجه‌دوم)',
+  spss:'Analyze › Scale › Weighted Kappa (نسخهٔ ۲۷ به بعد)',
+  r:'irr::kappa2(d[, c("r1", "r2")], weight = "squared")',
+  rep:'توافق دو ارزیاب با کاپای وزنی درجه‌دوم … بود (CI ۹۵٪: … تا …).',
+  m:'توافق بین دو ارزیاب روی مقیاس رتبه‌ای با کاپای وزنی درجه‌دوم سنجیده شد.',
+  refs:['cohen68','landis']},
+ fleiss_kappa:{fa:'کاپای فلایس',en:"Fleiss' kappa",fam:'ag',
+  what:'توافق سه ارزیاب یا بیشتر روی یک متغیر اسمی را می‌سنجد.',
+  as:[['هر نمونه را تعداد برابری ارزیاب سنجیده‌اند (لازم نیست همیشه همان افراد باشند)','جدول داده'],['ارزیاب‌ها مستقل از هم کار کرده‌اند','از طراحی پژوهش']],
+  eff:'κ با CI ۹۵٪؛ تفسیر لندیس و کخ',
+  spss:"Analyze › Scale › Reliability Analysis › Statistics: Fleiss' kappa (نسخهٔ ۲۸ به بعد)",
+  r:'irr::kappam.fleiss(d[, c("r1", "r2", "r3")])',
+  rep:'توافق ارزیابان با کاپای فلایس … بود (CI ۹۵٪: … تا …).',
+  m:'توافق بین چند ارزیاب با ضریب کاپای فلایس سنجیده شد.',
+  refs:['fleiss71','landis']},
+ kripp:{fa:'آلفای کریپندورف',en:"Krippendorff's alpha",fam:'ag',
+  what:'شاخص انعطاف‌پذیر توافق برای هر تعداد ارزیاب و هر سطح سنجش (اسمی، رتبه‌ای، فاصله‌ای)، حتی با دادهٔ گم‌شده.',
+  as:[['سطح سنجش درست انتخاب شده است (برای داده‌های رتبه‌ای: ordinal)','از نوع متغیر'],['ارزیاب‌ها مستقل از هم کار کرده‌اند','از طراحی پژوهش']],
+  eff:'α با فاصلهٔ اطمینان بوت‌استرپ؛ ۰٫۸۰ یا بیشتر قابل اتکا و ۰٫۶۷ حداقل قابل قبول برای نتیجه‌گیری‌های آزمایشی',
+  spss:'ماکروی KALPHA از Hayes (به SPSS اضافه می‌شود)',
+  r:'irr::kripp.alpha(t(as.matrix(d[, raters])), method = "ordinal")',
+  rep:'توافق ارزیابان با آلفای کریپندورف (رتبه‌ای) … بود (CI ۹۵٪ بوت‌استرپ: … تا …).',
+  m:'توافق بین ارزیابان روی مقیاس رتبه‌ای با آلفای کریپندورف سنجیده شد.',
+  refs:['hayes07']},
+ icc:{fa:'ضریب همبستگی درون‌رده‌ای (ICC)',en:'Intraclass correlation coefficient',fam:'ag',
+  what:'پایایی بین ارزیابان یا آزمون-بازآزمون را برای داده‌های کمّی می‌سنجد. باید مدل، نوع و تعریف آن را گزارش کنید.',
+  as:[['مدل درست انتخاب شده است: برای آزمون-بازآزمون و ارزیابان مشخص معمولاً مدل دوطرفه با تعریف «توافق مطلق»','راهنمای کو و لی (۲۰۱۶)'],
+   ['داده‌ها تقریباً نرمال‌اند و پرت شدید ندارند','Q-Q و نمودار جعبه‌ای'],['دست‌کم ۳۰ نمونهٔ ناهمگن و در صورت امکان ۳ ارزیاب یا بیشتر','طراحی پژوهش']],
+  eff:'ICC با CI ۹۵٪؛ تفسیر کو و لی: کمتر از ۰٫۵ ضعیف، ۰٫۵ تا ۰٫۷۵ متوسط، ۰٫۷۵ تا ۰٫۹ خوب، بالای ۰٫۹ عالی',
+  spss:'Analyze › Scale › Reliability Analysis › Statistics: Intraclass correlation coefficient (Model: Two-Way Mixed یا Random؛ Type: Absolute Agreement)',
+  r:'irr::icc(d[, c("t1", "t2")], model = "twoway", type = "agreement", unit = "single")',
+  rep:'پایایی آزمون-بازآزمون خوب بود؛ ICC (مدل دوطرفهٔ تصادفی، توافق مطلق، اندازه‌گیری منفرد) = …، CI ۹۵٪: … تا ….',
+  m:'پایایی با ضریب همبستگی درون‌رده‌ای (مدل دوطرفه، توافق مطلق) سنجیده و بر اساس معیار کو و لی تفسیر شد.',
+  refs:['koo','shrout']},
+ bland_altman:{fa:'نمودار بلند-آلتمن (حدود توافق)',en:'Bland–Altman limits of agreement',fam:'ag',
+  what:'برای مقایسهٔ دو روش اندازه‌گیری یک کمیت: میانگین تفاضل (سوگیری) و حدود توافق ۹۵٪ (میانگین تفاضل به علاوه و منهای ۱٫۹۶ انحراف معیار تفاضل) را نشان می‌دهد.',
+  as:[['تفاضل دو روش تقریباً نرمال است','هیستوگرام تفاضل‌ها'],['سوگیری متناسب نیست (تفاضل با بزرگی مقدار تغییر نمی‌کند)','در نمودار، نقطه‌ها نباید روند صعودی یا نزولی داشته باشند']],
+  note:'همبستگی بالا بین دو روش به معنی توافق نیست؛ دو روش می‌توانند کاملاً همبسته باشند و همیشه ۱۰ واحد اختلاف داشته باشند.',
+  eff:'سوگیری و حدود توافق با CI ۹۵٪؛ آن‌ها را با حد قابل قبول بالینی مقایسه کنید',
+  spss:'ستون تفاضل و میانگین دو روش را با Transform › Compute بسازید و Graphs › Scatter را رسم کنید',
+  r:'BlandAltmanLeh::bland.altman.plot(d$m1, d$m2)',
+  rep:'میانگین تفاضل دو روش … (CI ۹۵٪: …) و حدود توافق ۹۵٪ از … تا … بود.',
+  m:'توافق دو روش اندازه‌گیری با روش بلند-آلتمن (سوگیری و حدود توافق ۹۵٪) بررسی شد.',
+  refs:['bland86']}
+};
+const FAM={p:['پارامتری','ok'],np:['ناپارامتری','warn'],ex:['دقیق','na'],m:['مدل رگرسیونی','info'],ag:['توافق و پایایی','info']};
+/*DATA-END*/
+/*ENGINE-START*/
+const TYPES={cont:['کمّی پیوسته','عدد با فاصله‌های معنادار: قد، فشار خون، نمرهٔ کل پرسشنامهٔ چندگویه‌ای'],
+ ord:['رتبه‌ای','طبقه‌های مرتب: خفیف، متوسط، شدید؛ پاسخ یک گویهٔ لیکرت؛ درجهٔ تومور'],
+ bin:['دوحالته','فقط دو حالت: بله یا خیر، بیمار یا سالم، زنده یا فوت'],
+ nom:['اسمی چندحالته','بیش از دو طبقهٔ بدون ترتیب: گروه خونی، نوع زایمان، رشتهٔ تحصیلی'],
+ count:['شمارشی','تعداد دفعات: تعداد بستری، تعداد دندان پوسیده، تعداد مراجعه'],
+ time:['زمان تا رخداد','مدت تا فوت، عود یا بهبود، وقتی همه تا پایان پیگیری رخداد را تجربه نمی‌کنند']};
+const opt=(v,b,s)=>({v,b,s});
+const typeOpts=keys=>keys.map(k=>opt(k,TYPES[k][0],TYPES[k][1]));
+const isCat=t=>t==='bin'||t==='nom';
+const Q=[
+ {id:'aim',t:'هدف اصلی تحلیل شما چیست؟',show:()=>true,
+  opts:()=>[opt('compare','مقایسهٔ گروه‌ها یا زمان‌ها','فشار خون در گروه مداخله و کنترل؛ اضطراب پیش و پس از آموزش'),
+   opt('relate','رابطهٔ دو متغیر','آیا سواد سلامت با کیفیت زندگی همبستگی دارد؟'),
+   opt('predict','پیش‌بینی یا کنترل مخدوش‌کننده‌ها','اثر چند متغیر با هم بر یک پیامد؛ عوامل مرتبط با دیابت'),
+   opt('onesample','مقایسهٔ یک نمونه با یک عدد معین','آیا میانگین نمره با نقطهٔ برش فرق دارد؟ آیا شیوع با ۲۰٪ گزارش‌شده فرق دارد؟'),
+   opt('agree','توافق ارزیابان یا پایایی','دو پزشک یک تصویر را می‌خوانند؛ آزمون-بازآزمون؛ مقایسهٔ دو دستگاه')],
+  why:'هر هدف خانوادهٔ آزمون خودش را دارد. اگر فرضیهٔ شما «تفاوت» دارد، مقایسه است؛ اگر «ارتباط» یا «همبستگی» دارد، رابطه است؛ اگر می‌خواهید اثر یک متغیر را با کنترل سن، جنس یا متغیرهای دیگر ببینید، پیش‌بینی (رگرسیون) است.'},
+ {id:'out',t:'متغیر پیامد (وابسته) از چه نوعی است؟',show:A=>['compare','predict','onesample'].includes(A.aim),
+  opts:A=>typeOpts(A.aim==='onesample'?['cont','ord','bin','nom']:['cont','ord','bin','nom','count','time']),
+  why:'پیامد همان چیزی است که اندازه می‌گیرید و دنبال تفاوت یا تغییرش هستید. نمرهٔ کل یک پرسشنامهٔ چندگویه‌ای (جمع چند گویهٔ لیکرت) معمولاً کمّی پیوسته حساب می‌شود، اما پاسخ یک گویهٔ تنها رتبه‌ای است (Norman، ۲۰۱۰).',refs:['norman']},
+ {id:'v1',t:'متغیر اول از چه نوعی است؟',show:A=>A.aim==='relate',opts:()=>typeOpts(['cont','ord','bin','nom']),
+  why:'در بررسی رابطه، نقش متغیرها (مستقل یا وابسته) مهم نیست؛ نوع هر دو متغیر آزمون را تعیین می‌کند.'},
+ {id:'v2',t:'متغیر دوم از چه نوعی است؟',show:A=>A.aim==='relate'&&!!A.v1,opts:()=>typeOpts(['cont','ord','bin','nom'])},
+ {id:'k',t:'چند گروه یا چند نوبت اندازه‌گیری را مقایسه می‌کنید؟',show:A=>A.aim==='compare'&&!!A.out,
+  opts:()=>[opt('2','دو','مداخله و کنترل؛ پیش و پس'),opt('3','سه یا بیشتر','سه روش درمان؛ پیش، بلافاصله پس و سه ماه بعد')],
+  why:'با بیش از دو گروه، اجرای چند آزمون دوبه‌دو خطای نوع اول را بالا می‌برد (با سه مقایسه، احتمال دست‌کم یک نتیجهٔ معنادار کاذب از ۵٪ به حدود ۱۴٪ می‌رسد). پس اول یک آزمون کلی لازم است و بعد آزمون تعقیبی.'},
+ {id:'des',t:'گروه‌ها مستقل‌اند یا وابسته (زوجی)؟',show:A=>A.aim==='compare'&&!!A.k,
+  opts:()=>[opt('ind','مستقل','هر فرد فقط در یک گروه است: زن و مرد، مداخله و کنترل'),opt('pair','وابسته (زوجی یا تکراری)','همان افراد چند بار سنجیده شده‌اند، یا جفت‌ها همسان شده‌اند (دوقلوها، چشم راست و چپ)')],
+  why:'در داده‌های وابسته، هر فرد با خودش مقایسه می‌شود و تفاوت‌های فردی حذف می‌شود. استفاده از آزمون مستقل برای داده‌های زوجی یکی از رایج‌ترین خطاهای پایان‌نامه‌هاست.'},
+ {id:'norm',t:'توزیع داده‌ها تقریباً نرمال است؟',show:A=>A.out==='cont'&&((A.aim==='compare'&&!!A.des)||A.aim==='onesample'),
+  sub:A=>A.des==='pair'?'در طرح زوجی، نرمال بودن «تفاضل» دو اندازه‌گیری مهم است، نه خود داده‌ها.':A.aim==='compare'?'نرمال بودن را جداگانه در هر گروه بسنجید، نه روی کل داده‌ها.':'',
+  opts:()=>[opt('y','بله، تقریباً نرمال','شاپیرو-ویلک معنادار نیست (p بیشتر از ۰٫۰۵) و نقطه‌های Q-Q روی خط‌اند'),opt('n','نه، چوله است یا پرت دارد','شاپیرو-ویلک معنادار است یا هیستوگرام کج است'),opt('u','نمی‌دانم','هنوز داده ندارم یا بررسی نکرده‌ام')],
+  why:'برای نمونه‌های کوچک‌تر، آزمون شاپیرو-ویلک توان بیشتری از کولموگروف-اسمیرنوف دارد. با نمونهٔ خیلی بزرگ، این آزمون‌ها حتی انحراف بی‌اهمیت را هم معنادار نشان می‌دهند، پس همیشه نمودار Q-Q و هیستوگرام را هم ببینید (Ghasemi و Zahediasl، ۲۰۱۲).',refs:['ghasemi','shapiro']},
+ {id:'n',t:'حجم نمونه در هر گروه چقدر است؟',show:A=>(A.norm==='n'||A.norm==='u')&&isShown(A,'norm'),
+  opts:A=>[opt('s','کمتر از ۳۰',A.aim==='onesample'?'کمتر از ۳۰ نفر':'کمتر از ۳۰ نفر در دست‌کم یکی از گروه‌ها'),opt('l','۳۰ یا بیشتر',A.aim==='onesample'?'۳۰ نفر یا بیشتر':'۳۰ نفر یا بیشتر در هر گروه')],
+  why:'طبق قضیهٔ حد مرکزی، با حدود ۳۰ نفر یا بیشتر در هر گروه توزیع «میانگین» تقریباً نرمال می‌شود، حتی اگر خود داده‌ها کاملاً نرمال نباشند؛ مگر چولگی شدید یا دادهٔ پرت داشته باشید (Lumley و همکاران، ۲۰۰۲).',refs:['lumley','fagerland12']},
+ {id:'vari',t:'انحراف معیار گروه‌ها نزدیک به هم است؟',show:A=>A.aim==='compare'&&A.out==='cont'&&A.k==='3'&&A.des==='ind'&&isShown(A,'norm')&&['p','cond'].includes(paramMode(A)),
+  opts:()=>[opt('eq','بله','بزرگ‌ترین انحراف معیار کمتر از دو برابر کوچک‌ترین است و حجم گروه‌ها نزدیک به هم است'),opt('uneq','نه','تفاوت انحراف معیارها زیاد است یا حجم گروه‌ها خیلی نابرابر است'),opt('u','نمی‌دانم','هنوز داده ندارم')],
+  why:'ANOVA کلاسیک با واریانس‌های نابرابر، به‌ویژه وقتی حجم گروه‌ها هم نابرابر است، خطای نوع اول را جابه‌جا می‌کند. ANOVA ولچ این فرض را لازم ندارد و وقتی واریانس‌ها برابرند هم توان کمی از دست می‌دهد (Delacre و همکاران، ۲۰۱۹).',refs:['delacre19']},
+ {id:'exp',show:A=>expShown(A),
+  t:A=>A.aim==='compare'&&A.des==='pair'?'چند جفت تغییر کرده‌اند (از «بله» به «خیر» یا برعکس)؟':'فراوانی‌ها در جدول توافقی چقدر است؟',
+  opts:A=>A.aim==='compare'&&A.des==='pair'?[opt('ok','۲۵ جفت یا بیشتر','تعداد کافی جفت ناهمسو'),opt('small','کمتر از ۲۵ جفت','تغییرها کم است'),opt('u','نمی‌دانم','هنوز داده ندارم')]
+   :[opt('ok','کافی','فراوانی مورد انتظار همهٔ خانه‌ها ۵ یا بیشتر است؛ معمولاً وقتی هر خانه دست‌کم چند ده نفر دارد'),opt('small','کم','در بعضی خانه‌ها فراوانی مورد انتظار کمتر از ۵ است'),opt('u','نمی‌دانم','هنوز داده ندارم')],
+  why:A=>A.aim==='compare'&&A.des==='pair'?'آزمون مک‌نمار فقط از جفت‌هایی استفاده می‌کند که تغییر کرده‌اند. وقتی این جفت‌ها کم‌اند، تقریب خی‌دو دقیق نیست و نسخهٔ دقیق یا mid-p بهتر است (Fagerland و همکاران، ۲۰۱۳).'
+   :'فراوانی مورد انتظار هر خانه برابر است با جمع سطر ضرب در جمع ستون تقسیم بر کل. قاعدهٔ کوکران: هیچ خانه کمتر از ۱ و حداکثر ۲۰٪ خانه‌ها کمتر از ۵ (Cochran، ۱۹۵۴). در SPSS زیر جدول خی‌دو نوشته می‌شود.',refs:['cochran54','fagerland13']},
+ {id:'lin',t:'نمودار پراکنش دو متغیر چه شکلی است؟',show:A=>A.aim==='relate'&&A.v1==='cont'&&A.v2==='cont',
+  opts:()=>[opt('y','خطی و بدون پرت','نقطه‌ها دور یک خط راست‌اند و هر دو متغیر تقریباً نرمال‌اند'),opt('n','غیرخطی، چوله یا با پرت','رابطه منحنی ولی یکنواست، یا چند نقطهٔ دور از بقیه دارید'),opt('u','هنوز نکشیده‌ام','داده ندارم یا بررسی نکرده‌ام')],
+  why:'پیرسون فقط رابطهٔ خطی را می‌سنجد و به دادهٔ پرت خیلی حساس است. اسپیرمن روی رتبه‌ها کار می‌کند و هر رابطهٔ یکنوا را می‌گیرد (Schober و همکاران، ۲۰۱۸).',refs:['schober']},
+ {id:'clus',t:'هر فرد فقط یک بار اندازه‌گیری شده است؟',show:A=>A.aim==='predict'&&!!A.out,
+  opts:()=>[opt('ind','بله، مشاهده‌ها مستقل‌اند','هر سطر داده یک فرد مستقل است'),opt('clus','نه، تکراری یا خوشه‌ای','چند بار از هر فرد، یا افراد درون مدرسه، بیمارستان یا خانواده')],
+  why:'وقتی مشاهده‌ها به هم وابسته‌اند، رگرسیون معمولی خطای استاندارد را کمتر از واقع برآورد می‌کند و p-مقدارها به‌اشتباه کوچک می‌شوند. مدل‌های آمیخته یا GEE این وابستگی را در نظر می‌گیرند.'},
+ {id:'npred',t:'چند متغیر پیش‌بین (مستقل) دارید؟',show:A=>A.aim==='predict'&&!!A.clus,
+  opts:()=>[opt('1','یکی','فقط یک عامل'),opt('many','چند متغیر','چند عامل، یا یک عامل اصلی همراه با مخدوش‌کننده‌هایی مثل سن و جنس')],
+  why:'تعداد پیش‌بین‌ها حجم نمونهٔ لازم را تعیین می‌کند: در رگرسیون لجستیک و کاکس، تعداد «رخدادها» به ازای هر پیش‌بین مهم است، نه کل افراد (Peduzzi و همکاران، ۱۹۹۶).',refs:['peduzzi96']},
+ {id:'atype',t:'ارزیاب‌ها چه نوع داده‌ای ثبت می‌کنند؟',show:A=>A.aim==='agree',
+  opts:()=>[opt('nom','طبقهٔ اسمی','تشخیص دارد یا ندارد؛ نوع ضایعه'),opt('ord','رتبه‌ای','درجهٔ شدت: خفیف، متوسط، شدید'),opt('cont','عدد پیوسته','زاویه، فشار خون، نمرهٔ کل پرسشنامه')]},
+ {id:'raters',t:'چند ارزیاب یا چند نوبت اندازه‌گیری دارید؟',show:A=>A.aim==='agree'&&!!A.atype&&A.atype!=='cont',
+  opts:()=>[opt('2','دو','دو ارزیاب، یا یک ارزیاب در دو نوبت'),opt('3','سه یا بیشتر','سه ارزیاب یا بیشتر')]},
+ {id:'apur',t:'هدف از سنجش توافق چیست؟',show:A=>A.aim==='agree'&&A.atype==='cont',
+  opts:()=>[opt('raters','پایایی بین ارزیابان','چند ارزیاب همان افراد را می‌سنجند'),opt('retest','آزمون-بازآزمون','همان ابزار در دو نوبت با فاصله، معمولاً دو هفته'),opt('methods','مقایسهٔ دو روش یا دستگاه','دستگاه جدید در برابر استاندارد طلایی')],
+  why:'برای پایایی، ICC مناسب است. برای مقایسهٔ دو روش اندازه‌گیری، روش بلند-آلتمن نشان می‌دهد دو روش چقدر با هم اختلاف دارند و آیا این اختلاف از نظر بالینی پذیرفتنی است (Bland و Altman، ۱۹۸۶). ضریب همبستگی پیرسون هیچ‌کدام از این دو را نمی‌سنجد.',refs:['bland86','koo']}
+];
+const QI=Object.fromEntries(Q.map(q=>[q.id,q]));
+function expShown(A){
+ if(A.aim==='compare'&&isCat(A.out)&&A.des){if(A.des==='ind')return true;return A.out==='bin'&&A.k==='2'}
+ if(A.aim==='relate'&&isCat(A.v1)&&isCat(A.v2))return true;
+ return false}
+const val=(A,id)=>{const q=QI[id];const v=A[id];if(v==null)return undefined;return q.opts(A).some(o=>o.v===v)?v:undefined};
+function clean(A){const B={};for(const q of Q){if(q.show(B)){const v=A[q.id];if(v!=null&&q.opts(B).some(o=>o.v===v))B[q.id]=v}}return B}
+function isShown(A,id){return QI[id].show(A)}
+function paramMode(A){
+ if(A.norm==='y')return'p';
+ if(A.norm==='n')return'np';
+ if(A.norm==='u'){if(A.n==='l')return'p';if(A.n==='s')return'cond'}
+ return null}
+const tdesc=t=>TYPES[t][0];
+/* returns {main,alts,cond,why[],warn[],tag} or null when incomplete */
+function decide(A0){
+ const A=clean(A0);
+ for(const q of Q)if(q.show(A)&&A[q.id]==null)return null;
+ const R={main:null,alts:[],cond:false,why:[],warn:[]};
+ const W=s=>R.why.push(s),N=s=>R.warn.push(s);
+ if(A.aim==='compare'){
+  const two=A.k==='2',ind=A.des==='ind';
+  W(`هدف، مقایسهٔ ${two?'دو':'سه یا چند'} ${ind?'گروه مستقل':'اندازه‌گیری وابسته از همان افراد (یا جفت‌های همسان)'} است.`);
+  W(`پیامد ${tdesc(A.out)} است.`);
+  if(A.out==='cont'){
+   const pm=paramMode(A);
+   const P=ind?(two?'welch_t':(A.vari==='eq'?'anova':'welch_anova')):(two?'paired_t':'rm_anova');
+   const NP=ind?(two?'mann_whitney':'kruskal'):(two?'wilcoxon_sr':'friedman');
+   if(pm==='p'){R.main=P;R.alts=[NP];
+    if(A.norm==='y')W(A.des==='pair'?'تفاضل اندازه‌گیری‌ها تقریباً نرمال است، پس آزمون پارامتری که توان بیشتری دارد مناسب است.':'داده‌ها تقریباً نرمال‌اند، پس آزمون پارامتری که توان بیشتری دارد مناسب است.');
+    else{W('هنوز نرمال بودن را نسنجیده‌اید، اما با ۳۰ نفر یا بیشتر در هر گروه، طبق قضیهٔ حد مرکزی آزمون پارامتری معمولاً معتبر است.');N('نمودار Q-Q و جعبه‌ای را حتماً ببینید. اگر چولگی شدید یا دادهٔ پرت دیدید، به گزینهٔ ناپارامتری بروید.')}}
+   else if(pm==='np'){R.main=NP;R.alts=[P];
+    W(A.des==='pair'?'تفاضل اندازه‌گیری‌ها نرمال نیست، پس آزمون ناپارامتری مبتنی بر رتبه امن‌تر است.':'داده‌ها نرمال نیستند، پس آزمون ناپارامتری مبتنی بر رتبه امن‌تر است.');
+    if(A.n==='l')N('با ۳۰ نفر یا بیشتر در هر گروه و چولگی فقط ملایم، آزمون پارامتری هم قابل دفاع است (قضیهٔ حد مرکزی). اگر چولگی شدید یا دادهٔ پرت دارید، همین آزمون ناپارامتری را نگه دارید.')}
+   else{R.main=P;R.alts=[NP];R.cond=true;
+    W('نرمال بودن را هنوز نسنجیده‌اید و نمونه کوچک است، پس انتخاب نهایی به نتیجهٔ بررسی نرمال بودن بستگی دارد.');
+    N('قبل از انتخاب نهایی، شاپیرو-ویلک و نمودار Q-Q را '+(A.des==='pair'?'روی تفاضل دو اندازه‌گیری':'جداگانه برای هر گروه')+' اجرا کنید. اگر نرمال بود آزمون اول، وگرنه آزمون دوم.')}
+   if(ind&&!two&&R.main!=='kruskal'){
+    if(A.vari==='eq')W('انحراف معیار گروه‌ها نزدیک به هم است، پس ANOVA کلاسیک با آزمون تعقیبی توکی مناسب است.');
+    else{W(A.vari==='uneq'?'انحراف معیار گروه‌ها با هم فرق دارد، پس ANOVA ولچ که برابری واریانس را فرض نمی‌کند انتخاب شد.':'برابری واریانس‌ها معلوم نیست، پس ANOVA ولچ که این فرض را لازم ندارد انتخاب امن‌تری است.');R.alts.push('anova')}}
+   if(ind&&two&&R.main==='welch_t')W('نسخهٔ ولچ آزمون t پیشنهاد شد، چون به برابری واریانس‌ها نیاز ندارد و وقتی واریانس‌ها برابرند هم تقریباً همان نتیجهٔ t استیودنت را می‌دهد.');
+   if(!ind&&!two){R.alts.push('lmm');N('اگر بعضی افراد در یکی از نوبت‌ها داده ندارند، مدل خطی آمیخته بهتر از ANOVA مکرر است، چون افراد ناقص را حذف نمی‌کند.')}
+  }
+  else if(A.out==='ord'){
+   R.main=ind?(two?'mann_whitney':'kruskal'):(two?'wilcoxon_sr':'friedman');
+   W('برای پیامد رتبه‌ای، فاصلهٔ بین طبقه‌ها معلوم نیست و میانگین معنای روشنی ندارد؛ پس آزمون مبتنی بر رتبه مناسب است.');
+   if(R.main==='wilcoxon_sr'){R.alts=['sign_test'];N('اگر پیامد فقط چند سطح دارد (مثلاً یک گویهٔ لیکرت سه‌قسمتی)، آزمون علامت مطمئن‌تر است، چون ویلکاکسون فرض می‌کند تفاضل‌ها را می‌توان رتبه‌بندی کرد.')}
+   else R.alts=ind?['ordreg']:['glmm_gee'];
+   if(ind)N('اگر لازم است اثر متغیرهای دیگر (مثل سن) را هم کنترل کنید، رگرسیون لجستیک ترتیبی را ببینید.')}
+  else if(A.out==='bin'||A.out==='nom'){
+   if(ind){
+    const small=A.exp==='small';
+    W(`داده‌ها فراوانی‌اند و جدول توافقی ${A.out==='bin'&&two?'۲×۲':'بزرگ‌تر از ۲×۲'} می‌سازند.`);
+    const ex=(A.out==='bin'&&two)?'fisher':'fisher_fh';
+    if(small){R.main=ex;R.alts=['chi2'];W('فراوانی مورد انتظار در بعضی خانه‌ها کمتر از ۵ است، پس تقریب خی‌دو دقیق نیست و آزمون دقیق لازم است.')}
+    else{R.main='chi2';R.alts=[ex];
+     if(A.exp==='u')N('بعد از جمع‌آوری داده، فراوانی‌های مورد انتظار را در خروجی SPSS ببینید. اگر بیش از ۲۰٪ خانه‌ها (یا در جدول ۲×۲ هر خانه‌ای) کمتر از ۵ بود، آزمون دقیق را گزارش کنید.');
+     else W('فراوانی مورد انتظار همهٔ خانه‌ها کافی است، پس آزمون خی‌دو معتبر است.')}
+    if(A.out==='bin')R.alts.push('logreg')}
+   else{
+    if(A.out==='bin'&&two){R.main='mcnemar';W('همان افراد دو بار سنجیده شده‌اند، پس خی‌دو معمولی (که استقلال را فرض می‌کند) درست نیست و آزمون مک‌نمار لازم است.');
+     if(A.exp==='small')N('چون جفت‌های ناهمسو کمتر از ۲۵ تاست، p دقیق دوجمله‌ای یا mid-p را گزارش کنید. SPSS در این حالت خودش p دقیق را می‌دهد.');
+     else if(A.exp==='u')N('بعد از جمع‌آوری داده، جفت‌های ناهمسو را بشمارید؛ اگر کمتر از ۲۵ بود، نسخهٔ دقیق را گزارش کنید.')}
+    else if(A.out==='bin'){R.main='cochran_q';R.alts=['glmm_gee'];W('پیامد دوحالته در سه نوبت یا بیشتر از همان افراد سنجیده شده است؛ آزمون Q کوکران تعمیم مک‌نمار برای این حالت است.')}
+    else if(two){R.main='mcnemar_bowker';W('پیامد چندطبقه‌ای در دو نوبت از همان افراد سنجیده شده است؛ آزمون مک‌نمار-بوکر تعمیم مک‌نمار برای جدول‌های بزرگ‌تر است.')}
+    else{R.main='glmm_gee';W('پیامد اسمی چندحالته در سه نوبت یا بیشتر آزمون ساده‌ای ندارد و به مدل‌هایی نیاز دارد که وابستگی اندازه‌گیری‌ها را در نظر بگیرند.');N('این تحلیل پیشرفته است؛ پیش از شروع با یک آمارگر مشورت کنید.')}}}
+  else if(A.out==='count'){
+   if(ind){R.main='poisson_nb';R.alts=[two?'mann_whitney':'kruskal'];W('پیامد شمارشی (عدد صحیح نامنفی و معمولاً چوله به راست) است؛ رگرسیون پواسون یا دوجملهٔ منفی با «گروه» به عنوان متغیر مستقل، نرخ رخداد گروه‌ها را مقایسه می‌کند.');
+    N(`اگر شمارش‌ها بزرگ‌اند (میانگین بیش از حدود ۱۰ تا ۲۰) و توزیعشان تقریباً متقارن است، می‌توانید آن‌ها را کمّی پیوسته در نظر بگیرید.`)}
+   else{R.main='glmm_gee';R.alts=[two?'wilcoxon_sr':'friedman'];W('پیامد شمارشی در اندازه‌گیری‌های وابسته است؛ GEE یا مدل آمیختهٔ پواسون این وابستگی را در نظر می‌گیرد. برای تحلیل ساده‌تر، آزمون رتبه‌ای جایگزین است.')}}
+  else if(A.out==='time'){
+   R.main='logrank';R.alts=['cox'];W('پیامد زمان تا رخداد است و بعضی افراد تا پایان پیگیری رخداد را تجربه نمی‌کنند (سانسور). آزمون t یا من-ویتنی این افراد را درست تحلیل نمی‌کند.');
+   N('اگر می‌خواهید اثر گروه را با کنترل متغیرهای دیگر ببینید، یا نسبت خطر گزارش کنید، رگرسیون کاکس را اضافه کنید.');
+   if(!ind)N('برای داده‌های بقای زوجی یا همسان‌شده، رگرسیون کاکس طبقه‌بندی‌شده (stratified) لازم است؛ با آمارگر مشورت کنید.')}
+ }
+ else if(A.aim==='onesample'){
+  W(`هدف، مقایسهٔ یک نمونه با یک مقدار معین است و پیامد ${tdesc(A.out)} است.`);
+  if(A.out==='cont'){const pm=paramMode(A);
+   if(pm==='p'){R.main='one_t';R.alts=['wilcoxon_1'];W(A.norm==='y'?'داده‌ها تقریباً نرمال‌اند، پس آزمون t تک‌نمونه‌ای مناسب است.':'با ۳۰ نفر یا بیشتر، طبق قضیهٔ حد مرکزی آزمون t معمولاً معتبر است.');if(A.norm!=='y')N('نمودار Q-Q را ببینید؛ با چولگی شدید یا دادهٔ پرت، ویلکاکسون تک‌نمونه‌ای را بگیرید.')}
+   else if(pm==='np'){R.main='wilcoxon_1';R.alts=['one_t'];W('داده‌ها نرمال نیستند، پس آزمون ویلکاکسون تک‌نمونه‌ای که میانه را مقایسه می‌کند امن‌تر است.')}
+   else{R.main='one_t';R.alts=['wilcoxon_1'];R.cond=true;W('نرمال بودن معلوم نیست و نمونه کوچک است؛ انتخاب نهایی به نتیجهٔ شاپیرو-ویلک و نمودار Q-Q بستگی دارد.');N('اگر نرمال بود آزمون اول، وگرنه آزمون دوم.')}}
+  else if(A.out==='ord'){R.main='wilcoxon_1';R.alts=['sign_test'];W('برای پیامد رتبه‌ای، میانه را با آزمون ویلکاکسون تک‌نمونه‌ای با مقدار معیار مقایسه کنید؛ با سطوح خیلی کم، آزمون علامت.')}
+  else if(A.out==='bin'){R.main='binomial';W('نسبت یک پیامد دوحالته با یک نسبت معین مقایسه می‌شود؛ آزمون دوجمله‌ای دقیق برای هر حجم نمونه‌ای معتبر است.')}
+  else{R.main='chi2_gof';W('فراوانی طبقه‌ها با یک توزیع مورد انتظار مقایسه می‌شود.')}
+ }
+ else if(A.aim==='relate'){
+  const a=A.v1,b=A.v2,has=t=>a===t||b===t,both=t=>a===t&&b===t;
+  W(`هدف، بررسی رابطهٔ یک متغیر ${tdesc(a)} و یک متغیر ${tdesc(b)} است.`);
+  if(both('cont')){
+   if(A.lin==='y'){R.main='pearson';R.alts=['spearman'];W('رابطه خطی است و متغیرها تقریباً نرمال‌اند، پس ضریب پیرسون مناسب است.')}
+   else if(A.lin==='n'){R.main='spearman';R.alts=['kendall','pearson'];W('رابطه خطی نیست یا دادهٔ پرت یا چوله دارید؛ اسپیرمن روی رتبه‌ها کار می‌کند و به این مشکل‌ها حساس نیست.')}
+   else{R.main='pearson';R.alts=['spearman'];R.cond=true;W('شکل رابطه را هنوز ندیده‌اید؛ انتخاب به نمودار پراکنش بستگی دارد.');N('اول نمودار پراکنش را بکشید: اگر خطی و بدون پرت بود پیرسون، وگرنه اسپیرمن.')}
+   N('اگر هدف، سنجش توافق دو روش یا دو ارزیاب است، همبستگی مناسب نیست؛ گزینهٔ «توافق ارزیابان یا پایایی» را در پرسش اول انتخاب کنید.')}
+  else if((has('cont')||has('ord'))&&!has('bin')&&!has('nom')){R.main='spearman';R.alts=['kendall'];W('دست‌کم یکی از متغیرها رتبه‌ای است، پس همبستگی رتبه‌ای اسپیرمن مناسب است.');N('با نمونهٔ کوچک یا رتبه‌های تکراری زیاد (مثل لیکرت پنج‌قسمتی)، تاو-بی کندال برآورد دقیق‌تری می‌دهد.')}
+  else if(has('cont')&&has('bin')){R.main='point_biserial';R.alts=['welch_t','mann_whitney'];W('رابطهٔ یک متغیر کمّی با یک متغیر دوحالته همان مقایسهٔ میانگین دو گروه است؛ همبستگی دورشته‌ای نقطه‌ای و آزمون t استیودنت نتیجهٔ یکسان می‌دهند.');N('اگر متغیر کمّی در گروه‌ها نرمال نیست، آزمون من-ویتنی را به کار ببرید. در بیشتر پایان‌نامه‌ها گزارش همین مقایسهٔ دو گروه رایج‌تر است.')}
+  else if(has('ord')&&has('bin')){R.main='mann_whitney';R.alts=['kendall'];W('رابطهٔ یک متغیر رتبه‌ای با یک متغیر دوحالته همان مقایسهٔ رتبه‌های دو گروه است؛ اندازهٔ اثر را با همبستگی رتبه‌ای دورشته‌ای گزارش کنید.')}
+  else if(has('cont')&&has('nom')){R.main='welch_anova';R.alts=['anova','kruskal'];W('رابطهٔ یک متغیر کمّی با یک متغیر اسمی چندحالته همان مقایسهٔ میانگین چند گروه است؛ قدرت رابطه را با اتا مجذور گزارش کنید.');N('اگر متغیر کمّی در گروه‌ها نرمال نیست، کروسکال-والیس را به کار ببرید. برای جزئیات، مسیر «مقایسهٔ گروه‌ها» را بروید.')}
+  else if(has('ord')&&has('nom')){R.main='kruskal';R.alts=[];W('رابطهٔ یک متغیر رتبه‌ای با یک متغیر اسمی چندحالته همان مقایسهٔ رتبه‌های چند گروه است.')}
+  else{const t22=both('bin');const ex=t22?'fisher':'fisher_fh';
+   W(`هر دو متغیر کیفی‌اند و جدول توافقی ${t22?'۲×۲':'بزرگ‌تر از ۲×۲'} می‌سازند؛ شدت رابطه را با ${t22?'فی (φ) یا نسبت شانس':'V کرامر'} گزارش کنید.`);
+   if(A.exp==='small'){R.main=ex;R.alts=['chi2'];W('فراوانی مورد انتظار در بعضی خانه‌ها کمتر از ۵ است، پس آزمون دقیق لازم است.')}
+   else{R.main='chi2';R.alts=[ex];if(A.exp==='u')N('فراوانی‌های مورد انتظار را در خروجی ببینید؛ اگر شرط کوکران برقرار نبود، آزمون دقیق را گزارش کنید.')}}
+ }
+ else if(A.aim==='predict'){
+  const cl=A.clus==='clus';
+  W(`هدف، پیش‌بینی یا برآورد اثر ${A.npred==='many'?'چند متغیر با کنترل همدیگر':'یک متغیر'} بر پیامد ${tdesc(A.out)} است.`);
+  const M={cont:'linreg',bin:'logreg',ord:'ordreg',nom:'mlogit',count:'poisson_nb',time:'cox'};
+  R.main=cl?(A.out==='cont'?'lmm':A.out==='time'?'cox':'glmm_gee'):M[A.out];
+  const lbl={cont:'برای پیامد کمّی، رگرسیون خطی',bin:'برای پیامد دوحالته، رگرسیون لجستیک دوحالته',ord:'برای پیامد رتبه‌ای، رگرسیون لجستیک ترتیبی',nom:'برای پیامد اسمی چندحالته، رگرسیون لجستیک چندحالته',count:'برای پیامد شمارشی، رگرسیون پواسون یا دوجملهٔ منفی',time:'برای زمان تا رخداد با سانسور، رگرسیون کاکس'};
+  W(lbl[A.out]+' مدل مناسب است.');
+  if(cl){if(A.out==='time')N('برای داده‌های بقای خوشه‌ای، کاکس با خطای استاندارد مقاوم یا مدل شکنندگی (frailty) لازم است؛ با آمارگر مشورت کنید.');
+   else{W('چون مشاهده‌ها تکراری یا خوشه‌ای‌اند، نسخهٔ آمیخته یا GEE این مدل لازم است تا وابستگی مشاهده‌ها در نظر گرفته شود.');R.alts=[M[A.out]]}}
+  if(A.npred==='1'&&!cl){const simple={cont:'pearson',bin:null,ord:null,nom:null,count:null,time:'logrank'}[A.out];if(simple)R.alts.push(simple);
+   N('با فقط یک پیش‌بین، آزمون دومتغیره هم کافی است؛ رگرسیون وقتی ارزش بیشتری دارد که بخواهید اثر را با کنترل متغیرهای دیگر برآورد کنید.')}
+  if(A.npred==='many'){
+   if(['bin','ord','nom','time'].includes(A.out))N('حجم نمونه: قاعدهٔ رایج دست‌کم ۱۰ رخداد (افراد در طبقهٔ کم‌تکرارتر پیامد) به ازای هر متغیر پیش‌بین است. برای ساخت مدل پیش‌بینی بالینی، حجم نمونه را با روش رایلی و همکاران (۲۰۲۰) حساب کنید.');
+   if(A.out==='cont')N('حجم نمونه: قاعدهٔ گرین (۱۹۹۱) دست‌کم ۵۰ به علاوهٔ ۸ برابر تعداد پیش‌بین‌ها را برای آزمون کل مدل پیشنهاد می‌کند.');
+   N('متغیرها را بر اساس دانش نظری و مطالعات قبلی وارد کنید، نه فقط با روش گام‌به‌گام (stepwise) که نتایج ناپایدار می‌دهد.')}
+ }
+ else if(A.aim==='agree'){
+  if(A.atype==='nom'){R.main=A.raters==='2'?'cohen_kappa':'fleiss_kappa';R.alts=['kripp'];W(`${A.raters==='2'?'دو':'سه یا چند'} ارزیاب روی یک متغیر اسمی، پس ${A.raters==='2'?'کاپای کوهن':'کاپای فلایس'} توافق را پس از کنار گذاشتن توافق تصادفی می‌سنجد.`)}
+  else if(A.atype==='ord'){if(A.raters==='2'){R.main='weighted_kappa';R.alts=['icc'];W('دو ارزیاب روی مقیاس رتبه‌ای؛ کاپای وزنی اختلاف‌های نزدیک را کمتر جریمه می‌کند.')}
+   else{R.main='kripp';R.alts=['icc','fleiss_kappa'];W('سه ارزیاب یا بیشتر روی مقیاس رتبه‌ای؛ آلفای کریپندورف (سطح رتبه‌ای) ترتیب طبقه‌ها را در نظر می‌گیرد، اما کاپای فلایس آن را نادیده می‌گیرد.')}}
+  else{if(A.apur==='methods'){R.main='bland_altman';R.alts=['icc'];W('برای مقایسهٔ دو روش اندازه‌گیری، حدود توافق بلند-آلتمن نشان می‌دهد اختلاف دو روش در عمل چقدر است.')}
+   else{R.main='icc';R.alts=['bland_altman'];W(A.apur==='retest'?'برای پایایی آزمون-بازآزمون روی دادهٔ کمّی، ICC (مدل دوطرفه، توافق مطلق) معیار استاندارد است.':'برای پایایی بین ارزیابان روی دادهٔ کمّی، ICC معیار استاندارد است.')}
+   N('ضریب همبستگی پیرسون برای سنجش توافق یا پایایی مناسب نیست، چون اختلاف ثابت بین دو اندازه‌گیری را نمی‌بیند.')}
+ }
+ R.alts=[...new Set(R.alts)].filter(x=>x&&x!==R.main);
+ return R}
+/*ENGINE-END*/
+/* ================= UI ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FA='۰۱۲۳۴۵۶۷۸۹';const fd=s=>String(s).replace(/\d/g,d=>FA[d]);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const KEY='azmoonyab-v1';
+let S={A:{},chk:{},pick:0,open:null,rp:{title:'',who:'',y:'',x:''},tab:'wiz'};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.A)S=Object.assign(S,s)}catch(e){}
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
+const qText=(q,A)=>typeof q.t==='function'?q.t(A):q.t;
+const qWhy=(q,A)=>typeof q.why==='function'?q.why(A):q.why;
+const famPill=id=>{const f=FAM[T[id].fam];return`<span class="pill ${f[1]}">${f[0]}</span>`};
+const shortRef=r=>{const m=/^([^,.]+)[^.]*?\.\s.*?(\d{4})/.exec(r);if(!m)return r.slice(0,40);const many=/,\s*[A-Z]/.test(r.split('.')[0]);return m[1].replace(/\s+[A-Z]+$/,'')+(many?' et al.':'')+', '+m[2]};
+
+/* ---- tabs ---- */
+function go(t){S.tab=t;for(const b of $$('.tab'))b.setAttribute('aria-selected',b.dataset.tab===t);for(const p of $$('.panel'))p.classList.toggle('on',p.id==='p-'+t);
+ if(t==='report')renderReport();save();scrollTo({top:Math.min(scrollY,$('nav.tabs').offsetTop),behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-go]');if(b){e.preventDefault();go(b.dataset.tab||b.dataset.go);return}
+ const t=e.target.closest('[data-test]');if(t){e.preventDefault();openTest(t.dataset.test)}});
+
+/* ---- wizard ---- */
+function visibleQs(){const A=clean(S.A);const out=[];for(const q of Q){if(!q.show(A))continue;out.push(q);if(A[q.id]==null)break}return{A,qs:out}}
+function renderQs(){
+ const{A,qs}=visibleQs();const cur=qs.find(q=>A[q.id]==null);
+ $('#qs').innerHTML=qs.map((q,i)=>{const v=A[q.id];const opts=q.opts(A);const ch=opts.find(o=>o.v===v);const sub=q.sub?q.sub(A):'';const why=qWhy(q,A);
+  return`<div class="q ${v!=null?'done':''} ${q===cur?'cur':''} ${S.open===q.id?'open':''}" id="q-${q.id}" data-q="${q.id}">
+   <div class="qh"><span class="bn">${fd(i+1)}</span><h3>${esc(qText(q,A))}</h3>${ch?`<span class="ans" title="${esc(ch.b)}">${esc(ch.b)}</span><button class="edit" type="button" data-edit="${q.id}">تغییر</button>`:''}</div>
+   ${sub?`<p class="sub">${esc(sub)}</p>`:''}
+   <div class="opts" role="group" aria-label="${esc(qText(q,A))}">${opts.map(o=>`<button type="button" class="opt" data-q="${q.id}" data-v="${o.v}" aria-pressed="${o.v===v}"><b>${esc(o.b)}</b><span>${esc(o.s)}</span></button>`).join('')}</div>
+   ${why?`<details class="whyq"><summary>☕ چرا این را می‌پرسیم؟</summary><p>${esc(why)}</p></details>`:''}
+  </div>`}).join('');
+ return cur}
+$('#qs').addEventListener('click',e=>{
+ const ed=e.target.closest('[data-edit]');if(ed){S.open=ed.dataset.edit;renderQs();return}
+ const h=e.target.closest('.q.done .qh');if(h&&!e.target.closest('.opt')){const id=h.parentElement.dataset.q;S.open=S.open===id?null:id;renderQs();return}
+ const o=e.target.closest('.opt');if(!o)return;
+ S.A[o.dataset.q]=o.dataset.v;S.A=clean(S.A);S.open=null;S.pick=0;save();
+ const cur=renderAll();
+ if(cur){const el=$('#q-'+cur.id);if(el){const r=el.getBoundingClientRect();if(r.bottom>innerHeight-40||r.top<70)el.scrollIntoView({behavior:'smooth',block:'center'})}}
+ else if(innerWidth<=980){$('#res').scrollIntoView({behavior:'smooth',block:'start'})}});
+
+function answerLines(A){const out=[];for(const q of Q){if(!q.show(A)||A[q.id]==null)continue;const o=q.opts(A).find(o=>o.v===A[q.id]);out.push([qText(q,A),o?o.b:''])}return out}
+const RECEIPT_LBL={aim:'هدف',out:'نوع پیامد',v1:'متغیر اول',v2:'متغیر دوم',k:'تعداد گروه یا نوبت',des:'طرح',norm:'نرمال بودن',n:'حجم هر گروه',vari:'برابری پراکندگی',exp:'فراوانی‌ها',lin:'شکل رابطه',clus:'استقلال مشاهده‌ها',npred:'تعداد پیش‌بین',atype:'نوع داده',raters:'تعداد ارزیاب',apur:'هدف توافق'};
+function receipt(A){const ls=[];for(const q of Q){if(!q.show(A)||A[q.id]==null)continue;const o=q.opts(A).find(o=>o.v===A[q.id]);ls.push(`<div class="ln"><span>${RECEIPT_LBL[q.id]}</span><b>${esc(o?o.b:'')}</b></div>`)}
+ return`<div class="receipt"><h4><span>سفارش شما</span><span>☕</span></h4>${ls.join('')}</div>`}
+
+const stat=x=>esc(x).replace(/([A-Za-zχρκτωηεφα][A-Za-z_²]*(?:\([^)]*\))?\s=\s…)/g,'<span class="ltr">$1</span>');
+function spssHTML(x){if(/^[\u0600-\u06FF]/.test(x))return`<p class="hint"><b>SPSS:</b> ${esc(x)}</p>`;const m=/^([^(]*?)\s*\((.*)\)\s*$/.exec(x);return`<div class="spss">SPSS: ${esc(m?m[1]:x)}</div>${m?`<p class="hint" style="margin-top:-4px">${esc(m[2])}</p>`:''}`}
+function testBody(id,opts={}){const t=T[id];const P=[];
+ P.push(`<p>${esc(t.what)}</p>`);
+ if(opts.why&&opts.why.length)P.push(`<h3>چرا این آزمون؟</h3><ol class="why">${opts.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>`);
+ if(opts.warn&&opts.warn.length)P.push(`<ul class="msgs">${opts.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`);
+ P.push(`<h3>پیش‌فرض‌ها و راه بررسی</h3><ul class="chk">${t.as.map((a,i)=>{const k=id+':'+i;const on=opts.check&&S.chk[k];return`<li class="${on?'on':''}">${opts.check?`<input type="checkbox" data-chk="${k}" ${on?'checked':''} aria-label="بررسی شد">`:'<span aria-hidden="true">•</span>'}<div>${esc(a[0])}<small>${esc(a[1])}</small></div></li>`}).join('')}</ul>`);
+ if(t.note)P.push(`<ul class="msgs"><li class="info">${esc(t.note)}</li></ul>`);
+ if(opts.alts&&opts.alts.length)P.push(`<h3>${opts.cond?'گزینهٔ دیگر':'اگر پیش‌فرض‌ها برقرار نبود یا برای مقایسه'}</h3><div class="alts">${opts.alts.map(a=>`<button type="button" class="altc" data-test="${a}"><div><b>${esc(T[a].fa)}</b><span>${esc(T[a].what.split(/[.؛]/)[0])}</span></div><span class="ar">←</span></button>`).join('')}</div>`);
+ P.push(`<h3>چه چیزی گزارش کنید</h3><dl class="kv">${t.post?`<dt>آزمون تعقیبی</dt><dd>${esc(t.post)}</dd>`:''}<dt>اندازهٔ اثر</dt><dd>${esc(t.eff)}</dd></dl>`);
+ P.push(`<h3>در نرم‌افزار</h3>${spssHTML(t.spss)}<pre class="code">R:\n${esc(t.r)}</pre>`);
+ P.push(`<h3>نمونهٔ جملهٔ گزارش (سبک APA)</h3><div class="tmpl">${stat(t.rep)}</div>`);
+ P.push(`<h3>منابع</h3><ol class="refs refs-s">${t.refs.map(r=>`<li>${esc(REFS[r])}</li>`).join('')}</ol>`);
+ return P.join('')}
+function recCard(id,label,opts){const t=T[id];
+ return`<div class="rec" id="recCard"><div class="rec-h"><small>${esc(label)}</small><h2>${esc(t.fa)}</h2><span class="en">${esc(t.en)}</span>${famPill(id)}</div><div class="rec-b">${testBody(id,opts)}</div>${opts.foot||''}</div>`}
+
+function renderRes(){
+ const A=clean(S.A);const R=decide(A);const box=$('#res');$('#d-wiz').classList.toggle('has',!!R);
+ if(!R){const{qs}=visibleQs();const done=qs.filter(q=>A[q.id]!=null).length;const est=Math.max(done+1,A.aim?(A.aim==='agree'?3:A.aim==='relate'?3:5):5);
+  box.innerHTML=`<div class="card wait"><svg viewBox="0 0 120 100" aria-hidden="true"><g class="steam" fill="none" stroke="#c9a884" stroke-width="3.5" stroke-linecap="round"><path d="M48 26c-7-6 7-10 0-17"/><path d="M62 24c-7-6 7-10 0-17"/><path d="M76 26c-7-6 7-10 0-17"/></g><path d="M30 34h64l-6 48c-1 6-5 9-11 9H47c-6 0-10-3-11-9z" fill="#f7eee3" stroke="#7a5236" stroke-width="2.4"/><path d="M93 44c14-1 15 20 1 23" fill="none" stroke="#d9c6b1" stroke-width="6"/></svg><b style="color:var(--brown);font-size:16px">باریستا دارد سفارش شما را آماده می‌کند</b><p style="margin:4px 0 0">با جواب دادن به پرسش‌ها، آزمون پیشنهادی اینجا ظاهر می‌شود.</p><div class="prog"><i style="width:${Math.min(92,Math.round(done/est*100))}%"></i></div></div>${done?receipt(A):''}`;return}
+ const pick=R.cond&&S.pick===1?R.alts[0]:R.main;
+ const twin=R.cond?`<div class="twin" role="group" aria-label="انتخاب بر اساس نتیجهٔ بررسی"><button type="button" data-pick="0" aria-pressed="${pick===R.main}"><small>${R.why.length&&A.aim==='relate'?'اگر رابطه خطی و بدون پرت بود':'اگر نرمال بود'}</small><b>${esc(T[R.main].fa)}</b></button><button type="button" data-pick="1" aria-pressed="${pick!==R.main}"><small>${A.aim==='relate'?'اگر نبود':'اگر نرمال نبود'}</small><b>${esc(T[R.alts[0]].fa)}</b></button></div>`:'';
+ const alts=R.cond?[pick===R.main?R.alts[0]:R.main,...R.alts.slice(1)]:R.alts;
+ box.innerHTML=receipt(A)+twin+recCard(pick,R.cond?'پیشنهاد باریستا (بسته به نتیجهٔ بررسی)':'پیشنهاد باریستا',{why:R.why,warn:R.warn,alts,cond:R.cond,check:true,
+  foot:`<div class="rec-f"><h3 style="font-size:15.5px;color:var(--brown);margin:6px 0">متن آماده برای فصل سوم</h3><div class="tmpl" id="methodsTxt">${esc(methodsText(A,R,pick))}</div><div class="outbar noprint" style="position:static;margin:10px 0 0"><b>خروجی</b><button class="btn sm" data-exp="pdf">PDF</button><button class="btn sm ghost" data-exp="doc">دانلود Word</button><button class="btn sm ghost" data-exp="copy">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">نام متغیرها و گزارش کامل ←</button></div></div>`})}
+$('#res').addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){S.pick=+p.dataset.pick;save();renderRes()}});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-chk]');if(c){S.chk[c.dataset.chk]=c.checked;c.closest('li').classList.toggle('on',c.checked);save()}});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-exp]');if(!x)return;const k=x.dataset.exp;if(k==='pdf')exportPdf();else if(k==='doc')exportDoc();else exportCopy()});
+
+/* ---- methods paragraph ---- */
+function methodsText(A,R,pick){const t=T[pick];const Y=S.rp.y.trim()?`«${S.rp.y.trim()}»`:'متغیر پیامد',X=S.rp.x.trim()?`«${S.rp.x.trim()}»`:null;
+ let aim;
+ if(A.aim==='compare'){const two=A.k==='2';aim=A.des==='ind'?`مقایسهٔ ${Y} بین ${X||(two?'دو گروه':'گروه‌ها')}`:`مقایسهٔ ${Y} در ${X||(two?'دو نوبت اندازه‌گیری':'نوبت‌های اندازه‌گیری')}`}
+ else if(A.aim==='relate')aim=`بررسی رابطهٔ ${X||'متغیر مستقل'} و ${Y}`;
+ else if(A.aim==='predict')aim=`بررسی عوامل مرتبط با ${Y}${X?` (${X})`:''}`;
+ else if(A.aim==='onesample')aim=`مقایسهٔ ${Y} با مقدار معیار`;
+ else aim=`بررسی ${A.atype==='cont'&&A.apur==='methods'?'توافق دو روش اندازه‌گیری':'توافق و پایایی'} در ${Y}`;
+ const desc=['cont'].includes(A.out)||A.v1==='cont'||A.v2==='cont'?'متغیرهای کمّی با میانگین و انحراف معیار (یا در صورت نرمال نبودن با میانه و دامنهٔ میان‌چارکی) و متغیرهای کیفی با فراوانی و درصد توصیف شدند.':'متغیرهای کیفی با فراوانی و درصد و متغیرهای رتبه‌ای با میانه و دامنهٔ میان‌چارکی توصیف شدند.';
+ return `${desc} برای ${aim} از ${t.fa} (${t.en}) استفاده شد. ${t.m}${t.post?` در صورت معنادار بودن آزمون کلی، ${t.post} به کار رفت.`:''} اندازهٔ اثر با ${t.eff.split(/[؛(]/)[0].trim()} گزارش شد. تحلیل‌ها با نرم‌افزار SPSS نسخهٔ … انجام شد و سطح معناداری ۰٫۰۵ در نظر گرفته شد.`}
+
+/* ---- test dialog ---- */
+function openTest(id){if(!T[id])return;const d=$('#td');d.innerHTML=recCard(id,'جزئیات آزمون',{alts:[]})+`<button class="x" type="button" aria-label="بستن">✕</button>`;d.querySelector('.rec').style.position='relative';
+ d.querySelector('.x').onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0}
+$('#td').addEventListener('click',e=>{if(e.target.id==='td')e.target.close()});
+
+/* ---- demos ---- */
+const DEMOS=[
+ {t:'اضطراب پیش و پس از آموزش در ۲۵ بیمار',A:{aim:'compare',out:'cont',k:'2',des:'pair',norm:'n',n:'s'},y:'نمرهٔ اضطراب',x:'پیش و پس از آموزش'},
+ {t:'رابطهٔ سواد سلامت و کیفیت زندگی',A:{aim:'relate',v1:'cont',v2:'cont',lin:'y'},y:'کیفیت زندگی',x:'سواد سلامت'},
+ {t:'رضایت (بله یا خیر) در سه بیمارستان',A:{aim:'compare',out:'bin',k:'3',des:'ind',exp:'ok'},y:'رضایت بیمار',x:'بیمارستان'},
+ {t:'عوامل مرتبط با ابتلا به دیابت',A:{aim:'predict',out:'bin',clus:'ind',npred:'many'},y:'ابتلا به دیابت',x:'سن، نمایهٔ تودهٔ بدنی و فعالیت بدنی'}];
+$('#demoRow').insertAdjacentHTML('beforeend',DEMOS.map((d,i)=>`<button type="button" class="chip" data-demo="${i}">${esc(d.t)}</button>`).join(''));
+function loadDemo(i){const d=DEMOS[i];S.A={...d.A};S.pick=0;S.open=null;S.rp.y=d.y;S.rp.x=d.x;$('#rp-y').value=d.y;$('#rp-x').value=d.x;save();if(S.tab!=='wiz')go('wiz');renderAll()}
+$('#demoRow').addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(b){loadDemo(+b.dataset.demo);toast('نمونه بارگذاری شد؛ هر جواب را می‌توانید عوض کنید')}});
+$('#resetBtn').onclick=()=>{S.A={};S.chk={};S.pick=0;S.open=null;save();go('wiz');renderAll();toast('از نو شروع کنید')};
+
+/* ---- cheat sheet ---- */
+const tb=id=>`<button type="button" class="tb ${['np','ex'].includes(T[id].fam)?'np':T[id].fam==='m'?'m':''}" data-test="${id}">${esc(T[id].fa)}</button>`;
+const cell=ids=>ids.length?ids.map(tb).join(''):'<span class="none">—</span>';
+function renderCheat(){
+ const cols=['یک نمونه در برابر مقدار معین','دو گروه مستقل','دو اندازه‌گیری وابسته','سه گروه مستقل یا بیشتر','سه اندازه‌گیری وابسته یا بیشتر','رابطه با متغیر دیگر'];
+ const rows=[['کمّی، نرمال',[['one_t'],['welch_t'],['paired_t'],['anova','welch_anova'],['rm_anova','lmm'],['pearson']]],
+  ['کمّیِ غیرنرمال یا رتبه‌ای',[['wilcoxon_1','sign_test'],['mann_whitney'],['wilcoxon_sr','sign_test'],['kruskal'],['friedman'],['spearman','kendall']]],
+  ['دوحالته',[['binomial'],['chi2','fisher'],['mcnemar'],['chi2','fisher_fh'],['cochran_q'],['chi2','point_biserial']]],
+  ['اسمی چندحالته',[['chi2_gof'],['chi2','fisher_fh'],['mcnemar_bowker'],['chi2','fisher_fh'],['glmm_gee'],['chi2']]],
+  ['شمارشی',[[],['poisson_nb'],['glmm_gee'],['poisson_nb'],['glmm_gee'],['poisson_nb']]],
+  ['زمان تا رخداد',[[],['logrank'],[],['logrank'],[],['cox']]]];
+ $('#cheat1').innerHTML=`<thead><tr><th class="rh">نوع پیامد</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th class="rh">${r[0]}</th>${r[1].map(c=>`<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const reg=[['کمّی',['linreg'],['lmm']],['دوحالته',['logreg'],['glmm_gee']],['رتبه‌ای',['ordreg'],['glmm_gee']],['اسمی چندحالته',['mlogit'],['glmm_gee']],['شمارشی',['poisson_nb'],['glmm_gee']],['زمان تا رخداد',['cox'],['cox']]];
+ $('#cheat2').innerHTML=`<thead><tr><th class="rh">نوع پیامد</th><th>مشاهده‌های مستقل</th><th>تکراری یا خوشه‌ای</th></tr></thead><tbody>${reg.map(r=>`<tr><th class="rh">${r[0]}</th><td>${cell(r[1])}</td><td>${cell(r[2])}</td></tr>`).join('')}</tbody>`;
+ const ag=[['اسمی',['cohen_kappa'],['fleiss_kappa','kripp']],['رتبه‌ای',['weighted_kappa'],['kripp','icc']],['کمّی',['icc','bland_altman'],['icc']]];
+ $('#cheat3').innerHTML=`<thead><tr><th class="rh">نوع داده</th><th>دو ارزیاب یا دو نوبت</th><th>سه ارزیاب یا بیشتر</th></tr></thead><tbody>${ag.map(r=>`<tr><th class="rh">${r[0]}</th><td>${cell(r[1])}</td><td>${cell(r[2])}</td></tr>`).join('')}</tbody>`}
+
+/* ---- glossary ---- */
+const GLOSS=[
+ {fa:'متغیر وابسته و مستقل',en:'Dependent / independent variable',d:'متغیر وابسته (پیامد) همان چیزی است که اندازه می‌گیرید و انتظار دارید تغییر کند. متغیر مستقل عاملی است که گروه‌ها را می‌سازد یا اثرش را بررسی می‌کنید.',s:'در «اثر آموزش بر اضطراب»، آموزش مستقل و اضطراب وابسته است.',r:'field'},
+ {fa:'سطح سنجش',en:'Levels of measurement',d:'اسمی (طبقه بدون ترتیب)، رتبه‌ای (طبقهٔ مرتب با فاصلهٔ نامعلوم)، فاصله‌ای و نسبی (عدد با فاصله‌های برابر؛ نسبی صفر واقعی هم دارد). دو سطح آخر را کمّی می‌نامیم.',s:'گروه خونی اسمی، درجهٔ درد رتبه‌ای، دمای بدن فاصله‌ای و وزن نسبی است.',r:'altman91'},
+ {fa:'گروه‌های مستقل و وابسته',en:'Independent vs paired samples',d:'در گروه‌های مستقل هر فرد فقط یک بار و در یک گروه حضور دارد. در گروه‌های وابسته همان افراد چند بار سنجیده می‌شوند یا هر فرد با یک فرد مشابه جفت می‌شود.',s:'پیش و پس از مداخله در همان بیماران یعنی وابسته.',r:'altman91'},
+ {fa:'توزیع نرمال',en:'Normal distribution',d:'توزیع زنگوله‌ای و متقارن حول میانگین. آزمون‌های پارامتری مثل t و ANOVA فرض می‌کنند داده‌ها (یا باقیمانده‌ها) تقریباً از این توزیع پیروی می‌کنند. آن را با آزمون شاپیرو-ویلک و نمودار Q-Q بررسی کنید.',s:'هیستوگرام شبیه زنگوله و نقطه‌های Q-Q روی خط.',r:'ghasemi'},
+ {fa:'قضیهٔ حد مرکزی',en:'Central limit theorem',d:'با بزرگ شدن نمونه، توزیع میانگین نمونه به نرمال نزدیک می‌شود، حتی اگر خود داده‌ها نرمال نباشند. به همین دلیل آزمون t با نمونه‌های بزرگ در برابر نرمال نبودن مقاوم است.',s:'با حدود ۳۰ نفر یا بیشتر در هر گروه، نرمال نبودن ملایم مشکل جدی نیست.',r:'lumley'},
+ {fa:'آزمون پارامتری و ناپارامتری',en:'Parametric vs nonparametric tests',d:'آزمون پارامتری دربارهٔ شکل توزیع (معمولاً نرمال) فرض دارد و میانگین را مقایسه می‌کند. آزمون ناپارامتری روی رتبه‌ها کار می‌کند و فرض کمتری دارد، اما وقتی داده‌ها نرمال‌اند کمی توان کمتری دارد.',s:'t مستقل پارامتری و من-ویتنی همتای ناپارامتری آن است.',r:'fagerland12'},
+ {fa:'همگنی واریانس',en:'Homogeneity of variance',d:'یعنی پراکندگی پیامد در گروه‌ها تقریباً برابر است. نسخه‌های ولچ آزمون t و ANOVA این فرض را لازم ندارند و امروز به عنوان پیش‌فرض توصیه می‌شوند.',s:'بزرگ‌ترین انحراف معیار کمتر از دو برابر کوچک‌ترین.',r:'delacre'},
+ {fa:'فراوانی مورد انتظار',en:'Expected frequency',d:'تعدادی که اگر دو متغیر هیچ رابطه‌ای نداشتند در هر خانهٔ جدول انتظار داشتیم: جمع سطر ضرب در جمع ستون تقسیم بر کل. شرط آزمون خی‌دو بر اساس همین عدد است، نه فراوانی مشاهده‌شده.',s:'اگر خانه‌های زیادی کمتر از ۵ باشند، آزمون دقیق فیشر.',r:'cochran54'},
+ {fa:'آزمون تعقیبی و مقایسه‌های چندگانه',en:'Post hoc tests / multiple comparisons',d:'وقتی آزمون کلی (مثل ANOVA) معنادار شد، آزمون تعقیبی نشان می‌دهد کدام گروه‌ها با هم فرق دارند و خطای ناشی از چند مقایسه را کنترل می‌کند.',s:'توکی، گیمز-هاول، دان، یا تصحیح هولم.',r:'holm'},
+ {fa:'اندازهٔ اثر',en:'Effect size',d:'بزرگی تفاوت یا رابطه را مستقل از حجم نمونه نشان می‌دهد. p فقط می‌گوید نتیجه احتمالاً تصادفی نیست، نه اینکه مهم است. همیشه اندازهٔ اثر را با فاصلهٔ اطمینانش گزارش کنید.',s:'d کوهن حدود ۰٫۲ کوچک، ۰٫۵ متوسط و ۰٫۸ بزرگ.',r:'tomczak'},
+ {fa:'کرویت',en:'Sphericity',d:'پیش‌فرض ANOVA با اندازه‌گیری‌های مکرر: واریانس تفاضل هر جفت از نوبت‌ها برابر است. با آزمون ماچلی بررسی و در صورت برقرار نبودن با گرین‌هاوس-گیسر تصحیح می‌شود.',s:'فقط وقتی سه نوبت یا بیشتر دارید مطرح است.',r:'greenhouse'},
+ {fa:'دادهٔ سانسورشده',en:'Censored data',d:'در پیامد زمان تا رخداد، افرادی که تا پایان پیگیری رخداد را تجربه نکرده‌اند یا از مطالعه خارج شده‌اند. زمان واقعی رخدادشان نامعلوم است ولی می‌دانیم دست‌کم تا آن زمان رخداد نداشته‌اند.',s:'به همین دلیل از کاپلان-مایر استفاده می‌شود، نه t.',r:'kaplanmeier'},
+ {fa:'دادهٔ خوشه‌ای',en:'Clustered data',d:'مشاهده‌هایی که در گروه‌های طبیعی قرار دارند و به هم شبیه‌ترند: بیماران یک بیمارستان، دانش‌آموزان یک کلاس، دندان‌های یک فرد. نادیده گرفتن خوشه‌ها p را به‌اشتباه کوچک می‌کند.',s:'راه حل: مدل آمیخته یا GEE.',r:'liangzeger'},
+ {fa:'تعداد رخداد به ازای هر متغیر',en:'Events per variable (EPV)',d:'در رگرسیون لجستیک و کاکس، تعداد افراد در طبقهٔ کم‌تکرارتر پیامد تقسیم بر تعداد پیش‌بین‌ها. قاعدهٔ رایج دست‌کم ۱۰ است؛ کمتر از آن ضرایب ناپایدار می‌شوند.',s:'با ۴۰ بیمار دیابتی، حداکثر حدود ۴ متغیر پیش‌بین.',r:'peduzzi96'}];
+const MIST=[
+ ['چند آزمون t به جای ANOVA','با سه گروه، سه آزمون t جداگانه احتمال دست‌کم یک نتیجهٔ معنادار کاذب را از ۵٪ به حدود ۱۴٪ می‌رساند. اول آزمون کلی (ANOVA یا کروسکال-والیس) و بعد آزمون تعقیبی با تصحیح.'],
+ ['آزمون مستقل برای داده‌های پیش و پس','اندازه‌گیری‌های تکراری همان افراد مستقل نیستند. t مستقل یا خی‌دو معمولی برای آن‌ها غلط است؛ t زوجی، ویلکاکسون یا مک‌نمار لازم است.'],
+ ['بررسی نرمال بودن روی کل داده‌ها','در مقایسهٔ گروه‌ها، نرمال بودن را در هر گروه جداگانه (و در طرح زوجی روی تفاضل‌ها، در رگرسیون روی باقیمانده‌ها) بسنجید، نه روی کل نمونه.'],
+ ['تکیهٔ کامل بر آزمون کولموگروف-اسمیرنوف','برای نمونه‌های کوچک‌تر، شاپیرو-ویلک توان بیشتری دارد و با نمونهٔ خیلی بزرگ هر دو آزمون انحراف بی‌اهمیت را هم معنادار نشان می‌دهند. همیشه نمودار Q-Q را هم ببینید (Ghasemi و Zahediasl، ۲۰۱۲).'],
+ ['خی‌دو با فراوانی کم','وقتی بیش از ۲۰٪ خانه‌ها فراوانی مورد انتظار کمتر از ۵ دارند (در ۲×۲ هر خانه)، آزمون دقیق فیشر را گزارش کنید.'],
+ ['همبستگی پیرسون برای توافق یا پایایی','دو روش می‌توانند همبستگی ۰٫۹۹ داشته باشند و همیشه ۱۰ واحد اختلاف داشته باشند. برای پایایی ICC و برای مقایسهٔ دو روش، نمودار بلند-آلتمن (Bland و Altman، ۱۹۸۶).'],
+ ['میانگین گرفتن از یک گویهٔ لیکرت','پاسخ یک گویهٔ تنها رتبه‌ای است و آزمون رتبه‌ای می‌خواهد؛ اما نمرهٔ کل چند گویه را معمولاً می‌توان کمّی در نظر گرفت (Norman، ۲۰۱۰).'],
+ ['گزارش p بدون اندازهٔ اثر','p معنادار در نمونهٔ بزرگ ممکن است تفاوتی بی‌اهمیت باشد و p غیرمعنادار در نمونهٔ کوچک به معنی نبودن تفاوت نیست. اندازهٔ اثر و فاصلهٔ اطمینان را هم گزارش کنید.'],
+ ['انتخاب آزمون بعد از دیدن نتیجه','آزمون را پیش از تحلیل و بر اساس طرح پژوهش و نوع داده انتخاب و در پروپوزال بنویسید. عوض کردن آزمون تا رسیدن به p معنادار، نتیجه را بی‌اعتبار می‌کند.']];
+function renderLearn(){
+ $('#gloss').innerHTML=GLOSS.map(g=>`<article class="gc"><h4>${esc(g.fa)} <span class="en">${esc(g.en)}</span></h4><p>${esc(g.d)}</p><p class="simple"><b>مثال:</b> ${esc(g.s)}</p><div class="gf"><span>منبع: <span class="src">${esc(shortRef(REFS[g.r]))}</span></span></div></article>`).join('');
+ $('#mist').innerHTML=MIST.map(m=>`<details><summary>${esc(m[0])}</summary><p style="margin:0 0 8px">${esc(m[1])}</p></details>`).join('')}
+
+/* ---- report ---- */
+function reportHTML(){const A=clean(S.A);const R=decide(A);if(!R)return null;const pick=R.cond&&S.pick===1?R.alts[0]:R.main;const t=T[pick];
+ const today=new Intl.DateTimeFormat('fa-IR',{dateStyle:'long'}).format(new Date());
+ const refs=[...new Set([...t.refs,...R.alts.flatMap(a=>T[a].refs.slice(0,1))])];
+ const altRows=(R.cond?[R.main,...R.alts].filter(x=>x!==pick):R.alts).map(a=>`<tr><td class="t">${esc(T[a].fa)}<br><span class="ltr" style="font-size:11.5px;color:#7d6858">${esc(T[a].en)}</span></td><td class="t">${esc(T[a].what)}</td></tr>`).join('');
+ return`<h1>گزارش انتخاب آزمون آماری</h1><div class="sub">${S.rp.title?esc(S.rp.title)+' · ':''}${S.rp.who?esc(S.rp.who)+' · ':''}${today} · آزمون‌یاب، کافهٔ Healcono</div>
+ <h2>۱. مشخصات داده و طرح پژوهش</h2><table><tbody>${answerLines(A).map(l=>`<tr><th style="width:42%;text-align:right">${esc(l[0])}</th><td class="t">${esc(l[1])}</td></tr>`).join('')}${S.rp.y?`<tr><th style="text-align:right">متغیر پیامد</th><td class="t">${esc(S.rp.y)}</td></tr>`:''}${S.rp.x?`<tr><th style="text-align:right">متغیر گروه یا مستقل</th><td class="t">${esc(S.rp.x)}</td></tr>`:''}</tbody></table>
+ <h2>۲. آزمون پیشنهادی</h2><p><b style="font-size:16px;color:#7a5236">${esc(t.fa)}</b> · <span class="ltr">${esc(t.en)}</span> · ${FAM[t.fam][0]}</p><p>${esc(t.what)}</p>
+ ${R.cond?`<p class="meth">انتخاب نهایی به نتیجهٔ بررسی پیش‌فرض بستگی دارد: اگر برقرار بود «${esc(T[R.main].fa)}» و اگر نه «${esc(T[R.alts[0]].fa)}». این گزارش برای «${esc(t.fa)}» تنظیم شده است.</p>`:''}
+ <h2>۳. دلیل انتخاب</h2><ol>${R.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>${R.warn.length?`<p><b>نکته‌ها:</b></p><ul>${R.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+ <h2>۴. پیش‌فرض‌ها</h2><table><thead><tr><th>پیش‌فرض</th><th>راه بررسی</th><th style="width:70px">وضعیت</th></tr></thead><tbody>${t.as.map((a,i)=>`<tr><td class="t">${esc(a[0])}</td><td class="t">${esc(a[1])}</td><td>${S.chk[pick+':'+i]?'✓ بررسی شد':'☐'}</td></tr>`).join('')}</tbody></table>${t.note?`<p style="font-size:13px">${esc(t.note)}</p>`:''}
+ ${altRows?`<h2>۵. جایگزین‌ها</h2><table><thead><tr><th style="width:34%">آزمون</th><th>کاربرد</th></tr></thead><tbody>${altRows}</tbody></table>`:''}
+ <h2>${altRows?'۶':'۵'}. گزارش نتایج</h2><table><tbody>${t.post?`<tr><th style="width:26%;text-align:right">آزمون تعقیبی</th><td class="t">${esc(t.post)}</td></tr>`:''}<tr><th style="width:26%;text-align:right">اندازهٔ اثر</th><td class="t">${esc(t.eff)}</td></tr><tr><th style="text-align:right">SPSS</th><td class="t"><span class="ltr">${esc(t.spss)}</span></td></tr><tr><th style="text-align:right">R</th><td class="t"><span class="ltr" style="font-family:monospace;white-space:pre-wrap">${esc(t.r)}</span></td></tr><tr><th style="text-align:right">نمونهٔ جملهٔ گزارش</th><td class="t">${stat(t.rep)}</td></tr></tbody></table>
+ <h2>${altRows?'۷':'۶'}. متن پیشنهادی برای بخش روش تجزیه و تحلیل داده‌ها</h2><p class="meth">${esc(methodsText(A,R,pick))}</p>
+ <h2>منابع</h2><ol class="refs">${refs.map(r=>`<li>${esc(REFS[r])}</li>`).join('')}</ol>
+ <p style="font-size:11.5px;color:#7d6858;margin-top:14px">این پیشنهاد بر اساس جواب‌های پژوهشگر و منابع بالا تهیه شده است. برای طرح‌های پیچیده یا داده‌های خاص، با یک آمارگر مشورت کنید.</p>`}
+function renderReport(){const h=reportHTML();$('#report').innerHTML=h||`<div class="wait"><b style="color:var(--brown)">هنوز آزمونی انتخاب نشده است</b><p>اول در بخش <button class="btn ghost sm" data-go="wiz">انتخاب آزمون</button> به پرسش‌ها جواب دهید.</p></div>`;return!!h}
+function exportPdf(){if(!renderReport()){toast('اول به پرسش‌ها جواب دهید');return}const prev=S.tab;go('report');setTimeout(()=>{print();if(prev!=='report')go(prev)},120)}
+function exportDoc(){if(!renderReport()){toast('اول به پرسش‌ها جواب دهید');return}
+ const css='body{font-family:Tahoma,Vazirmatn,sans-serif;direction:rtl;font-size:11pt;line-height:1.7;color:#3a2a1f}h1{font-size:18pt;color:#7a5236;text-align:center;margin:0}h2{font-size:13pt;color:#7a5236;margin:14pt 0 4pt}.sub{text-align:center;color:#7d6858;font-size:9.5pt}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #d9c9b6;padding:3pt 5pt;vertical-align:top;text-align:right}th{background:#f3ebe1;color:#7a5236}.meth{background:#fbf6ef;border-right:3pt solid #b8834a;padding:6pt 9pt}ol.refs{direction:ltr;text-align:left;font-size:9.5pt}.ltr{direction:ltr}';
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>گزارش انتخاب آزمون آماری</title><style>${css}</style></head><body dir="rtl">${$('#report').innerHTML}</body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',html],{type:'application/msword'}));a.download='azmoonyab-report.doc';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('فایل Word دانلود شد')}
+async function exportCopy(){if(!renderReport()){toast('اول به پرسش‌ها جواب دهید');return}const el=$('#report');
+ const html=`<div dir="rtl" style="font-family:Tahoma,Vazirmatn,sans-serif">${el.innerHTML}</div>`;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);toast('کپی شد؛ در Word بچسبانید')}
+ catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('کپی شد؛ در Word بچسبانید')}}
+$('#rp-print').onclick=exportPdf;$('#rp-doc').onclick=exportDoc;$('#rp-copy').onclick=exportCopy;
+for(const k of ['title','who','y','x']){const el=$('#rp-'+k);el.value=S.rp[k]||'';el.addEventListener('input',()=>{S.rp[k]=el.value;save();renderReport();const m=$('#methodsTxt');if(m){const A=clean(S.A),R=decide(A);if(R)m.textContent=methodsText(A,R,R.cond&&S.pick===1?R.alts[0]:R.main)}})}
+
+function renderAll(){const cur=renderQs();renderRes();return cur}
+
+/* ---- tour ---- */
+const TOURS={main:[
+ {t:'خوش آمدید به آزمون‌یاب',x:'من باریستای راهنمایم. اینجا مثل کافه است: من چند سؤال دربارهٔ داده‌هایتان می‌پرسم و آزمون مناسب را با دلیلش سرو می‌کنم. با Esc یا «بستن» هر وقت خواستید بیرون بروید.'},
+ {s:'#qs .q',tab:'wiz',t:'پرسش‌ها یکی‌یکی می‌آیند',x:'به هر پرسش با زدن یکی از گزینه‌ها جواب دهید. پرسش بعدی فقط وقتی می‌آید که به آن نیاز باشد؛ برای همین بیشتر مسیرها بین سه تا هفت پرسش دارند.'},
+ {s:'#qs .whyq',tab:'wiz',t:'چرا این را می‌پرسیم؟',x:'زیر هر پرسش دلیل علمی‌اش با منبع آمده است. اگر مطمئن نیستید کدام گزینه درست است، اول این را باز کنید.'},
+ {s:'#demoRow',tab:'wiz',t:'نمونه‌های آماده',x:'برای اینکه ببینید خروجی چه شکلی است، یکی از این نمونه‌ها را بزنید. همین حالا یک نمونه را برایتان باز می‌کنم.'},
+ {s:'#res .receipt',tab:'wiz',demo:true,t:'سفارش شما',x:'خلاصهٔ جواب‌هایتان اینجاست. هر جواب را با «تغییر» در کنار همان پرسش عوض کنید؛ پیشنهاد فوراً به‌روز می‌شود.'},
+ {s:'#recCard .rec-h',tab:'wiz',t:'آزمون پیشنهادی',x:'نام فارسی و انگلیسی آزمون و نوعش (پارامتری، ناپارامتری، دقیق، مدل یا توافق). زیرش «چرا این آزمون؟» زنجیرهٔ استدلال را از روی جواب‌های شما نشان می‌دهد.'},
+ {s:'#recCard .chk',tab:'wiz',t:'پیش‌فرض‌ها را تیک بزنید',x:'هر پیش‌فرض با راه بررسی‌اش آمده است. بعد از بررسی تیک بزنید تا در گزارش «بررسی شد» ثبت شود.'},
+ {s:'#recCard .alts',tab:'wiz',t:'جایگزین‌ها',x:'اگر پیش‌فرضی برقرار نبود، جایگزین درست اینجاست. روی هر کدام بزنید تا جزئیاتش را ببینید.'},
+ {s:'#recCard .outbar',tab:'wiz',t:'خروجی',x:'گزارش کامل را PDF یا Word بگیرید. متن آماده برای فصل سوم پایان‌نامه هم بالای همین نوار است؛ در بخش «گزارش نهایی» نام متغیرهایتان را بنویسید تا در متن قرار بگیرد.'},
+ {s:'nav [data-tab=cheat]',t:'جدول راهنما و مفاهیم',x:'«جدول راهنمای آزمون‌ها» همهٔ آزمون‌ها را در یک نگاه نشان می‌دهد و «مفاهیم و اشتباه‌های رایج» تعریف‌های پایه را با منبع دارد.'},
+ {s:'#tourBtn',t:'هر وقت گیر کردید',x:'این دکمه راهنما را دوباره باز می‌کند. موفق باشید!'}]};
+let TR=null;
+function tourStart(name){const steps=TOURS[name];if(!steps)return;TR={name,steps,i:0};$('#tour').hidden=false;document.body.classList.add('touring');tourShow()}
+function tourEnd(){if(!TR)return;TR=null;$('#tour').hidden=true;document.body.classList.remove('touring');try{localStorage.setItem('azmoonyab-tour','1')}catch(e){}}
+function tourShow(){const st=TR.steps[TR.i];
+ if(st.tab&&S.tab!==st.tab)go(st.tab);
+ if(st.demo&&!decide(clean(S.A)))loadDemo(0);
+ let el=st.s?document.querySelector(st.s):null;
+ if(st.s&&(!el||!el.getClientRects().length)){return tourStep(TR.dir||1)}
+ const box=$('#tourHi'),card=$('#tourCard');
+ $('#tourT').textContent=st.t;$('#tourX').textContent=st.x;$('#tourN').textContent=`گام ${fd(TR.i+1)} از ${fd(TR.steps.length)}`;
+ $('#tourPrev').disabled=TR.i===0;$('#tourNext').textContent=TR.i===TR.steps.length-1?'تمام':'بعدی';
+ $('#tour').classList.toggle('nobox',!el);if(!el){box.hidden=true;card.classList.add('mid');card.style.cssText='';return}
+ card.classList.remove('mid');box.hidden=false;
+ el.scrollIntoView({block:'center',behavior:'smooth'});
+ setTimeout(tourPlace,380)}
+function tourPlace(){if(!TR)return;const st=TR.steps[TR.i];const el=st.s&&document.querySelector(st.s);if(!el)return;
+ const r=el.getBoundingClientRect(),box=$('#tourHi'),card=$('#tourCard'),pad=6;
+ const top=Math.max(4,r.top-pad),h=Math.min(innerHeight-8,r.bottom+pad)-top;
+ Object.assign(box.style,{left:Math.max(4,r.left-pad)+'px',top:top+'px',width:Math.min(innerWidth-8,r.width+2*pad)+'px',height:Math.max(20,h)+'px'});
+ const cw=Math.min(360,innerWidth-24),ch=card.offsetHeight;let y=top+h+12;if(y+ch>innerHeight-8)y=top-ch-12;if(y<8)y=Math.min(innerHeight-ch-8,Math.max(8,innerHeight/2-ch/2));
+ let x=r.left+r.width/2-cw/2;x=Math.max(12,Math.min(innerWidth-cw-12,x));
+ Object.assign(card.style,{left:x+'px',top:y+'px',width:cw+'px'})}
+function tourStep(d){if(!TR)return;TR.dir=d;TR.i+=d;if(TR.i>=TR.steps.length||TR.i<0)return tourEnd();tourShow()}
+addEventListener('resize',()=>TR&&tourPlace());addEventListener('scroll',()=>{if(TR){clearTimeout(tourPlace.t);tourPlace.t=setTimeout(tourPlace,60)}},{passive:true});
+addEventListener('keydown',e=>{if(!TR)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowLeft')tourStep(1);else if(e.key==='ArrowRight')tourStep(-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b){e.preventDefault();tourStart(b.dataset.tour)}});
+$('#tourNext').onclick=()=>tourStep(1);$('#tourPrev').onclick=()=>tourStep(-1);$('#tourClose').onclick=tourEnd;$('#tour .shade').onclick=tourEnd;
+
+/* ---- init ---- */
+S.A=clean(S.A);renderCheat();renderLearn();renderAll();go(S.tab||'wiz');
+try{if(!localStorage.getItem('azmoonyab-tour'))setTimeout(()=>{if(!TR)tourStart('main')},900)}catch(e){}
+</script>
+</body>
+</html>

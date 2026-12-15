@@ -861,6 +861,19 @@
    "hidden": false,
    "added": "2026-12-15",
    "icon": "receipt"
+  },
+  {
+   "id": "azmoonyab",
+   "title": "آزمون‌یاب",
+   "desc": "انتخاب آزمون آماری درست با چند پرسش ساده: آزمون پیشنهادی با دلیل، پیش‌فرض‌ها، جایگزین ناپارامتری، اندازهٔ اثر، مسیر SPSS و منابع، با گزارش PDF و Word.",
+   "cat": "toolbox",
+   "url": "azmoonyab/",
+   "repo": "azmoonyab/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-15",
+   "icon": "chart"
   }
  ]
 }
