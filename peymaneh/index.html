@@ -143,6 +143,22 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 .outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(90deg,#f6eadb,#fbf5ec);border:1px solid #e6d5c1;border-radius:16px;padding:10px 14px;margin:0 0 16px;position:sticky;bottom:10px;z-index:15;box-shadow:0 10px 24px -18px #3a2a1f88}
 .outbar .danger{color:var(--bad);border-color:#e9c2b8}.outbar .danger:hover{background:var(--badb)}
 .outbar b{color:var(--brown);margin-inline-end:4px}.outbar .sp{flex:1}
+#tour .shade{position:fixed;inset:0;z-index:90}
+#tour.nobox .shade{background:rgba(42,27,16,.55)}
+#tourHi{position:fixed;z-index:91;border-radius:14px;box-shadow:0 0 0 3px var(--car),0 0 0 9999px rgba(42,27,16,.55);pointer-events:none;transition:all .3s cubic-bezier(.3,.9,.3,1)}
+#tourCard{position:fixed;z-index:92;background:#fffdf9;border-radius:18px;box-shadow:0 24px 50px -18px #1d120a;border:1px solid #ead8c3;padding:14px 16px 12px;transition:top .3s,left .3s;width:360px;max-width:calc(100vw - 24px)}
+#tourCard.mid{left:50%!important;top:50%!important;translate:-50% -50%;width:min(420px,calc(100vw - 24px))!important}
+#tourCard .th{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#tourCard .mascot{width:44px;height:44px;flex:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-3deg)}}
+#tourCard .tn{background:#f3e9dd;border-radius:999px;padding:0 8px;margin-inline-start:4px;color:var(--brown);font-weight:500}
+#tourCard small{display:block;color:var(--car);font-size:12px;font-weight:700}
+#tourCard b{display:block;color:var(--brown);font-size:16.5px;line-height:1.4}
+#tourCard p{margin:0 0 10px;font-size:14.3px;line-height:1.85}
+#tourCard .tf{display:flex;gap:8px;justify-content:flex-end}
+#tourCard .tf button:disabled{opacity:.4;cursor:default}
+#tourClose{border:0;background:#f3e9dd;color:var(--brown);width:32px;height:32px;border-radius:50%;flex:none}
+@media print{#tour{display:none!important}}
 /* learn */
 .lnk{border:0;background:none;color:var(--car);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;padding:0;font-size:inherit}
 .flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
@@ -216,6 +232,7 @@ ol.refs li{margin-bottom:4px}
    <p>هر گویه را با فرمول درست می‌سنجیم و حکمش را کنارش می‌گذاریم. همهٔ محاسبه‌ها در مرورگر خود شما انجام می‌شود و داده‌ای جایی فرستاده نمی‌شود.</p>
   </div>
   <div class="acts">
+   <button class="btn ghost" id="tourBtn" type="button" data-tour="main">☕ راهنما</button>
    <button class="btn ghost" id="demoAll" type="button">بارگذاری دادهٔ نمونه</button>
    <button class="btn" type="button" data-go="report">گزارش PDF</button>
   </div>
@@ -366,7 +383,7 @@ ol.refs li{margin-bottom:4px}
 <!-- FACE -->
 <section class="panel" id="p-face">
  <h2>روایی صوری کمّی: نمرهٔ تأثیر گویه</h2>
- <p class="lead">از گروهی از جمعیت هدف (معمولاً ۱۰ تا ۱۵ نفر) بخواهید اهمیت هر گویه را در طیف لیکرت پنج‌قسمتی از ۱ (اصلاً مهم نیست) تا ۵ (کاملاً مهم است) نمره دهند. هر سطر یک پاسخ‌دهنده و هر ستون یک گویه است. <button class="lnk" data-go="learn" data-a="g-face">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st3">جایش در نقشهٔ راه</button></p>
+ <p class="lead">از گروهی از جمعیت هدف (معمولاً ۱۰ تا ۱۵ نفر) بخواهید اهمیت هر گویه را در طیف لیکرت پنج‌قسمتی از ۱ (اصلاً مهم نیست) تا ۵ (کاملاً مهم است) نمره دهند. هر سطر یک پاسخ‌دهنده و هر ستون یک گویه است. <button class="lnk" data-go="learn" data-a="g-face">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st3">جایش در نقشهٔ راه</button> · <button class="lnk" data-tour="face">☕ راهنمای قدم‌به‌قدم</button></p>
  <div class="card">
   <div class="row noprint" style="margin-bottom:10px">
    <label class="btn ghost sm"><input type="file" accept=".xlsx,.csv,.tsv,.txt" hidden data-up="face">بارگذاری اکسل یا CSV</label>
@@ -394,7 +411,7 @@ ol.refs li{margin-bottom:4px}
 <!-- CONTENT VALIDITY -->
 <section class="panel" id="p-cv">
  <h2>روایی محتوا: CVR، CVI و کاپای اصلاح‌شده</h2>
- <p class="lead">این جدول همان ساختار فایل‌های اکسل رایج را دارد: برای هر گویه تعداد داورانی را که هر گزینه را انتخاب کرده‌اند وارد کنید. می‌توانید فایل اکسل قبلی‌تان را مستقیم بارگذاری کنید، چون ستون‌ها از روی عنوانشان پیدا می‌شوند. <button class="lnk" data-go="learn" data-a="g-content">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st2">جایش در نقشهٔ راه</button></p>
+ <p class="lead">این جدول همان ساختار فایل‌های اکسل رایج را دارد: برای هر گویه تعداد داورانی را که هر گزینه را انتخاب کرده‌اند وارد کنید. می‌توانید فایل اکسل قبلی‌تان را مستقیم بارگذاری کنید، چون ستون‌ها از روی عنوانشان پیدا می‌شوند. <button class="lnk" data-go="learn" data-a="g-content">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st2">جایش در نقشهٔ راه</button> · <button class="lnk" data-tour="cv">☕ راهنمای قدم‌به‌قدم</button></p>
  <div class="card">
   <div class="row noprint" style="margin-bottom:12px">
    <div class="seg" role="group" aria-label="روش ورود"><button data-cvmode="count" aria-pressed="true">جدول شمارش</button><button data-cvmode="raw" aria-pressed="false">پاسخ خام هر داور</button></div>
@@ -450,7 +467,7 @@ ol.refs li{margin-bottom:4px}
 <!-- RELIABILITY -->
 <section class="panel" id="p-rel">
  <h2>همسانی درونی: آلفای کرونباخ</h2>
- <p class="lead">پاسخ‌های نمونهٔ پژوهش را بچسبانید: هر سطر یک پاسخ‌دهنده و هر ستون یک گویه. خروجی SPSS یا اکسل را مستقیم می‌شود کپی کرد. همین داده برای بخش «اثر سقف و کف» هم به کار می‌رود. <button class="lnk" data-go="learn" data-a="g-alpha">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st8">جایش در نقشهٔ راه</button></p>
+ <p class="lead">پاسخ‌های نمونهٔ پژوهش را بچسبانید: هر سطر یک پاسخ‌دهنده و هر ستون یک گویه. خروجی SPSS یا اکسل را مستقیم می‌شود کپی کرد. همین داده برای بخش «اثر سقف و کف» هم به کار می‌رود. <button class="lnk" data-go="learn" data-a="g-alpha">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st8">جایش در نقشهٔ راه</button> · <button class="lnk" data-tour="rel">☕ راهنمای قدم‌به‌قدم</button></p>
  <div class="card">
   <div class="row noprint" style="margin-bottom:10px">
    <label class="btn ghost sm"><input type="file" accept=".xlsx,.csv,.tsv,.txt" hidden data-up="rel">بارگذاری اکسل یا CSV</label>
@@ -496,7 +513,7 @@ ol.refs li{margin-bottom:4px}
 <!-- CEILING / FLOOR -->
 <section class="panel" id="p-cf">
  <h2>اثر سقف و کف</h2>
- <p class="lead">اگر بیش از ۱۵٪ پاسخ‌دهندگان کمترین یا بیشترین نمرهٔ ممکن را بگیرند، ابزار نمی‌تواند تفاوت افراد در آن انتهای طیف یا تغییرشان را در طول زمان نشان دهد (McHorney و Tarlov، ۱۹۹۵؛ Terwee و همکاران، ۲۰۰۷). محاسبه با همان داده و تنظیمات بخش پایایی انجام می‌شود، با همان گویه‌های معکوس و ابعاد. <button class="lnk" data-go="learn" data-a="g-cf">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st9">جایش در نقشهٔ راه</button></p>
+ <p class="lead">اگر بیش از ۱۵٪ پاسخ‌دهندگان کمترین یا بیشترین نمرهٔ ممکن را بگیرند، ابزار نمی‌تواند تفاوت افراد در آن انتهای طیف یا تغییرشان را در طول زمان نشان دهد (McHorney و Tarlov، ۱۹۹۵؛ Terwee و همکاران، ۲۰۰۷). محاسبه با همان داده و تنظیمات بخش پایایی انجام می‌شود، با همان گویه‌های معکوس و ابعاد. <button class="lnk" data-go="learn" data-a="g-cf">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st9">جایش در نقشهٔ راه</button> · <button class="lnk" data-tour="cf">☕ راهنمای قدم‌به‌قدم</button></p>
  <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:cf">PDF</button><button class="btn sm ghost" data-exp="xlsx:cf">اکسل</button><button class="btn sm ghost" data-exp="word:cf">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
  <div id="cf-out"></div>
 </section>
@@ -525,6 +542,7 @@ ol.refs li{margin-bottom:4px}
 
 </div></main>
 <a class="credit" id="hostCredit" href="../" title="هاب هلکانو">از کافهٔ <b>Healcono</b></a>
+<div id="tour" hidden><div class="shade"></div><div id="tourHi"></div><div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="th"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#c9a884" stroke-width="2" stroke-linecap="round"><path d="M18 9c-3-3 3-5 0-8"/><path d="M26 9c-3-3 3-5 0-8"/></g><path d="M36 20c7-1 8 11 1 13" fill="none" stroke="#d9c6b1" stroke-width="3.5"/><path d="M8 14h30l-3 24c-.5 4-3 6-7 6H18c-4 0-6.5-2-7-6z" fill="#f7eee3" stroke="#7a5236" stroke-width="2"/><circle cx="18" cy="26" r="2" fill="#3a2a1f"/><circle cx="28" cy="26" r="2" fill="#3a2a1f"/><path d="M19 32c2.5 2.5 6.5 2.5 9 0" fill="none" stroke="#3a2a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="30" r="1.8" fill="#e8b5a0"/><circle cx="31" cy="30" r="1.8" fill="#e8b5a0"/></svg><div style="flex:1"><small>باریستای راهنما <span id="tourN" class="tn"></span></small><b id="tourT"></b></div><button id="tourClose" type="button" aria-label="بستن راهنما">✕</button></div><p id="tourX"></p><div class="tf"><button id="tourPrev" class="btn sm ghost" type="button">قبلی</button><button id="tourNext" class="btn sm" type="button">بعدی</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1114,11 +1132,80 @@ function renderLearn(){
 function shortRef(s){const au=s.split('. ')[0].split(/,\s*/);const y=(s.match(/\b(19|20)\d{2}\b/)||[''])[0];const sn=au.filter(x=>x!=='et al').map(x=>x.split(' ')[0]);const n=s.split('. ')[0].includes('et al')||sn.length>2?sn[0]+' et al.':sn.join(' & ');return n+', '+y}
 $('#g-q').addEventListener('input',renderLearn);
 
+/* ================= GUIDED TOUR («باریستای راهنما») ================= */
+const TOURS={
+ main:[
+  {t:'خوش آمدید به پیمانه',x:'من باریستای راهنمای پیمانه‌ام. در چند قدم کوتاه نشانتان می‌دهم هر چیز کجاست. هر وقت خواستید با Esc یا «بستن» بیرون بروید. این راهنما را بعداً هم از دکمهٔ «راهنما» بالای صفحه می‌توانید دوباره ببینید.'},
+  {s:'nav.tabs .wrap',t:'منوی بخش‌ها',x:'بخش‌ها به ترتیب علمی چیده شده‌اند: یادگیری، بعد روایی (صوری و محتوا)، بعد پایایی و ویژگی توزیع، و آخر گزارش. نقطهٔ کنار هر بخش وقتی داده وارد کنید رنگی می‌شود.'},
+  {s:'nav [data-tab=road]',t:'اگر تازه‌کارید، از اینجا شروع کنید',x:'«نقشهٔ راه ساخت ابزار» نشان می‌دهد هر محاسبه در کدام مرحلهٔ ساخت پرسشنامه است و چرا انجام می‌شود. «مفاهیم و تعریف‌ها» هم تعریف علمی هر اصطلاح را با منبع دارد.'},
+  {s:'#demoAll',t:'با دادهٔ نمونه تمرین کنید',x:'این دکمه در همهٔ بخش‌ها دادهٔ ساختگی می‌گذارد تا بدون نگرانی ببینید خروجی‌ها چه شکلی‌اند. هر وقت آماده بودید، در هر بخش «پاک کردن داده‌ها» را بزنید و دادهٔ خودتان را بگذارید.'},
+  {s:'.intro-grid',tab:'intro',t:'چهار محاسبه، چهار گام',x:'روی هر کارت بزنید تا به همان بخش بروید. در هر بخش یک دکمهٔ «راهنمای قدم‌به‌قدم» هست که همان بخش را با جزئیات توضیح می‌دهد.'},
+  {s:'.hero .acts [data-go=report]',t:'گزارش و خروجی',x:'گزارش کامل همهٔ بخش‌ها اینجاست. پایین هر بخش هم یک نوار «خروجی این بخش» هست برای PDF، اکسل و کپی در Word.'},
+  {s:'#tourBtn',t:'هر وقت گیر کردید',x:'این دکمه راهنما را دوباره باز می‌کند. موفق باشید!'}],
+ cv:[
+  {tab:'cv',demo:'cv',t:'راهنمای روایی محتوا',x:'برای اینکه چیزها را ببینید، اگر جدول خالی باشد، دادهٔ نمونهٔ ساختگی می‌گذارم. بعداً با «پاک کردن داده‌ها» پاکش کنید.'},
+  {s:'#p-cv .seg',t:'۱. روش ورود داده',x:'اگر تعداد داوران هر گزینه را شمرده‌اید، «جدول شمارش» را نگه دارید. اگر پاسخ تک‌تک داوران را دارید (مثلاً ۳، ۲، ۱)، «پاسخ خام هر داور» را بزنید تا پیمانه خودش بشمارد. فایل اکسل قبلی‌تان را هم با «بارگذاری اکسل» می‌توانید بیاورید.'},
+  {s:'#cv-crit',t:'۲. مقدار بحرانی CVR',x:'گزینهٔ پیشنهادی محاسبهٔ دقیق Ayre و Scally است. جدول قدیمی لاوشه فقط برای مقایسه است، چون برای بعضی تعداد داورها مقدار نادرست می‌دهد.'},
+  {s:'#cv-basis',t:'۳. سخت‌گیرانه یا آسان‌گیر؟',x:'CVR استاندارد لاوشه فقط پاسخ «ضروری است» را می‌شمارد. نسخهٔ آسان‌گیر «مفید ولی ضروری نیست» را هم حساب می‌کند. اگر استاد یا دانشکده چیز دیگری نخواسته، سخت‌گیرانه را نگه دارید.'},
+  {s:'#cv-tw th.g1',t:'۴. ستون‌های CVR',x:'برای هر گویه بنویسید چند داور «ضروری است»، چند نفر «مفید ولی ضروری نیست» و چند نفر «ضروری نیست» را انتخاب کرده‌اند. N خودش جمع می‌شود. ✓ یعنی CVR از حد مجاز بالاتر است و ✕ یعنی نه.'},
+  {s:'#cv-tw th.g2',t:'۵. ستون‌های CVI و کاپا',x:'تعداد داورانی را که هر یک از چهار درجهٔ مربوط بودن را انتخاب کرده‌اند بنویسید. I-CVI، احتمال توافق شانسی (Pc) و کاپای اصلاح‌شده (K*) خودشان محاسبه می‌شوند.'},
+  {s:'#cv-tw th.stkl',t:'۶. حکم نهایی',x:'سبز یعنی حفظ، زرد یعنی بازنگری، قرمز یعنی حذف و خاکستری یعنی دادهٔ کافی نیست، مثلاً کمتر از ۵ داور. حکم نهایی سخت‌گیرانه‌ترین حکم میان CVR و I-CVI است.'},
+  {s:'#cv-msgs',t:'۷. هشدارها را جدی بگیرید',x:'اگر جمع پاسخ‌های یک گویه با بقیه فرق داشته باشد یا عدد نامعتبری وارد شده باشد، اینجا قرمز می‌شود. این رایج‌ترین خطای فایل‌های اکسل است.'},
+  {s:'#cv-out',t:'۸. خلاصهٔ نتایج',x:'حد مجاز CVR برای تعداد داوران شما، S-CVI/Ave و S-CVI/UA، هم برای همهٔ گویه‌ها و هم پس از حذف گویه‌های قرمز. هر دو را در پایان‌نامه گزارش کنید.'},
+  {s:'#p-cv .outbar',t:'۹. خروجی بگیرید',x:'PDF همین بخش را با متن روش‌شناسی و منابع، فایل اکسل یا متن قابل چسباندن در Word بگیرید.'}],
+ face:[
+  {tab:'face',demo:'face',t:'راهنمای روایی صوری کمّی',x:'اگر داده‌ای نیست، دادهٔ نمونهٔ ساختگی می‌گذارم تا ببینید.'},
+  {s:'#face-txt',t:'۱. داده‌ها را بچسبانید',x:'در اکسل، جدولی بسازید که هر سطر یک نفر از جمعیت هدف و هر ستون یک گویه باشد، با نمره‌های ۱ تا ۵. سطر اول می‌تواند نام گویه‌ها باشد. همه را کپی کنید و اینجا بچسبانید. فایل را هم می‌شود روی این کادر کشید.'},
+  {s:'[data-idcol=face]',t:'۲. ستون شناسه',x:'اگر ستون اول کد یا نام پاسخ‌دهنده است، پیمانه معمولاً خودش تشخیص می‌دهد. اگر اشتباه کرد، اینجا درستش کنید.'},
+  {s:'#face-out .tw',t:'۳. خواندن نتیجه',x:'فراوانی نسبت کسانی است که ۴ یا ۵ داده‌اند. نمرهٔ تأثیر حاصل‌ضرب فراوانی در میانگین است. ۱٫۵ یا بیشتر یعنی گویه مناسب است.'},
+  {s:'#p-face .outbar',t:'۴. خروجی',x:'گزارش همین بخش را بگیرید.'}],
+ rel:[
+  {tab:'rel',demo:'rel',t:'راهنمای آلفای کرونباخ',x:'اگر داده‌ای نیست، دادهٔ نمونهٔ ساختگی ۱۲۰ نفری می‌گذارم.'},
+  {s:'#rel-txt',t:'۱. داده‌های نمونهٔ پژوهش',x:'هر سطر یک پاسخ‌دهنده و هر ستون یک گویه. از SPSS (Data View) یا اکسل کپی کنید. خانهٔ خالی یعنی دادهٔ گمشده و آن پاسخ‌دهنده کنار گذاشته می‌شود، مثل SPSS.'},
+  {s:'#rel-min',t:'۲. بازهٔ نمرهٔ گویه‌ها',x:'کمترین و بیشترین نمرهٔ ممکن هر گویه را بنویسید، مثلاً ۱ و ۵. این عدد برای معکوس کردن گویه‌ها و اثر سقف و کف لازم است و نباید فقط از روی داده حدس زده شود.'},
+  {s:'#rel-items-card',t:'۳. گویه‌های معکوس و ابعاد',x:'گویه‌های منفی را تیک بزنید تا معکوس شوند. اگر ابزار چند بُعد دارد، نام بُعد هر گویه را بنویسید تا آلفای هر بُعد جدا محاسبه شود. دکمهٔ «معکوس کردن گویه‌های با همبستگی منفی» کمک می‌کند گویه‌های جاافتاده را پیدا کنید.'},
+  {s:'#rel-out .card',t:'۴. آلفای کل مقیاس',x:'آلفا، فاصلهٔ اطمینان ۹۵٪ و کفایت حجم نمونه طبق COSMIN. ۰٫۷۰ یا بیشتر قابل قبول است. اگر بالای ۰٫۹۵ باشد، احتمالاً گویه‌های تکراری دارید.'},
+  {s:'#rel-out .card:last-child .tw',t:'۵. آمار هر گویه',x:'همبستگی اصلاح‌شده کمتر از ۰٫۳۰ یا آلفایی که با حذف گویه بالا می‌رود (▲) یعنی گویه را بازبینی کنید. حذف را فقط بر پایهٔ آلفا انجام ندهید و به محتوای گویه هم توجه کنید.'},
+  {s:'#p-rel .outbar',t:'۶. خروجی',x:'PDF، اکسل یا کپی برای Word.'}],
+ cf:[
+  {tab:'cf',demo:'rel',t:'راهنمای اثر سقف و کف',x:'این بخش از داده‌های بخش پایایی استفاده می‌کند.'},
+  {s:'#cf-out .card .tw',t:'۱. درصد کف و سقف',x:'درصد کسانی که کمترین یا بیشترین نمرهٔ ممکن کل مقیاس یا هر بُعد را گرفته‌اند. اگر بیش از ۱۵٪ باشد، ابزار در آن انتهای طیف تمایز کافی نمی‌گذارد.'},
+  {s:'#cf-out .hist',t:'۲. نمودار توزیع',x:'اگر میله‌ها به یکی از دو لبه چسبیده باشند، نشانهٔ اثر سقف یا کف است. با بردن نشانگر روی هر میله تعداد افراد را می‌بینید.'},
+  {s:'#p-cf .outbar',t:'۳. خروجی',x:'گزارش همین بخش را بگیرید.'}]};
+let TR=null;
+function tourStart(name){const steps=TOURS[name];if(!steps)return;TR={name,steps,i:0};$('#tour').hidden=false;document.body.classList.add('touring');tourShow()}
+function tourEnd(){if(!TR)return;TR=null;$('#tour').hidden=true;document.body.classList.remove('touring');try{localStorage.setItem('peymaneh-tour','1')}catch(e){}}
+function tourShow(){const st=TR.steps[TR.i];
+ if(st.tab&&S.tab!==st.tab)go(st.tab);
+ if(st.demo){const empty=st.demo==='cv'?!(CV&&CV.used.length):st.demo==='face'?!FACE:!REL;if(empty)demo[st.demo]();if(st.tab==='cf')renderCF()}
+ let el=st.s?document.querySelector(st.s):null;
+ if(st.s&&(!el||!el.getClientRects().length)){return tourStep(TR.dir||1)}
+ const box=$('#tourHi'),card=$('#tourCard');
+ $('#tourT').textContent=st.t;$('#tourX').textContent=st.x;$('#tourN').textContent=`گام ${fd(TR.i+1)} از ${fd(TR.steps.length)}`;
+ $('#tourPrev').disabled=TR.i===0;$('#tourNext').textContent=TR.i===TR.steps.length-1?'تمام':'بعدی';
+ $('#tour').classList.toggle('nobox',!el);if(!el){box.hidden=true;card.classList.add('mid');card.style.cssText='';return}
+ card.classList.remove('mid');box.hidden=false;
+ el.scrollIntoView({block:'center',behavior:'smooth'});
+ setTimeout(tourPlace,380)}
+function tourPlace(){if(!TR)return;const st=TR.steps[TR.i];const el=st.s&&document.querySelector(st.s);if(!el)return;
+ const r=el.getBoundingClientRect(),box=$('#tourHi'),card=$('#tourCard'),pad=6;
+ const top=Math.max(4,r.top-pad),h=Math.min(innerHeight-8,r.bottom+pad)-top;
+ Object.assign(box.style,{left:Math.max(4,r.left-pad)+'px',top:top+'px',width:Math.min(innerWidth-8,r.width+2*pad)+'px',height:Math.max(20,h)+'px'});
+ const cw=Math.min(360,innerWidth-24),ch=card.offsetHeight;let y=top+h+12;if(y+ch>innerHeight-8)y=top-ch-12;if(y<8)y=Math.min(innerHeight-ch-8,Math.max(8,innerHeight/2-ch/2));
+ let x=r.left+r.width/2-cw/2;x=Math.max(12,Math.min(innerWidth-cw-12,x));
+ Object.assign(card.style,{left:x+'px',top:y+'px',width:cw+'px'})}
+function tourStep(d){if(!TR)return;TR.dir=d;TR.i+=d;if(TR.i>=TR.steps.length||TR.i<0)return tourEnd();tourShow()}
+addEventListener('resize',()=>TR&&tourPlace());addEventListener('scroll',()=>{if(TR){clearTimeout(tourPlace.t);tourPlace.t=setTimeout(tourPlace,60)}},{passive:true});
+addEventListener('keydown',e=>{if(!TR)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowLeft')tourStep(1);else if(e.key==='ArrowRight')tourStep(-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b){e.preventDefault();tourStart(b.dataset.tour)}});
+$('#tourNext').onclick=()=>tourStep(1);$('#tourPrev').onclick=()=>tourStep(-1);$('#tourClose').onclick=tourEnd;$('#tour .shade').onclick=tourEnd;
+
 /* ---- init ---- */
 $('#face-txt').value=S.face.txt;$('#rel-txt').value=S.rel.txt;$('#rel-min').value=S.rel.min;$('#rel-max').value=S.rel.max;
 for(const s of $$('[data-idcol]'))s.value=S[s.dataset.idcol].idcol;
 $('#rp-title').value=S.rp.title;$('#rp-who').value=S.rp.who;$('#rp-digits').value=S.rp.digits;
 syncCVControls();renderCVTable();renderFace();renderRel();renderLearn();go(S.tab||'intro');
+try{if(!localStorage.getItem('peymaneh-tour'))setTimeout(()=>{if(!TR)tourStart('main')},900)}catch(e){}
 </script>
 </body>
 </html>
