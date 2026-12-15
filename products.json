@@ -874,6 +874,19 @@
    "hidden": false,
    "added": "2026-12-15",
    "icon": "chart"
+  },
+  {
+   "id": "mahak",
+   "title": "محک",
+   "desc": "ارزیابی کیفیت جزوه، پمفلت، پوستر یا ویدیوی آموزش سلامت با PEMAT (قابلیت فهم و اجرا) و DISCERN، با چند ارزیاب، توافق ارزیاب‌ها، پیشنهاد بهبود و گزارش PDF، اکسل و Word.",
+   "cat": "learning",
+   "url": "mahak/",
+   "repo": "mahak/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-15",
+   "icon": "lens"
   }
  ]
 }

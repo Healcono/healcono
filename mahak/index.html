@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محک · ارزیابی کیفیت محتوای آموزش سلامت با PEMAT و DISCERN · کافه هلکانو</title>
+<meta name="description" content="محک: ارزیابی جزوه، پمفلت، پوستر و ویدیوی آموزش سلامت با ابزارهای PEMAT (قابلیت فهم و قابلیت اجرا، نسخهٔ چاپی و دیداری-شنیداری) و DISCERN (۱۶ پرسش اعتبار و کیفیت اطلاعات درمانی)، با چند ارزیاب، توافق ارزیاب‌ها، پیشنهاد بهبود و گزارش PDF، اکسل و Word.">
+<meta name="theme-color" content="#f1e6d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237a5236'/%3E%3Cpath d='M7 10h16l-2 15a3 3 0 0 1-3 2.5h-6A3 3 0 0 1 9 25z' fill='%23f4e8da'/%3E%3Ccircle cx='17' cy='17' r='4' fill='none' stroke='%237a5236' stroke-width='1.8'/%3E%3Cpath d='M20 20l3.5 3.5' stroke='%237a5236' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M15.3 17l1.2 1.2 2-2.2' fill='none' stroke='%23b8834a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful health-education reviewer in a warm café; IDEA: «محک», the touchstone that tests a leaflet or video the way a barista tastes a cup. */
+:root{color-scheme:light;--bg:#faf6f1;--paper:#fffdf9;--ink:#3a2a1f;--soft:#7d6858;--brown:#7a5236;--deep:#f1e6d9;--car:#b8834a;--line:#eadfd2;
+--ok:#3f6224;--okb:#e5eed8;--warn:#7a4f00;--warnb:#fbeecb;--bad:#962c1c;--badb:#f7ddd6;--na:#6f6259;--nab:#efe9e3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 85% 15%,#e8c9a440,transparent 70%),radial-gradient(45vw 45vw at 8% 80%,#d9b48a33,transparent 70%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brown)}
+:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,14px)}
+.n,.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+/* hero */
+header.hero{background:color-mix(in srgb,var(--deep) 75%,transparent);padding:22px 0 18px}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.cup{width:112px;flex:none}
+.steam path{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:steam 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px) scaleY(.7)}30%{opacity:.7}70%{opacity:.35}100%{opacity:0;transform:translate(5px,-14px) scaleY(1.1)}}
+.lvl{animation:fill 2.4s cubic-bezier(.3,.9,.3,1) both}
+@keyframes fill{from{transform:translateY(40px)}to{transform:none}}
+h1{margin:0;color:var(--brown);font-size:clamp(30px,4.4vw,44px);line-height:1.15;font-weight:800}
+h1 small{display:block;font-size:clamp(15px,1.8vw,19px);color:var(--ink);font-weight:500;margin-top:6px}
+.hero p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.hero .acts{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:720px){.hero .wrap{flex-wrap:wrap}.cup{width:76px}.hero .acts{margin:0;width:100%}}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(250,246,241,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none;align-items:center}
+.grp{flex:none;font-size:12px;color:var(--soft);padding-inline:8px 2px;white-space:nowrap}
+.grp:not(:first-child){border-inline-start:1px dotted #cdbba8;margin-inline-start:6px;padding-inline-start:12px}
+.tab{flex:none;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 4px 14px -10px #7a523666;border-radius:999px;padding:7px 15px;min-height:42px;white-space:nowrap;display:inline-flex;gap:7px;align-items:center;transition:background .25s,color .25s}
+.tab:hover{background:#fff}
+.tab[aria-selected=true]{background:linear-gradient(180deg,#8d6141,#6e4a30);color:#fff;border-color:transparent}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:#d8c6b2}
+.tab .dot.has{background:var(--car)}
+/* panels */
+main{padding:26px 0 40px}
+.panel{display:none}.panel.on{display:block;animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(22px,3vw,28px);color:var(--brown);margin:0 0 4px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;border-bottom:2px dotted var(--line)}
+h3{font-size:18px;margin:0 0 8px;color:var(--brown)}
+.lead{color:var(--soft);margin:0 0 18px;max-width:80ch}
+.card{background:rgba(255,253,249,.88);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 28px -24px #7a523680;margin-bottom:16px;position:relative}
+.ring{position:absolute;width:86px;height:86px;border-radius:50%;border:5px solid #b8834a1c;inset-inline-end:-18px;top:-22px;pointer-events:none;box-shadow:inset 0 0 0 2px #b8834a10}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border-radius:12px;border:1px solid var(--brown);background:var(--brown);color:#fff;font-weight:500;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#6a4630}
+.btn.ghost{background:#fff;color:var(--brown);border-color:var(--line)}
+.btn.ghost:hover{background:var(--deep)}
+.btn.sm{min-height:34px;padding:0 11px;font-size:13.5px;border-radius:10px}
+.btn svg{width:18px;height:18px;flex:none}
+label.f{display:inline-flex;flex-direction:column;gap:3px;font-size:13px;color:var(--soft)}
+select,input[type=text],input[type=number]{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;min-height:40px;color:var(--ink);font-size:14.5px}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;direction:ltr;white-space:pre;resize:vertical;tab-size:8}
+.hint{font-size:13px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;color:var(--brown);line-height:1.3}
+.stat span{font-size:13px;color:var(--soft)}
+.stat .pill{margin-top:6px}
+/* tables */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;max-height:70vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid #f0e7dc;text-align:center;vertical-align:middle}
+th{background:#f6eee5;color:var(--brown);font-weight:700;font-size:12.5px;line-height:1.5;position:sticky;top:0;z-index:2}
+thead tr:nth-child(2) th{top:var(--h1,33px)}
+th.g1{background:#efe2d3}th.g2{background:#e9ddd0}
+td.t{text-align:right;min-width:220px;max-width:380px}
+td.c{background:#fbf8f4;font-variant-numeric:tabular-nums}
+td.sep,th.sep{border-inline-start:2px solid #e2d3c2}
+.stk{position:sticky;right:0;z-index:1;background:#fff}
+th.stk,th.stkl{z-index:3}
+.stkl{position:sticky;left:0;z-index:1;background:#fff;box-shadow:6px 0 10px -8px #7a523655}
+.cv input{width:52px;text-align:center;border:1px solid transparent;background:#faf5ef;border-radius:8px;padding:5px 2px;min-height:34px}
+.cv input:focus{border-color:var(--car);background:#fff}
+.cv input.txt{width:100%;text-align:right;padding:5px 8px}
+.cv input.err{background:var(--badb);border-color:var(--bad)}
+tr.warnrow td.nn{color:var(--bad);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.warn{background:var(--warnb);color:var(--warn)}.pill.bad{background:var(--badb);color:var(--bad)}.pill.na{background:var(--nab);color:var(--na)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--soft);align-items:center}
+.msgs{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.msgs li{border-radius:10px;padding:7px 12px;font-size:14px;background:var(--warnb);color:#5d3c00}
+.msgs li.bad{background:var(--badb);color:#7a2213}
+.msgs li.info{background:#eef0f3;color:#3b4652}
+details.fx{border:1px dashed #d8c6b2;border-radius:14px;padding:4px 14px;background:#fffaf3;margin-top:14px}
+details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px 0}
+.fx .eq{direction:ltr;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:17px;background:#fff;border-radius:10px;padding:8px;margin:6px 0;border:1px solid var(--line)}
+.fx p,.fx li{font-size:14px}
+.seg{display:inline-flex;background:#f1e6d9;border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 12px;font-size:14px;min-height:36px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--brown);font-weight:700;box-shadow:0 2px 8px -4px #7a523666}
+.drop{border:2px dashed #d8c6b2;border-radius:14px;padding:10px;transition:background .2s}
+.drop.over{background:#f6eadb}
+.hero-num{font-size:46px;font-weight:800;color:var(--brown);line-height:1.1}
+.mist{display:grid;gap:10px}
+.mist details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+.mist summary{cursor:pointer;font-weight:700;padding:6px 0}
+.mist summary::marker{color:var(--car)}
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ic{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:right;transition:transform .2s,box-shadow .2s}
+.ic:hover{transform:translateY(-3px);box-shadow:0 14px 28px -20px #7a523688}
+.ic h4{margin:0 0 4px;color:var(--brown);font-size:16px}
+.ic p{margin:0;font-size:13.5px;color:var(--soft)}
+.ic .k{font-size:12px;color:var(--car);font-weight:700}
+.hist{width:100%;max-width:760px;height:auto;display:block;margin:0 auto;direction:ltr}
+.hist .bar{fill:#9a6b48}.hist .bar:hover{fill:#6e4a30}
+.hist .ax{stroke:#d8c6b2}.hist text{font-size:11px;fill:#7d6858;font-family:Vazirmatn,Tahoma,sans-serif}
+.toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:#3a2a1f;color:#fff;padding:9px 18px;border-radius:12px;z-index:100;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.credit{display:block;text-align:center;font-size:12.5px;color:var(--soft);padding:10px 0 26px;text-decoration:none}
+.credit b{color:var(--brown)}
+/* report */
+.rep{background:#fff;border:1px solid var(--line);border-radius:6px;padding:34px 38px;max-width:900px;margin:0 auto;box-shadow:0 18px 40px -30px #3a2a1f88;font-size:14.5px}
+.rep h1{font-size:24px;text-align:center;margin-bottom:2px}
+.rep .sub{text-align:center;color:var(--soft);font-size:13px;margin-bottom:18px}
+.rep h2{font-size:18px;margin:22px 0 8px}
+.rep table{font-size:12.5px;border:1px solid #e3d6c8}
+.rep th{position:static;background:#f3ebe1}
+.rep td,.rep th{border:1px solid #eadfd2;padding:4px 6px}
+.rep td.t{min-width:0}
+.rep .meth{background:#fbf6ef;border-inline-start:4px solid var(--car);padding:10px 14px;border-radius:6px;text-align:justify}
+.rep ol.refs{font-size:12.5px;direction:ltr;text-align:left;padding-left:22px}
+.rep .eqs{direction:ltr;text-align:left;font-family:"Cambria Math","Times New Roman",serif;font-size:13.5px;background:#fbf8f4;padding:8px 12px;border-radius:6px}
+.rep caption{caption-side:top;text-align:right;font-weight:700;color:var(--brown);padding:4px 0;font-size:13px}
+.outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(90deg,#f6eadb,#fbf5ec);border:1px solid #e6d5c1;border-radius:16px;padding:10px 14px;margin:0 0 16px;position:sticky;bottom:10px;z-index:15;box-shadow:0 10px 24px -18px #3a2a1f88}
+.outbar .danger{color:var(--bad);border-color:#e9c2b8}.outbar .danger:hover{background:var(--badb)}
+.outbar b{color:var(--brown);margin-inline-end:4px}.outbar .sp{flex:1}
+#tour .shade{position:fixed;inset:0;z-index:90}
+#tour.nobox .shade{background:rgba(42,27,16,.55)}
+#tourHi{position:fixed;z-index:91;border-radius:14px;box-shadow:0 0 0 3px var(--car),0 0 0 9999px rgba(42,27,16,.55);pointer-events:none;transition:all .3s cubic-bezier(.3,.9,.3,1)}
+#tourCard{position:fixed;z-index:92;background:#fffdf9;border-radius:18px;box-shadow:0 24px 50px -18px #1d120a;border:1px solid #ead8c3;padding:14px 16px 12px;transition:top .3s,left .3s;width:360px;max-width:calc(100vw - 24px)}
+#tourCard.mid{left:50%!important;top:50%!important;translate:-50% -50%;width:min(420px,calc(100vw - 24px))!important}
+#tourCard .th{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#tourCard .mascot{width:44px;height:44px;flex:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-3deg)}}
+#tourCard .tn{background:#f3e9dd;border-radius:999px;padding:0 8px;margin-inline-start:4px;color:var(--brown);font-weight:500}
+#tourCard small{display:block;color:var(--car);font-size:12px;font-weight:700}
+#tourCard b{display:block;color:var(--brown);font-size:16.5px;line-height:1.4}
+#tourCard p{margin:0 0 10px;font-size:14.3px;line-height:1.85}
+#tourCard .tf{display:flex;gap:8px;justify-content:flex-end}
+#tourCard .tf button:disabled{opacity:.4;cursor:default}
+#tourClose{border:0;background:#f3e9dd;color:var(--brown);width:32px;height:32px;border-radius:50%;flex:none}
+@media print{#tour{display:none!important}}
+/* learn */
+.lnk{border:0;background:none;color:var(--car);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;padding:0;font-size:inherit}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.fl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13.5px;position:relative}
+.fl i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:700}
+.fl.ph1 i{background:#a07a52}.fl.ph2 i{background:#7a5236}.fl.ph3 i{background:#4a3121}
+.fl:hover{background:var(--deep)}
+.phase{margin:18px 0 6px}
+.ph-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 16px;border-radius:14px 14px 0 0;color:#fff}
+.ph-h b{font-size:17px}.ph-h span{font-size:13.5px;opacity:.85}
+.ph-h.ph1{background:linear-gradient(90deg,#a07a52,#b8916a)}.ph-h.ph2{background:linear-gradient(90deg,#7a5236,#946a4a)}.ph-h.ph3{background:linear-gradient(90deg,#3f2a1c,#5c3f2b)}
+.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:rgba(255,253,249,.92);border:1px solid var(--line);border-top:0;padding:16px 18px;position:relative}
+.st:last-child{border-radius:0 0 18px 18px}
+.st::before{content:"";position:absolute;right:43px;top:0;bottom:0;border-right:2px dotted #d8c6b2}
+.st:first-of-type::before{top:30px}.st:last-child::before{bottom:calc(100% - 30px)}
+.bn{position:relative;z-index:1;width:46px;height:46px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 35% 30%,#a8754c,#5e3b24);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 6px 12px -6px #3a2a1f99}
+.bn::after{content:"";position:absolute;width:2px;height:60%;background:#3a2a1f55;border-radius:2px;transform:rotate(18deg)}
+.st h3{margin:2px 0 6px}.st p{margin:0 0 6px;font-size:14.5px}
+.st .out{background:#fbf6ef;border-radius:10px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.go-btn{border:1px solid transparent;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700}
+.go-btn:hover{border-color:currentColor}
+.st :target,.gc:target{outline:none}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px #b8834a88}100%{box-shadow:0 0 0 0 transparent}}
+.search2 input{min-width:min(80vw,360px);border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:#fff;font-size:15px}
+.g-grp{margin:22px 0 10px;font-size:19px;display:flex;align-items:center;gap:10px}.g-grp::after{content:"";flex:1;border-bottom:2px dotted var(--line)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.gc{background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;scroll-margin-top:90px}
+.gc h4{margin:0 0 6px;color:var(--brown);font-size:16.5px}.gc h4 .en{font-size:12.5px;color:var(--soft);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.gc p{margin:0 0 8px;font-size:14.3px}
+.fxi{font-family:"Cambria Math","Times New Roman",serif;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.gc .simple{background:#f8efe3;border-radius:10px;padding:6px 10px;font-size:13.8px}
+.gc .gf{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--soft)}
+.gc .src{direction:ltr;unicode-bidi:isolate}
+.analog{background:linear-gradient(135deg,#fffaf2,#f6ead9)}
+ol.refs{direction:ltr;text-align:left;font-size:13px;padding-left:22px;margin:0}
+ol.refs li{margin-bottom:4px}
+.newbie{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#7a5236,#9a6b48);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.newbie b{font-size:16px}.newbie .btn{background:#fff;color:var(--brown);border-color:#fff}
+@media(max-width:600px){.st{grid-template-columns:40px minmax(0,1fr);padding:14px 12px}.bn{width:38px;height:38px;font-size:15px}.st::before{right:31px}}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ body{background:#fff;font-size:12px}
+ body::before,header.hero,nav.tabs,.noprint,.credit,.toast{display:none!important}
+ main{padding:0}.panel{display:none!important}#p-report{display:block!important}
+ .rep{border:0;box-shadow:none;padding:0;max-width:none}
+ .rep table{page-break-inside:auto}.rep tr{page-break-inside:avoid}
+ .rep h2{page-break-after:avoid}
+ .pill{border:1px solid currentColor}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* ---- محک ---- */
+.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 14px;align-items:end}
+.mat label.f input,.mat label.f select{width:100%}
+.mat .wide{grid-column:1/-1}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--brown)}
+.raters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 6px 4px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.rt[aria-pressed=true]{background:linear-gradient(180deg,#8d6141,#6e4a30);color:#fff;border-color:transparent}
+.rt .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none}
+.rt .pg{font-size:11.5px;opacity:.8}
+.rt .x{border:0;background:transparent;color:inherit;opacity:.6;width:24px;height:24px;border-radius:50%;padding:0}
+.rt .x:hover{opacity:1;background:#0001}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.tt{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;align-items:flex-start;min-width:180px;text-align:right}
+.tt b{color:var(--brown);font-size:15.5px}.tt span{font-size:12.5px;color:var(--soft)}
+.tt[aria-pressed=true]{border-color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown);background:#fffaf3}
+.tt .bar{height:5px;width:100%;background:#f1e6d9;border-radius:9px;margin-top:6px;overflow:hidden}
+.tt .bar i{display:block;height:100%;background:var(--car);border-radius:9px;transition:width .4s}
+.dom{margin:18px 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dom b{font-size:18px;color:var(--brown)}
+.dom .pill{font-size:13px}
+.topic{font-size:12.5px;font-weight:700;color:var(--car);margin:14px 0 6px;letter-spacing:.2px}
+.it{background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px 12px;scroll-margin-top:90px;transition:border-color .25s,background .25s}
+.it.done{border-color:#dcc8b1}
+.it.off{opacity:.55}
+.it .no{width:38px;height:38px;border-radius:50%;background:#f3e9dd;color:var(--brown);display:grid;place-items:center;font-weight:800;font-size:15px;grid-row:span 3}
+.it.done .no{background:radial-gradient(circle at 35% 30%,#a8754c,#5e3b24);color:#fff}
+.it .q{font-size:15.3px;font-weight:500;line-height:1.8}
+.it .en{direction:ltr;text-align:left;font-size:12.5px;color:var(--soft);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+body.noen .it .en{display:none}
+.it details{font-size:13.5px;color:var(--soft)}
+.it details summary{cursor:pointer;color:var(--car);font-weight:700;font-size:12.5px;width:max-content}
+.it details p{margin:4px 0 2px}
+.ans{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;grid-column:2}
+.ab{border:1px solid var(--line);background:#fff;border-radius:11px;min-height:38px;padding:0 13px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.ab:hover{background:var(--deep)}
+.ab[aria-pressed=true].y{background:var(--okb);border-color:#9fbf83;color:var(--ok);font-weight:700}
+.ab[aria-pressed=true].n{background:var(--badb);border-color:#e3a99b;color:var(--bad);font-weight:700}
+.ab[aria-pressed=true].na{background:var(--nab);border-color:#cbbfb4;color:var(--na);font-weight:700}
+.ab .k{font-size:11.5px;opacity:.7}
+.lk{display:flex;gap:4px;flex-wrap:wrap;align-items:stretch}
+.lk .ab{min-width:46px;justify-content:center;flex-direction:column;gap:0;padding:2px 8px;line-height:1.25}
+.lk .ab small{font-size:10.5px;color:var(--soft)}
+.lk .ab[aria-pressed=true]{background:linear-gradient(180deg,#8d6141,#6e4a30);color:#fff;border-color:transparent;font-weight:700}
+.lk .ab[aria-pressed=true] small{color:#f3e2cf}
+.others{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--soft)}
+.others span{border-radius:999px;padding:0 8px;background:#f6efe6}
+.others span.dif{background:var(--warnb);color:var(--warn)}
+.skip{grid-column:2;font-size:13px;background:#eef0f3;color:#3b4652;border-radius:10px;padding:5px 10px}
+.rule{background:#fbf6ef;border-inline-start:4px solid var(--car);border-radius:10px;padding:8px 12px;font-size:13.8px;margin:0 0 12px}
+/* results */
+.cups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.sc svg{width:64px;flex:none}
+.sc b{display:block;font-size:28px;color:var(--brown);line-height:1.2}
+.sc>div{min-width:0}
+.sc span{display:block;font-size:13px;color:var(--soft)}
+.sc .pill{display:inline-flex;white-space:normal}
+.sc .pill{margin-top:4px}
+.sc .lv{transition:transform 1.2s cubic-bezier(.3,.9,.3,1)}
+.disc{display:grid;gap:8px}
+.disc .d{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.disc .d b{color:var(--brown)}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tips li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.tips li b{color:var(--brown)}
+.empty{text-align:center;color:var(--soft);padding:26px 10px}
+.empty b{display:block;color:var(--brown);font-size:17px;margin-bottom:4px}
+.shelf td.t{min-width:200px}
+.shelf tr.cur td{background:#fbf3e8}
+.mini{display:inline-block;width:70px;height:7px;background:#f1e6d9;border-radius:9px;vertical-align:middle;overflow:hidden;margin-inline-start:6px}
+.mini i{display:block;height:100%;background:var(--car)}
+.which{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.which .card h3{display:flex;gap:8px;align-items:center}
+.which ul{margin:0;padding-inline-start:20px;font-size:14.3px}
+.trn{background:#fff6e2;border:1px solid #f0d9a6;border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.rep .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.rep .grid div{border:1px solid #eadfd2;border-radius:8px;padding:6px 8px;text-align:center}
+.rep .grid b{display:block;font-size:20px;color:#7a5236}
+.rep .grid span{font-size:11.5px;color:#7d6858}
+@media(max-width:600px){.outbar{position:static}.it{grid-template-columns:34px minmax(0,1fr);padding:10px}.it .no{width:32px;height:32px;font-size:13px}.ans,.others,.skip{grid-column:1/-1}.rep{padding:18px 14px}.rep .grid{grid-template-columns:repeat(2,1fr)}}
+@media print{#p-report{display:block!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <svg class="cup" viewBox="0 0 120 120" aria-hidden="true">
+   <g class="steam" fill="none" stroke="#c9a884" stroke-width="4" stroke-linecap="round"><path d="M40 30c-8-7 8-12 0-20"/><path d="M56 28c-8-7 8-12 0-20"/><path d="M72 30c-8-7 8-12 0-20"/></g>
+   <ellipse cx="56" cy="108" rx="48" ry="8" fill="#e2d3c2"/>
+   <path d="M88 52c18-2 20 26 2 30" fill="none" stroke="#d9c6b1" stroke-width="7"/>
+   <clipPath id="cupc"><path d="M20 40h72l-7 56c-1 7-6 11-13 11H40c-7 0-12-4-13-11z"/></clipPath>
+   <path d="M20 40h72l-7 56c-1 7-6 11-13 11H40c-7 0-12-4-13-11z" fill="#f7eee3"/>
+   <g clip-path="url(#cupc)"><g class="lvl"><rect x="8" y="78" width="100" height="50" fill="#8a5a38"/><path d="M8 78c12-4 22 4 34 0s22-4 34 0 22 4 32 0v6H8z" fill="#c89466"/></g></g>
+   <path d="M36 50h26M36 58h22M36 66h16" stroke="#c9b29a" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="70" cy="66" r="11" fill="#fffaf3" stroke="#7a5236" stroke-width="3"/>
+   <path d="M78 74l9 9" stroke="#7a5236" stroke-width="4" stroke-linecap="round"/>
+   <path d="M65 66l3.5 3.5 6-7" fill="none" stroke="#b8834a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M20 40h72l-7 56c-1 7-6 11-13 11H40c-7 0-12-4-13-11z" fill="none" stroke="#7a5236" stroke-width="2.4"/>
+   <ellipse cx="56" cy="40" rx="36" ry="5" fill="none" stroke="#7a5236" stroke-width="2.4"/>
+  </svg>
+  <div>
+   <h1>محک<small>ارزیابی کیفیت محتوای آموزش سلامت با PEMAT و DISCERN</small></h1>
+   <p>جزوه، پمفلت، پوستر یا ویدیوی آموزشی را گویه‌به‌گویه بسنجید: قابلیت فهم و قابلیت اجرا با PEMAT، و اعتبار و کیفیت اطلاعات درمانی با DISCERN. چند ارزیاب، میزان توافق و گزارش آماده.</p>
+  </div>
+  <div class="acts">
+   <button class="btn ghost" id="tourBtn" type="button" data-tour="main">☕ راهنما</button>
+   <button class="btn ghost" id="sampleBtn" type="button">نمونهٔ آماده</button>
+   <button class="btn" type="button" data-go="report">گزارش</button>
+  </div>
+ </div>
+</header>
+<nav class="tabs" aria-label="بخش‌ها"><div class="wrap" role="tablist">
+ <button class="tab" role="tab" data-tab="eval" aria-selected="true"><span class="dot" id="d-eval"></span>ارزیابی</button>
+ <button class="tab" role="tab" data-tab="res"><span class="dot" id="d-res"></span>نتیجه و توافق</button>
+ <button class="tab" role="tab" data-tab="shelf">قفسهٔ محتواها</button>
+ <span class="grp">یادگیری</span>
+ <button class="tab" role="tab" data-tab="learn">مفاهیم و منابع</button>
+ <span class="grp">خروجی</span>
+ <button class="tab" role="tab" data-tab="report">گزارش نهایی</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- EVAL -->
+<section class="panel on" id="p-eval">
+ <h2>ارزیابی محتوا</h2>
+ <p class="lead">اول مشخصات محتوا را بنویسید، ارزیاب‌ها را اضافه کنید و ابزار را انتخاب کنید. هر ارزیاب جداگانه و مستقل به گویه‌ها جواب می‌دهد. <button class="lnk" data-go="learn">کدام ابزار برای چه؟</button> · <button class="lnk" data-tour="main">☕ راهنمای قدم‌به‌قدم</button></p>
+
+ <div class="card" id="matCard"><span class="ring"></span>
+  <h3>مشخصات محتوا</h3>
+  <div class="mat">
+   <label class="f wide">عنوان محتوا<input type="text" id="m-title" placeholder="مثلاً پمفلت «فشار خون را بشناسید»"></label>
+   <div class="f" style="display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--soft)">نوع محتوا
+    <div class="seg" id="m-type" role="group" aria-label="نوع محتوا"><button type="button" data-v="p">چاپی و خواندنی</button><button type="button" data-v="av">دیداری-شنیداری</button></div>
+   </div>
+   <label class="f">قالب<select id="m-fmt"></select></label>
+   <label class="f">تهیه‌کننده یا ناشر<input type="text" id="m-prod" placeholder="مثلاً معاونت بهداشت"></label>
+   <label class="f">مخاطب<input type="text" id="m-aud" placeholder="مثلاً بیماران مبتلا به فشار خون"></label>
+   <label class="f">سال یا تاریخ انتشار<input type="text" id="m-date" placeholder="مثلاً ۱۴۰۳"></label>
+   <label class="f">پیوند یا محل نگهداری<input type="text" id="m-link" placeholder="https://..." dir="ltr"></label>
+   <label class="chk wide" id="shortWrap"><input type="checkbox" id="m-short"> <span id="shortLbl">محتوای خیلی کوتاه است</span></label>
+  </div>
+ </div>
+
+ <div class="card" id="raterCard">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">ارزیاب‌ها</h3>
+   <label class="chk"><input type="checkbox" id="showOthers"> نمایش جواب ارزیاب‌های دیگر</label></div>
+  <p class="hint" style="margin:4px 0 10px">ارزیابی که فعال است (قهوه‌ای) جواب می‌دهد. AHRQ توصیه می‌کند دست‌کم دو نفر مستقل ارزیابی کنند و سپس دربارهٔ اختلاف‌ها گفت‌وگو کنند. برای مستقل ماندن، جواب دیگران را تا پایان کار پنهان نگه دارید.</p>
+  <div class="raters" id="raters"></div>
+ </div>
+
+ <div class="tools" id="tools" role="tablist" aria-label="ابزار"></div>
+ <div class="row noprint" style="justify-content:space-between;margin:-4px 0 6px">
+  <label class="chk"><input type="checkbox" id="showEn" checked> نمایش متن انگلیسی گویه‌ها</label>
+  <button class="btn ghost sm" id="nextEmpty" type="button">برو به اولین گویهٔ بی‌جواب</button>
+ </div>
+ <div id="items"></div>
+
+ <div class="outbar noprint"><b>خروجی</b><button class="btn sm" data-exp="pdf">PDF</button><button class="btn sm ghost" data-exp="xlsx">اکسل</button><button class="btn sm ghost" data-exp="doc">Word</button><button class="btn sm ghost" data-exp="copy">کپی برای Word</button><span class="sp"></span><button class="btn sm ghost" data-go="res">دیدن نتیجه</button><button class="btn sm ghost danger" id="clearRater" type="button">پاک کردن جواب‌های این ارزیاب</button></div>
+</section>
+
+<!-- RESULTS -->
+<section class="panel" id="p-res">
+ <h2>نتیجه و توافق ارزیاب‌ها</h2>
+ <p class="lead">نمرهٔ هر ارزیاب، میانگین ارزیاب‌ها، گویه‌هایی که ارزیاب‌ها دربارهٔ آن‌ها اختلاف دارند و پیشنهادهای بهبود محتوا.</p>
+ <div id="resBox"></div>
+ <div class="outbar noprint"><b>خروجی</b><button class="btn sm" data-exp="pdf">PDF</button><button class="btn sm ghost" data-exp="xlsx">اکسل</button><button class="btn sm ghost" data-exp="doc">Word</button><button class="btn sm ghost" data-exp="copy">کپی برای Word</button></div>
+</section>
+
+<!-- SHELF -->
+<section class="panel" id="p-shelf">
+ <h2>قفسهٔ محتواها</h2>
+ <p class="lead">هر محتوایی که ارزیابی می‌کنید اینجا نگه داشته می‌شود (فقط در همین مرورگر). برای مقایسهٔ چند جزوه یا ویدیو، یا ارزیابی مجموعه‌ای از محتواها در یک پژوهش، از این جدول استفاده کنید.</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn" id="newMat" type="button">+ محتوای تازه</button><button class="btn ghost" id="dupMat" type="button">کپی محتوای فعلی</button><label class="btn ghost"><input type="file" id="impFile" accept=".json" hidden>بارگذاری فایل پشتیبان</label><button class="btn ghost" id="expJson" type="button">ذخیرهٔ فایل پشتیبان</button></div>
+ <div class="tw"><table class="shelf" id="shelf"></table></div>
+ <p class="hint">نمرهٔ PEMAT و DISCERN در این جدول میانگین ارزیاب‌هایی است که ارزیابی را کامل کرده‌اند. فایل پشتیبان (JSON) را برای انتقال به رایانهٔ دیگر یا جمع کردن ارزیابی‌های همکاران به کار ببرید.</p>
+ <div class="outbar noprint"><b>خروجی</b><button class="btn sm ghost" data-exp="xlsx">اکسل همهٔ محتواها</button></div>
+</section>
+
+<!-- LEARN -->
+<section class="panel" id="p-learn">
+ <h2>مفاهیم و منابع</h2>
+ <p class="lead">پیش از ارزیابی، این دو ابزار و قاعده‌هایشان را بشناسید. هر تعریف یک توضیح ساده و منبع دارد.</p>
+ <div class="which" id="which"></div>
+ <div class="trn" id="trnNote"></div>
+ <h3 class="g-grp">واژه‌نامه</h3>
+ <div class="gl" id="gloss"></div>
+ <h3 class="g-grp">اشتباه‌های رایج در ارزیابی</h3>
+ <div class="mist" id="mist"></div>
+ <h3 class="g-grp">منابع</h3>
+ <ol class="refs" id="allRefs"></ol>
+</section>
+
+<!-- REPORT -->
+<section class="panel" id="p-report">
+ <div class="noprint">
+  <h2>گزارش نهایی</h2>
+  <p class="lead">گزارش محتوای فعلی: مشخصات، نمرهٔ هر ابزار، جدول گویه‌به‌گویه، توافق ارزیاب‌ها، پیشنهادهای بهبود و متن آماده برای بخش روش پژوهش.</p>
+  <div class="card">
+   <div class="row">
+    <label class="f" style="flex:1 1 260px">تهیه‌کنندهٔ گزارش (اختیاری)<input type="text" id="rp-who"></label>
+    <label class="f" style="flex:1 1 200px">نمرهٔ پایانی PEMAT بر اساس<select id="rp-mode"><option value="mean">میانگین نمرهٔ ارزیاب‌ها</option><option value="first">فقط ارزیاب اول (یا اجماع)</option></select></label>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <button class="btn" data-exp="pdf">چاپ یا ذخیرهٔ PDF</button>
+    <button class="btn ghost" data-exp="doc">دانلود Word</button>
+    <button class="btn ghost" data-exp="xlsx">دانلود اکسل</button>
+    <button class="btn ghost" data-exp="copy">کپی برای Word</button>
+   </div>
+   <p class="hint" style="margin-bottom:0">در پنجرهٔ چاپ، مقصد را «Save as PDF» بگذارید. اگر ارزیاب‌ها پس از گفت‌وگو به اجماع رسیده‌اند، جواب‌های اجماع را به نام ارزیاب اول وارد کنید و گزینهٔ «فقط ارزیاب اول» را بزنید.</p>
+  </div>
+ </div>
+ <div class="rep" id="report"></div>
+</section>
+
+</div></main>
+<a class="credit" id="hostCredit" href="../" title="هاب هلکانو">از کافهٔ <b>Healcono</b></a>
+<div id="tour" hidden><div class="shade"></div><div id="tourHi"></div><div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="th"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#c9a884" stroke-width="2" stroke-linecap="round"><path d="M18 9c-3-3 3-5 0-8"/><path d="M26 9c-3-3 3-5 0-8"/></g><path d="M36 20c7-1 8 11 1 13" fill="none" stroke="#d9c6b1" stroke-width="3.5"/><path d="M8 14h30l-3 24c-.5 4-3 6-7 6H18c-4 0-6.5-2-7-6z" fill="#f7eee3" stroke="#7a5236" stroke-width="2"/><circle cx="18" cy="26" r="2" fill="#3a2a1f"/><circle cx="28" cy="26" r="2" fill="#3a2a1f"/><path d="M19 32c2.5 2.5 6.5 2.5 9 0" fill="none" stroke="#3a2a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="30" r="1.8" fill="#e8b5a0"/><circle cx="31" cy="30" r="1.8" fill="#e8b5a0"/></svg><div style="flex:1"><small>باریستای راهنما <span id="tourN" class="tn"></span></small><b id="tourT"></b></div><button id="tourClose" type="button" aria-label="بستن راهنما">✕</button></div><p id="tourX"></p><div class="tf"><button id="tourPrev" class="btn sm ghost" type="button">قبلی</button><button id="tourNext" class="btn sm" type="button">بعدی</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ================= DATA ================= */
+/* PEMAT items: wording follows the AHRQ PEMAT and User's Guide (Shoemaker, Wolf, Brach; AHRQ Pub. No. 14-0002-EF).
+   p / av: item belongs to PEMAT-P / PEMAT-A/V. na: allowed N/A condition (per version). */
+const TOPIC={content:'محتوا',word:'واژه‌گزینی و سبک نوشتار',num:'کاربرد اعداد',org:'سازمان‌دهی',lay:'صفحه‌آرایی و طراحی',vis:'کمک‌های دیداری',act:'قابلیت اجرا'};
+const TOPIC_EN={content:'Content',word:'Word Choice & Style',num:'Use of Numbers',org:'Organization',lay:'Layout & Design',vis:'Use of Visual Aids',act:'Actionability'};
+const SHORT='محتوای خیلی کوتاه';
+const PE=[
+ {n:1,t:'content',d:'u',p:1,av:1,fa:'هدف محتوا کاملاً آشکار است.',en:'The material makes its purpose completely evident.',h:'کسی که محتوا را برای اولین بار می‌بیند باید از عنوان، جملهٔ نخست یا چند ثانیهٔ اول بفهمد این محتوا دربارهٔ چیست و به چه کاری می‌آید.',tip:'در عنوان یا همان جملهٔ اول بگویید محتوا دربارهٔ چیست و چه کمکی به مخاطب می‌کند.'},
+ {n:2,t:'content',d:'u',p:1,av:0,fa:'محتوا اطلاعات یا مطالبی ندارد که حواس را از هدفش پرت کند.',en:'The material does not include information or content that distracts from its purpose.',h:'مطالب حاشیه‌ای، تاریخچه، آمار اضافی یا «خوب است بدانید»هایی که به هدف اصلی کمکی نمی‌کنند، جواب «مخالفم» می‌گیرند.',tip:'مطالب حاشیه‌ای را حذف کنید یا به منبع دیگری بسپارید تا فقط پیام اصلی بماند.'},
+ {n:3,t:'word',d:'u',p:1,av:1,fa:'محتوا از زبان رایج و روزمره استفاده می‌کند.',en:'The material uses common, everyday language.',h:'واژه‌ها باید برای مخاطب عام آشنا باشند. واژه‌های ادبی و دشوار، اختصارها و اصطلاح‌های فنی بی‌توضیح نشانهٔ «مخالفم» است. در ویدیو، گفتار هم سنجیده می‌شود.',tip:'واژه‌های دشوار را با واژه‌های روزمره جایگزین کنید؛ مثلاً «فشار خون بالا» به‌جای «هایپرتانسیون».'},
+ {n:4,t:'word',d:'u',p:1,av:1,fa:'اصطلاحات پزشکی فقط برای آشنا کردن مخاطب با آن‌ها به کار رفته‌اند و هر جا به کار رفته‌اند، تعریف شده‌اند.',en:'Medical terms are used only to familiarize audience with the terms. When used, medical terms are defined.',h:'اصطلاح پزشکی فقط وقتی رواست که مخاطب باید آن را بشناسد (مثلاً نامی که پزشک به کار می‌برد) و همان‌جا با زبان ساده تعریف شود.',tip:'هر اصطلاح پزشکی لازم را همان‌جا با یک جملهٔ ساده تعریف کنید و اصطلاح‌های غیرضروری را بردارید.'},
+ {n:5,t:'word',d:'u',p:1,av:1,fa:'محتوا از جمله‌های معلوم استفاده می‌کند.',en:'The material uses the active voice.',h:'«قرص را بعد از غذا بخورید» معلوم است؛ «قرص باید بعد از غذا مصرف شود» مجهول است.',tip:'جمله‌های مجهول را معلوم کنید و کننده را بگویید: «شما»، «پزشک»، «پرستار».'},
+ {n:6,t:'num',d:'u',p:1,av:0,na:{p:'عددی ندارد'},fa:'اعدادی که در محتوا آمده‌اند روشن و آسان‌فهم‌اند.',en:'Numbers appearing in the material are clear and easy to understand.',h:'عددهای کم، گرد و آشنا؛ «۱ نفر از هر ۱۰ نفر» از «۱۰٪» یا «۰٫۱» آسان‌فهم‌تر است.',tip:'عددها را کم و گرد کنید و به‌جای درصد و اعشار، فراوانی طبیعی بگویید: «از هر ۱۰ نفر، ۱ نفر».'},
+ {n:7,t:'num',d:'u',p:1,av:0,fa:'محتوا از کاربر انتظار ندارد محاسبه انجام دهد.',en:'The material does not expect the user to perform calculations.',h:'اگر خواننده برای استفاده از محتوا باید جمع، تفریق، ضرب یا تقسیم کند (مثلاً حساب کردن دوز یا کالری)، «مخالفم».',tip:'به‌جای خواستن محاسبه از خواننده، عدد نهایی را بدهید یا جدولی آماده بگذارید.'},
+ {n:8,t:'org',d:'u',p:1,av:1,na:{p:SHORT,av:SHORT},sh:1,fa:'محتوا اطلاعات را به بخش‌های کوتاه تقسیم کرده است.',en:'The material breaks or "chunks" information into short sections.',h:'بندهای بلند و پیوسته یا ویدیویی که یک‌نفس پیش می‌رود «مخالفم» است. N/A فقط برای محتوای خیلی کوتاه مجاز است.',tip:'متن را به بخش‌های کوتاه با یک پیام در هر بخش بشکنید.'},
+ {n:9,t:'org',d:'u',p:1,av:1,na:{p:SHORT,av:SHORT},sh:1,fa:'بخش‌های محتوا عنوان‌های گویا دارند.',en:'The material\'s sections have informative headers.',h:'عنوان باید بگوید آن بخش دربارهٔ چیست؛ «نکتهٔ ۱» گویا نیست، «چه وقت به پزشک مراجعه کنم؟» گویاست.',tip:'برای هر بخش عنوانی بگذارید که محتوای آن را بگوید؛ عنوان پرسشی معمولاً خوب کار می‌کند.'},
+ {n:10,t:'org',d:'u',p:1,av:1,fa:'محتوا اطلاعات را با ترتیبی منطقی ارائه می‌کند.',en:'The material presents information in a logical sequence.',h:'ترتیب باید برای مخاطب منطقی باشد؛ مثلاً اول «چیست»، بعد «چرا مهم است» و بعد «چه کنم».',tip:'ترتیب را از دید مخاطب بچینید: چیست، چرا مهم است، چه باید کرد.'},
+ {n:11,t:'org',d:'u',p:1,av:1,na:{p:SHORT,av:SHORT},sh:1,fa:'محتوا خلاصه‌ای ارائه می‌کند.',en:'The material provides a summary.',h:'یک جمع‌بندی کوتاه از پیام‌های کلیدی، معمولاً در پایان. N/A فقط برای محتوای خیلی کوتاه.',tip:'در پایان، پیام‌های کلیدی را در دو تا چهار جملهٔ کوتاه جمع‌بندی کنید.'},
+ {n:12,t:'lay',d:'u',p:1,av:1,na:{av:'ویدیو است'},fa:'محتوا برای جلب توجه به نکته‌های کلیدی از نشانه‌های دیداری (مانند پیکان، کادر، بولت، حروف پررنگ یا درشت‌تر، برجسته‌سازی) استفاده می‌کند.',en:'The material uses visual cues (e.g., arrows, boxes, bullets, bold, larger font, highlighting) to draw attention to key points.',h:'نکته‌های کلیدی باید با نشانهٔ دیداری از بقیهٔ متن جدا شوند. در PEMAT-A/V، برای ویدیو می‌توان N/A زد.',tip:'نکته‌های کلیدی را با کادر، بولت یا حروف پررنگ برجسته کنید.'},
+ {n:13,t:'lay',d:'u',p:0,av:1,na:{av:'متنی روی صفحه نیست یا همهٔ متن خوانده می‌شود'},fa:'متن روی صفحه آسان خوانده می‌شود.',en:'Text on the screen is easy to read.',h:'اندازه، رنگ و تضاد متن با پس‌زمینه، و مدت ماندن متن روی صفحه برای خواندن کافی باشد.',tip:'متن روی صفحه را درشت‌تر، با تضاد بیشتر و مدت نمایش طولانی‌تر بگذارید.'},
+ {n:14,t:'lay',d:'u',p:0,av:1,na:{av:'گفتار ندارد'},fa:'محتوا به کاربر امکان می‌دهد واژه‌ها را به‌روشنی بشنود (مثلاً نه خیلی تند، نه نامفهوم).',en:'The material allows the user to hear the words clearly (e.g., not too fast, not garbled).',h:'سرعت گفتار، وضوح صدا و نبود صدای زمینهٔ مزاحم را بسنجید.',tip:'گفتار را آهسته‌تر و واضح‌تر ضبط کنید و صدای موسیقی زمینه را کم کنید.'},
+ {n:15,t:'vis',d:'u',p:1,av:0,fa:'محتوا هر جا که کمک دیداری می‌تواند فهم را آسان‌تر کند، از آن استفاده کرده است (مثلاً تصویر اندازهٔ یک وعدهٔ سالم).',en:'The material uses visual aids whenever they could make content more easily understood (e.g., illustration of healthy portion size).',h:'این گویه N/A ندارد: اگر جایی تصویر یا نمودار به فهم کمک می‌کرد و نیامده، «مخالفم».',tip:'برای مفهوم‌های انتزاعی یا اندازه‌ها، تصویر یا نمودار ساده بگذارید.'},
+ {n:16,t:'vis',d:'u',p:1,av:0,na:{p:'کمک دیداری ندارد'},fa:'کمک‌های دیداری محتوا را تقویت می‌کنند، نه اینکه حواس را پرت کنند.',en:'The material\'s visual aids reinforce rather than distract from the content.',h:'تصویرهای تزیینی و بی‌ربط یا عکس‌های شلوغ حواس را پرت می‌کنند.',tip:'تصویرهای تزیینی را بردارید و فقط تصویرهایی بگذارید که همان پیام را نشان می‌دهند.'},
+ {n:17,t:'vis',d:'u',p:1,av:0,na:{p:'کمک دیداری ندارد'},fa:'کمک‌های دیداری محتوا عنوان یا زیرنویس روشن دارند.',en:'The material\'s visual aids have clear titles or captions.',h:'هر تصویر یا نمودار یک عنوان یا زیرنویس کوتاه دارد که می‌گوید چه چیزی را نشان می‌دهد.',tip:'زیر هر تصویر یک زیرنویس کوتاه بنویسید که پیامش را بگوید.'},
+ {n:18,t:'vis',d:'u',p:1,av:1,na:{p:'کمک دیداری ندارد',av:'کمک دیداری ندارد'},fa:'محتوا از تصویرها و عکس‌های روشن و بی‌شلوغی استفاده می‌کند.',en:'The material uses illustrations and photographs that are clear and uncluttered.',h:'تصویر ساده، واضح و بدون جزئیات اضافی؛ نقاشی خطی ساده اغلب از عکس شلوغ بهتر است.',tip:'تصویرهای شلوغ را با نقاشی ساده یا عکس واضح با پس‌زمینهٔ خلوت جایگزین کنید.'},
+ {n:19,t:'vis',d:'u',p:1,av:1,na:{p:'جدول ندارد',av:'جدول ندارد'},fa:'محتوا از جدول‌های ساده با عنوان‌های سطر و ستون کوتاه و روشن استفاده می‌کند.',en:'The material uses simple tables with short and clear row and column headings.',h:'جدول کم‌سطر و کم‌ستون با عنوان‌های کوتاه و روشن.',tip:'جدول را ساده کنید: سطر و ستون کمتر و عنوان‌های کوتاه.'},
+ {n:20,t:'act',d:'a',p:1,av:1,fa:'محتوا دست‌کم یک کار را که کاربر می‌تواند انجام دهد، به‌روشنی مشخص می‌کند.',en:'The material clearly identifies at least one action the user can take.',h:'مخاطب پس از دیدن محتوا باید بداند دست‌کم یک کار مشخص که می‌تواند بکند چیست.',tip:'دست‌کم یک کار مشخص و روشن برای مخاطب بنویسید: «هر روز صبح فشار خونتان را اندازه بگیرید».'},
+ {n:21,t:'act',d:'a',p:1,av:1,fa:'محتوا هنگام توصیف کارها، کاربر را مستقیم خطاب می‌کند.',en:'The material addresses the user directly when describing actions.',h:'«شما» و فعل امری: «آب بیشتری بنوشید»؛ نه «بیماران باید آب بیشتری بنوشند».',tip:'هنگام گفتن کارها، مخاطب را مستقیم خطاب کنید: «شما…» یا فعل امری.'},
+ {n:22,t:'act',d:'a',p:1,av:1,fa:'محتوا هر کار را به گام‌های روشن و انجام‌پذیر تقسیم می‌کند.',en:'The material breaks down any action into manageable, explicit steps.',h:'کارهای چندمرحله‌ای به گام‌های شماره‌دار و روشن تقسیم شده‌اند.',tip:'هر کار چندمرحله‌ای را به گام‌های شماره‌دار و کوتاه تقسیم کنید.'},
+ {n:23,t:'act',d:'a',p:1,av:0,fa:'محتوا هر جا که ابزاری عینی (مانند برنامهٔ غذایی یا چک‌لیست) می‌تواند به اقدام کاربر کمک کند، آن را فراهم کرده است.',en:'The material provides a tangible tool (e.g., menu planners, checklists) whenever it could help the user take action.',h:'جدول ثبت، چک‌لیست، برنامهٔ هفتگی یا کارت یادآور که مخاطب بتواند واقعاً به کار ببرد.',tip:'یک ابزار عینی اضافه کنید: جدول ثبت فشار خون، چک‌لیست یا برنامهٔ هفتگی.'},
+ {n:24,t:'act',d:'a',p:1,av:0,na:{p:'محاسبه‌ای ندارد'},fa:'محتوا برای انجام محاسبه‌ها دستور ساده یا مثال ارائه می‌کند.',en:'The material provides simple instructions or examples of how to perform calculations.',h:'اگر محاسبه‌ای لازم است، با مثال حل‌شده و گام‌به‌گام توضیح داده شده باشد.',tip:'برای هر محاسبهٔ لازم یک مثال حل‌شدهٔ گام‌به‌گام بگذارید.'},
+ {n:25,t:'act',d:'a',p:1,av:1,na:{p:'نمودار، جدول یا شکل ندارد',av:'نمودار، جدول یا شکل ندارد'},fa:'محتوا توضیح می‌دهد که چگونه از نمودارها، جدول‌ها یا شکل‌ها برای اقدام استفاده شود.',en:'The material explains how to use the charts, graphs, tables, or diagrams to take actions.',h:'نمودار یا جدول به‌تنهایی کافی نیست؛ باید گفته شود مخاطب با آن چه کند.',tip:'کنار هر نمودار یا جدول بنویسید مخاطب با آن چه کند: «اگر عدد شما در خانهٔ قرمز بود…».'},
+ {n:26,t:'act',d:'a',p:1,av:0,fa:'محتوا هر جا که کمک دیداری می‌تواند عمل به دستورها را آسان‌تر کند، از آن استفاده کرده است.',en:'The material uses visual aids whenever they could make it easier to act on the instructions.',h:'مثلاً تصویر گام‌به‌گام شیوهٔ اندازه‌گیری فشار خون یا تزریق انسولین.',tip:'برای کارهای عملی، تصویر گام‌به‌گام بگذارید.'}];
+
+/* DISCERN: Charnock et al. 1999; DISCERN Handbook 1998. Scale 1 (No) … 5 (Yes). */
+const DSEC={1:['بخش ۱: آیا این منبع قابل اعتماد است؟','Section 1: Is the publication reliable?'],2:['بخش ۲: کیفیت اطلاعات دربارهٔ گزینه‌های درمانی چقدر خوب است؟','Section 2: How good is the quality of information on treatment choices?'],3:['بخش ۳: ارزیابی کلی منبع','Section 3: Overall rating of the publication']};
+const DI=[
+ {n:1,s:1,fa:'آیا اهداف آن روشن است؟',en:'Are the aims clear?',h:'در ابتدای منبع به دنبال بیانی روشن بگردید: منبع دربارهٔ چیست، چه چیزهایی را پوشش می‌دهد و چه چیزهایی را نه، و برای چه کسانی سودمند است. اگر جواب «خیر» (۱) است، طبق دستور DISCERN مستقیم به پرسش ۳ بروید.',tip:'در آغاز بنویسید محتوا دربارهٔ چیست، چه چیزهایی را پوشش نمی‌دهد و برای چه کسانی است.'},
+ {n:2,s:1,fa:'آیا به اهدافش دست می‌یابد؟',en:'Does it achieve its aims?',h:'ببینید منبع همان اطلاعاتی را که در پرسش ۱ گفته بود، واقعاً ارائه می‌دهد یا نه.',tip:'محتوا را با هدف‌های اعلام‌شده مقایسه کنید و بخش‌های جاافتاده را بیفزایید.'},
+ {n:3,s:1,fa:'آیا مرتبط است؟',en:'Is it relevant?',h:'آیا به پرسش‌هایی که خوانندگان احتمالاً دارند پاسخ می‌دهد و توصیه‌هایش برای مخاطب واقع‌بینانه و مناسب است؟',tip:'پرسش‌های رایج مخاطبان را (مثلاً با پرسیدن از چند بیمار) پیدا کنید و به آن‌ها جواب دهید.'},
+ {n:4,s:1,fa:'آیا روشن است که برای تهیهٔ آن، به‌جز نویسنده یا تولیدکننده، از چه منابع اطلاعاتی استفاده شده است؟',en:'Is it clear what sources of information were used to compile the publication (other than the author or producer)?',h:'فهرست منابع، ارجاع به پژوهش‌ها یا راهنماهای بالینی، یا نام متخصصان و نهادهایی که محتوا را تأیید کرده‌اند.',tip:'منابع علمی محتوا (راهنمای بالینی، مقاله یا نهاد معتبر) را در پایان بنویسید.'},
+ {n:5,s:1,fa:'آیا روشن است که اطلاعات به‌کاررفته یا گزارش‌شده در آن چه زمانی تولید شده‌اند؟',en:'Is it clear when the information used or reported in the publication was produced?',h:'تاریخ منابع اصلی، تاریخ تهیه، بازبینی یا انتشار محتوا.',tip:'تاریخ تهیه و آخرین بازبینی را روی محتوا درج کنید.'},
+ {n:6,s:1,fa:'آیا متوازن و بی‌طرف است؟',en:'Is it balanced and unbiased?',h:'آیا روشن است که از دید شخصی نوشته شده یا عینی؟ آیا از منابع گوناگون استفاده شده؟ لحن ترساننده یا خوش‌بینی اغراق‌آمیز، تمرکز یک‌سویه بر یک گزینه، یا پنهان ماندن حامی مالی امتیاز را پایین می‌آورد.',tip:'گزینه‌ها را با لحنی بی‌طرف و متوازن بگویید و حامی مالی را، اگر هست، اعلام کنید.'},
+ {n:7,s:1,fa:'آیا جزئیات منابع دیگر حمایت و اطلاعات را ارائه می‌دهد؟',en:'Does it provide details of additional sources of support and information?',h:'پیشنهاد منابع بیشتر برای مطالعه، نشانی انجمن‌ها و گروه‌های حمایتی، شمارهٔ خط مشاوره یا وب‌سایت معتبر.',tip:'یک بخش «برای اطلاعات بیشتر» با نشانی منابع معتبر و مراکز حمایتی بیفزایید.'},
+ {n:8,s:1,fa:'آیا به حوزه‌های عدم قطعیت اشاره می‌کند؟',en:'Does it refer to areas of uncertainty?',h:'اشاره به جاهایی که دانش کامل نیست یا متخصصان هم‌نظر نیستند، یا اینکه یک گزینه ممکن است برای همه مناسب نباشد.',tip:'صادقانه بگویید کجا شواهد کافی نیست یا نتیجه از فردی به فرد دیگر فرق می‌کند.'},
+ {n:9,s:2,fa:'آیا توضیح می‌دهد که هر درمان چگونه اثر می‌کند؟',en:'Does it describe how each treatment works?',h:'توضیح اینکه درمان (شامل خودمراقبتی) چگونه بر بدن اثر می‌گذارد تا نتیجهٔ مورد انتظار را بدهد.',tip:'سازوکار اثر هر درمان را در یکی دو جملهٔ ساده توضیح دهید.'},
+ {n:10,s:2,fa:'آیا فواید هر درمان را توضیح می‌دهد؟',en:'Does it describe the benefits of each treatment?',h:'فوایدی مانند کنترل یا رفع نشانه‌ها، پیشگیری از عود یا عارضه، و درمان قطعی.',tip:'فواید واقع‌بینانهٔ هر درمان را بنویسید، ترجیحاً با عدد ساده.'},
+ {n:11,s:2,fa:'آیا خطرهای هر درمان را توضیح می‌دهد؟',en:'Does it describe the risks of each treatment?',h:'عوارض جانبی، پیامدهای ناخواسته و خطرهای کوتاه‌مدت و بلندمدت.',tip:'عوارض و خطرهای هر درمان را به همان اندازهٔ فوایدش روشن بگویید.'},
+ {n:12,s:2,fa:'آیا توضیح می‌دهد که اگر هیچ درمانی انجام نشود چه رخ می‌دهد؟',en:'Does it describe what would happen if no treatment is used?',h:'خطرها و فواید به تأخیر انداختن درمان، انتظار مراقبانه یا قطع درمان.',tip:'بگویید اگر درمانی انجام نشود یا به تأخیر بیفتد، چه پیامدی محتمل است.'},
+ {n:13,s:2,fa:'آیا توضیح می‌دهد که گزینه‌های درمانی چگونه بر کیفیت کلی زندگی اثر می‌گذارند؟',en:'Does it describe how the treatment choices affect overall quality of life?',h:'اثر گزینه‌ها بر فعالیت‌های روزانه، کار، روابط، خانواده و احساس فرد.',tip:'اثر هر گزینه بر زندگی روزمره، کار و خانواده را توضیح دهید.'},
+ {n:14,s:2,fa:'آیا روشن است که ممکن است بیش از یک گزینهٔ درمانی وجود داشته باشد؟',en:'Is it clear that there may be more than one possible treatment choice?',h:'اشاره به گزینه‌های دیگر (حتی بدون جزئیات)، اینکه چه کسی از کدام گزینه سود بیشتری می‌برد، یا پیشنهاد گفت‌وگو با متخصص دربارهٔ گزینه‌ها.',tip:'روشن بگویید که گزینه‌های دیگری هم هست و چه کسی برای کدام مناسب‌تر است.'},
+ {n:15,s:2,fa:'آیا از تصمیم‌گیری مشترک پشتیبانی می‌کند؟',en:'Does it provide support for shared decision-making?',h:'پیشنهاد اینکه دربارهٔ چه چیزهایی با خانواده، دوستان، پزشک یا تیم درمان گفت‌وگو شود، یا فهرست پرسش‌هایی برای پرسیدن.',tip:'فهرستی از پرسش‌ها برای پرسیدن از پزشک و گفت‌وگو با خانواده بیفزایید.'},
+ {n:16,s:3,fa:'با توجه به پاسخ همهٔ پرسش‌های بالا، کیفیت کلی این منبع را به‌عنوان منبع اطلاعات دربارهٔ گزینه‌های درمانی ارزیابی کنید.',en:'Based on the answers to all of the above questions, rate the overall quality of the publication as a source of information about treatment choices.',h:'راهنمای DISCERN: اگر بیشتر پرسش‌ها ۴ یا بیشتر گرفته‌اند، ۵ (کیفیت بالا)؛ اگر نمره‌های بالا و پایین تقریباً برابرند یا بیشتر نمره‌ها ۳ است، ۳ (متوسط)؛ اگر بیشتر پرسش‌ها ۲ یا کمتر گرفته‌اند، ۱ (کیفیت پایین). داوری کلی خودتان هم مهم است.'}];
+const DSCALE={1:'خیر',2:'',3:'تا حدی',4:'',5:'بله'};
+const DSCALE16={1:'پایین',2:'',3:'متوسط',4:'',5:'بالا'};
+const FMT={p:['پمفلت یا بروشور','جزوه یا کتابچه','پوستر','اینفوگرافیک','صفحهٔ وب یا مقالهٔ آنلاین','پست شبکهٔ اجتماعی','دیگر'],av:['ویدیوی آموزشی','انیمیشن','ویدیوی کوتاه شبکهٔ اجتماعی','اسلاید یا ارائهٔ چندرسانه‌ای','پادکست یا فایل صوتی','دیگر']};
+const SHORT_LBL={p:'محتوای خیلی کوتاه است (دو بند یا کمتر و حداکثر یک صفحه). فقط در این حالت گویه‌های ۸، ۹ و ۱۱ می‌توانند N/A باشند.',av:'محتوای خیلی کوتاه است (کمتر از یک دقیقه، یا حداکثر ۶ اسلاید یا تصویر صفحه). فقط در این حالت گویه‌های ۸، ۹ و ۱۱ می‌توانند N/A باشند.'};
+
+const REFS={
+ shoemaker14:'Shoemaker SJ, Wolf MS, Brach C. Development of the Patient Education Materials Assessment Tool (PEMAT): a new measure of understandability and actionability for print and audiovisual patient information. Patient Educ Couns. 2014;96(3):395-403. doi:10.1016/j.pec.2014.05.027',
+ ahrq:'Shoemaker SJ, Wolf MS, Brach C. The Patient Education Materials Assessment Tool (PEMAT) and User\'s Guide. AHRQ Publication No. 14-0002-EF. Rockville, MD: Agency for Healthcare Research and Quality; 2013 (updated 2020). https://www.ahrq.gov/health-literacy/patient-education/pemat.html',
+ charnock99:'Charnock D, Shepperd S, Needham G, Gann R. DISCERN: an instrument for judging the quality of written consumer health information on treatment choices. J Epidemiol Community Health. 1999;53(2):105-111. doi:10.1136/jech.53.2.105',
+ discernhb:'Charnock D. The DISCERN Handbook: Quality criteria for consumer health information on treatment choices. Oxford: Radcliffe Medical Press; 1998. https://www.ndph.ox.ac.uk/research/applied-health-research-unit-ahru/discern',
+ vishnevetsky18:'Vishnevetsky J, Walters CB, Tan KS. Interrater reliability of the Patient Education Materials Assessment Tool (PEMAT). Patient Educ Couns. 2018;101(3):490-496. doi:10.1016/j.pec.2017.09.003',
+ fleiss71:'Fleiss JL. Measuring nominal scale agreement among many raters. Psychol Bull. 1971;76(5):378-382. doi:10.1037/h0031619',
+ landis77:'Landis JR, Koch GG. The measurement of observer agreement for categorical data. Biometrics. 1977;33(1):159-174. doi:10.2307/2529310',
+ mcgraw96:'McGraw KO, Wong SP. Forming inferences about some intraclass correlation coefficients. Psychol Methods. 1996;1(1):30-46. doi:10.1037/1082-989X.1.1.30',
+ koo16:'Koo TK, Li MY. A guideline of selecting and reporting intraclass correlation coefficients for reliability research. J Chiropr Med. 2016;15(2):155-163. doi:10.1016/j.jcm.2016.02.012',
+ nutbeam00:'Nutbeam D. Health literacy as a public health goal: a challenge for contemporary health education and communication strategies into the 21st century. Health Promot Int. 2000;15(3):259-267. doi:10.1093/heapro/15.3.259',
+ doak96:'Doak CC, Doak LG, Root JH. Teaching Patients with Low Literacy Skills. 2nd ed. Philadelphia: J.B. Lippincott; 1996.',
+ elwyn12:'Elwyn G, Frosch D, Thomson R, et al. Shared decision making: a model for clinical practice. J Gen Intern Med. 2012;27(10):1361-1367. doi:10.1007/s11606-012-2077-6',
+ beaton00:'Beaton DE, Bombardier C, Guillemin F, Ferraz MB. Guidelines for the process of cross-cultural adaptation of self-report measures. Spine. 2000;25(24):3186-3191. doi:10.1097/00007632-200012150-00014'};
+
+const GLOSS=[
+ {fa:'PEMAT',en:'Patient Education Materials Assessment Tool',d:'ابزاری از آژانس پژوهش و کیفیت مراقبت سلامت آمریکا (AHRQ) برای سنجیدن اینکه محتوای آموزشی بیمار چقدر قابل فهم و قابل اجراست. دو نسخه دارد: PEMAT-P برای محتوای چاپی و خواندنی (۲۴ گویه) و PEMAT-A/V برای محتوای دیداری-شنیداری (۱۷ گویه).',s:'یک پمفلت فشار خون را با PEMAT-P و یک ویدیوی آموزشی را با PEMAT-A/V می‌سنجید.',r:'shoemaker14'},
+ {fa:'قابلیت فهم',en:'Understandability',d:'محتوا وقتی قابل فهم است که مخاطبانی با پیشینه‌ها و سطح سواد سلامت گوناگون بتوانند پیام‌های کلیدی‌اش را بفهمند و توضیح دهند. در PEMAT-P، ۱۷ گویه و در PEMAT-A/V، ۱۳ گویه این بعد را می‌سنجند.',s:'زبان روزمره، بخش‌های کوتاه با عنوان گویا و خلاصهٔ پایانی فهم را آسان می‌کنند.',r:'ahrq'},
+ {fa:'قابلیت اجرا',en:'Actionability',d:'محتوا وقتی قابل اجراست که مخاطب بتواند بر اساس آن بفهمد چه کاری می‌تواند بکند. در PEMAT-P، ۷ گویه و در PEMAT-A/V، ۴ گویه این بعد را می‌سنجند.',s:'«هر روز صبح پیش از صبحانه فشارتان را بگیرید و در این جدول بنویسید» قابل اجراست.',r:'ahrq'},
+ {fa:'نمره‌دهی PEMAT',en:'PEMAT scoring',d:'به «موافقم» ۱ امتیاز و به «مخالفم» ۰ می‌دهیم. گویه‌های N/A کنار گذاشته می‌شوند. نمرهٔ هر بعد = جمع امتیازها ÷ تعداد گویه‌هایی که N/A نیستند × ۱۰۰. نمرهٔ قابلیت فهم و قابلیت اجرا جدا گزارش می‌شوند و با هم جمع نمی‌شوند.',s:'۱۴ «موافقم» از ۱۶ گویهٔ قابل ارزیابی یعنی ۸۸٪.',r:'ahrq'},
+ {fa:'قاعدهٔ ۸۰ تا ۱۰۰ درصد',en:'Agree = present 80–100% of the time',d:'طبق راهنمای کاربر PEMAT، «موافقم» یعنی آن ویژگی تقریباً همیشه (حدود ۸۰ تا ۱۰۰ درصد موارد) در محتوا رعایت شده است. اگر جاهای آشکاری رعایت نشده، «مخالفم» بزنید. داوری از دید بیمار و فقط بر پایهٔ خود محتواست.',s:'اگر فقط نیمی از اصطلاح‌های پزشکی تعریف شده‌اند، گویهٔ ۴ «مخالفم» است.',r:'ahrq'},
+ {fa:'N/A در PEMAT',en:'Not applicable',d:'فقط برخی گویه‌ها گزینهٔ N/A دارند و هر کدام شرط مشخصی دارد: مثلاً «عددی ندارد» برای گویهٔ ۶ یا «کمک دیداری ندارد» برای گویه‌های ۱۶ تا ۱۸. گویه‌های ۸، ۹ و ۱۱ فقط برای محتوای خیلی کوتاه N/A می‌شوند. گویه‌های دیگر همیشه باید «موافقم» یا «مخالفم» باشند.',s:'گویهٔ ۱۵ (استفاده از کمک دیداری هر جا مفید است) N/A ندارد؛ اگر تصویری نیست ولی لازم بود، «مخالفم».',r:'ahrq'},
+ {fa:'آستانهٔ ۷۰ درصد',en:'70% threshold',d:'راهنمای AHRQ نمرهٔ مرزی رسمی تعیین نکرده و می‌گوید نمرهٔ بالاتر یعنی قابل فهم‌تر یا قابل اجراتر. در بسیاری از پژوهش‌ها ۷۰٪ را مرز «قابل قبول» در نظر می‌گیرند. در گزارش بنویسید از کدام آستانه استفاده کرده‌اید.',s:'نمرهٔ ۶۵٪ با آستانهٔ ۷۰٪ یعنی محتوا نیاز به بازنگری دارد.',r:'shoemaker14'},
+ {fa:'DISCERN',en:'DISCERN instrument',d:'پرسشنامه‌ای ۱۶ گویه‌ای از دانشگاه آکسفورد برای داوری کیفیت اطلاعات سلامت دربارهٔ گزینه‌های درمانی. بخش ۱ (پرسش ۱ تا ۸) اعتبار منبع، بخش ۲ (پرسش ۹ تا ۱۵) کیفیت اطلاعات درمانی و پرسش ۱۶ کیفیت کلی را می‌سنجد. هر پرسش از ۱ (خیر) تا ۵ (بله) نمره می‌گیرد و ۲ تا ۴ یعنی «تا حدی».',s:'برای جزوه‌ای دربارهٔ گزینه‌های درمان دیابت نوع ۲ بسیار مناسب است.',r:'charnock99'},
+ {fa:'نمرهٔ کل DISCERN',en:'DISCERN total score',d:'جمع پرسش‌های ۱ تا ۱۵ (بازهٔ ۱۵ تا ۷۵) و جدا از آن، نمرهٔ پرسش ۱۶ (۱ تا ۵). خود DISCERN دسته‌بندی رسمی برای نمرهٔ کل ندارد؛ دسته‌بندی رایج در مقاله‌ها: ۶۳ تا ۷۵ عالی، ۵۱ تا ۶۲ خوب، ۳۹ تا ۵۰ متوسط، ۲۷ تا ۳۸ ضعیف و ۱۵ تا ۲۶ بسیار ضعیف.',s:'نمرهٔ ۴۴ از ۷۵ با این دسته‌بندی «متوسط» است.',r:'discernhb'},
+ {fa:'محتوای غیر درمانی و DISCERN',en:'Non-treatment content',d:'DISCERN برای اطلاعات مکتوب دربارهٔ گزینه‌های درمانی ساخته شده است. راهنمای آن می‌گوید ابزار را کامل به کار ببرید، ولی اگر پرسشی به محتوا مربوط نیست، با داوری خودتان کنارش بگذارید. برای محتوای پیشگیری یا آگاهی‌بخشی که درمانی را معرفی نمی‌کند، می‌توانید بخش ۲ را کنار بگذارید و این را در گزارش بنویسید.',s:'پوستر «شستن دست» گزینهٔ درمانی ندارد؛ فقط بخش ۱ و پرسش ۱۶ معنا دارند.',r:'discernhb'},
+ {fa:'سواد سلامت',en:'Health literacy',d:'توانایی افراد برای دستیابی، فهم و به‌کارگیری اطلاعات سلامت برای تصمیم‌گیری درباره سلامت خود. محتوای قابل فهم و قابل اجرا بار سواد سلامت را از دوش مخاطب برمی‌دارد.',s:'نوتبیم سه سطح کاربردی، تعاملی و انتقادی را برای سواد سلامت مطرح کرد.',r:'nutbeam00'},
+ {fa:'خوانایی در برابر قابلیت فهم',en:'Readability vs understandability',d:'فرمول‌های خوانایی (مثل فلش یا SMOG) فقط طول واژه و جمله را می‌شمارند. PEMAT فراتر می‌رود و سازمان‌دهی، طراحی، تصویرها و قابلیت اجرا را هم می‌سنجد. فرمول‌های خوانایی انگلیسی برای متن فارسی معتبر نیستند.',s:'متنی با جمله‌های کوتاه ولی بی‌عنوان و بی‌ترتیب، خوانا ولی کم‌فهم است.',r:'doak96'},
+ {fa:'تصمیم‌گیری مشترک',en:'Shared decision-making',d:'فرایندی که در آن بیمار و درمانگر با در نظر گرفتن شواهد و ترجیح‌های بیمار، با هم گزینهٔ درمانی را انتخاب می‌کنند. پرسش ۱۵ DISCERN می‌سنجد که محتوا چقدر به این گفت‌وگو کمک می‌کند.',s:'فهرست «پرسش‌هایی که می‌توانید از پزشکتان بپرسید».',r:'elwyn12'},
+ {fa:'کاپای فلیس',en:'Fleiss\' kappa',d:'شاخص توافق چند ارزیاب روی داوری‌های طبقه‌ای که توافق تصادفی را کنار می‌گذارد. در محک برای جواب‌های PEMAT (موافقم، مخالفم، N/A) روی گویه‌ها حساب می‌شود. تفسیر لندیس و کوک: ۰٫۴۱ تا ۰٫۶۰ متوسط، ۰٫۶۱ تا ۰٫۸۰ قابل توجه، بالای ۰٫۸۰ تقریباً کامل.',s:'وقتی تقریباً همهٔ جواب‌ها «موافقم» است، کاپا ممکن است با توافق بالا هم پایین شود؛ درصد توافق را کنارش گزارش کنید.',r:'fleiss71'},
+ {fa:'ضریب همبستگی درون‌رده‌ای',en:'Intraclass correlation (ICC)',d:'شاخص توافق ارزیاب‌ها برای نمره‌های کمّی یا رتبه‌ای. در محک برای نمره‌های DISCERN از مدل دوطرفهٔ تصادفی با توافق مطلق استفاده می‌شود: ICC(A,1) برای یک ارزیاب و ICC(A,k) برای میانگین ارزیاب‌ها. تفسیر کو و لی: زیر ۰٫۵ ضعیف، ۰٫۵ تا ۰٫۷۵ متوسط، ۰٫۷۵ تا ۰٫۹ خوب و بالای ۰٫۹ عالی.',s:'اگر میانگین نمرهٔ دو ارزیاب را گزارش می‌کنید، ICC(A,k) مناسب است.',r:'koo16'},
+ {fa:'توافق و اجماع ارزیاب‌ها',en:'Rater training and consensus',d:'AHRQ پیشنهاد می‌کند ارزیاب‌ها اول دو محتوا را مستقل ارزیابی کنند، گویه‌های اختلافی را پیدا کنند، دلیل‌هایشان را بگویند، دوباره راهنما را بخوانند و تا رسیدن به توافق تمرین را تکرار کنند. سپس دربارهٔ اختلاف‌ها به اجماع برسند.',s:'بخش «گویه‌های نیازمند گفت‌وگو» در صفحهٔ نتیجه همین گویه‌ها را نشان می‌دهد.',r:'vishnevetsky18'}];
+
+const MIST=[
+ ['جمع کردن نمرهٔ قابلیت فهم و قابلیت اجرا','PEMAT دو نمرهٔ جدا دارد. میانگین گرفتن یا جمع کردن این دو، یک نمرهٔ کلی بی‌معنا می‌سازد. هر دو را جدا گزارش کنید.'],
+ ['زدن N/A برای راحتی','N/A فقط برای گویه‌هایی مجاز است که شرطش را دارند (مثلاً «عددی ندارد»). اگر گویه‌ای را که N/A ندارد کنار بگذارید، نمره به‌اشتباه بالا می‌رود. محک فقط N/A مجاز را نشان می‌دهد.'],
+ ['N/A برای گویه‌های ۸، ۹ و ۱۱ در محتوای بلند','این سه گویه فقط برای محتوای خیلی کوتاه (چاپی: دو بند یا کمتر و حداکثر یک صفحه؛ دیداری-شنیداری: کمتر از یک دقیقه یا حداکثر ۶ اسلاید) N/A می‌شوند.'],
+ ['ارزیابی از دید متخصص','PEMAT را از دید یک بیمار یا مخاطب عام بسنجید، نه یک متخصص سلامت. چیزی که برای شما بدیهی است، برای مخاطب ممکن است ناآشنا باشد.'],
+ ['به‌کار بردن DISCERN برای هر محتوایی بدون توضیح','بخش ۲ DISCERN دربارهٔ گزینه‌های درمانی است. اگر محتوا درمانی را معرفی نمی‌کند، کنار گذاشتن بخش ۲ را در روش پژوهش بنویسید و نمرهٔ کل را با پژوهش‌هایی که همهٔ ۱۵ پرسش را دارند مقایسه نکنید.'],
+ ['دیدن جواب همکار پیش از ارزیابی','توافق ارزیاب‌ها فقط وقتی معنا دارد که مستقل ارزیابی کنند. گزینهٔ «نمایش جواب ارزیاب‌های دیگر» را تا پایان ارزیابی خاموش نگه دارید.'],
+ ['گزارش ترجمهٔ ابزار به‌عنوان نسخهٔ معتبر','اگر از ترجمهٔ فارسی گویه‌ها استفاده می‌کنید، بنویسید روایی و پایایی این ترجمه سنجیده نشده است، یا پیش از پژوهش اصلی آن را با روش ترجمه و انطباق فرهنگی (ترجمهٔ رو به جلو، ترجمهٔ برگردان و کمیتهٔ متخصصان) آماده کنید.']];
+
+/* ================= UI ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FA='۰۱۲۳۴۵۶۷۸۹';const fd=s=>String(s).replace(/\d/g,d=>FA[d]).replace(/\./g,'٫');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const r2=x=>Math.round(x*100)/100;
+const KEY='mahak-v1';
+const COLORS=['#7a5236','#5b7a3a','#3d6a8a','#9a5a7a','#b07a2a','#4a4a7a'];
+const newRater=i=>({id:uid(),name:'ارزیاب '+fd(i+1),pe:{},di:{}});
+const newMat=()=>({id:uid(),title:'',type:'p',fmt:'',prod:'',aud:'',date:'',link:'',short:false,noS2:false,use:{pemat:true,discern:true},raters:[newRater(0),newRater(1)],r:0});
+let S={mats:[],cur:null,tab:'eval',tool:'pemat',showOthers:false,showEn:true,rp:{who:'',mode:'mean'}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.mats))S=Object.assign(S,s)}catch(e){}
+if(!S.mats.length){const m=newMat();S.mats=[m];S.cur=m.id}
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
+const M=()=>S.mats.find(m=>m.id===S.cur)||(S.cur=S.mats[0].id,S.mats[0]);
+const R=()=>{const m=M();if(m.r>=m.raters.length)m.r=0;return m.raters[m.r]};
+const verName=m=>m.type==='av'?'PEMAT-A/V':'PEMAT-P';
+
+/* ---- scoring engine ---- */
+const peItems=m=>PE.filter(i=>m.type==='av'?i.av:i.p);
+const naOf=(i,m)=>{if(!i.na)return null;const l=i.na[m.type];if(!l)return null;if(i.sh&&!m.short)return null;return l};
+function peScore(r,m){const out={};for(const d of ['u','a']){const its=peItems(m).filter(i=>i.d===d);let pts=0,den=0,ans=0;
+  for(const i of its){const v=r.pe[i.n];if(v==null)continue;ans++;if(v==='na')continue;den++;if(v==='1')pts++}
+  out[d]={n:its.length,ans,pts,den,pct:den?Math.round(pts/den*100):null,done:ans===its.length}}
+ out.done=out.u.done&&out.a.done;out.ans=out.u.ans+out.a.ans;out.n=out.u.n+out.a.n;return out}
+const diVal=(r,n)=>n===2&&r.di[1]===1?1:r.di[n];
+const diItems=m=>DI.filter(i=>!(m.noS2&&i.s===2));
+function diScore(r,m){const its=diItems(m);let ans=0;for(const i of its)if(diVal(r,i.n)!=null)ans++;
+ const sum=a=>a.reduce((s,n)=>s+(diVal(r,n)||0),0);const has=a=>a.every(n=>diVal(r,n)!=null);
+ const s1n=[1,2,3,4,5,6,7,8],s2n=[9,10,11,12,13,14,15];
+ const s1=has(s1n)?sum(s1n):null,s2=m.noS2?null:(has(s2n)?sum(s2n):null);
+ return{n:its.length,ans,done:ans===its.length,s1,s2,tot:(!m.noS2&&s1!=null&&s2!=null)?s1+s2:null,q16:r.di[16]??null}}
+const discCat=t=>t==null?null:t>=63?['عالی','ok']:t>=51?['خوب','ok']:t>=39?['متوسط','warn']:t>=27?['ضعیف','bad']:['بسیار ضعیف','bad'];
+const peCat=p=>p==null?null:p>=70?['قابل قبول','ok']:['نیاز به بازنگری','bad'];
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+function matSummary(m){const out={raters:m.raters.length};
+ if(m.use.pemat){const sc=m.raters.map(r=>peScore(r,m));const done=sc.filter(s=>s.done);
+  const pick=S.rp.mode==='first'?(sc[0].done?[sc[0]]:[]):done;
+  out.pe={u:mean(pick.map(s=>s.u.pct).filter(x=>x!=null)),a:mean(pick.map(s=>s.a.pct).filter(x=>x!=null)),nDone:done.length,sc}}
+ if(m.use.discern){const sc=m.raters.map(r=>diScore(r,m));const done=sc.filter(s=>s.done);
+  out.di={s1:mean(done.map(s=>s.s1)),s2:m.noS2?null:mean(done.map(s=>s.s2)),tot:m.noS2?null:mean(done.map(s=>s.tot)),q16:mean(done.map(s=>s.q16)),nDone:done.length,sc}}
+ return out}
+
+/* ---- agreement ---- */
+function fleiss(rows,cats){/* rows: array of arrays of category labels, all same length n */
+ const N=rows.length;if(!N)return null;const n=rows[0].length;if(n<2)return null;
+ const pj={};cats.forEach(c=>pj[c]=0);let Pbar=0;
+ for(const row of rows){const cnt={};row.forEach(v=>cnt[v]=(cnt[v]||0)+1);let s=0;for(const c in cnt){s+=cnt[c]*cnt[c];pj[c]=(pj[c]||0)+cnt[c]}Pbar+=(s-n)/(n*(n-1))}
+ Pbar/=N;let Pe=0;for(const c in pj){const p=pj[c]/(N*n);Pe+=p*p}
+ if(Pe>=1-1e-12)return{k:null,po:Pbar,N,n};return{k:(Pbar-Pe)/(1-Pe),po:Pbar,N,n}}
+function iccA(X){/* X: n targets × k raters */
+ const n=X.length;if(n<2)return null;const k=X[0].length;if(k<2)return null;
+ const g=mean(X.flat());const rm=X.map(r=>mean(r));const cm=[...Array(k)].map((_,j)=>mean(X.map(r=>r[j])));
+ let ssr=0,ssc=0,sst=0;rm.forEach(v=>ssr+=k*(v-g)**2);cm.forEach(v=>ssc+=n*(v-g)**2);X.flat().forEach(v=>sst+=(v-g)**2);
+ const sse=sst-ssr-ssc;const msr=ssr/(n-1),msc=ssc/(k-1),mse=sse/((n-1)*(k-1));
+ const d1=msr+(k-1)*mse+k*(msc-mse)/n,dk=msr+(msc-mse)/n;
+ if(Math.abs(d1)<1e-12)return{a1:null,ak:null,n,k};return{a1:(msr-mse)/d1,ak:dk?(msr-mse)/dk:null,n,k}}
+const kLbl=k=>k==null?'':k<0?'کمتر از تصادف':k<=.2?'جزئی':k<=.4?'اندک':k<=.6?'متوسط':k<=.8?'قابل توجه':'تقریباً کامل';
+const iLbl=v=>v==null?'':v<.5?'ضعیف':v<.75?'متوسط':v<.9?'خوب':'عالی';
+const lblPill=(v,f)=>v==null?'':`<span class="pill ${v>=.75?'ok':v>=.5?'warn':'bad'}">${f(v)}</span>`;
+function peAgree(m){const its=peItems(m);const rs=m.raters;if(rs.length<2)return null;
+ const full=its.filter(i=>rs.every(r=>r.pe[i.n]!=null));const rows=full.map(i=>rs.map(r=>r.pe[i.n]));
+ const same=rows.filter(r=>r.every(v=>v===r[0])).length;const f=fleiss(rows,['1','0','na']);
+ const dis=its.filter(i=>{const v=rs.map(r=>r.pe[i.n]).filter(x=>x!=null);return v.length>1&&v.some(x=>x!==v[0])});
+ return{N:full.length,tot:its.length,same,pct:full.length?same/full.length*100:null,k:f?f.k:null,dis}}
+function diAgree(m){const its=diItems(m).filter(i=>i.n<=15);const rs=m.raters;if(rs.length<2)return null;
+ const full=its.filter(i=>rs.every(r=>diVal(r,i.n)!=null));const X=full.map(i=>rs.map(r=>diVal(r,i.n)));
+ const ex=X.filter(r=>r.every(v=>v===r[0])).length,w1=X.filter(r=>Math.max(...r)-Math.min(...r)<=1).length;
+ const ic=iccA(X);
+ const dis=diItems(m).filter(i=>{const v=rs.map(r=>diVal(r,i.n)).filter(x=>x!=null);return v.length>1&&Math.max(...v)-Math.min(...v)>=2});
+ return{N:full.length,tot:its.length,ex,w1,pctEx:full.length?ex/full.length*100:null,pctW1:full.length?w1/full.length*100:null,ic,dis}}
+
+/* ---- tabs ---- */
+function go(t){S.tab=t;for(const b of $$('.tab'))b.setAttribute('aria-selected',b.dataset.tab===t);for(const p of $$('.panel'))p.classList.toggle('on',p.id==='p-'+t);
+ if(t==='res')renderRes();if(t==='report')renderReport();if(t==='shelf')renderShelf();save();scrollTo({top:Math.min(scrollY,$('nav.tabs').offsetTop),behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-go]');if(b){e.preventDefault();go(b.dataset.tab||b.dataset.go)}});
+
+/* ---- material form ---- */
+const MF=['title','prod','aud','date','link'];
+function renderMat(){const m=M();for(const k of MF){const el=$('#m-'+k);if(el.value!==m[k])el.value=m[k]||''}
+ for(const b of $$('#m-type button'))b.setAttribute('aria-pressed',b.dataset.v===m.type);
+ $('#m-fmt').innerHTML=`<option value="">انتخاب کنید</option>`+FMT[m.type].map(f=>`<option${f===m.fmt?' selected':''}>${esc(f)}</option>`).join('');
+ $('#m-short').checked=!!m.short;$('#shortLbl').textContent=SHORT_LBL[m.type]}
+for(const k of MF)$('#m-'+k).addEventListener('input',e=>{M()[k]=e.target.value;save();renderDots()});
+$('#m-fmt').onchange=e=>{M().fmt=e.target.value;save()};
+$('#m-type').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=M();if(m.type===b.dataset.v)return;m.type=b.dataset.v;
+ if(!FMT[m.type].includes(m.fmt))m.fmt='';
+ for(const r of m.raters)for(const i of PE){if(r.pe[i.n]==='na'&&!naOf(i,m))delete r.pe[i.n]}
+ save();renderMat();renderTools();renderItems();toast(m.type==='av'?'نسخهٔ PEMAT-A/V (۱۷ گویه) فعال شد':'نسخهٔ PEMAT-P (۲۴ گویه) فعال شد')});
+$('#m-short').onchange=e=>{const m=M();m.short=e.target.checked;
+ for(const r of m.raters)for(const i of PE.filter(i=>i.sh)){if(m.short){if(r.pe[i.n]==null)r.pe[i.n]='na'}else if(r.pe[i.n]==='na')delete r.pe[i.n]}
+ save();renderTools();renderItems();toast(m.short?'گویه‌های بی‌جواب ۸، ۹ و ۱۱ برای همهٔ ارزیاب‌ها N/A شدند':'N/A گویه‌های ۸، ۹ و ۱۱ برداشته شد')};
+
+/* ---- raters ---- */
+function renderRaters(){const m=M();
+ $('#raters').innerHTML=m.raters.map((r,i)=>{const p=m.use.pemat?peScore(r,m):null,d=m.use.discern?diScore(r,m):null;const tot=(p?p.n:0)+(d?d.n:0),ans=(p?p.ans:0)+(d?d.ans:0);
+  return`<span class="rt" role="button" tabindex="0" data-r="${i}" aria-pressed="${i===m.r}"><span class="av" style="background:${COLORS[i%COLORS.length]}">${fd(i+1)}</span><span class="nm">${esc(r.name)}</span><span class="pg">${fd(ans)}/${fd(tot)}</span><button class="x" type="button" data-ren="${i}" title="تغییر نام" aria-label="تغییر نام">✎</button>${m.raters.length>1?`<button class="x" type="button" data-del="${i}" title="حذف ارزیاب" aria-label="حذف ارزیاب">✕</button>`:''}</span>`}).join('')+
+  (m.raters.length<6?`<button class="btn ghost sm" id="addRater" type="button">+ ارزیاب</button>`:'')}
+$('#raters').addEventListener('click',e=>{const m=M();
+ if(e.target.closest('#addRater')){m.raters.push(newRater(m.raters.length));m.r=m.raters.length-1;save();renderEval();toast('ارزیاب تازه اضافه شد');return}
+ const ren=e.target.closest('[data-ren]');if(ren){const r=m.raters[+ren.dataset.ren];const v=prompt('نام ارزیاب',r.name);if(v&&v.trim()){r.name=v.trim();save();renderRaters()}return}
+ const del=e.target.closest('[data-del]');if(del){const i=+del.dataset.del;const r=m.raters[i];const has=Object.keys(r.pe).length+Object.keys(r.di).length;
+  if(has&&!confirm(`جواب‌های «${r.name}» پاک می‌شود. ادامه می‌دهید؟`))return;m.raters.splice(i,1);if(m.r>=m.raters.length)m.r=m.raters.length-1;save();renderEval();return}
+ const t=e.target.closest('[data-r]');if(t){m.r=+t.dataset.r;save();renderEval();toast(`اکنون «${R().name}» جواب می‌دهد`)}});
+$('#raters').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-r]')){e.preventDefault();e.target.click()}});
+$('#showOthers').onchange=e=>{S.showOthers=e.target.checked;save();renderItems()};
+$('#showEn').onchange=e=>{S.showEn=e.target.checked;document.body.classList.toggle('noen',!S.showEn);save()};
+
+/* ---- tool switch ---- */
+function renderTools(){const m=M(),r=R();const p=peScore(r,m),d=diScore(r,m);
+ const t=(k,name,sub,ans,n)=>`<button class="tt" role="tab" type="button" data-tool="${k}" aria-pressed="${S.tool===k}"><b>${name}</b><span>${sub}</span><span>${m.use[k]?`${fd(ans)} از ${fd(n)} گویه`:'در این ارزیابی به کار نمی‌رود'}</span><span class="bar"><i style="width:${m.use[k]&&n?ans/n*100:0}%"></i></span></button>`;
+ $('#tools').innerHTML=t('pemat',verName(m),'قابلیت فهم و قابلیت اجرا',p.ans,p.n)+t('discern','DISCERN','اعتبار و کیفیت اطلاعات درمانی',d.ans,d.n)+
+  `<div style="display:flex;flex-direction:column;gap:6px;justify-content:center;padding-inline:6px"><label class="chk"><input type="checkbox" data-use="pemat"${m.use.pemat?' checked':''}> ارزیابی با PEMAT</label><label class="chk"><input type="checkbox" data-use="discern"${m.use.discern?' checked':''}> ارزیابی با DISCERN</label></div>`}
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;S.tool=b.dataset.tool;save();renderTools();renderItems()});
+$('#tools').addEventListener('change',e=>{const c=e.target.closest('[data-use]');if(!c)return;const m=M();m.use[c.dataset.use]=c.checked;if(!m.use.pemat&&!m.use.discern){m.use[c.dataset.use]=true;c.checked=true;toast('دست‌کم یک ابزار لازم است');return}save();renderTools();renderItems();renderDots()});
+
+/* ---- items ---- */
+function othersHtml(i,kind){const m=M();if(!S.showOthers||m.raters.length<2)return'';const me=R();
+ const myV=kind==='pe'?me.pe[i.n]:diVal(me,i.n);
+ const parts=m.raters.map((r,j)=>{if(r===me)return'';const v=kind==='pe'?r.pe[i.n]:diVal(r,i.n);if(v==null)return`<span>${esc(r.name)}: —</span>`;
+  const txt=kind==='pe'?(v==='1'?'موافق':v==='0'?'مخالف':'N/A'):fd(v);const dif=myV!=null&&(kind==='pe'?v!==myV:Math.abs(v-myV)>=2);return`<span class="${dif?'dif':''}">${esc(r.name)}: ${txt}</span>`}).join('');
+ return`<div class="others">${parts}</div>`}
+function peItemHtml(i){const m=M(),r=R();const v=r.pe[i.n];const na=naOf(i,m);
+ const nahint=i.na&&i.na[m.type]&&i.sh&&!m.short?`<p>N/A برای این گویه فقط وقتی مجاز است که «محتوای خیلی کوتاه است» را در مشخصات محتوا بزنید.</p>`:'';
+ return`<div class="it${v!=null?' done':''}" id="pe-${i.n}"><span class="no">${fd(i.n)}</span><div class="q">${esc(i.fa)}</div><div class="en">${esc(i.en)}</div>
+ <details><summary>راهنمای این گویه</summary><p>${esc(i.h)}</p>${nahint}</details>
+ <div class="ans" role="group" aria-label="جواب گویهٔ ${fd(i.n)}"><button type="button" class="ab y" data-pe="${i.n}" data-v="1" aria-pressed="${v==='1'}">موافقم <span class="k">۱</span></button><button type="button" class="ab n" data-pe="${i.n}" data-v="0" aria-pressed="${v==='0'}">مخالفم <span class="k">۰</span></button>${na?`<button type="button" class="ab na" data-pe="${i.n}" data-v="na" aria-pressed="${v==='na'}">N/A <span class="k">${esc(na)}</span></button>`:''}</div>${othersHtml(i,'pe')}</div>`}
+function diItemHtml(i){const m=M(),r=R();const auto=i.n===2&&r.di[1]===1;const v=auto?1:r.di[i.n];const sc=i.n===16?DSCALE16:DSCALE;
+ return`<div class="it${v!=null?' done':''}${auto?' off':''}" id="di-${i.n}"><span class="no">${fd(i.n)}</span><div class="q">${esc(i.fa)}</div><div class="en">${esc(i.en)}</div>
+ <details><summary>راهنمای این پرسش</summary><p>${esc(i.h)}</p></details>
+ ${auto?`<div class="skip">جواب پرسش ۱ «خیر» است؛ طبق دستور DISCERN مستقیم به پرسش ۳ بروید. این پرسش در جمع نمره ۱ در نظر گرفته می‌شود.</div>`:
+ `<div class="ans lk" role="group" aria-label="نمرهٔ پرسش ${fd(i.n)}">${[1,2,3,4,5].map(k=>`<button type="button" class="ab" data-di="${i.n}" data-v="${k}" aria-pressed="${v===k}">${fd(k)}<small>${sc[k]||'&nbsp;'}</small></button>`).join('')}</div>`}${othersHtml(i,'di')}</div>`}
+function renderItems(){const m=M();const box=$('#items');
+ if(!m.use[S.tool]){box.innerHTML=`<div class="card empty"><b>${S.tool==='pemat'?'PEMAT':'DISCERN'} در این ارزیابی خاموش است</b>برای روشن کردن، تیک «ارزیابی با ${S.tool==='pemat'?'PEMAT':'DISCERN'}» را در بالا بزنید.</div>`;return}
+ if(S.tool==='pemat'){const its=peItems(m);let h=`<p class="rule">جواب «موافقم» یعنی این ویژگی تقریباً همیشه (حدود ۸۰ تا ۱۰۰ درصد موارد) رعایت شده است. داوری را از دید یک بیمار یا مخاطب عام و فقط بر پایهٔ خود محتوا انجام دهید. N/A فقط وقتی دیده می‌شود که برای آن گویه مجاز باشد. (راهنمای کاربر PEMAT، AHRQ)</p>`;
+  for(const d of ['u','a']){const sc=peScore(R(),m)[d];h+=`<div class="dom"><b>${d==='u'?'قابلیت فهم':'قابلیت اجرا'}</b><span class="hint ltr">${d==='u'?'Understandability':'Actionability'}</span><span class="pill ${sc.pct==null?'na':sc.pct>=70?'ok':'bad'}">نمره ${sc.pct==null?'—':fd(sc.pct)+'٪'} · جواب‌داده ${fd(sc.ans)} از ${fd(sc.n)}</span></div>`;let lastT='';
+   for(const i of its.filter(i=>i.d===d)){if(d==='u'&&i.t!==lastT){h+=`<div class="topic">${TOPIC[i.t]} <span class="ltr" style="font-weight:400;color:var(--soft)">· ${TOPIC_EN[i.t]}</span></div>`;lastT=i.t}h+=peItemHtml(i)}}
+  box.innerHTML=h}
+ else{let h=`<p class="rule">هر پرسش از ۱ (خیر: معیار اصلاً رعایت نشده) تا ۵ (بله: معیار کامل رعایت شده) نمره می‌گیرد؛ ۲ تا ۴ یعنی «تا حدی»، بسته به اندازهٔ کاستی. DISCERN برای اطلاعات مکتوب دربارهٔ گزینه‌های درمانی ساخته شده و در پژوهش‌ها برای ویدیو هم به کار رفته است. (Charnock و همکاران، ۱۹۹۹)</p>
+  <label class="chk" style="margin-bottom:8px"><input type="checkbox" id="noS2"${m.noS2?' checked':''}> محتوا گزینهٔ درمانی معرفی نمی‌کند؛ بخش ۲ (پرسش ۹ تا ۱۵) کنار گذاشته شود</label>`;
+  for(const s of [1,2,3]){if(s===2&&m.noS2){h+=`<div class="dom"><b>${DSEC[2][0]}</b><span class="pill na">کنار گذاشته شد</span></div>`;continue}
+   h+=`<div class="dom"><b>${DSEC[s][0]}</b><span class="hint ltr">${DSEC[s][1]}</span></div>`;for(const i of DI.filter(i=>i.s===s))h+=diItemHtml(i)}
+  box.innerHTML=h}}
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-pe],[data-di]');if(!b)return;const m=M(),r=R();
+ if(b.dataset.pe){const n=+b.dataset.pe;r.pe[n]=r.pe[n]===b.dataset.v?undefined:b.dataset.v;if(r.pe[n]===undefined)delete r.pe[n];refreshItem('pe',n)}
+ else{const n=+b.dataset.di,v=+b.dataset.v;if(r.di[n]===v)delete r.di[n];else r.di[n]=v;if(n===1){refreshItem('di',2)}refreshItem('di',n)}
+ save();renderTools();renderRaters();renderDots();updDomPills();
+ const id=b.dataset.pe?'pe-'+b.dataset.pe:'di-'+b.dataset.di;const all=$$('#items .it');const ix=all.findIndex(x=>x.id===id);
+ if(ix>=0&&all[ix].classList.contains('done')){const nx=all.slice(ix+1).find(x=>!x.classList.contains('done')&&!x.classList.contains('off'));if(nx&&nx.getBoundingClientRect().top>innerHeight-140)nx.scrollIntoView({block:'center',behavior:'smooth'})}});
+$('#items').addEventListener('change',e=>{if(e.target.id==='noS2'){M().noS2=e.target.checked;save();renderItems();renderTools();renderRaters()}});
+function refreshItem(k,n){const el=$(`#${k}-${n}`);if(!el)return;const i=(k==='pe'?PE:DI).find(x=>x.n===n);const open=el.querySelector('details')?.open;el.outerHTML=k==='pe'?peItemHtml(i):diItemHtml(i);if(open)$(`#${k}-${n} details`).open=true;if(S.showOthers)renderItems()}
+function updDomPills(){if(S.tool!=='pemat')return;const m=M();const sc=peScore(R(),m);$$('#items .dom').forEach((el,j)=>{const d=j?'a':'u';const p=el.querySelector('.pill');const s=sc[d];p.className=`pill ${s.pct==null?'na':s.pct>=70?'ok':'bad'}`;p.textContent=`نمره ${s.pct==null?'—':fd(s.pct)+'٪'} · جواب‌داده ${fd(s.ans)} از ${fd(s.n)}`})}
+$('#nextEmpty').onclick=()=>{let el=$('#items .it:not(.done):not(.off)');
+ if(!el){const other=S.tool==='pemat'?'discern':'pemat';const m=M();if(m.use[other]){const sc=other==='pemat'?peScore(R(),m):diScore(R(),m);if(!sc.done){S.tool=other;renderTools();renderItems();el=$('#items .it:not(.done):not(.off)')}}}
+ if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else toast(`ارزیابی «${R().name}» کامل است ☕`)};
+$('#clearRater').onclick=()=>{const r=R();if(!confirm(`همهٔ جواب‌های «${r.name}» برای این محتوا پاک شود؟`))return;r.pe={};r.di={};const m=M();if(m.short)for(const i of PE.filter(i=>i.sh))r.pe[i.n]='na';save();renderEval();toast('پاک شد')};
+function renderDots(){const m=M();const any=m.raters.some(r=>Object.keys(r.pe).length||Object.keys(r.di).length);$('#d-eval').classList.toggle('has',any);
+ const s=matSummary(m);$('#d-res').classList.toggle('has',!!((s.pe&&s.pe.nDone)||(s.di&&s.di.nDone)))}
+function renderEval(){renderMat();renderRaters();renderTools();renderItems();renderDots();$('#showOthers').checked=!!S.showOthers;$('#showEn').checked=S.showEn!==false;document.body.classList.toggle('noen',S.showEn===false)}
+
+/* ---- results ---- */
+function cupSvg(frac,col){const f=Math.max(0,Math.min(1,frac||0));const y=96-f*58;
+ return`<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M58 40c14-1 15 20 1 22" fill="none" stroke="#d9c6b1" stroke-width="5"/><clipPath id="c${col.slice(1)}${Math.round(f*100)}"><path d="M10 34h50l-5 52c-.6 6-4.5 10-10.5 10h-19C19.5 96 15.6 92 15 86z"/></clipPath><path d="M10 34h50l-5 52c-.6 6-4.5 10-10.5 10h-19C19.5 96 15.6 92 15 86z" fill="#f7eee3"/><g clip-path="url(#c${col.slice(1)}${Math.round(f*100)})"><rect x="0" y="${y}" width="80" height="80" fill="${col}"/><path d="M0 ${y}c8-3 16 3 24 0s16-3 24 0 16 3 32 0v4H0z" fill="#c89466" opacity=".7"/></g><path d="M10 34h50l-5 52c-.6 6-4.5 10-10.5 10h-19C19.5 96 15.6 92 15 86z" fill="none" stroke="#7a5236" stroke-width="2.2"/><ellipse cx="35" cy="34" rx="25" ry="3.5" fill="none" stroke="#7a5236" stroke-width="2.2"/></svg>`}
+const fmt=(x,d=0)=>x==null?'—':fd(d?r2(x).toFixed(d):Math.round(x));
+function resHtml(m){const s=matSummary(m);const multi=m.raters.length>1;let h='';
+ const title=m.title||'محتوای بی‌نام';
+ h+=`<div class="card"><h3>${esc(title)}</h3><p class="hint" style="margin:0">${m.type==='av'?'دیداری-شنیداری':'چاپی و خواندنی'}${m.fmt?' · '+esc(m.fmt):''}${m.prod?' · '+esc(m.prod):''} · ${fd(m.raters.length)} ارزیاب</p></div>`;
+ const cards=[];
+ if(s.pe){const lab=S.rp.mode==='first'?'ارزیاب اول':multi?'میانگین ارزیاب‌ها':'';
+  for(const [d,nm] of [['u','قابلیت فهم'],['a','قابلیت اجرا']]){const v=s.pe[d];const c=peCat(v);cards.push(`<div class="sc">${cupSvg(v==null?0:v/100,'#8a5a38')}<div><span>${nm} · ${verName(m)}</span><b>${v==null?'—':fmt(v)+'٪'}</b>${c?`<span class="pill ${c[1]}">${c[0]}</span>`:'<span>هنوز ارزیابی کاملی نیست</span>'}${lab&&v!=null?`<span>${lab}</span>`:''}</div></div>`)}}
+ if(s.di){if(!m.noS2){const c=discCat(s.di.tot);cards.push(`<div class="sc">${cupSvg(s.di.tot==null?0:(s.di.tot-15)/60,'#6e4a30')}<div><span>DISCERN · جمع پرسش ۱ تا ۱۵</span><b>${fmt(s.di.tot,s.di.nDone>1?1:0)} <small style="font-size:14px;color:var(--soft)">از ۷۵</small></b>${c?`<span class="pill ${c[1]}">${c[0]}</span>`:'<span>هنوز ارزیابی کاملی نیست</span>'}</div></div>`)}
+  else cards.push(`<div class="sc">${cupSvg(s.di.s1==null?0:(s.di.s1-8)/32,'#6e4a30')}<div><span>DISCERN · بخش ۱ (اعتبار)</span><b>${fmt(s.di.s1,s.di.nDone>1?1:0)} <small style="font-size:14px;color:var(--soft)">از ۴۰</small></b><span>بخش ۲ کنار گذاشته شد</span></div></div>`);
+  cards.push(`<div class="sc">${cupSvg(s.di.q16==null?0:(s.di.q16-1)/4,'#b8834a')}<div><span>DISCERN · کیفیت کلی (پرسش ۱۶)</span><b>${fmt(s.di.q16,s.di.nDone>1?1:0)} <small style="font-size:14px;color:var(--soft)">از ۵</small></b>${s.di.q16!=null?`<span class="pill ${s.di.q16>=4?'ok':s.di.q16>=2.5?'warn':'bad'}">${s.di.q16>=4?'کیفیت بالا':s.di.q16>=2.5?'کیفیت متوسط':'کیفیت پایین'}</span>`:''}</div></div>`)}
+ h+=`<div class="cups">${cards.join('')}</div>`;
+ if(s.pe||(s.di&&!m.noS2))h+=`<p class="hint">${s.pe?'مرز «قابل قبول» در PEMAT ۷۰٪ است؛ این مرز در پژوهش‌ها رایج است ولی آستانهٔ رسمی AHRQ نیست. ':''}${s.di&&!m.noS2?'دسته‌بندی نمرهٔ کل DISCERN (عالی تا بسیار ضعیف) هم قرارداد رایج مقاله‌هاست، نه بخشی از ابزار اصلی.':''}</p>`;
+ if((!s.pe||!s.pe.nDone)&&(!s.di||!s.di.nDone))h+=`<p class="hint">نمره‌ها وقتی نشان داده می‌شوند که دست‌کم یک ارزیاب همهٔ گویه‌های یک ابزار را جواب داده باشد. <button class="lnk" data-go="eval">ادامهٔ ارزیابی</button></p>`;
+ /* per rater table */
+ const heads=[];if(s.pe)heads.push('قابلیت فهم','قابلیت اجرا');if(s.di)heads.push(...(m.noS2?['DISCERN بخش ۱']:['DISCERN بخش ۱','DISCERN بخش ۲','DISCERN جمع']),'پرسش ۱۶');
+ const rows=m.raters.map((r,j)=>{const c=[];if(s.pe){const p=s.pe.sc[j];c.push(p.u.done?fd(p.u.pct)+'٪':`<span class="hint">${fd(p.u.ans)}/${fd(p.u.n)}</span>`,p.a.done?fd(p.a.pct)+'٪':`<span class="hint">${fd(p.a.ans)}/${fd(p.a.n)}</span>`)}
+  if(s.di){const d=s.di.sc[j];const ok=d.done;c.push(ok?fd(d.s1):'…');if(!m.noS2)c.push(ok?fd(d.s2):'…',ok?fd(d.tot):'…');c.push(ok?fd(d.q16):'…')}
+  return`<tr><td class="t">${esc(r.name)}</td>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('');
+ h+=`<div class="card"><h3>نمرهٔ هر ارزیاب</h3><div class="tw"><table><thead><tr><th>ارزیاب</th>${heads.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="hint" style="margin-bottom:0">عددهای کم‌رنگ یعنی ارزیابی آن ارزیاب هنوز کامل نیست (جواب‌داده از کل). بازهٔ نمره‌ها: بخش ۱ از ۸ تا ۴۰، بخش ۲ از ۷ تا ۳۵، جمع از ۱۵ تا ۷۵ و پرسش ۱۶ از ۱ تا ۵.</p></div>`;
+ /* agreement */
+ if(multi){let a='';
+  if(s.pe){const g=peAgree(m);a+=`<div class="stat"><span>${verName(m)} · توافق کامل روی گویه‌ها</span><b>${g.pct==null?'—':fd(Math.round(g.pct))+'٪'}</b><span>${fd(g.same)} از ${fd(g.N)} گویه که همه جواب داده‌اند</span></div>
+   <div class="stat"><span>کاپای فلیس (PEMAT)</span><b>${g.k==null?'—':fd(r2(g.k).toFixed(2))}</b>${g.k!=null?`<span class="pill ${g.k>.6?'ok':g.k>.4?'warn':'bad'}">${kLbl(g.k)}</span>`:`<span>${g.N?'همهٔ جواب‌ها یکسان است؛ کاپا تعریف نمی‌شود':'دادهٔ کافی نیست'}</span>`}</div>`}
+  if(s.di){const g=diAgree(m);a+=`<div class="stat"><span>DISCERN · توافق دقیق / با اختلاف ۱</span><b>${g.pctEx==null?'—':fd(Math.round(g.pctEx))+'٪'} <small style="font-size:15px">/ ${g.pctW1==null?'—':fd(Math.round(g.pctW1))+'٪'}</small></b><span>روی ${fd(g.N)} پرسش</span></div>
+   <div class="stat"><span>ICC(A,1) · یک ارزیاب</span><b>${g.ic&&g.ic.a1!=null?fd(r2(g.ic.a1).toFixed(2)):'—'}</b>${g.ic&&g.ic.a1!=null?lblPill(g.ic.a1,iLbl):'<span>دادهٔ کافی نیست</span>'}</div>
+   <div class="stat"><span>ICC(A,k) · میانگین ارزیاب‌ها</span><b>${g.ic&&g.ic.ak!=null?fd(r2(g.ic.ak).toFixed(2)):'—'}</b>${g.ic&&g.ic.ak!=null?lblPill(g.ic.ak,iLbl):''}</div>`}
+  h+=`<div class="card" id="agreeCard"><h3>توافق ارزیاب‌ها</h3><div class="stats">${a}</div>
+  <details class="fx"><summary>این شاخص‌ها چطور حساب می‌شوند؟</summary><p>کاپای فلیس روی جواب‌های PEMAT (موافقم، مخالفم، N/A) در گویه‌هایی که همهٔ ارزیاب‌ها جواب داده‌اند حساب می‌شود (Fleiss، ۱۹۷۱؛ تفسیر Landis و Koch، ۱۹۷۷). ICC با مدل دوطرفهٔ تصادفی و توافق مطلق روی نمره‌های پرسش ۱ تا ۱۵ DISCERN حساب می‌شود (McGraw و Wong، ۱۹۹۶؛ تفسیر Koo و Li، ۲۰۱۶).</p><div class="eq">κ = (P̄ − P̄ₑ) / (1 − P̄ₑ)</div><div class="eq">ICC(A,1) = (MSR − MSE) / [MSR + (k−1)MSE + k(MSC − MSE)/n]</div><p>این شاخص‌ها روی گویه‌های یک محتوا حساب شده‌اند و نشانهٔ هم‌داوری ارزیاب‌ها روی همین محتوا هستند. برای گزارش پایایی بین ارزیاب‌ها در یک پژوهش، ارزیابی چند محتوا را از «قفسه» به اکسل ببرید و توافق را روی نمرهٔ محتواها حساب کنید.</p></details></div>`;
+  const dis=[];if(s.pe){for(const i of peAgree(m).dis)dis.push(`<div class="d"><b>${verName(m)} · گویهٔ ${fd(i.n)}</b><span>${esc(i.fa)}</span><span class="hint">${m.raters.map(r=>`${esc(r.name)}: ${r.pe[i.n]==null?'—':r.pe[i.n]==='1'?'موافق':r.pe[i.n]==='0'?'مخالف':'N/A'}`).join(' · ')}</span></div>`)}
+  if(s.di){for(const i of diAgree(m).dis)dis.push(`<div class="d"><b>DISCERN · پرسش ${fd(i.n)}</b><span>${esc(i.fa)}</span><span class="hint">${m.raters.map(r=>`${esc(r.name)}: ${diVal(r,i.n)==null?'—':fd(diVal(r,i.n))}`).join(' · ')}</span></div>`)}
+  h+=`<div class="card"><h3>گویه‌های نیازمند گفت‌وگو</h3><p class="hint">گویه‌های PEMAT که جواب‌ها در آن‌ها یکسان نیست، و پرسش‌های DISCERN با اختلاف ۲ نمره یا بیشتر. AHRQ پیشنهاد می‌کند ارزیاب‌ها دلیل‌هایشان را بگویند، راهنمای گویه را دوباره بخوانند و به اجماع برسند.</p><div class="disc">${dis.join('')||'<p class="hint">گویهٔ اختلافی‌ای نیست. ☕</p>'}</div></div>`}
+ /* tips */
+ const tips=[];if(s.pe){for(const i of peItems(m)){const v=m.raters.map(r=>r.pe[i.n]).filter(x=>x==='1'||x==='0');if(v.length&&v.filter(x=>x==='0').length>=v.length/2)tips.push(`<li><b>${verName(m)} · گویهٔ ${fd(i.n)}:</b> ${esc(i.tip)}</li>`)}}
+ if(s.di){for(const i of diItems(m).filter(i=>i.tip)){const v=m.raters.map(r=>diVal(r,i.n)).filter(x=>x!=null);if(v.length&&mean(v)<=2.5)tips.push(`<li><b>DISCERN · پرسش ${fd(i.n)}:</b> ${esc(i.tip)}</li>`)}}
+ h+=`<div class="card"><h3>پیشنهادهای بهبود محتوا</h3><p class="hint">از گویه‌های PEMAT که بیشتر ارزیاب‌ها «مخالفم» زده‌اند و پرسش‌های DISCERN با میانگین ۲٫۵ یا کمتر.</p>${tips.length?`<ul class="tips">${tips.join('')}</ul>`:'<p class="hint">هنوز گویهٔ ضعیفی ثبت نشده است.</p>'}</div>`;
+ return h}
+function renderRes(){$('#resBox').innerHTML=resHtml(M())}
+
+/* ---- shelf ---- */
+function renderShelf(){const cur=M();
+ $('#shelf').innerHTML=`<thead><tr><th>محتوا</th><th>نوع</th><th>ارزیاب</th><th>قابلیت فهم</th><th>قابلیت اجرا</th><th>DISCERN جمع</th><th>پرسش ۱۶</th><th></th></tr></thead><tbody>${S.mats.map(m=>{const s=matSummary(m);
+  const bar=v=>v==null?'—':`${fd(Math.round(v))}٪<span class="mini"><i style="width:${v}%"></i></span>`;
+  return`<tr class="${m===cur?'cur':''}"><td class="t"><b>${esc(m.title||'محتوای بی‌نام')}</b><br><span class="hint">${esc(m.fmt||'')}${m.prod?' · '+esc(m.prod):''}</span></td><td>${m.type==='av'?'A/V':'P'}</td><td>${fd(m.raters.length)}</td><td>${s.pe?bar(s.pe.u):'—'}</td><td>${s.pe?bar(s.pe.a):'—'}</td><td>${s.di&&!m.noS2?fmt(s.di.tot,1):s.di&&m.noS2?'فقط بخش ۱':'—'}</td><td>${s.di?fmt(s.di.q16,1):'—'}</td>
+  <td style="white-space:nowrap"><button class="btn sm ${m===cur?'':'ghost'}" data-open="${m.id}">${m===cur?'فعال':'باز کن'}</button> ${S.mats.length>1?`<button class="btn sm ghost danger" data-rm="${m.id}" aria-label="حذف">✕</button>`:''}</td></tr>`}).join('')}</tbody>`}
+$('#shelf').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){S.cur=o.dataset.open;save();renderEval();go('eval');toast('محتوا باز شد');return}
+ const rm=e.target.closest('[data-rm]');if(rm){const m=S.mats.find(x=>x.id===rm.dataset.rm);if(!confirm(`«${m.title||'محتوای بی‌نام'}» و همهٔ ارزیابی‌هایش پاک شود؟`))return;S.mats=S.mats.filter(x=>x!==m);if(S.cur===m.id)S.cur=S.mats[0].id;save();renderShelf();renderEval()}});
+$('#newMat').onclick=()=>{const m=newMat();const c=M();m.raters=c.raters.map((r,i)=>({id:uid(),name:r.name,pe:{},di:{}}));S.mats.push(m);S.cur=m.id;save();renderEval();go('eval');toast('محتوای تازه با همان ارزیاب‌ها ساخته شد');$('#m-title').focus()};
+$('#dupMat').onclick=()=>{const c=JSON.parse(JSON.stringify(M()));c.id=uid();c.title=(c.title||'محتوا')+' (کپی)';S.mats.push(c);S.cur=c.id;save();renderShelf();renderEval();toast('کپی شد')};
+$('#expJson').onclick=()=>{dl(new Blob([JSON.stringify({app:'mahak',v:1,mats:S.mats},null,1)],{type:'application/json'}),'mahak-backup.json');toast('فایل پشتیبان ذخیره شد')};
+$('#impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.mats))throw 0;
+ let n=0;for(const m of d.mats){if(!m||!Array.isArray(m.raters))continue;const ex=S.mats.find(x=>x.id===m.id);
+  if(ex){/* merge raters by name */for(const r of m.raters){const er=ex.raters.find(x=>x.name===r.name);if(er){Object.assign(er.pe,r.pe||{});Object.assign(er.di,r.di||{})}else ex.raters.push({id:uid(),name:r.name,pe:r.pe||{},di:r.di||{}})}}
+  else S.mats.push(Object.assign(newMat(),m));n++}
+ save();renderShelf();renderEval();toast(`${fd(n)} محتوا بارگذاری یا ادغام شد`)}catch(err){toast('این فایل پشتیبان محک نیست')}e.target.value=''};
+
+/* ---- learn ---- */
+const shortRef=r=>{const m=/^([^,.]+)[^.]*?\.\s.*?(\d{4})/.exec(r);if(!m)return r.slice(0,40);const many=/,\s*[A-Z]/.test(r.split('.')[0]);return m[1].replace(/\s+[A-Z]+$/,'')+(many?' et al.':'')+', '+m[2]};
+function renderLearn(){
+ $('#which').innerHTML=`<div class="card"><h3>PEMAT</h3><ul><li><b>چه می‌سنجد:</b> قابلیت فهم و قابلیت اجرا؛ یعنی آیا مخاطب پیام را می‌فهمد و می‌داند چه کند.</li><li><b>برای:</b> هر محتوای آموزشی بیمار و ارتقای سلامت، چاپی (PEMAT-P، ۲۴ گویه) یا دیداری-شنیداری (PEMAT-A/V، ۱۷ گویه).</li><li><b>جواب‌ها:</b> موافقم (۱)، مخالفم (۰) و برای برخی گویه‌ها N/A.</li><li><b>نمره:</b> درصد، جدا برای هر بعد.</li></ul><p class="hint" style="margin-bottom:0">${esc(shortRef(REFS.shoemaker14))} · AHRQ</p></div>
+ <div class="card"><h3>DISCERN</h3><ul><li><b>چه می‌سنجد:</b> اعتبار منبع و کیفیت اطلاعات دربارهٔ گزینه‌های درمانی.</li><li><b>برای:</b> محتوایی که درمان یا گزینه‌های درمانی را معرفی می‌کند؛ برای محتوای پیشگیری، فقط بخش ۱ و پرسش ۱۶.</li><li><b>جواب‌ها:</b> ۱ (خیر) تا ۵ (بله)، ۲ تا ۴ یعنی «تا حدی».</li><li><b>نمره:</b> جمع پرسش ۱ تا ۱۵ (۱۵ تا ۷۵) و پرسش ۱۶ جداگانه.</li></ul><p class="hint" style="margin-bottom:0">${esc(shortRef(REFS.charnock99))} · DISCERN Handbook</p></div>
+ <div class="card"><h3>با هم</h3><ul><li>PEMAT می‌گوید محتوا <b>چقدر خوب گفته شده</b>؛ DISCERN می‌گوید <b>چقدر قابل اعتماد و کامل</b> است.</li><li>یک ویدیوی جذاب و ساده ممکن است PEMAT بالا ولی DISCERN پایین بگیرد، چون منبع و خطرهای درمان را نگفته است.</li><li>در بیشتر پژوهش‌های ارزیابی محتوای سلامت، هر دو ابزار کنار هم گزارش می‌شوند.</li></ul></div>`;
+ $('#trnNote').innerHTML=`<b>دربارهٔ ترجمهٔ فارسی گویه‌ها:</b> متن فارسی گویه‌ها در محک، برگردان دقیق و وفادار از متن رسمی انگلیسی است و متن انگلیسی هم کنار هر گویه آمده است. در جستجوی ما (آذر ۱۴۰۵) نسخهٔ فارسی روایی‌سنجی‌شده‌ای از PEMAT یا DISCERN منتشر نشده بود؛ نسخه‌های معتبر به زبان‌هایی مانند ژاپنی، چینی و عربی برای PEMAT و چینی و پرتغالی برای DISCERN منتشر شده‌اند. اگر از این ترجمه در پژوهش استفاده می‌کنید، این را در بخش محدودیت‌ها بنویسید یا پیش از کار اصلی، ترجمه و انطباق فرهنگی را طبق راهنمای Beaton و همکاران (۲۰۰۰) انجام دهید.`;
+ $('#gloss').innerHTML=GLOSS.map(g=>`<article class="gc"><h4>${esc(g.fa)} <span class="en">${esc(g.en)}</span></h4><p>${esc(g.d)}</p><p class="simple"><b>مثال:</b> ${esc(g.s)}</p><div class="gf"><span>منبع: <span class="src">${esc(shortRef(REFS[g.r]))}</span></span></div></article>`).join('');
+ $('#mist').innerHTML=MIST.map(m=>`<details><summary>${esc(m[0])}</summary><p style="margin:0 0 8px">${esc(m[1])}</p></details>`).join('');
+ $('#allRefs').innerHTML=Object.values(REFS).map(r=>`<li>${esc(r)}</li>`).join('')}
+
+/* ---- report ---- */
+const ansTxt=v=>v==null?'—':v==='1'?'موافقم':v==='0'?'مخالفم':'N/A';
+function methodsText(m){const s=matSummary(m);const n=m.raters.length;const parts=[];
+ const tools=[];if(m.use.pemat)tools.push(`نسخهٔ ${m.type==='av'?'دیداری-شنیداری (PEMAT-A/V، ۱۷ گویه)':'چاپی (PEMAT-P، ۲۴ گویه)'} ابزار ارزیابی مواد آموزشی بیمار (Shoemaker و همکاران، ۲۰۱۴)`);if(m.use.discern)tools.push('ابزار DISCERN (Charnock و همکاران، ۱۹۹۹)');
+ parts.push(`کیفیت محتوای آموزشی ${m.title?`«${m.title}»`:''} با ${tools.join(' و ')} ارزیابی شد.`);
+ parts.push(n>1?`${fd(n)} ارزیاب به‌طور مستقل همهٔ گویه‌ها را ارزیابی کردند.`:'یک ارزیاب همهٔ گویه‌ها را ارزیابی کرد.');
+ if(m.use.pemat)parts.push(`در PEMAT به هر گویه جواب «موافقم» (۱)، «مخالفم» (۰) یا در صورت مجاز بودن «نامرتبط» (N/A) داده شد و نمرهٔ قابلیت فهم و قابلیت اجرا جداگانه به‌صورت درصد امتیازها از گویه‌های غیر N/A محاسبه شد؛ نمرهٔ ۷۰٪ یا بیشتر قابل قبول در نظر گرفته شد.${m.short?' به دلیل کوتاه بودن محتوا، گویه‌های ۸، ۹ و ۱۱ طبق راهنمای کاربر PEMAT نامرتبط در نظر گرفته شدند.':''}`);
+ if(m.use.discern)parts.push(m.noS2?'در DISCERN، چون محتوا گزینهٔ درمانی معرفی نمی‌کرد، فقط بخش اعتبار (پرسش ۱ تا ۸، بازهٔ ۸ تا ۴۰) و پرسش کیفیت کلی (پرسش ۱۶، بازهٔ ۱ تا ۵) با مقیاس ۱ تا ۵ نمره‌دهی شد.':'در DISCERN هر پرسش با مقیاس ۱ (خیر) تا ۵ (بله) نمره‌دهی شد؛ نمرهٔ کل از جمع پرسش‌های ۱ تا ۱۵ (بازهٔ ۱۵ تا ۷۵) و کیفیت کلی از پرسش ۱۶ (بازهٔ ۱ تا ۵) به دست آمد.');
+ if(n>1){const a=[];if(m.use.pemat)a.push('کاپای فلیس برای جواب‌های PEMAT');if(m.use.discern)a.push('ضریب همبستگی درون‌رده‌ای با مدل دوطرفهٔ تصادفی و توافق مطلق برای نمره‌های DISCERN');parts.push(`توافق ارزیاب‌ها با ${a.join(' و ')} بررسی شد و ${S.rp.mode==='first'?'اختلاف‌ها با گفت‌وگو و اجماع برطرف شد.':'میانگین نمرهٔ ارزیاب‌ها گزارش شد.'}`)}
+ if(s.pe&&s.pe.u!=null)parts.push(`نمرهٔ قابلیت فهم ${fd(Math.round(s.pe.u))}٪ و قابلیت اجرا ${s.pe.a==null?'—':fd(Math.round(s.pe.a))+'٪'} بود.`);
+ if(s.di&&s.di.q16!=null)parts.push(m.noS2?`نمرهٔ بخش اعتبار DISCERN ${fmt(s.di.s1,1)} از ۴۰ و نمرهٔ کیفیت کلی ${fmt(s.di.q16,1)} از ۵ بود.`:`نمرهٔ کل DISCERN ${fmt(s.di.tot,1)} از ۷۵ (${discCat(s.di.tot)?.[0]||'—'}) و نمرهٔ کیفیت کلی ${fmt(s.di.q16,1)} از ۵ بود.`);
+ parts.push('متن فارسی گویه‌ها برگردان پژوهشگر از نسخهٔ رسمی انگلیسی است و روایی آن جداگانه سنجیده نشده است.');
+ return parts.join(' ')}
+function reportHTML(){const m=M();const s=matSummary(m);const rs=m.raters;
+ const today=new Intl.DateTimeFormat('fa-IR',{dateStyle:'long'}).format(new Date());
+ const meta=[['عنوان',m.title],['نوع',m.type==='av'?'دیداری-شنیداری':'چاپی و خواندنی'],['قالب',m.fmt],['تهیه‌کننده یا ناشر',m.prod],['مخاطب',m.aud],['تاریخ انتشار',m.date],['پیوند یا محل',m.link],['ارزیاب‌ها',rs.map(r=>r.name).join('، ')]].filter(x=>x[1]);
+ let h=`<h1>گزارش ارزیابی کیفیت محتوای آموزش سلامت</h1><div class="sub">${S.rp.who?esc(S.rp.who)+' · ':''}${today} · محک، کافهٔ Healcono</div>`;
+ h+=`<h2>۱. مشخصات محتوا</h2><table><tbody>${meta.map(l=>`<tr><th style="width:30%;text-align:right">${esc(l[0])}</th><td class="t">${esc(l[1])}</td></tr>`).join('')}</tbody></table>`;
+ const g=[];if(s.pe){g.push(['قابلیت فهم',s.pe.u==null?'—':fmt(s.pe.u)+'٪'],['قابلیت اجرا',s.pe.a==null?'—':fmt(s.pe.a)+'٪'])}
+ if(s.di){if(!m.noS2)g.push(['DISCERN (از ۷۵)',fmt(s.di.tot,1)]);else g.push(['DISCERN بخش ۱ (از ۴۰)',fmt(s.di.s1,1)]);g.push(['کیفیت کلی (از ۵)',fmt(s.di.q16,1)])}
+ h+=`<h2>۲. خلاصهٔ نمره‌ها</h2><div class="grid">${g.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>`;
+ const notes=[];if(s.pe&&s.pe.u!=null){notes.push(`قابلیت فهم: ${peCat(s.pe.u)[0]}`);if(s.pe.a!=null)notes.push(`قابلیت اجرا: ${peCat(s.pe.a)[0]}`)}if(s.di&&s.di.tot!=null)notes.push(`DISCERN: ${discCat(s.di.tot)[0]} (دسته‌بندی رایج در مقاله‌ها)`);
+ if(notes.length)h+=`<p style="font-size:13px">${notes.map(esc).join(' · ')}</p>`;
+ let sec=3;
+ if(m.use.pemat){const its=peItems(m);h+=`<h2>${fd(sec++)}. ${verName(m)}: جواب‌های گویه‌به‌گویه</h2><table><thead><tr><th style="width:34px">#</th><th>گویه</th>${rs.map(r=>`<th>${esc(r.name)}</th>`).join('')}</tr></thead><tbody>${['u','a'].map(d=>`<tr><td colspan="${2+rs.length}" style="background:#f8f1e8;font-weight:700;text-align:right">${d==='u'?'قابلیت فهم':'قابلیت اجرا'}</td></tr>`+its.filter(i=>i.d===d).map(i=>`<tr><td>${fd(i.n)}</td><td class="t">${esc(i.fa)}</td>${rs.map(r=>`<td>${ansTxt(r.pe[i.n])}</td>`).join('')}</tr>`).join('')).join('')}
+  <tr><th colspan="2" style="text-align:right">نمرهٔ قابلیت فهم</th>${s.pe.sc.map(p=>`<td><b>${p.u.done?fd(p.u.pct)+'٪':'ناقص'}</b></td>`).join('')}</tr><tr><th colspan="2" style="text-align:right">نمرهٔ قابلیت اجرا</th>${s.pe.sc.map(p=>`<td><b>${p.a.done?fd(p.a.pct)+'٪':'ناقص'}</b></td>`).join('')}</tr></tbody></table>`}
+ if(m.use.discern){h+=`<h2>${fd(sec++)}. DISCERN: نمرهٔ پرسش‌به‌پرسش</h2><table><thead><tr><th style="width:34px">#</th><th>پرسش</th>${rs.map(r=>`<th>${esc(r.name)}</th>`).join('')}${rs.length>1?'<th>میانگین</th>':''}</tr></thead><tbody>${[1,2,3].map(sx=>sx===2&&m.noS2?`<tr><td colspan="${3+rs.length}" style="background:#f8f1e8;text-align:right">${DSEC[2][0]}: کنار گذاشته شد</td></tr>`:`<tr><td colspan="${2+rs.length+(rs.length>1?1:0)}" style="background:#f8f1e8;font-weight:700;text-align:right">${DSEC[sx][0]}</td></tr>`+DI.filter(i=>i.s===sx).map(i=>{const v=rs.map(r=>diVal(r,i.n));const ok=v.filter(x=>x!=null);return`<tr><td>${fd(i.n)}</td><td class="t">${esc(i.fa)}</td>${v.map(x=>`<td>${x==null?'—':fd(x)}</td>`).join('')}${rs.length>1?`<td>${ok.length?fd(r2(mean(ok)).toFixed(1)):'—'}</td>`:''}</tr>`}).join('')).join('')}
+  <tr><th colspan="2" style="text-align:right">بخش ۱ (۸ تا ۴۰)</th>${s.di.sc.map(d=>`<td><b>${d.s1==null?'—':fd(d.s1)}</b></td>`).join('')}${rs.length>1?`<td><b>${fmt(s.di.s1,1)}</b></td>`:''}</tr>${m.noS2?'':`<tr><th colspan="2" style="text-align:right">بخش ۲ (۷ تا ۳۵)</th>${s.di.sc.map(d=>`<td><b>${d.s2==null?'—':fd(d.s2)}</b></td>`).join('')}${rs.length>1?`<td><b>${fmt(s.di.s2,1)}</b></td>`:''}</tr><tr><th colspan="2" style="text-align:right">جمع پرسش ۱ تا ۱۵ (۱۵ تا ۷۵)</th>${s.di.sc.map(d=>`<td><b>${d.tot==null?'—':fd(d.tot)}</b></td>`).join('')}${rs.length>1?`<td><b>${fmt(s.di.tot,1)}</b></td>`:''}</tr>`}</tbody></table>${rs.some(r=>r.di[1]===1)?'<p style="font-size:12px">پرسش ۲ برای ارزیابی که به پرسش ۱ نمرهٔ ۱ داده، طبق دستور DISCERN پرسیده نشد و در جمع ۱ در نظر گرفته شد.</p>':''}`}
+ if(rs.length>1){const rows=[];if(m.use.pemat){const a=peAgree(m);rows.push([`${verName(m)}: توافق کامل روی گویه‌ها`,a.pct==null?'—':`${fd(Math.round(a.pct))}٪ (${fd(a.same)} از ${fd(a.N)})`],[`${verName(m)}: کاپای فلیس`,a.k==null?'—':`${fd(r2(a.k).toFixed(2))} (${kLbl(a.k)})`])}
+  if(m.use.discern){const a=diAgree(m);rows.push(['DISCERN: توافق دقیق / با اختلاف حداکثر ۱',a.pctEx==null?'—':`${fd(Math.round(a.pctEx))}٪ / ${fd(Math.round(a.pctW1))}٪`],['DISCERN: ICC(A,1)',a.ic&&a.ic.a1!=null?`${fd(r2(a.ic.a1).toFixed(2))} (${iLbl(a.ic.a1)})`:'—'],['DISCERN: ICC(A,k)',a.ic&&a.ic.ak!=null?`${fd(r2(a.ic.ak).toFixed(2))} (${iLbl(a.ic.ak)})`:'—'])}
+  h+=`<h2>${fd(sec++)}. توافق ارزیاب‌ها</h2><table><tbody>${rows.map(r=>`<tr><th style="width:45%;text-align:right">${esc(r[0])}</th><td class="t">${esc(r[1])}</td></tr>`).join('')}</tbody></table><p style="font-size:12px">شاخص‌ها روی گویه‌های همین محتوا حساب شده‌اند.</p>`}
+ const tips=[];if(m.use.pemat)for(const i of peItems(m)){const v=rs.map(r=>r.pe[i.n]).filter(x=>x==='1'||x==='0');if(v.length&&v.filter(x=>x==='0').length>=v.length/2)tips.push(`${verName(m)}، گویهٔ ${fd(i.n)}: ${i.tip}`)}
+ if(m.use.discern)for(const i of diItems(m).filter(i=>i.tip)){const v=rs.map(r=>diVal(r,i.n)).filter(x=>x!=null);if(v.length&&mean(v)<=2.5)tips.push(`DISCERN، پرسش ${fd(i.n)}: ${i.tip}`)}
+ if(tips.length)h+=`<h2>${fd(sec++)}. پیشنهادهای بهبود</h2><ol>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
+ h+=`<h2>${fd(sec++)}. متن پیشنهادی برای بخش روش پژوهش</h2><p class="meth">${esc(methodsText(m))}</p>`;
+ const refs=['shoemaker14','ahrq','charnock99','discernhb'].filter(k=>(k.startsWith('sh')||k==='ahrq')?m.use.pemat:m.use.discern);if(rs.length>1){if(m.use.pemat)refs.push('fleiss71','landis77');if(m.use.discern)refs.push('mcgraw96','koo16')}
+ h+=`<h2>منابع</h2><ol class="refs">${refs.map(r=>`<li>${esc(REFS[r])}</li>`).join('')}</ol><p style="font-size:11.5px;color:#7d6858;margin-top:14px">متن فارسی گویه‌ها برگردان محک از نسخهٔ رسمی انگلیسی است. برای پژوهش، به متن رسمی AHRQ و DISCERN هم مراجعه کنید.</p>`;
+ return h}
+function hasData(){const m=M();return m.raters.some(r=>Object.keys(r.pe).length||Object.keys(r.di).length)}
+function renderReport(){$('#report').innerHTML=hasData()?reportHTML():`<div class="empty"><b>هنوز ارزیابی‌ای ثبت نشده است</b>اول در بخش <button class="btn ghost sm" data-go="eval">ارزیابی</button> به گویه‌ها جواب دهید یا «نمونهٔ آماده» را بزنید.</div>`;return hasData()}
+$('#rp-who').value=S.rp.who||'';$('#rp-who').oninput=e=>{S.rp.who=e.target.value;save();renderReport()};
+$('#rp-mode').value=S.rp.mode||'mean';$('#rp-mode').onchange=e=>{S.rp.mode=e.target.value;save();renderReport()};
+
+/* ---- exports ---- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files,mime){const te=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const [name,str] of files){const nb=te.encode(name),data=te.encode(str),crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(lh.buffer),nb,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  cd.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+data.length}
+ const cdl=cd.reduce((s,x)=>s+x.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:mime})}
+function xlsx(sheets){const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+ const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+ const names=Object.keys(sheets);const files=[];
+ names.forEach((n,si)=>{const {rows,widths=[]}=sheets[n];const w=Math.max(1,...rows.map(r=>r.length));
+  const body=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=col(ci)+(ri+1);if(v==null||v==='')return'';const hdr=ri===0;
+   if(typeof v==='number')return`<c r="${ref}"${hdr?' s="1"':''}><v>${v}</v></c>`;return`<c r="${ref}" t="inlineStr"${hdr?' s="1"':''}><is><t xml:space="preserve">${x(v)}</t></is></c>`}).join('')}</row>`).join('');
+  const cols=[...Array(w)].map((_,i)=>`<col min="${i+1}" max="${i+1}" width="${widths[i]||14}" customWidth="1"/>`).join('');
+  files.push([`xl/worksheets/sheet${si+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${body}</sheetData></worksheet>`])});
+ const sn=n=>x(n.replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31));
+ files.unshift(['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${names.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n,i)=>`<sheet name="${sn(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${names.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="11"/><color rgb="FF7A5236"/><name val="Tahoma"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3EBE1"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
+ return zipStore(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+const num=x=>x==null?'':Math.round(x*100)/100;
+function buildSheets(){const m=M(),rs=m.raters,sh={};
+ sh['خلاصهٔ محتواها']={widths:[36,10,22,8,12,12,12,12,12,12],rows:[['محتوا','نوع','قالب','ارزیاب','قابلیت فهم (٪)','قابلیت اجرا (٪)','DISCERN بخش ۱','DISCERN بخش ۲','DISCERN جمع','پرسش ۱۶'],...S.mats.map(x=>{const s=matSummary(x);return[x.title||'بی‌نام',x.type==='av'?'PEMAT-A/V':'PEMAT-P',x.fmt,x.raters.length,s.pe?num(s.pe.u):'',s.pe?num(s.pe.a):'',s.di?num(s.di.s1):'',s.di?num(s.di.s2):'',s.di?num(s.di.tot):'',s.di?num(s.di.q16):'']})]};
+ if(m.use.pemat){const its=peItems(m);sh[verName(m)]={widths:[6,12,60,60,...rs.map(()=>12)],rows:[['#','بعد','گویه','Item',...rs.map(r=>r.name)],...its.map(i=>[i.n,i.d==='u'?'قابلیت فهم':'قابلیت اجرا',i.fa,i.en,...rs.map(r=>{const v=r.pe[i.n];return v==null?'':v==='na'?'N/A':Number(v)})]),[],['','نمرهٔ قابلیت فهم (٪)','','',...rs.map(r=>{const p=peScore(r,m);return p.u.done?p.u.pct:''})],['','نمرهٔ قابلیت اجرا (٪)','','',...rs.map(r=>{const p=peScore(r,m);return p.a.done?p.a.pct:''})]]}}
+ if(m.use.discern){sh['DISCERN']={widths:[6,10,60,60,...rs.map(()=>12)],rows:[['#','بخش','پرسش','Question',...rs.map(r=>r.name)],...DI.filter(i=>!(m.noS2&&i.s===2)).map(i=>[i.n,i.s,i.fa,i.en,...rs.map(r=>diVal(r,i.n)??'')]),[],['','بخش ۱','','',...rs.map(r=>diScore(r,m).s1??'')],...(m.noS2?[]:[['','بخش ۲','','',...rs.map(r=>diScore(r,m).s2??'')],['','جمع ۱ تا ۱۵','','',...rs.map(r=>diScore(r,m).tot??'')]])]}}
+ if(rs.length>1){const rows=[['شاخص','مقدار']];if(m.use.pemat){const a=peAgree(m);rows.push(['PEMAT توافق کامل (٪)',num(a.pct)],['PEMAT کاپای فلیس',num(a.k)],['تعداد گویه‌های کامل',a.N])}
+  if(m.use.discern){const a=diAgree(m);rows.push(['DISCERN توافق دقیق (٪)',num(a.pctEx)],['DISCERN توافق با اختلاف حداکثر ۱ (٪)',num(a.pctW1)],['DISCERN ICC(A,1)',a.ic?num(a.ic.a1):''],['DISCERN ICC(A,k)',a.ic?num(a.ic.ak):''])}
+  sh['توافق ارزیاب‌ها']={widths:[40,14],rows}}
+ return sh}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const fname=ext=>`mahak-${(M().title||'report').replace(/[\\\/:*?"<>|]/g,'').trim().slice(0,40).replace(/\s+/g,'-')||'report'}.${ext}`;
+function exportPdf(){if(!renderReport()){toast('اول به گویه‌ها جواب دهید');return}const prev=S.tab;go('report');setTimeout(()=>{print();if(prev!=='report')go(prev)},150)}
+function exportXlsx(){if(!hasData()&&S.mats.length<2){toast('اول به گویه‌ها جواب دهید');return}dl(xlsx(buildSheets()),fname('xlsx'));toast('فایل اکسل دانلود شد')}
+function exportDoc(){if(!renderReport()){toast('اول به گویه‌ها جواب دهید');return}
+ const css='body{font-family:Tahoma,Vazirmatn,sans-serif;direction:rtl;font-size:11pt;line-height:1.7;color:#3a2a1f}h1{font-size:17pt;color:#7a5236;text-align:center;margin:0}h2{font-size:13pt;color:#7a5236;margin:14pt 0 4pt}.sub{text-align:center;color:#7d6858;font-size:9.5pt}table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #d9c9b6;padding:3pt 5pt;vertical-align:top;text-align:center}td.t{text-align:right}th{background:#f3ebe1;color:#7a5236}.meth{background:#fbf6ef;border-right:3pt solid #b8834a;padding:6pt 9pt;text-align:justify}ol.refs{direction:ltr;text-align:left;font-size:9pt}.grid div{display:inline-block;border:1px solid #d9c9b6;padding:4pt 10pt;margin:2pt;text-align:center}.grid b{display:block;font-size:15pt;color:#7a5236}';
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>گزارش محک</title><style>${css}</style></head><body dir="rtl">${$('#report').innerHTML}</body></html>`;
+ dl(new Blob(['﻿',html],{type:'application/msword'}),fname('doc'));toast('فایل Word دانلود شد')}
+async function exportCopy(){if(!renderReport()){toast('اول به گویه‌ها جواب دهید');return}const el=$('#report');
+ const html=`<div dir="rtl" style="font-family:Tahoma,Vazirmatn,sans-serif">${el.innerHTML}</div>`;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);toast('کپی شد؛ در Word بچسبانید')}
+ catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('کپی شد؛ در Word بچسبانید')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;({pdf:exportPdf,xlsx:exportXlsx,doc:exportDoc,copy:exportCopy})[b.dataset.exp]()});
+addEventListener('beforeprint',()=>renderReport());
+
+/* ---- sample ---- */
+function sample(){const m=newMat();Object.assign(m,{title:'فشار خون بالا را بشناسید',type:'p',fmt:'پمفلت یا بروشور',prod:'واحد آموزش سلامت (نمونهٔ ساختگی)',aud:'بزرگسالان مبتلا به فشار خون بالا',date:'۱۴۰۳'});
+ const a={1:'1',2:'1',3:'1',4:'0',5:'1',6:'1',7:'1',8:'1',9:'1',10:'1',11:'0',12:'1',15:'0',16:'1',17:'0',18:'1',19:'na',20:'1',21:'1',22:'0',23:'0',24:'na',25:'na',26:'0'};
+ const b=Object.assign({},a,{4:'1',11:'0',17:'1',22:'1',2:'0'});
+ const da={1:4,2:4,3:4,4:2,5:1,6:3,7:2,8:1,9:3,10:4,11:2,12:3,13:2,14:3,15:2,16:2};
+ const db={1:5,2:4,3:4,4:1,5:2,6:3,7:3,8:2,9:3,10:4,11:3,12:2,13:2,14:4,15:1,16:3};
+ m.raters=[{id:uid(),name:'ارزیاب ۱',pe:a,di:da},{id:uid(),name:'ارزیاب ۲',pe:b,di:db}];
+ S.mats.push(m);S.cur=m.id;save();renderEval();return m}
+$('#sampleBtn').onclick=()=>{sample();go('res');toast('نمونهٔ ساختگی «فشار خون بالا را بشناسید» با دو ارزیاب باز شد')};
+
+/* ---- tour ---- */
+const TOURS={main:[
+ {t:'خوش آمدید به محک',x:'من باریستای راهنمایم. اینجا جزوه، پوستر یا ویدیوی آموزشی را مثل یک فنجان قهوه مزه می‌کنیم: آیا فهمیدنش آسان است، آیا می‌گوید چه کنیم، و آیا قابل اعتماد است. با Esc هر وقت خواستید بیرون بروید.'},
+ {s:'#matCard',tab:'eval',t:'اول، مشخصات محتوا',x:'عنوان و قالب را بنویسید. مهم‌ترین انتخاب «نوع محتوا»ست: چاپی و خواندنی با PEMAT-P (۲۴ گویه) و دیداری-شنیداری با PEMAT-A/V (۱۷ گویه) سنجیده می‌شود.'},
+ {s:'#shortWrap',tab:'eval',t:'محتوای خیلی کوتاه',x:'اگر محتوا خیلی کوتاه است (مثلاً یک کارت دوبندی یا ویدیوی زیر یک دقیقه) این را بزنید. فقط در این حالت گویه‌های ۸، ۹ و ۱۱ می‌توانند N/A شوند؛ این قاعدهٔ رسمی PEMAT است.'},
+ {s:'#raterCard',tab:'eval',t:'چند ارزیاب',x:'هر ارزیاب جداگانه جواب می‌دهد. روی نام هر ارزیاب بزنید تا نوبت او شود؛ با ✎ نامش را عوض کنید. جواب دیگران پنهان است تا ارزیابی مستقل بماند.'},
+ {s:'#tools',tab:'eval',t:'دو ابزار، دو پرسش',x:'PEMAT می‌پرسد «آیا مخاطب می‌فهمد و می‌داند چه کند؟» و DISCERN می‌پرسد «آیا این اطلاعات درمانی قابل اعتماد و کامل است؟» بین آن‌ها جابه‌جا شوید یا یکی را خاموش کنید.'},
+ {s:'#items .it',tab:'eval',t:'گویه‌به‌گویه',x:'هر گویه متن فارسی و انگلیسی رسمی و یک «راهنما» دارد. «موافقم» یعنی آن ویژگی تقریباً همیشه رعایت شده است. N/A فقط برای گویه‌هایی دیده می‌شود که مجازش را دارند.'},
+ {s:'#nextEmpty',tab:'eval',t:'گویه‌ای جا نماند',x:'این دکمه شما را به اولین گویهٔ بی‌جواب می‌برد. نمره فقط وقتی حساب می‌شود که همهٔ گویه‌های یک ابزار جواب داشته باشند.'},
+ {s:'#resBox .cups',tab:'res',demo:true,t:'نتیجه در فنجان',x:'برای اینکه ببینید، یک نمونهٔ ساختگی با دو ارزیاب باز کردم. قابلیت فهم و قابلیت اجرا جدا نمره می‌گیرند و هرگز با هم جمع نمی‌شوند؛ DISCERN هم جمع ۱۵ پرسش و کیفیت کلی را نشان می‌دهد.'},
+ {s:'#agreeCard',tab:'res',t:'توافق ارزیاب‌ها',x:'کاپای فلیس برای PEMAT و ICC برای DISCERN. پایین‌تر، گویه‌هایی که ارزیاب‌ها دربارهٔ آن‌ها اختلاف دارند فهرست شده‌اند تا دربارهٔشان گفت‌وگو کنید و به اجماع برسید.'},
+ {s:'.tab[data-tab="shelf"]',t:'قفسهٔ محتواها',x:'چند جزوه یا ویدیو را جدا ارزیابی کنید و در یک جدول کنار هم ببینید. با فایل پشتیبان، ارزیابی همکاران را از رایانه‌های دیگر ادغام کنید.'},
+ {s:'.tab[data-tab="learn"]',t:'مفاهیم و منابع',x:'تعریف هر مفهوم با مثال و منبع، قاعده‌های N/A، اشتباه‌های رایج و یادداشتی دربارهٔ ترجمهٔ فارسی گویه‌ها.'},
+ {s:'#p-res .outbar',tab:'res',t:'خروجی',x:'گزارش PDF، فایل اکسل (جواب‌ها، نمره‌ها و توافق) و فایل Word با متن آماده برای بخش روش پژوهش.'},
+ {s:'#tourBtn',t:'هر وقت گیر کردید',x:'این دکمه راهنما را دوباره باز می‌کند. نمونهٔ ساختگی را می‌توانید از قفسه پاک کنید. ارزیابی خوبی داشته باشید! ☕'}]};
+let TR=null;
+function tourStart(name){const steps=TOURS[name];if(!steps)return;TR={name,steps,i:0};$('#tour').hidden=false;document.body.classList.add('touring');tourShow()}
+function tourEnd(){if(!TR)return;TR=null;$('#tour').hidden=true;document.body.classList.remove('touring');try{localStorage.setItem('mahak-tour','1')}catch(e){}}
+function tourShow(){const st=TR.steps[TR.i];
+ if(st.demo){const s=matSummary(M());if(!((s.pe&&s.pe.nDone)||(s.di&&s.di.nDone))||M().raters.length<2)sample()}
+ if(st.tab&&S.tab!==st.tab)go(st.tab);
+ let el=st.s?document.querySelector(st.s):null;
+ if(st.s&&(!el||!el.getClientRects().length)){return tourStep(TR.dir||1)}
+ const box=$('#tourHi'),card=$('#tourCard');
+ $('#tourT').textContent=st.t;$('#tourX').textContent=st.x;$('#tourN').textContent=`گام ${fd(TR.i+1)} از ${fd(TR.steps.length)}`;
+ $('#tourPrev').disabled=TR.i===0;$('#tourNext').textContent=TR.i===TR.steps.length-1?'تمام':'بعدی';
+ $('#tour').classList.toggle('nobox',!el);if(!el){box.hidden=true;card.classList.add('mid');card.style.cssText='';return}
+ card.classList.remove('mid');box.hidden=false;
+ el.scrollIntoView({block:'center',behavior:'smooth'});
+ setTimeout(tourPlace,380)}
+function tourPlace(){if(!TR)return;const st=TR.steps[TR.i];const el=st.s&&document.querySelector(st.s);if(!el)return;
+ const r=el.getBoundingClientRect(),box=$('#tourHi'),card=$('#tourCard'),pad=6;
+ const top=Math.max(4,r.top-pad),h=Math.min(innerHeight-8,r.bottom+pad)-top;
+ Object.assign(box.style,{left:Math.max(4,r.left-pad)+'px',top:top+'px',width:Math.min(innerWidth-8,r.width+2*pad)+'px',height:Math.max(20,h)+'px'});
+ const cw=Math.min(360,innerWidth-24),ch=card.offsetHeight;let y=top+h+12;if(y+ch>innerHeight-8)y=top-ch-12;if(y<8)y=Math.min(innerHeight-ch-8,Math.max(8,innerHeight/2-ch/2));
+ let x=r.left+r.width/2-cw/2;x=Math.max(12,Math.min(innerWidth-cw-12,x));
+ Object.assign(card.style,{left:x+'px',top:y+'px',width:cw+'px'})}
+function tourStep(d){if(!TR)return;TR.dir=d;TR.i+=d;if(TR.i>=TR.steps.length||TR.i<0)return tourEnd();tourShow()}
+addEventListener('resize',()=>TR&&tourPlace());addEventListener('scroll',()=>{if(TR){clearTimeout(tourPlace.t);tourPlace.t=setTimeout(tourPlace,60)}},{passive:true});
+addEventListener('keydown',e=>{if(!TR)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowLeft')tourStep(1);else if(e.key==='ArrowRight')tourStep(-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b){e.preventDefault();tourStart(b.dataset.tour)}});
+$('#tourNext').onclick=()=>tourStep(1);$('#tourPrev').onclick=()=>tourStep(-1);$('#tourClose').onclick=tourEnd;$('#tour .shade').onclick=tourEnd;
+
+/* ---- init ---- */
+renderLearn();renderEval();go(S.tab||'eval');
+try{if(!localStorage.getItem('mahak-tour'))setTimeout(()=>{if(!TR)tourStart('main')},900)}catch(e){}
+</script>
+</body>
+</html>
