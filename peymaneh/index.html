@@ -140,6 +140,46 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 .rep ol.refs{font-size:12.5px;direction:ltr;text-align:left;padding-left:22px}
 .rep .eqs{direction:ltr;text-align:left;font-family:"Cambria Math","Times New Roman",serif;font-size:13.5px;background:#fbf8f4;padding:8px 12px;border-radius:6px}
 .rep caption{caption-side:top;text-align:right;font-weight:700;color:var(--brown);padding:4px 0;font-size:13px}
+/* learn */
+.lnk{border:0;background:none;color:var(--car);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;padding:0;font-size:inherit}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.fl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13.5px;position:relative}
+.fl i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:700}
+.fl.ph1 i{background:#a07a52}.fl.ph2 i{background:#7a5236}.fl.ph3 i{background:#4a3121}
+.fl:hover{background:var(--deep)}
+.phase{margin:18px 0 6px}
+.ph-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 16px;border-radius:14px 14px 0 0;color:#fff}
+.ph-h b{font-size:17px}.ph-h span{font-size:13.5px;opacity:.85}
+.ph-h.ph1{background:linear-gradient(90deg,#a07a52,#b8916a)}.ph-h.ph2{background:linear-gradient(90deg,#7a5236,#946a4a)}.ph-h.ph3{background:linear-gradient(90deg,#3f2a1c,#5c3f2b)}
+.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:rgba(255,253,249,.92);border:1px solid var(--line);border-top:0;padding:16px 18px;position:relative}
+.st:last-child{border-radius:0 0 18px 18px}
+.st::before{content:"";position:absolute;right:43px;top:0;bottom:0;border-right:2px dotted #d8c6b2}
+.st:first-of-type::before{top:30px}.st:last-child::before{bottom:calc(100% - 30px)}
+.bn{position:relative;z-index:1;width:46px;height:46px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 35% 30%,#a8754c,#5e3b24);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 6px 12px -6px #3a2a1f99}
+.bn::after{content:"";position:absolute;width:2px;height:60%;background:#3a2a1f55;border-radius:2px;transform:rotate(18deg)}
+.st h3{margin:2px 0 6px}.st p{margin:0 0 6px;font-size:14.5px}
+.st .out{background:#fbf6ef;border-radius:10px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.go-btn{border:1px solid transparent;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700}
+.go-btn:hover{border-color:currentColor}
+.st :target,.gc:target{outline:none}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px #b8834a88}100%{box-shadow:0 0 0 0 transparent}}
+.search2 input{min-width:min(80vw,360px);border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:#fff;font-size:15px}
+.g-grp{margin:22px 0 10px;font-size:19px;display:flex;align-items:center;gap:10px}.g-grp::after{content:"";flex:1;border-bottom:2px dotted var(--line)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.gc{background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;scroll-margin-top:90px}
+.gc h4{margin:0 0 6px;color:var(--brown);font-size:16.5px}.gc h4 .en{font-size:12.5px;color:var(--soft);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.gc p{margin:0 0 8px;font-size:14.3px}
+.fxi{font-family:"Cambria Math","Times New Roman",serif;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.gc .simple{background:#f8efe3;border-radius:10px;padding:6px 10px;font-size:13.8px}
+.gc .gf{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--soft)}
+.gc .src{direction:ltr;unicode-bidi:isolate}
+.analog{background:linear-gradient(135deg,#fffaf2,#f6ead9)}
+ol.refs{direction:ltr;text-align:left;font-size:13px;padding-left:22px;margin:0}
+ol.refs li{margin-bottom:4px}
+.newbie{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#7a5236,#9a6b48);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.newbie b{font-size:16px}.newbie .btn{background:#fff;color:var(--brown);border-color:#fff}
+@media(max-width:600px){.st{grid-template-columns:40px minmax(0,1fr);padding:14px 12px}.bn{width:38px;height:38px;font-size:15px}.st::before{right:31px}}
 @media print{
  @page{size:A4;margin:14mm 12mm}
  body{background:#fff;font-size:12px}
@@ -180,6 +220,9 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 </header>
 <nav class="tabs" aria-label="بخش‌ها"><div class="wrap" role="tablist">
  <button class="tab" role="tab" data-tab="intro" aria-selected="true">شروع</button>
+ <span class="grp">یادگیری</span>
+ <button class="tab" role="tab" data-tab="road">نقشهٔ راه ساخت ابزار</button>
+ <button class="tab" role="tab" data-tab="learn">مفاهیم و تعریف‌ها</button>
  <span class="grp">روایی</span>
  <button class="tab" role="tab" data-tab="face"><span class="dot" id="d-face"></span>روایی صوری کمّی</button>
  <button class="tab" role="tab" data-tab="cv"><span class="dot" id="d-cv"></span>روایی محتوا: CVR، CVI، کاپا</button>
@@ -195,6 +238,7 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 
 <!-- INTRO -->
 <section class="panel on" id="p-intro">
+ <div class="newbie"><div style="flex:1 1 300px"><b>تازه با ابزارسازی آشنا می‌شوید؟</b><br>اول نقشهٔ راه را ببینید تا بدانید هر محاسبه در کدام مرحلهٔ ساخت ابزار است و چرا انجام می‌شود.</div><button class="btn" data-go="road">نقشهٔ راه ساخت ابزار</button><button class="btn" data-go="learn">مفاهیم و تعریف‌ها</button></div>
  <h2>از کجا شروع کنم؟</h2>
  <p class="lead">ترتیب معمول در ساخت یا بومی‌سازی پرسشنامه این است: اول روایی صوری و محتوا با نظر داوران، بعد اجرای پرسشنامه روی نمونه و سنجش پایایی و اثر سقف و کف. هر بخش را جدا هم می‌شود استفاده کرد.</p>
  <div class="intro-grid">
@@ -223,10 +267,103 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
  </div>
 </section>
 
+<!-- ROADMAP -->
+<section class="panel" id="p-road">
+ <h2>نقشهٔ راه ساخت ابزار: از دانه تا فنجان</h2>
+ <p class="lead">ساختن یک پرسشنامهٔ معتبر مثل آماده کردن یک فنجان قهوهٔ خوب است: اول دانهٔ درست را انتخاب می‌کنید، بعد برشته و آسیابش می‌کنید و آخر دم می‌آورید و می‌چشید. این نقشه بر پایهٔ راهنمای نُه‌گامی Boateng و همکاران (۲۰۱۸) و طبقه‌بندی ویژگی‌های اندازه‌گیری COSMIN (Mokkink و همکاران، ۲۰۱۰) است. کنار هر گام نوشته شده که محاسبه‌اش در پیمانه هست یا باید با نرم‌افزار دیگری انجام شود.</p>
+ <div class="flow" aria-label="نمای کلی گام‌ها">
+  <a href="#st1" class="fl ph1"><i>۱</i>تعریف سازه و تولید گویه</a><a href="#st2" class="fl ph1"><i>۲</i>روایی محتوا</a>
+  <a href="#st3" class="fl ph2"><i>۳</i>روایی صوری و پیش‌آزمون</a><a href="#st4" class="fl ph2"><i>۴</i>اجرا روی نمونه</a><a href="#st5" class="fl ph2"><i>۵</i>تحلیل و کاهش گویه</a><a href="#st6" class="fl ph2"><i>۶</i>استخراج عامل‌ها</a>
+  <a href="#st7" class="fl ph3"><i>۷</i>تأیید ساختار</a><a href="#st8" class="fl ph3"><i>۸</i>پایایی</a><a href="#st9" class="fl ph3"><i>۹</i>روایی سازه و تفسیرپذیری</a>
+ </div>
+ <div class="legend" style="margin:6px 0 18px"><span class="pill ok">در پیمانه</span> محاسبه‌اش همین‌جاست <span class="pill na">بیرون از پیمانه</span> با SPSS، R، AMOS یا روش کیفی</div>
+
+ <div class="phase"><div class="ph-h ph1"><b>مرحلهٔ اول · انتخاب دانه</b><span>تولید گویه‌ها: چه چیزی را باید بسنجیم؟</span></div>
+  <article class="st" id="st1"><div class="bn">۱</div><div>
+   <h3>تعریف سازه و تولید مجموعهٔ گویه‌ها</h3>
+   <p><b>چرا؟</b> اگر ندانید دقیقاً چه چیزی را می‌سنجید، هیچ آماری بعداً نجاتتان نمی‌دهد. سازه و ابعادش باید با مرور متون، نظریه، مصاحبه با جمعیت هدف یا گروه متمرکز تعریف شود.</p>
+   <p><b>چه می‌کنید؟</b> تعریف مفهومی و عملیاتی سازه را می‌نویسید و گویه‌ها را به دو روش قیاسی (از متون و ابزارهای موجود) و استقرایی (از دادهٔ کیفی) تولید می‌کنید. مجموعهٔ اولیه دست‌کم دو برابر ابزار نهایی باشد، چون بخشی از گویه‌ها در گام‌های بعد کنار می‌روند (Boateng و همکاران، ۲۰۱۸).</p>
+   <p class="out"><b>خروجی:</b> تعریف سازه، ابعاد آن و فهرست اولیهٔ گویه‌ها با طیف پاسخ. <span class="pill na">بیرون از پیمانه</span></p>
+  </div></article>
+  <article class="st" id="st2"><div class="bn">۲</div><div>
+   <h3>روایی محتوا با نظر متخصصان</h3>
+   <p><b>چرا؟</b> باید مطمئن شوید گویه‌ها همهٔ ابعاد سازه را پوشش می‌دهند، به آن مربوط‌اند و گویهٔ غیرضروری ندارید. متخصصان دانش موضوعی‌ای دارند که پژوهشگر به‌تنهایی ندارد.</p>
+   <p><b>چه می‌کنید؟</b> فهرست گویه‌ها را به ۵ تا ۱۰ متخصص (یا بیشتر) می‌دهید. روایی محتوای کیفی یعنی نظر متخصصان دربارهٔ دستور زبان، واژه‌ها، ترتیب و جاگذاری گویه‌ها. روایی محتوای کمّی یعنی محاسبهٔ <a href="#" data-go="learn" data-a="g-cvr">CVR</a> برای ضرورت و <a href="#" data-go="learn" data-a="g-cvi">CVI</a> و <a href="#" data-go="learn" data-a="g-kappa">کاپا</a> برای مربوط بودن.</p>
+   <p class="out"><b>خروجی:</b> گویه‌های اصلاح‌شده، حذف گویه‌های نامناسب، گزارش S-CVI. <button class="pill ok go-btn" data-go="cv">در پیمانه: روایی محتوا ←</button></p>
+  </div></article>
+ </div>
+
+ <div class="phase"><div class="ph-h ph2"><b>مرحلهٔ دوم · برشته‌کاری و آسیاب</b><span>ساخت مقیاس: آیا گویه‌ها در عمل خوب کار می‌کنند؟</span></div>
+  <article class="st" id="st3"><div class="bn">۳</div><div>
+   <h3>روایی صوری و پیش‌آزمون با جمعیت هدف</h3>
+   <p><b>چرا؟</b> متخصص ممکن است گویه‌ای را روشن بداند که برای بیمار یا دانش‌آموز مبهم است. اگر پاسخ‌دهنده گویه را درست نفهمد، پاسخش هم معتبر نیست.</p>
+   <p><b>چه می‌کنید؟</b> <a href="#" data-go="learn" data-a="g-face">روایی صوری</a> کیفی: با حدود ۱۰ نفر از جمعیت هدف دربارهٔ دشواری، تناسب و ابهام گویه‌ها مصاحبه می‌کنید. مصاحبهٔ شناختی هم همین کار را دقیق‌تر انجام می‌دهد؛ معمولاً ۵ تا ۱۵ مصاحبه در ۲ یا ۳ دور (Boateng و همکاران، ۲۰۱۸). روایی صوری کمّی: همین افراد اهمیت هر گویه را از ۱ تا ۵ نمره می‌دهند و <a href="#" data-go="learn" data-a="g-impact">نمرهٔ تأثیر</a> محاسبه می‌شود.</p>
+   <p class="hint">ترتیب گام ۲ و ۳ در پژوهش‌ها یکسان نیست و در بسیاری از مطالعه‌های داخلی روایی صوری پیش از روایی محتوا می‌آید. مهم این است که هر دو پیش از اجرای اصلی انجام و گزارش شوند.</p>
+   <p class="out"><b>خروجی:</b> گویه‌هایی که جمعیت هدف می‌فهمد و مهم می‌داند. <button class="pill ok go-btn" data-go="face">در پیمانه: روایی صوری کمّی ←</button></p>
+  </div></article>
+  <article class="st" id="st4"><div class="bn">۴</div><div>
+   <h3>اجرای پرسشنامه روی نمونهٔ پژوهش</h3>
+   <p><b>چرا؟</b> ویژگی‌های آماری ابزار فقط روی دادهٔ واقعی از جمعیت هدف معلوم می‌شود.</p>
+   <p><b>حجم نمونه:</b> قاعدهٔ واحدی وجود ندارد. توصیه‌های رایج ۱۰ نفر به ازای هر گویه یا ۲۰۰ تا ۳۰۰ نفر برای تحلیل عاملی است و نمونهٔ بزرگ‌تر همیشه بهتر است (Boateng و همکاران، ۲۰۱۸). برای همسانی درونی، COSMIN ۱۰۰ نفر یا بیشتر را «خیلی خوب» می‌داند.</p>
+   <p class="out"><b>خروجی:</b> جدول داده‌ها: هر سطر یک پاسخ‌دهنده، هر ستون یک گویه. <span class="pill na">بیرون از پیمانه</span></p>
+  </div></article>
+  <article class="st" id="st5"><div class="bn">۵</div><div>
+   <h3>تحلیل گویه و کاهش گویه‌ها</h3>
+   <p><b>چرا؟</b> گویه‌ای که با بقیه همبستگی ندارد، همه یک پاسخ را به آن می‌دهند یا تکرار گویهٔ دیگری است، چیزی به ابزار اضافه نمی‌کند.</p>
+   <p><b>چه می‌کنید؟</b> <a href="#" data-go="learn" data-a="g-itc">همبستگی اصلاح‌شدهٔ گویه با کل</a>، <a href="#" data-go="learn" data-a="g-aid">آلفا در صورت حذف</a> و درصد پاسخ‌های کمینه و بیشینهٔ هر گویه را بررسی می‌کنید. گویه‌های منفی باید پیش از این کار معکوس شوند.</p>
+   <p class="out"><b>خروجی:</b> فهرست گویه‌های کاندید حذف یا بازنگری. <button class="pill ok go-btn" data-go="rel">در پیمانه: آمار گویه‌ها ←</button></p>
+  </div></article>
+  <article class="st" id="st6"><div class="bn">۶</div><div>
+   <h3>استخراج عامل‌ها: تحلیل عاملی اکتشافی</h3>
+   <p><b>چرا؟</b> باید معلوم شود گویه‌ها چند بُعد پنهان را می‌سنجند و هر گویه به کدام بُعد تعلق دارد. این همان <a href="#" data-go="learn" data-a="g-struct">روایی ساختاری</a> است.</p>
+   <p><b>چه می‌کنید؟</b> با SPSS، R یا Jamovi تحلیل عاملی اکتشافی (EFA) انجام می‌دهید و گویه‌هایی را که بار عاملی ضعیف دارند یا روی چند عامل بار می‌شوند بررسی می‌کنید.</p>
+   <p class="out"><b>خروجی:</b> تعداد ابعاد و گویه‌های هر بُعد. این ابعاد را می‌توانید در ستون «بُعد» بخش پایایی پیمانه وارد کنید. <span class="pill na">بیرون از پیمانه</span></p>
+  </div></article>
+ </div>
+
+ <div class="phase"><div class="ph-h ph3"><b>مرحلهٔ سوم · دم‌آوری و چشیدن</b><span>ارزیابی مقیاس: آیا ابزار پایا و رواست؟</span></div>
+  <article class="st" id="st7"><div class="bn">۷</div><div>
+   <h3>تأیید ساختار: تحلیل عاملی تأییدی</h3>
+   <p><b>چرا؟</b> ساختاری که روی یک نمونه کشف شده باید روی نمونهٔ دیگری تأیید شود، وگرنه ممکن است فقط ویژگی همان نمونه باشد.</p>
+   <p><b>چه می‌کنید؟</b> تحلیل عاملی تأییدی (CFA) با AMOS، lavaan در R یا LISREL، روی نمونهٔ جدید یا نیمهٔ دیگر نمونه، و گزارش شاخص‌های برازش.</p>
+   <p class="out"><b>خروجی:</b> ساختار نهایی ابزار. <span class="pill na">بیرون از پیمانه</span></p>
+  </div></article>
+  <article class="st" id="st8"><div class="bn">۸</div><div>
+   <h3>پایایی</h3>
+   <p><b>چرا؟</b> ابزاری که هر بار عدد متفاوتی بدهد قابل اعتماد نیست، حتی اگر محتوایش درست باشد.</p>
+   <p><b>چه می‌کنید؟</b> <a href="#" data-go="learn" data-a="g-ic">همسانی درونی</a> با <a href="#" data-go="learn" data-a="g-alpha">آلفای کرونباخ</a> برای کل ابزار و هر بُعد. <a href="#" data-go="learn" data-a="g-icc">ثبات</a> با آزمون‌بازآزمون و ضریب همبستگی درون‌رده‌ای (ICC)، معمولاً با فاصلهٔ دو هفته.</p>
+   <p class="out"><b>خروجی:</b> آلفای کل و ابعاد با فاصلهٔ اطمینان. <button class="pill ok go-btn" data-go="rel">در پیمانه: آلفای کرونباخ ←</button> <span class="pill na">ICC: بیرون از پیمانه</span></p>
+  </div></article>
+  <article class="st" id="st9"><div class="bn">۹</div><div>
+   <h3>روایی سازه و تفسیرپذیری</h3>
+   <p><b>چرا؟</b> ابزار باید با ابزارهای مشابه همبستگی داشته باشد (همگرا)، با سازه‌های متفاوت نه (واگرا) و گروه‌هایی را که انتظار داریم متفاوت باشند از هم جدا کند. همچنین باید بتواند تفاوت افراد را در دو انتهای طیف نشان دهد.</p>
+   <p><b>چه می‌کنید؟</b> <a href="#" data-go="learn" data-a="g-hyp">آزمون فرضیه‌ها</a> با همبستگی و مقایسهٔ گروه‌ها، <a href="#" data-go="learn" data-a="g-crit">روایی ملاکی</a> اگر استاندارد طلایی وجود دارد، و بررسی <a href="#" data-go="learn" data-a="g-cf">اثر سقف و کف</a>.</p>
+   <p class="out"><b>خروجی:</b> شواهد روایی سازه و تفسیرپذیری نمره‌ها. <button class="pill ok go-btn" data-go="cf">در پیمانه: اثر سقف و کف ←</button> <span class="pill na">همبستگی‌ها: بیرون از پیمانه</span></p>
+  </div></article>
+ </div>
+
+ <div class="card" style="margin-top:8px"><span class="ring"></span>
+  <h3>ابزار را ترجمه و بومی‌سازی می‌کنید؟</h3>
+  <p>بیشتر پایان‌نامه‌ها ابزار جدید نمی‌سازند و یک ابزار خارجی را بومی می‌کنند. در این حالت گام ۱ جایش را به فرایند ترجمه می‌دهد: ترجمهٔ رو به جلو به دست دو مترجم، تلفیق دو ترجمه، ترجمهٔ برگردان به زبان اصلی، بررسی در کمیتهٔ متخصصان و پیش‌آزمون (Beaton و همکاران، ۲۰۰۰). پیش از شروع، از سازندهٔ ابزار اجازه بگیرید. بعد از ترجمه، گام‌های ۲ تا ۹ معمولاً همان‌طور انجام می‌شود و تحلیل عاملی تأییدی جایگزین اکتشافی می‌شود.</p>
+ </div>
+ <div class="card"><h3>منابع این نقشه</h3><ol class="refs" id="road-refs"></ol></div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="panel" id="p-learn">
+ <h2>مفاهیم و تعریف‌ها</h2>
+ <p class="lead">تعریف علمی هر مفهوم، یک توضیح ساده و منبعی که می‌توانید در پایان‌نامه به آن ارجاع دهید. تعریف‌های اصلی از طبقه‌بندی بین‌المللی COSMIN است (Mokkink و همکاران، ۲۰۱۰) که برای ابزارهای سلامت مرجع پذیرفته‌شده است. هر جا محاسبه در پیمانه هست، دکمه‌اش کنار تعریف آمده است.</p>
+ <div class="row noprint" style="margin-bottom:14px"><label class="search2"><input type="search" id="g-q" placeholder="جست‌وجوی مفهوم، مثلاً کاپا یا reliability" autocomplete="off"></label></div>
+ <div class="card analog"><span class="ring"></span><h3>روایی و پایایی به زبان کافه</h3>
+  <p>فرض کنید ترازوی قهوه دارید. اگر یک بسته را پنج بار بکشید و هر بار ۲۵۰ گرم نشان دهد، ترازو <b>پایا</b> است. اگر آن بسته واقعاً ۲۵۰ گرم باشد، ترازو <b>روا</b> هم هست. ترازویی که هر بار ۳۰۰ گرم نشان می‌دهد پایاست ولی روا نیست. پس پایایی شرط لازم روایی است، ولی کافی نیست.</p></div>
+ <div id="gloss"></div>
+ <div class="card"><h3>منابع</h3><ol class="refs" id="gloss-refs"></ol></div>
+</section>
+
 <!-- FACE -->
 <section class="panel" id="p-face">
  <h2>روایی صوری کمّی: نمرهٔ تأثیر گویه</h2>
- <p class="lead">از گروهی از جمعیت هدف (معمولاً ۱۰ تا ۱۵ نفر) بخواهید اهمیت هر گویه را در طیف لیکرت پنج‌قسمتی از ۱ (اصلاً مهم نیست) تا ۵ (کاملاً مهم است) نمره دهند. هر سطر یک پاسخ‌دهنده و هر ستون یک گویه است.</p>
+ <p class="lead">از گروهی از جمعیت هدف (معمولاً ۱۰ تا ۱۵ نفر) بخواهید اهمیت هر گویه را در طیف لیکرت پنج‌قسمتی از ۱ (اصلاً مهم نیست) تا ۵ (کاملاً مهم است) نمره دهند. هر سطر یک پاسخ‌دهنده و هر ستون یک گویه است. <button class="lnk" data-go="learn" data-a="g-face">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st3">جایش در نقشهٔ راه</button></p>
  <div class="card">
   <div class="row noprint" style="margin-bottom:10px">
    <label class="btn ghost sm"><input type="file" accept=".xlsx,.csv,.tsv,.txt" hidden data-up="face">بارگذاری اکسل یا CSV</label>
@@ -253,7 +390,7 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 <!-- CONTENT VALIDITY -->
 <section class="panel" id="p-cv">
  <h2>روایی محتوا: CVR، CVI و کاپای اصلاح‌شده</h2>
- <p class="lead">این جدول همان ساختار فایل‌های اکسل رایج را دارد: برای هر گویه تعداد داورانی را که هر گزینه را انتخاب کرده‌اند وارد کنید. می‌توانید فایل اکسل قبلی‌تان را مستقیم بارگذاری کنید، چون ستون‌ها از روی عنوانشان پیدا می‌شوند.</p>
+ <p class="lead">این جدول همان ساختار فایل‌های اکسل رایج را دارد: برای هر گویه تعداد داورانی را که هر گزینه را انتخاب کرده‌اند وارد کنید. می‌توانید فایل اکسل قبلی‌تان را مستقیم بارگذاری کنید، چون ستون‌ها از روی عنوانشان پیدا می‌شوند. <button class="lnk" data-go="learn" data-a="g-content">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st2">جایش در نقشهٔ راه</button></p>
  <div class="card">
   <div class="row noprint" style="margin-bottom:12px">
    <div class="seg" role="group" aria-label="روش ورود"><button data-cvmode="count" aria-pressed="true">جدول شمارش</button><button data-cvmode="raw" aria-pressed="false">پاسخ خام هر داور</button></div>
@@ -308,7 +445,7 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 <!-- RELIABILITY -->
 <section class="panel" id="p-rel">
  <h2>همسانی درونی: آلفای کرونباخ</h2>
- <p class="lead">پاسخ‌های نمونهٔ پژوهش را بچسبانید: هر سطر یک پاسخ‌دهنده و هر ستون یک گویه. خروجی SPSS یا اکسل را مستقیم می‌شود کپی کرد. همین داده برای بخش «اثر سقف و کف» هم به کار می‌رود.</p>
+ <p class="lead">پاسخ‌های نمونهٔ پژوهش را بچسبانید: هر سطر یک پاسخ‌دهنده و هر ستون یک گویه. خروجی SPSS یا اکسل را مستقیم می‌شود کپی کرد. همین داده برای بخش «اثر سقف و کف» هم به کار می‌رود. <button class="lnk" data-go="learn" data-a="g-alpha">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st8">جایش در نقشهٔ راه</button></p>
  <div class="card">
   <div class="row noprint" style="margin-bottom:10px">
    <label class="btn ghost sm"><input type="file" accept=".xlsx,.csv,.tsv,.txt" hidden data-up="rel">بارگذاری اکسل یا CSV</label>
@@ -353,7 +490,7 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 <!-- CEILING / FLOOR -->
 <section class="panel" id="p-cf">
  <h2>اثر سقف و کف</h2>
- <p class="lead">اگر بیش از ۱۵٪ پاسخ‌دهندگان کمترین یا بیشترین نمرهٔ ممکن را بگیرند، ابزار نمی‌تواند تفاوت افراد در آن انتهای طیف یا تغییرشان را در طول زمان نشان دهد (McHorney و Tarlov، ۱۹۹۵؛ Terwee و همکاران، ۲۰۰۷). محاسبه با همان داده و تنظیمات بخش پایایی انجام می‌شود، با همان گویه‌های معکوس و ابعاد.</p>
+ <p class="lead">اگر بیش از ۱۵٪ پاسخ‌دهندگان کمترین یا بیشترین نمرهٔ ممکن را بگیرند، ابزار نمی‌تواند تفاوت افراد در آن انتهای طیف یا تغییرشان را در طول زمان نشان دهد (McHorney و Tarlov، ۱۹۹۵؛ Terwee و همکاران، ۲۰۰۷). محاسبه با همان داده و تنظیمات بخش پایایی انجام می‌شود، با همان گویه‌های معکوس و ابعاد. <button class="lnk" data-go="learn" data-a="g-cf">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st9">جایش در نقشهٔ راه</button></p>
  <div id="cf-out"></div>
 </section>
 
@@ -530,7 +667,8 @@ let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localSto
 /* ---- tabs ---- */
 function go(t){S.tab=t;for(const b of $$('.tab'))b.setAttribute('aria-selected',b.dataset.tab===t);for(const p of $$('.panel'))p.classList.toggle('on',p.id==='p-'+t);
  if(t==='cf')renderCF();if(t==='report')renderReport();save();scrollTo({top:Math.min(scrollY,$('nav.tabs').offsetTop),behavior:'smooth'})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-go]');if(b)go(b.dataset.tab||b.dataset.go)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-go]');if(b){e.preventDefault();go(b.dataset.tab||b.dataset.go);const a=b.dataset.a;if(a){const q=$('#g-q');if(q&&q.value){q.value='';renderLearn()}setTimeout(()=>{const el=document.getElementById(a);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}},60)}return}
+ const f=e.target.closest('a.fl');if(f){e.preventDefault();const el=document.querySelector(f.getAttribute('href'));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}});
 
 /* ================= respondent matrices ================= */
 function readMatrix(text,idcol){
@@ -876,11 +1014,66 @@ $('#rp-copy').onclick=async()=>{renderReport();const el=$('#report');const html=
 $('#rp-csv').onclick=()=>{renderReport();if(!CSVROWS.length){toast('هنوز نتیجه‌ای نیست');return}dl('peymaneh-results.csv',csv(CSVROWS))};
 addEventListener('beforeprint',()=>{if(S.tab!=='report')renderReport()});
 
+/* ================= LEARN: glossary + roadmap refs ================= */
+const GLOSS=[
+ {grp:'مفاهیم پایه'},
+ {id:'g-construct',fa:'سازه',en:'Construct',def:'مفهومی نظری که مستقیم دیده یا اندازه‌گیری نمی‌شود و از راه پاسخ به گویه‌ها سنجیده می‌شود، مثل اضطراب، سواد سلامت یا کیفیت زندگی.',simple:'«خستگی» را نمی‌شود با خط‌کش اندازه گرفت، ولی می‌شود چند پرسش طراحی کرد که روی هم آن را نشان دهند.',refs:['devellis']},
+ {id:'g-validity',fa:'روایی',en:'Validity',def:'میزانی که ابزار همان سازه‌ای را می‌سنجد که برای سنجیدنش ساخته شده است. COSMIN سه حوزه برای آن در نظر می‌گیرد: روایی محتوا، روایی سازه و روایی ملاکی.',simple:'ترازویی که وزن واقعی بستهٔ قهوه را نشان می‌دهد.',refs:['mokkink']},
+ {id:'g-reliability',fa:'پایایی',en:'Reliability',def:'میزانی که اندازه‌گیری از خطا آزاد است. به بیان دقیق‌تر، نسبتی از واریانس کل نمره‌ها که از تفاوت واقعی افراد می‌آید، نه از خطای اندازه‌گیری. در COSMIN شامل همسانی درونی، پایایی (ثبات) و خطای اندازه‌گیری است.',simple:'ترازویی که هر بار همان عدد را نشان می‌دهد.',refs:['mokkink']},
+ {grp:'روایی صوری و محتوا'},
+ {id:'g-face',fa:'روایی صوری',en:'Face validity',def:'میزانی که گویه‌های ابزار در ظاهر بازتاب مناسبی از سازهٔ مورد نظر به نظر می‌رسند. در طبقه‌بندی COSMIN جزئی از روایی محتواست. بخش کیفی آن با مصاحبه با جمعیت هدف دربارهٔ دشواری، تناسب و ابهام گویه‌ها انجام می‌شود.',simple:'از خود مشتری‌های کافه می‌پرسید منو را راحت می‌فهمند یا نه.',refs:['mokkink','terwee18'],go:'face'},
+ {id:'g-impact',fa:'نمرهٔ تأثیر گویه',en:'Item impact score',def:'شاخص کمّی روایی صوری: حاصل‌ضرب فراوانی (نسبت پاسخ‌دهندگانی که به اهمیت گویه نمرهٔ ۴ یا ۵ از ۵ داده‌اند) در میانگین نمرهٔ اهمیت. نمرهٔ ۱٫۵ یا بیشتر مناسب است.',simple:'اگر بیشتر مردم گویه را مهم بدانند و میانگین اهمیتش بالا باشد، گویه می‌ماند.',refs:['juniper','lacasse'],go:'face'},
+ {id:'g-content',fa:'روایی محتوا',en:'Content validity',def:'میزانی که محتوای ابزار بازتاب کافی سازهٔ مورد نظر است. COSMIN سه جنبه برای آن برمی‌شمارد: مربوط بودن گویه‌ها، جامعیت (چیزی جا نیفتاده باشد) و قابل فهم بودن.',simple:'منوی کافه همهٔ نوشیدنی‌های اصلی را دارد و چیز بی‌ربطی در آن نیست.',refs:['mokkink','terwee18'],go:'cv'},
+ {id:'g-cvr',fa:'نسبت روایی محتوا',en:'Content Validity Ratio, CVR',def:'شاخص لاوشه برای ضرورت هر گویه: {{CVR = (ne − N/2) / (N/2)}}، که ne تعداد متخصصانی است که گویه را «ضروری» دانسته‌اند. مقدارش از −۱ تا +۱ است. صفر یعنی دقیقاً نیمی از متخصصان گویه را ضروری دانسته‌اند. حداقل مقدار قابل قبول به تعداد متخصصان بستگی دارد و مقدار دقیق آن را Ayre و Scally (۲۰۱۴) با آزمون دوجمله‌ای محاسبه کرده‌اند.',simple:'از ده باریستا می‌پرسید «این نوشیدنی باید در منو باشد؟». اگر دست‌کم ۹ نفر بگویند ضروری است، می‌ماند.',refs:['lawshe','ayre'],go:'cv'},
+ {id:'g-cvi',fa:'شاخص روایی محتوا',en:'Content Validity Index: I-CVI و S-CVI',def:'I-CVI نسبت متخصصانی است که مربوط بودن یک گویه را در طیف چهارقسمتی ۳ یا ۴ داده‌اند. S-CVI شاخص کل مقیاس است و دو روش دارد: S-CVI/Ave میانگین I-CVIها (معیار ۰٫۹۰) و S-CVI/UA نسبت گویه‌هایی که همهٔ متخصصان مربوط دانسته‌اند (معیار ۰٫۸۰).',simple:'CVR می‌پرسد «لازم است؟» و CVI می‌پرسد «مربوط است؟».',refs:['lynn','polit06'],go:'cv'},
+ {id:'g-kappa',fa:'کاپای اصلاح‌شده',en:'Modified kappa, K*',def:'I-CVI توافق تصادفی میان متخصصان را کنار نمی‌گذارد. کاپای اصلاح‌شده این کار را می‌کند: احتمال توافق شانسی Pc از توزیع دوجمله‌ای به دست می‌آید و {{K* = (I-CVI − Pc) / (1 − Pc)}}. بیشتر از ۰٫۷۴ عالی، ۰٫۶۰ تا ۰٫۷۴ خوب و ۰٫۴۰ تا ۰٫۵۹ متوسط است.',simple:'اگر فقط سه داور داشته باشید و هر سه موافق باشند، ممکن است شانسی باشد. کاپا این شانس را کم می‌کند.',refs:['polit07','cicchetti'],go:'cv'},
+ {grp:'روایی سازه و ملاکی'},
+ {id:'g-struct',fa:'روایی ساختاری',en:'Structural validity',def:'میزانی که نمره‌های ابزار بازتاب مناسبی از ابعاد سازهٔ مورد نظرند. معمولاً با تحلیل عاملی اکتشافی و تأییدی سنجیده می‌شود.',simple:'آیا پرسش‌های «طعم» واقعاً با هم یک دسته می‌شوند و پرسش‌های «فضای کافه» دستهٔ دیگری؟',refs:['mokkink','boateng']},
+ {id:'g-hyp',fa:'آزمون فرضیه‌ها (روایی سازه)',en:'Hypotheses testing for construct validity',def:'میزانی که نمره‌های ابزار با فرضیه‌هایی که از قبل تعیین شده‌اند همخوان است؛ مثلاً همبستگی با ابزاری که سازهٔ مشابه را می‌سنجد (همگرا)، همبستگی کم با سازهٔ متفاوت (واگرا) یا تفاوت میان گروه‌هایی که انتظار داریم متفاوت باشند (گروه‌های شناخته‌شده).',simple:'اگر ابزارتان «علاقه به قهوه» را می‌سنجد، باریستاها باید از کسانی که قهوه نمی‌نوشند نمرهٔ بالاتری بگیرند.',refs:['mokkink']},
+ {id:'g-crit',fa:'روایی ملاکی',en:'Criterion validity',def:'میزانی که نمره‌های ابزار بازتاب مناسبی از یک استاندارد طلایی است. فقط وقتی معنا دارد که استاندارد طلایی واقعاً وجود داشته باشد، مثلاً نسخهٔ بلند ابزار برای نسخهٔ کوتاه.',refs:['mokkink']},
+ {grp:'پایایی'},
+ {id:'g-ic',fa:'همسانی درونی',en:'Internal consistency',def:'میزان به‌هم‌وابستگی گویه‌های یک مقیاس یا زیرمقیاس. فقط برای مقیاس‌هایی معنا دارد که گویه‌هایشان بازتاب یک سازهٔ واحدند، پس باید برای هر بُعد جدا گزارش شود.',refs:['mokkink'],go:'rel'},
+ {id:'g-alpha',fa:'آلفای کرونباخ',en:"Cronbach's alpha",def:'رایج‌ترین شاخص همسانی درونی: {{α = [k/(k−1)]·[1 − Σσ²ᵢ/σ²ₜ]}}. مقدار ۰٫۷۰ یا بیشتر معمولاً قابل قبول است و بالاتر از ۰٫۹۵ ممکن است نشانهٔ گویه‌های تکراری باشد. آلفا ویژگی نمره‌ها در یک نمونهٔ مشخص است، نه ویژگی ثابت ابزار؛ پس باید در هر پژوهش دوباره گزارش شود. تعداد گویه‌ها هم آن را بالا می‌برد.',simple:'اگر همهٔ پرسش‌های «طعم» با هم بالا و پایین بروند، آلفا بالاست.',refs:['cronbach','tavakol','streiner03'],go:'rel'},
+ {id:'g-itc',fa:'همبستگی اصلاح‌شدهٔ گویه با کل',en:'Corrected item-total correlation',def:'همبستگی پیرسون نمرهٔ یک گویه با جمع بقیهٔ گویه‌ها (بدون خود آن گویه). نشان می‌دهد گویه چقدر با بقیهٔ مقیاس هم‌جهت است. معمولاً ۰٫۳۰ یا بیشتر مطلوب است و همبستگی منفی اغلب یعنی گویه باید معکوس شود.',refs:['streiner15','nunnally'],go:'rel'},
+ {id:'g-aid',fa:'آلفا در صورت حذف گویه',en:'Alpha if item deleted',def:'آلفایی که اگر آن گویه از مقیاس حذف شود به دست می‌آید. اگر بیشتر از آلفای فعلی باشد، گویه ممکن است با بقیه هم‌سو نباشد. با این حال حذف گویه نباید فقط بر پایهٔ آلفا باشد و محتوای آن هم باید سنجیده شود.',refs:['tavakol','streiner15'],go:'rel'},
+ {id:'g-icc',fa:'پایایی آزمون‌بازآزمون و ICC',en:'Test-retest reliability, ICC',def:'ثبات نمره‌ها وقتی ابزار در دو زمان به افرادی داده می‌شود که در سازه تغییری نکرده‌اند. با ضریب همبستگی درون‌رده‌ای (ICC) گزارش می‌شود: کمتر از ۰٫۵۰ ضعیف، ۰٫۵۰ تا ۰٫۷۵ متوسط، ۰٫۷۵ تا ۰٫۹۰ خوب و بیشتر از ۰٫۹۰ عالی. نوع مدل ICC را هم باید گزارش کرد. این محاسبه هنوز در پیمانه نیست.',refs:['mokkink','koo']},
+ {grp:'تفسیرپذیری'},
+ {id:'g-cf',fa:'اثر سقف و کف',en:'Ceiling and floor effects',def:'وقتی بیش از ۱۵٪ پاسخ‌دهندگان بیشترین (سقف) یا کمترین (کف) نمرهٔ ممکن را بگیرند. در این حالت ابزار نمی‌تواند تفاوت افراد در آن انتهای طیف را نشان دهد و تغییر آنها در طول زمان هم دیده نمی‌شود.',simple:'لیوانی که تا لبه پر شده دیگر نشان نمی‌دهد چقدر قهوهٔ بیشتر ریخته‌اید.',refs:['terwee','mchorney'],go:'cf'},
+ {id:'g-interp',fa:'تفسیرپذیری',en:'Interpretability',def:'میزانی که می‌شود به نمره‌ها یا تغییر نمره‌ها معنای کیفی داد. در COSMIN ویژگی اندازه‌گیری حساب نمی‌شود ولی برای استفادهٔ بالینی مهم است. توزیع نمره‌ها و اثر سقف و کف بخشی از آن است.',refs:['mokkink']},
+ {id:'g-resp',fa:'پاسخ‌دهی',en:'Responsiveness',def:'توانایی ابزار برای نشان دادن تغییر سازه در طول زمان، مثلاً پس از یک مداخله. برای ابزاری که در کارآزمایی‌ها به کار می‌رود اهمیت دارد.',refs:['mokkink']}];
+const GREF_EXTRA={
+ mokkink:'Mokkink LB, Terwee CB, Patrick DL, et al. The COSMIN study reached international consensus on taxonomy, terminology, and definitions of measurement properties for health-related patient-reported outcomes. Journal of Clinical Epidemiology. 2010;63(7):737–745.',
+ terwee18:'Terwee CB, Prinsen CAC, Chiarotto A, et al. COSMIN methodology for evaluating the content validity of patient-reported outcome measures: a Delphi study. Quality of Life Research. 2018;27(5):1159–1170.',
+ boateng:'Boateng GO, Neilands TB, Frongillo EA, Melgar-Quiñonez HR, Young SL. Best practices for developing and validating scales for health, social, and behavioral research: a primer. Frontiers in Public Health. 2018;6:149.',
+ devellis:'DeVellis RF, Thorpe CT. Scale Development: Theory and Applications. 5th ed. Thousand Oaks, CA: SAGE; 2022.',
+ tavakol:'Tavakol M, Dennick R. Making sense of Cronbach’s alpha. International Journal of Medical Education. 2011;2:53–55.',
+ koo:'Koo TK, Li MY. A guideline of selecting and reporting intraclass correlation coefficients for reliability research. Journal of Chiropractic Medicine. 2016;15(2):155–163.',
+ beaton:'Beaton DE, Bombardier C, Guillemin F, Ferraz MB. Guidelines for the process of cross-cultural adaptation of self-report measures. Spine. 2000;25(24):3186–3191.'};
+function renderLearn(){
+ const all={...REFS,...GREF_EXTRA};
+ const q=normK($('#g-q').value);
+ let html='',open=false,grpHtml='';const used=new Set();
+ const flush=()=>{if(grpHtml)html+=grpHtml+'</div>';grpHtml=''};
+ let curGrp='';
+ for(const g of GLOSS){
+  if(g.grp){flush();curGrp=g.grp;continue}
+  if(q&&!normK(g.fa+' '+g.en+' '+g.def+' '+(g.simple||'')).includes(q))continue;
+  if(!grpHtml)grpHtml=`<h3 class="g-grp">${esc(curGrp)}</h3><div class="gl">`;
+  g.refs.forEach(r=>used.add(r));
+  grpHtml+=`<article class="gc" id="${g.id}"><h4>${esc(g.fa)} <span class="en">${esc(g.en)}</span></h4><p>${esc(g.def).replace(/\{\{(.+?)\}\}/g,'<span class="n fxi">$1</span>')}</p>${g.simple?`<p class="simple"><b>به زبان ساده:</b> ${esc(g.simple)}</p>`:''}<div class="gf"><span>منبع: <span class="src">${g.refs.map(r=>esc(shortRef(all[r]))).join('; ')}</span></span>${g.go?`<button class="pill ok go-btn" data-go="${g.go}">محاسبه در پیمانه ←</button>`:''}</div></article>`}
+ flush();
+ $('#gloss').innerHTML=html||'<p class="hint">مفهومی با این عبارت پیدا نشد.</p>';
+ const order=Object.keys(all).filter(k=>GLOSS.some(g=>g.refs&&g.refs.includes(k)));
+ $('#gloss-refs').innerHTML=order.map(k=>`<li>${esc(all[k])}</li>`).join('');
+ $('#road-refs').innerHTML=['boateng','mokkink','terwee18','beaton','koo','cosmin'].map(k=>`<li>${esc(all[k])}</li>`).join('')}
+function shortRef(s){const au=s.split('. ')[0].split(/,\s*/);const y=(s.match(/\b(19|20)\d{2}\b/)||[''])[0];const sn=au.filter(x=>x!=='et al').map(x=>x.split(' ')[0]);const n=s.split('. ')[0].includes('et al')||sn.length>2?sn[0]+' et al.':sn.join(' & ');return n+', '+y}
+$('#g-q').addEventListener('input',renderLearn);
+
 /* ---- init ---- */
 $('#face-txt').value=S.face.txt;$('#rel-txt').value=S.rel.txt;$('#rel-min').value=S.rel.min;$('#rel-max').value=S.rel.max;
 for(const s of $$('[data-idcol]'))s.value=S[s.dataset.idcol].idcol;
 $('#rp-title').value=S.rp.title;$('#rp-who').value=S.rp.who;$('#rp-digits').value=S.rp.digits;
-syncCVControls();renderCVTable();renderFace();renderRel();go(S.tab||'intro');
+syncCVControls();renderCVTable();renderFace();renderRel();renderLearn();go(S.tab||'intro');
 </script>
 </body>
 </html>
