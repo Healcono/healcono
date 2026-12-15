@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسید · چک‌لیست گزارش‌دهی پژوهش · کافه هلکانو</title>
+<meta name="description" content="رسید: چک‌لیست‌های تعاملی گزارش‌دهی پژوهش (CONSORT 2025، STROBE، PRISMA 2020 و COSMIN 2.0) به فارسی و با متن رسمی انگلیسی. هر بند را تیک بزنید، صفحه‌اش را بنویسید و گزارش PDF یا Word بگیرید.">
+<meta name="theme-color" content="#f1e6d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237a5236'/%3E%3Cpath d='M9 5h14v22l-2.3-1.6L18.3 27 16 25.4 13.7 27l-2.4-1.6L9 27z' fill='%23f4e8da'/%3E%3Cpath d='M11.5 11l1.5 1.5 2.6-2.8M11.5 17l1.5 1.5 2.6-2.8' fill='none' stroke='%23b8834a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17.5 11.3h3.2M17.5 17.3h3.2' stroke='%237a5236' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same careful methods tutor from Peymaneh; IDEA: «رسید», the café receipt. Every item the journal ordered is ticked off before the tray leaves the counter. */
+:root{color-scheme:light;--bg:#faf6f1;--paper:#fffdf9;--ink:#3a2a1f;--soft:#7d6858;--brown:#7a5236;--deep:#f1e6d9;--car:#b8834a;--line:#eadfd2;
+--ok:#3f6224;--okb:#e5eed8;--warn:#7a4f00;--warnb:#fbeecb;--bad:#962c1c;--badb:#f7ddd6;--na:#6f6259;--nab:#efe9e3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 85% 15%,#e8c9a440,transparent 70%),radial-gradient(45vw 45vw at 8% 80%,#d9b48a33,transparent 70%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brown)}
+:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,14px)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* hero */
+header.hero{background:color-mix(in srgb,var(--deep) 75%,transparent);padding:22px 0 18px}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.rc{width:104px;flex:none}
+.rc .tk{stroke-dasharray:14;stroke-dashoffset:14;animation:tick .5s ease forwards}
+.rc .tk:nth-of-type(2){animation-delay:.5s}.rc .tk:nth-of-type(3){animation-delay:1s}.rc .tk:nth-of-type(4){animation-delay:1.5s}
+@keyframes tick{to{stroke-dashoffset:0}}
+.steam path{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:steam 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px) scaleY(.7)}30%{opacity:.7}70%{opacity:.35}100%{opacity:0;transform:translate(4px,-12px) scaleY(1.1)}}
+h1{margin:0;color:var(--brown);font-size:clamp(30px,4.4vw,44px);line-height:1.15;font-weight:800}
+h1 small{display:block;font-size:clamp(15px,1.8vw,19px);color:var(--ink);font-weight:500;margin-top:6px}
+.hero p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.hero .acts{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:720px){.hero .wrap{flex-wrap:wrap}.rc{width:70px}.hero .acts{margin:0;width:100%}}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(250,246,241,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none;align-items:center}
+.grp{flex:none;font-size:12px;color:var(--soft);padding-inline:8px 2px;white-space:nowrap}
+.grp:not(:first-child){border-inline-start:1px dotted #cdbba8;margin-inline-start:6px;padding-inline-start:12px}
+.tab{flex:none;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 4px 14px -10px #7a523666;border-radius:999px;padding:7px 15px;min-height:42px;white-space:nowrap;display:inline-flex;gap:7px;align-items:center;transition:background .25s,color .25s}
+.tab:hover{background:#fff}
+.tab[aria-selected=true]{background:linear-gradient(180deg,#8d6141,#6e4a30);color:#fff;border-color:transparent}
+.tab .pc{font-size:11.5px;background:#efe3d5;color:var(--brown);border-radius:999px;padding:0 7px;line-height:1.7}
+.tab[aria-selected=true] .pc{background:#ffffff2e;color:#fff}
+/* panels */
+main{padding:26px 0 40px}
+.panel{display:none}.panel.on{display:block;animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(22px,3vw,28px);color:var(--brown);margin:0 0 4px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;border-bottom:2px dotted var(--line)}
+h3{font-size:18px;margin:0 0 8px;color:var(--brown)}
+.lead{color:var(--soft);margin:0 0 18px;max-width:84ch}
+.card{background:rgba(255,253,249,.88);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 28px -24px #7a523680;margin-bottom:16px;position:relative}
+.ring{position:absolute;width:86px;height:86px;border-radius:50%;border:5px solid #b8834a1c;inset-inline-end:-18px;top:-22px;pointer-events:none;box-shadow:inset 0 0 0 2px #b8834a10}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border-radius:12px;border:1px solid var(--brown);background:var(--brown);color:#fff;font-weight:500;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#6a4630}
+.btn.ghost{background:#fff;color:var(--brown);border-color:var(--line)}
+.btn.ghost:hover{background:var(--deep)}
+.btn.sm{min-height:34px;padding:0 11px;font-size:13.5px;border-radius:10px}
+label.f{display:inline-flex;flex-direction:column;gap:3px;font-size:13px;color:var(--soft)}
+select,input[type=text],input[type=date]{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;min-height:40px;color:var(--ink);font-size:14.5px}
+.hint{font-size:13px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.lnk{border:0;background:none;color:var(--car);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;padding:0;font-size:inherit}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.warn{background:var(--warnb);color:var(--warn)}.pill.bad{background:var(--badb);color:var(--bad)}.pill.na{background:var(--nab);color:var(--na)}.pill.em{background:#fff;color:var(--soft);border:1px dashed #d8c6b2}
+.newbie{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#7a5236,#9a6b48);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.newbie b{font-size:16px}.newbie .btn{background:#fff;color:var(--brown);border-color:#fff}
+/* picker */
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.pk{display:flex;flex-direction:column;gap:4px;text-align:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pk:hover{transform:translateY(-2px);box-shadow:0 12px 22px -18px #7a5236;border-color:#d8c6b2}
+.pk b{color:var(--brown);font-size:16px}.pk span{font-size:13.5px;color:var(--soft)}
+.pk .tag{align-self:flex-start;font-size:12px;font-weight:700;background:var(--deep);color:var(--brown);border-radius:999px;padding:0 9px;direction:ltr}
+.pk.other .tag{background:#eef0f3;color:#3b4652}
+.answer{margin-top:14px;border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,#fffaf2,#f6ead9);border:1px solid #ead8c3}
+.legend4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.legend4 li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin-bottom:6px}
+/* checklist head */
+.ghead{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.gcup{width:96px}
+.gcup .lv{transition:transform 1s cubic-bezier(.3,.9,.3,1)}
+.gcup text{font:800 17px Vazirmatn,Tahoma,sans-serif;fill:#3a2a1f}
+.ghead h2{margin-bottom:2px}
+.ghead .en-t{direction:ltr;text-align:left;font-size:13px;color:var(--soft);margin:0}
+.cnt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media(max-width:560px){.ghead{grid-template-columns:64px minmax(0,1fr);gap:12px}.gcup{width:64px}}
+.opts{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13.5px;min-height:34px}
+.chip[aria-pressed=true]{background:var(--brown);color:#fff;border-color:var(--brown)}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--brown)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.filters .sp{flex:1}
+/* sections + items */
+.sec{background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.sec>header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(90deg,#f3e7d9,#fbf5ec);border-bottom:1px solid var(--line)}
+.sec>header b{color:var(--brown);font-size:16.5px}
+.sec>header .en{direction:ltr;font-size:12.5px;color:var(--soft)}
+.sec>header .mini{margin-inline-start:auto;font-size:12.5px;color:var(--soft);white-space:nowrap}
+.lab{padding:8px 16px 0;font-weight:700;color:var(--car);font-size:14px}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px 16px;border-top:1px dashed var(--line);scroll-margin-top:90px}
+.sec>header+.it,.lab+.it{border-top:0}
+.code{width:46px;height:46px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 35% 30%,#c9a884,#8a6446);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;direction:ltr;box-shadow:0 6px 12px -7px #3a2a1f99;transition:background .3s}
+.it[data-s=y] .code{background:radial-gradient(circle at 35% 30%,#6f9a4a,#3f6224)}
+.it[data-s=p] .code{background:radial-gradient(circle at 35% 30%,#d9a93a,#8a5d00)}
+.it[data-s=n] .code{background:radial-gradient(circle at 35% 30%,#c8634f,#962c1c)}
+.it[data-s=na] .code{background:radial-gradient(circle at 35% 30%,#b3a79d,#6f6259)}
+.it .tp{font-size:12.5px;color:var(--car);font-weight:700;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.it .tp .en{direction:ltr;color:var(--soft);font-weight:500}
+.it .fa{margin:2px 0 4px;font-size:15px}
+.it .fa .dl,.it .en-x .dl{display:block}
+.it .fa .dl b,.it .en-x .dl i{color:var(--brown)}
+.it .en-x{direction:ltr;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:13.2px;line-height:1.6;color:#5f4d40;background:#fbf6ef;border-inline-start:3px solid #e2cfb8;border-radius:8px;padding:6px 10px;margin:4px 0 8px}
+body.hide-en .it .en-x{display:none}
+.it .para{font-size:12px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:5px 11px;min-height:36px;font-size:13.5px;display:inline-flex;gap:5px;align-items:center;border-inline-start:1px solid var(--line)}
+.seg button:first-child{border-inline-start:0}
+.seg button:hover{background:#f8f1e8}
+.seg button[aria-pressed=true][data-v=y]{background:var(--ok);color:#fff}
+.seg button[aria-pressed=true][data-v=p]{background:#a26e00;color:#fff}
+.seg button[aria-pressed=true][data-v=n]{background:var(--bad);color:#fff}
+.seg button[aria-pressed=true][data-v=na]{background:var(--na);color:#fff}
+.loc{flex:1 1 200px;max-width:340px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:36px;background:#fff;font-size:14px}
+.notebtn{border:1px dashed #d8c6b2;background:none;border-radius:10px;min-height:36px;padding:0 10px;font-size:13px;color:var(--soft)}
+.notebtn.has{border-style:solid;color:var(--brown);background:#fbf3e8}
+.note{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;resize:vertical;background:#fff}
+.it.off{opacity:.62}.it.off .ctl{display:none}
+.offmsg{font-size:13px;color:var(--na)}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px #b8834a88}100%{box-shadow:0 0 0 0 transparent}}
+.empty{padding:20px;text-align:center;color:var(--soft)}
+.foot{font-size:13px;color:var(--soft)}
+.foot .ltr{display:block;text-align:left}
+/* export bar */
+.outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(90deg,#f6eadb,#fbf5ec);border:1px solid #e6d5c1;border-radius:16px;padding:10px 14px;margin:0 0 16px;position:sticky;bottom:10px;z-index:15;box-shadow:0 10px 24px -18px #3a2a1f88}
+.outbar .danger{color:var(--bad);border-color:#e9c2b8}.outbar .danger:hover{background:var(--badb)}
+.outbar b{color:var(--brown);margin-inline-end:4px}.outbar .sp{flex:1}
+.outbar .prog{font-size:13px;color:var(--soft)}
+@media(max-width:600px){.outbar{position:static}}
+/* report */
+.rep{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 30px;max-width:980px;margin:0 auto;box-shadow:0 10px 28px -24px #7a523680}
+.rep h1{font-size:23px;margin:0 0 4px}
+.rep h2{font-size:18px;margin:22px 0 8px}
+.rep h2::after{display:none}
+.rep .sub{color:var(--soft);margin:0 0 14px;font-size:13.5px}
+.rep table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 10px}
+.rep th,.rep td{border:1px solid #e3d6c7;padding:5px 7px;vertical-align:top;text-align:start}
+.rep th{background:#f3ebe1;color:var(--brown);font-size:12.5px}
+.rep tr.rs td{background:#f8f1e8;font-weight:700;color:var(--brown)}
+.rep td.c{text-align:center;white-space:nowrap}
+.rep .enx{display:block;direction:ltr;text-align:left;font-size:11.5px;color:#6b5a4d;margin-top:2px}
+.rep .meta td{border:0;padding:2px 8px 2px 0}
+.rep .meta td:first-child{color:var(--soft);white-space:nowrap;width:1%}
+.rep .sum{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.rep .sum span{border:1px solid #e3d6c7;border-radius:10px;padding:4px 10px;font-size:13px}
+.rep .sum b{color:var(--brown)}
+.rep ol,.rep ul{margin:4px 0 10px;padding-inline-start:22px;font-size:13.5px}
+.rep .cite{font-size:12px;color:#5f4d40;direction:ltr;text-align:left}
+.rep.en{direction:ltr;text-align:left;font-family:Arial,Helvetica,sans-serif}
+.rep.en h1,.rep.en h2{font-family:Arial,Helvetica,sans-serif}
+.rep .st-y{color:var(--ok);font-weight:700}.rep .st-p{color:#8a5d00;font-weight:700}.rep .st-n{color:var(--bad);font-weight:700}.rep .st-na{color:var(--na)}.rep .st-e{color:#a8998c}
+.toast{position:fixed;bottom:22px;left:50%;translate:-50% 0;background:#3a2a1f;color:#fff;border-radius:12px;padding:9px 18px;z-index:99;font-size:14px;box-shadow:0 12px 30px -12px #000;animation:fadein .25s}
+.credit{display:block;text-align:center;font-size:12.5px;color:var(--soft);padding:10px 0 26px;text-decoration:none}
+.credit b{color:var(--brown)}
+/* tour */
+#tour .shade{position:fixed;inset:0;z-index:90}
+#tour.nobox .shade{background:rgba(42,27,16,.55)}
+#tourHi{position:fixed;z-index:91;border-radius:14px;box-shadow:0 0 0 3px var(--car),0 0 0 9999px rgba(42,27,16,.55);pointer-events:none;transition:all .3s cubic-bezier(.3,.9,.3,1)}
+#tourCard{position:fixed;z-index:92;background:#fffdf9;border-radius:18px;box-shadow:0 24px 50px -18px #1d120a;border:1px solid #ead8c3;padding:14px 16px 12px;transition:top .3s,left .3s;width:360px;max-width:calc(100vw - 24px)}
+#tourCard.mid{left:50%!important;top:50%!important;translate:-50% -50%;width:min(420px,calc(100vw - 24px))!important}
+#tourCard .th{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#tourCard .mascot{width:44px;height:44px;flex:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-3deg)}}
+#tourCard .tn{background:#f3e9dd;border-radius:999px;padding:0 8px;margin-inline-start:4px;color:var(--brown);font-weight:500}
+#tourCard small{display:block;color:var(--car);font-size:12px;font-weight:700}
+#tourCard b{display:block;color:var(--brown);font-size:16.5px;line-height:1.4}
+#tourCard p{margin:0 0 10px;font-size:14.3px;line-height:1.85}
+#tourCard .tf{display:flex;gap:8px;justify-content:flex-end}
+#tourCard .tf button:disabled{opacity:.4;cursor:default}
+#tourClose{border:0;background:#f3e9dd;color:var(--brown);width:32px;height:32px;border-radius:50%;flex:none}
+@media print{
+ @page{size:A4;margin:13mm 11mm}
+ body{background:#fff;font-size:12px}
+ body::before,header.hero,nav.tabs,.noprint,.credit,.toast,#tour{display:none!important}
+ main{padding:0}.panel{display:none!important}#p-report{display:block!important}
+ .rep{border:0;box-shadow:none;padding:0;max-width:none}
+ .rep table{page-break-inside:auto}.rep tr{page-break-inside:avoid}
+ .rep thead{display:table-header-group}
+ .rep h2{page-break-after:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <svg class="rc" viewBox="0 0 120 120" aria-hidden="true">
+   <ellipse cx="60" cy="110" rx="46" ry="6" fill="#e2d3c2"/>
+   <path d="M28 10h56v92l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5z" fill="#fffaf2" stroke="#7a5236" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M38 22h36" stroke="#b8834a" stroke-width="3" stroke-linecap="round"/>
+   <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path class="tk" d="M36 38l4 4 7-8" stroke="#3f6224"/>
+    <path class="tk" d="M36 54l4 4 7-8" stroke="#3f6224"/>
+    <path class="tk" d="M36 70l4 4 7-8" stroke="#3f6224"/>
+    <path class="tk" d="M36 86l4 4 7-8" stroke="#b8834a"/>
+   </g>
+   <g stroke="#7a5236" stroke-width="2.4" stroke-linecap="round" opacity=".55"><path d="M53 38h20M53 54h16M53 70h20M53 86h12"/></g>
+   <g transform="translate(78 64)"><g class="steam" fill="none" stroke="#c9a884" stroke-width="2.6" stroke-linecap="round"><path d="M10 6c-4-4 4-6 0-11"/><path d="M19 6c-4-4 4-6 0-11"/></g>
+   <path d="M30 18c9-1 10 13 1 15" fill="none" stroke="#d9c6b1" stroke-width="4"/><path d="M3 12h30l-3 24c-.5 4-3 6-7 6H13c-4 0-6.5-2-7-6z" fill="#f7eee3" stroke="#7a5236" stroke-width="2.2"/><path d="M5 20h26l-2 16c-.5 3-2.5 4.5-6 4.5H13c-3.5 0-5.5-1.5-6-4.5z" fill="#8a5a38"/></g>
+  </svg>
+  <div>
+   <h1>رسید<small>چک‌لیست گزارش‌دهی پژوهش: CONSORT، STROBE، PRISMA و COSMIN</small></h1>
+   <p>هر بندی که مجله خواسته را در مقاله یا پایان‌نامه‌تان پیدا کنید، تیک بزنید و صفحه‌اش را بنویسید. همه‌چیز در مرورگر خود شما می‌ماند.</p>
+  </div>
+  <div class="acts">
+   <button class="btn ghost" id="tourBtn" type="button" data-tour="main">☕ راهنما</button>
+   <button class="btn" type="button" data-go="report">گزارش PDF و Word</button>
+  </div>
+ </div>
+</header>
+<nav class="tabs" aria-label="بخش‌ها"><div class="wrap" role="tablist">
+ <button class="tab" role="tab" data-tab="intro" aria-selected="true">شروع</button>
+ <span class="grp">چک‌لیست‌ها</span>
+ <button class="tab" role="tab" data-tab="consort">CONSORT 2025 <span class="pc" id="pc-consort"></span></button>
+ <button class="tab" role="tab" data-tab="strobe">STROBE <span class="pc" id="pc-strobe"></span></button>
+ <button class="tab" role="tab" data-tab="prisma">PRISMA 2020 <span class="pc" id="pc-prisma"></span></button>
+ <button class="tab" role="tab" data-tab="cosmin">COSMIN 2.0 <span class="pc" id="pc-cosmin"></span></button>
+ <span class="grp">خروجی</span>
+ <button class="tab" role="tab" data-tab="report">گزارش نهایی</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- INTRO -->
+<section class="panel on" id="p-intro">
+ <div class="newbie noprint"><b>بار اول است؟</b><span>باریستای راهنما در یک دقیقه نشانتان می‌دهد چطور چک‌لیست را پر کنید و گزارش بگیرید.</span><button class="btn sm" data-tour="main">☕ شروع راهنما</button></div>
+ <h2>کدام چک‌لیست مال شماست؟</h2>
+ <p class="lead">چک‌لیست گزارش‌دهی فهرست چیزهایی است که خواننده و داور برای قضاوت دربارهٔ مطالعهٔ شما لازم دارد. بیشتر مجله‌ها هنگام ارسال مقاله، چک‌لیست تکمیل‌شده با شمارهٔ صفحهٔ هر بند را می‌خواهند. نوع مطالعه‌تان را انتخاب کنید تا چک‌لیست درست باز شود.</p>
+ <div class="card" id="pick"><div class="ring"></div>
+  <div class="pick">
+   <button class="pk" data-pick="consort"><span class="tag">CONSORT 2025</span><b>کارآزمایی تصادفی‌شده</b><span>شرکت‌کنندگان به‌طور تصادفی به مداخله و مقایسه‌گر تخصیص یافته‌اند.</span></button>
+   <button class="pk" data-pick="strobe:co"><span class="tag">STROBE · Cohort</span><b>مطالعهٔ همگروهی (کوهورت)</b><span>گروهی را در طول زمان پیگیری کرده‌اید تا رخداد پیامد را ببینید.</span></button>
+   <button class="pk" data-pick="strobe:cc"><span class="tag">STROBE · Case-control</span><b>مطالعهٔ مورد-شاهدی</b><span>افراد دارای پیامد (مورد) را با افراد بدون آن (شاهد) مقایسه کرده‌اید.</span></button>
+   <button class="pk" data-pick="strobe:cs"><span class="tag">STROBE · Cross-sectional</span><b>مطالعهٔ مقطعی</b><span>داده‌ها را در یک مقطع زمانی گردآوری کرده‌اید، مثل بیشتر پیمایش‌ها.</span></button>
+   <button class="pk" data-pick="prisma"><span class="tag">PRISMA 2020</span><b>مرور نظام‌مند و فراتحلیل</b><span>مطالعه‌های منتشرشده را با جست‌وجوی نظام‌مند یافته و سنتز کرده‌اید.</span></button>
+   <button class="pk" data-pick="cosmin"><span class="tag">COSMIN 2.0</span><b>روان‌سنجی و اعتباریابی پرسشنامه</b><span>روایی، پایایی یا ویژگی‌های اندازه‌گیری یک ابزار گزارش‌شده توسط بیمار (PROM) را سنجیده‌اید.</span></button>
+   <button class="pk other" data-pick="other"><span class="tag">EQUATOR</span><b>طرح دیگری دارم</b><span>کیفی، دقت تشخیصی، گزارش مورد، پروتکل و…</span></button>
+  </div>
+  <div class="answer" id="pickAns" hidden></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h3>چطور پر کنم؟</h3>
+   <ol class="steps">
+    <li>نسخهٔ نهایی مقاله یا پایان‌نامه را کنار دستتان باز کنید.</li>
+    <li>هر بند را بخوانید و جایی را که آن را گزارش کرده‌اید پیدا کنید.</li>
+    <li>وضعیت بند را بزنید و شمارهٔ صفحه یا نام بخش را بنویسید، مثلاً «ص ۶، روش‌ها».</li>
+    <li>هر جا لازم شد یادداشت بگذارید؛ مثلاً «باید فاصلهٔ اطمینان اضافه شود».</li>
+    <li>از بخش «گزارش نهایی» نسخهٔ فارسی برای استاد راهنما یا نسخهٔ انگلیسی برای مجله بگیرید.</li>
+   </ol>
+  </div>
+  <div class="card"><h3>معنی چهار وضعیت</h3>
+   <ul class="legend4">
+    <li><span class="pill ok">✓ گزارش شد</span><br>بند به‌طور کامل در متن آمده است.</li>
+    <li><span class="pill warn">◐ ناقص</span><br>بخشی از بند آمده؛ چیزی کم است.</li>
+    <li><span class="pill bad">✕ گزارش نشد</span><br>هنوز در متن نیست و باید اضافه شود.</li>
+    <li><span class="pill na">— موضوعیت ندارد</span><br>به طرح شما مربوط نیست؛ در گزارش دلیلش را بنویسید.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="card"><h3>دربارهٔ متن بندها</h3>
+  <p style="margin:0 0 8px">متن رسمی انگلیسی هر بند زیر ترجمهٔ فارسی آمده است و مرجع نهایی همان متن انگلیسی است. ترجمهٔ STROBE از ترجمهٔ فارسی منتشرشده در سایت STROBE گرفته شده است. ترجمهٔ CONSORT 2025 و PRISMA 2020 ترجمهٔ کاری هلکانو است، چون ترجمهٔ رسمی فارسی برای این نسخه‌ها پیدا نکردیم. متن کامل COSMIN 2.0 حق نشر دارد و اجازهٔ بازنشر نمی‌دهد. برای همین، کد و نام رسمی هر بند همراه با خلاصهٔ فارسی محتوای آن آمده و فرم رسمی را باید از سایت COSMIN گرفت.</p>
+  <p class="hint" style="margin:0">داده‌ها فقط در همین مرورگر ذخیره می‌شوند و به هیچ سروری فرستاده نمی‌شوند. برای جابه‌جایی بین دستگاه‌ها از «فایل پشتیبان» در بخش گزارش استفاده کنید.</p>
+ </div>
+</section>
+
+<!-- CHECKLIST PANELS (filled by script) -->
+<section class="panel" id="p-consort"></section>
+<section class="panel" id="p-strobe"></section>
+<section class="panel" id="p-prisma"></section>
+<section class="panel" id="p-cosmin"></section>
+
+<!-- REPORT -->
+<section class="panel" id="p-report">
+ <div class="noprint">
+  <h2>گزارش نهایی</h2>
+  <p class="lead">نسخهٔ فارسی برای استاد راهنما و کمیتهٔ پایان‌نامه مناسب است و فهرست کارهای باقی‌مانده را هم دارد. نسخهٔ انگلیسی همان جدول رسمی چک‌لیست با ستون شمارهٔ صفحه است که مجله‌ها هنگام ارسال مقاله می‌خواهند.</p>
+  <div class="card" id="rpCard">
+   <div class="row">
+    <label class="f">چک‌لیست<select id="rp-g"></select></label>
+    <label class="f">زبان گزارش<select id="rp-lang"><option value="fa">فارسی (برای استاد راهنما)</option><option value="en">انگلیسی (برای مجله)</option></select></label>
+    <label class="f" style="flex:1 1 280px">عنوان مقاله یا پایان‌نامه<input type="text" id="rp-title" placeholder="عنوان کامل دست‌نوشته"></label>
+   </div>
+   <div class="row" style="margin-top:10px">
+    <label class="f" style="flex:1 1 200px">نام دانشجو یا نویسنده (اختیاری)<input type="text" id="rp-who"></label>
+    <label class="f" style="flex:1 1 200px">استاد راهنما (اختیاری)<input type="text" id="rp-sup"></label>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <button class="btn" id="rp-print">چاپ یا ذخیرهٔ PDF</button>
+    <button class="btn ghost" id="rp-docx">دانلود Word</button>
+    <button class="btn ghost" id="rp-copy">کپی برای Word</button>
+    <span style="flex:1"></span>
+    <button class="btn ghost sm" id="bk-save">فایل پشتیبان</button>
+    <button class="btn ghost sm" id="bk-load">بازکردن پشتیبان</button>
+    <input type="file" id="bk-file" accept=".json,application/json" hidden>
+   </div>
+   <p class="hint" style="margin-bottom:0">در پنجرهٔ چاپ، مقصد را «Save as PDF» بگذارید. فایل Word راست‌به‌چپ است و در Word و Google Docs باز می‌شود.</p>
+  </div>
+ </div>
+ <div class="rep" id="report"></div>
+</section>
+
+</div></main>
+<a class="credit" href="../" title="هاب هلکانو">از کافهٔ <b>Healcono</b></a>
+<div id="tour" hidden><div class="shade"></div><div id="tourHi"></div><div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="th"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#c9a884" stroke-width="2" stroke-linecap="round"><path d="M18 9c-3-3 3-5 0-8"/><path d="M26 9c-3-3 3-5 0-8"/></g><path d="M36 20c7-1 8 11 1 13" fill="none" stroke="#d9c6b1" stroke-width="3.5"/><path d="M8 14h30l-3 24c-.5 4-3 6-7 6H18c-4 0-6.5-2-7-6z" fill="#f7eee3" stroke="#7a5236" stroke-width="2"/><circle cx="18" cy="26" r="2" fill="#3a2a1f"/><circle cx="28" cy="26" r="2" fill="#3a2a1f"/><path d="M19 32c2.5 2.5 6.5 2.5 9 0" fill="none" stroke="#3a2a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="30" r="1.8" fill="#e8b5a0"/><circle cx="31" cy="30" r="1.8" fill="#e8b5a0"/></svg><div style="flex:1"><small>باریستای راهنما <span id="tourN" class="tn"></span></small><b id="tourT"></b></div><button id="tourClose" type="button" aria-label="بستن راهنما">✕</button></div><p id="tourX"></p><div class="tf"><button id="tourPrev" class="btn sm ghost" type="button">قبلی</button><button id="tourNext" class="btn sm" type="button">بعدی</button></div></div></div>
+<script>
+/* ================= CHECKLIST DATA =================
+ English item text is copied from the official checklists as published by the EQUATOR Network
+ (CONSORT 2025, PRISMA 2020 + PRISMA 2020 for Abstracts: CC BY 4.0; STROBE v4 combined checklist).
+ STROBE Persian text: the official Persian translation hosted on the STROBE/EQUATOR site (2008), lightly
+ normalised (typography only). CONSORT 2025 and PRISMA 2020 Persian: Healcono working translation.
+ COSMIN 2.0: the full item text is © Amsterdam UMC and may not be reproduced, so only the official item
+ codes and names are given in English, with a Persian summary of what each item asks. */
+const S_=(en,fa,x)=>({sec:en,fa,...x}),L_=(en,fa)=>({lab:en,fa}),I_=(id,te,tf,en,fa,x)=>({id,te,tf,en,fa,...x});
+
+const G={
+consort:{
+ short:'CONSORT 2025',fa:'کارآزمایی تصادفی‌شده',
+ title_en:'CONSORT 2025 checklist of information to include when reporting a randomised trial',
+ title_fa:'چک‌لیست CONSORT 2025: اطلاعاتی که در گزارش یک کارآزمایی تصادفی‌شده باید بیاید',
+ cite:'Hopewell S, Chan AW, Collins GS, Hróbjartsson A, Moher D, Schulz KF, et al. CONSORT 2025 Statement: updated guideline for reporting randomised trials. BMJ. 2025;388:e081123.',
+ doi:'https://doi.org/10.1136/bmj-2024-081123',site:'https://www.consort-spirit.org',
+ lic:'© 2025 Hopewell et al. Open Access under the Creative Commons Attribution License (CC BY 4.0).',
+ tr:'ترجمهٔ فارسی: ترجمهٔ کاری هلکانو؛ مرجع، متن رسمی انگلیسی است.',
+ about:'نسخهٔ ۲۰۲۵ جایگزین CONSORT 2010 شده است: ۳۰ بند دارد و بخش تازهٔ «علم باز» (ثبت، پروتکل، اشتراک داده و تعارض منافع) به آن اضافه شده است. اگر کارآزمایی شما خوشه‌ای، پایلوت، عدم‌فروتری یا متقاطع است، افزونهٔ مربوط در سایت CONSORT را هم ببینید. نمودار جریان شرکت‌کنندگان (Flow diagram) هم باید همراه مقاله باشد.',
+ foot_en:['We strongly recommend reading this statement in conjunction with the CONSORT 2025 Explanation and Elaboration and/or the CONSORT 2025 Expanded Checklist for important clarifications on all the items. We also recommend reading relevant CONSORT extensions. See www.consort-spirit.org.'],
+ foot_fa:['توصیه می‌شود این چک‌لیست همراه با مقالهٔ توضیح و تشریح CONSORT 2025 (Explanation and Elaboration) یا چک‌لیست گسترش‌یافته (Expanded Checklist) خوانده شود؛ این منابع نکته‌های مهمی دربارهٔ همهٔ بندها دارند. افزونه‌های مرتبط CONSORT را هم ببینید.'],
+ rows:[
+ S_('Title and abstract','عنوان و چکیده'),
+ I_('1a','Title and structured abstract','عنوان و چکیدهٔ ساختاریافته','Identification as a randomised trial','معرفی مطالعه به‌عنوان یک کارآزمایی تصادفی‌شده'),
+ I_('1b','Title and structured abstract','عنوان و چکیدهٔ ساختاریافته','Structured summary of the trial design, methods, results, and conclusions','خلاصهٔ ساختاریافته از طرح، روش‌ها، نتایج و نتیجه‌گیری‌های کارآزمایی'),
+ S_('Open science','علم باز'),
+ I_('2','Trial registration','ثبت کارآزمایی','Name of trial registry, identifying number (with URL) and date of registration','نام سامانهٔ ثبت کارآزمایی، شمارهٔ شناسه (همراه با نشانی اینترنتی) و تاریخ ثبت'),
+ I_('3','Protocol and statistical analysis plan','پروتکل و برنامهٔ تحلیل آماری','Where the trial protocol and statistical analysis plan can be accessed','جایی که می‌توان به پروتکل کارآزمایی و برنامهٔ تحلیل آماری دسترسی داشت'),
+ I_('4','Data sharing','اشتراک‌گذاری داده‌ها','Where and how the individual de-identified participant data (including data dictionary), statistical code and any other materials can be accessed','جا و شیوهٔ دسترسی به داده‌های فردیِ بی‌نام‌شدهٔ شرکت‌کنندگان (شامل فرهنگ داده‌ها)، کد آماری و هر مادهٔ دیگر'),
+ I_('5a','Funding and conflicts of interest','تأمین مالی و تعارض منافع','Sources of funding and other support (e.g., supply of drugs), and role of funders in the design, conduct, analysis and reporting of the trial','منابع تأمین مالی و سایر حمایت‌ها (مثلاً تأمین دارو) و نقش حامیان مالی در طراحی، اجرا، تحلیل و گزارش کارآزمایی'),
+ I_('5b','Funding and conflicts of interest','تأمین مالی و تعارض منافع','Financial and other conflicts of interest of the manuscript authors','تعارض منافع مالی و غیرمالی نویسندگان مقاله'),
+ S_('Introduction','مقدمه'),
+ I_('6','Background and rationale','پیشینه و منطق','Scientific background and rationale','پیشینهٔ علمی و منطق انجام مطالعه'),
+ I_('7','Objectives','اهداف','Specific objectives related to benefits and harms','اهداف اختصاصی مرتبط با فواید و آسیب‌ها'),
+ S_('Methods','روش‌ها'),
+ I_('8','Patient and public involvement','مشارکت بیماران و عموم مردم','Details of patient or public involvement in the design, conduct and reporting of the trial','جزئیات مشارکت بیماران یا عموم مردم در طراحی، اجرا و گزارش کارآزمایی'),
+ I_('9','Trial design','طرح کارآزمایی','Description of trial design including type of trial (e.g., parallel group, crossover), allocation ratio, and framework (e.g., superiority, equivalence, non-inferiority, exploratory)','توصیف طرح کارآزمایی شامل نوع آن (مثلاً گروه‌های موازی، متقاطع)، نسبت تخصیص و چارچوب (مثلاً برتری، هم‌ارزی، عدم‌فروتری، اکتشافی)'),
+ I_('10','Changes to trial protocol','تغییرات پروتکل','Important changes to the trial after it commenced including any outcomes or analyses that were not prespecified, with reason','تغییرات مهم کارآزمایی پس از آغاز آن، از جمله هر پیامد یا تحلیلی که از پیش تعیین نشده بود، همراه با دلیل'),
+ I_('11','Trial setting','محیط کارآزمایی','Settings (e.g., community, hospital) and locations (e.g., countries, sites) where the trial was conducted','محیط‌ها (مثلاً جامعه، بیمارستان) و مکان‌هایی (مثلاً کشورها، مراکز) که کارآزمایی در آن‌ها انجام شد'),
+ I_('12a','Eligibility criteria','معیارهای واجد شرایط بودن','Eligibility criteria for participants','معیارهای واجد شرایط بودن شرکت‌کنندگان'),
+ I_('12b','Eligibility criteria','معیارهای واجد شرایط بودن','If applicable, eligibility criteria for sites and for individuals delivering the interventions (e.g., surgeons, physiotherapists)','در صورت کاربرد، معیارهای واجد شرایط بودن مراکز و افرادی که مداخله‌ها را ارائه می‌کنند (مثلاً جراحان، فیزیوتراپیست‌ها)'),
+ I_('13','Intervention and comparator','مداخله و مقایسه‌گر','Intervention and comparator with sufficient details to allow replication. If relevant, where additional materials describing the intervention and comparator (e.g., intervention manual) can be accessed','مداخله و مقایسه‌گر با جزئیات کافی برای امکان تکرار. در صورت لزوم، جایی که مواد تکمیلیِ توصیف‌کنندهٔ مداخله و مقایسه‌گر (مثلاً راهنمای اجرای مداخله) در دسترس است'),
+ I_('14','Outcomes','پیامدها','Pre-specified primary and secondary outcomes, including the specific measurement variable (e.g., systolic blood pressure), analysis metric (e.g., change from baseline, final value, time to event), method of aggregation (e.g., median, proportion), and time point for each outcome','پیامدهای اولیه و ثانویهٔ از پیش تعیین‌شده، شامل متغیر اندازه‌گیری مشخص (مثلاً فشار خون سیستولیک)، شاخص تحلیل (مثلاً تغییر نسبت به خط پایه، مقدار نهایی، زمان تا رخداد)، روش تجمیع (مثلاً میانه، نسبت) و زمان اندازه‌گیری هر پیامد'),
+ I_('15','Harms','آسیب‌ها','How harms were defined and assessed (e.g., systematically, non-systematically)','چگونگی تعریف و ارزیابی آسیب‌ها (مثلاً به‌صورت نظام‌مند یا غیرنظام‌مند)'),
+ I_('16a','Sample size','حجم نمونه','How sample size was determined, including all assumptions supporting the sample size calculation','چگونگی تعیین حجم نمونه، شامل همهٔ فرض‌های پشتیبان محاسبهٔ حجم نمونه'),
+ I_('16b','Sample size','حجم نمونه','Explanation of any interim analyses and stopping guidelines','توضیح هرگونه تحلیل میانی و قواعد توقف'),
+ L_('Randomisation:','تصادفی‌سازی:'),
+ I_('17a','Sequence generation','تولید توالی','Who generated the random allocation sequence and the method used','چه کسی توالی تخصیص تصادفی را تولید کرد و با چه روشی',{ind:1}),
+ I_('17b','Sequence generation','تولید توالی','Type of randomisation and details of any restriction (e.g., stratification, blocking and block size)','نوع تصادفی‌سازی و جزئیات هرگونه محدودسازی (مثلاً طبقه‌بندی، بلوک‌بندی و اندازهٔ بلوک)',{ind:1}),
+ I_('18','Allocation concealment mechanism','سازوکار پنهان‌سازی تخصیص','Mechanism used to implement the random allocation sequence (e.g., central computer/telephone; sequentially numbered, opaque, sealed containers), describing any steps to conceal the sequence until interventions were assigned','سازوکار اجرای توالی تخصیص تصادفی (مثلاً رایانه یا تلفن مرکزی؛ ظرف‌های مات، مهروموم‌شده و با شمارهٔ پیاپی)، همراه با توصیف گام‌هایی که توالی را تا زمان تخصیص مداخله‌ها پنهان نگه داشت',{ind:1}),
+ I_('19','Implementation','اجرا','Whether the personnel who enrolled and those who assigned participants to the interventions had access to the random allocation sequence','آیا کارکنانی که شرکت‌کنندگان را وارد مطالعه کردند و کسانی که آن‌ها را به مداخله‌ها تخصیص دادند به توالی تخصیص تصادفی دسترسی داشتند یا نه',{ind:1}),
+ I_('20a','Blinding','کورسازی','Who was blinded after assignment to interventions (e.g., participants, care providers, outcome assessors, data analysts)','چه کسانی پس از تخصیص به مداخله‌ها کورسازی شدند (مثلاً شرکت‌کنندگان، ارائه‌دهندگان مراقبت، ارزیابان پیامد، تحلیلگران داده)'),
+ I_('20b','Blinding','کورسازی','If blinded, how blinding was achieved and description of the similarity of interventions','در صورت کورسازی، چگونگی انجام آن و توصیف شباهت مداخله‌ها'),
+ I_('21a','Statistical methods','روش‌های آماری','Statistical methods used to compare groups for primary and secondary outcomes, including harms','روش‌های آماری به‌کاررفته برای مقایسهٔ گروه‌ها در پیامدهای اولیه و ثانویه، از جمله آسیب‌ها'),
+ I_('21b','Statistical methods','روش‌های آماری','Definition of who is included in each analysis (e.g., all randomised participants), and in which group','تعریف اینکه چه کسانی در هر تحلیل وارد شده‌اند (مثلاً همهٔ شرکت‌کنندگان تصادفی‌شده) و در کدام گروه'),
+ I_('21c','Statistical methods','روش‌های آماری','How missing data were handled in the analysis','چگونگی برخورد با داده‌های گمشده در تحلیل'),
+ I_('21d','Statistical methods','روش‌های آماری','Methods for any additional analyses (e.g., subgroup and sensitivity analyses), distinguishing prespecified from post-hoc','روش‌های هر تحلیل اضافی (مثلاً تحلیل زیرگروه و حساسیت)، با تفکیک تحلیل‌های از پیش تعیین‌شده از تحلیل‌های پسینی (post-hoc)'),
+ S_('Results','نتایج'),
+ I_('22a','Participant flow, including flow diagram','جریان شرکت‌کنندگان، شامل نمودار جریان','For each group, the numbers of participants who were randomly assigned, received intended intervention, and were analysed for the primary outcome','برای هر گروه، تعداد شرکت‌کنندگانی که به‌طور تصادفی تخصیص یافتند، مداخلهٔ مورد نظر را دریافت کردند و برای پیامد اولیه تحلیل شدند'),
+ I_('22b','Participant flow, including flow diagram','جریان شرکت‌کنندگان، شامل نمودار جریان','For each group, losses and exclusions after randomisation, together with reasons','برای هر گروه، ریزش‌ها و خروج‌ها پس از تصادفی‌سازی، همراه با دلایل'),
+ I_('23a','Recruitment','جذب شرکت‌کنندگان','Dates defining the periods of recruitment and follow-up for outcomes of benefits and harms','تاریخ‌هایی که دوره‌های جذب و پیگیری پیامدهای فواید و آسیب‌ها را مشخص می‌کنند'),
+ I_('23b','Recruitment','جذب شرکت‌کنندگان','If relevant, why the trial ended or was stopped','در صورت لزوم، دلیل پایان یافتن یا متوقف شدن کارآزمایی'),
+ I_('24a','Intervention and comparator delivery','اجرای مداخله و مقایسه‌گر','Intervention and comparator as they were actually administered (e.g., where appropriate, who delivered the intervention/comparator, how participants adhered, whether they were delivered as intended [fidelity])','مداخله و مقایسه‌گر آن‌گونه که در عمل اجرا شدند (مثلاً در صورت لزوم، چه کسی مداخله یا مقایسه‌گر را ارائه کرد، پایبندی شرکت‌کنندگان چگونه بود و آیا مطابق برنامه اجرا شدند [وفاداری به اجرا])'),
+ I_('24b','Intervention and comparator delivery','اجرای مداخله و مقایسه‌گر','Concomitant care received during the trial for each group','مراقبت‌های همزمانی که هر گروه در طول کارآزمایی دریافت کرد'),
+ I_('25','Baseline data','داده‌های پایه','A table showing baseline demographic and clinical characteristics for each group','جدولی از ویژگی‌های جمعیت‌شناختی و بالینی پایهٔ هر گروه'),
+ I_('26','Numbers analysed, outcomes and estimation','تعداد تحلیل‌شده، پیامدها و برآورد','For each primary and secondary outcome, by group:\n• the number of participants included in the analysis\n• the number of participants with available data at the outcome time point\n• result for each group, and the estimated effect size and its precision (such as 95% confidence interval)\n• for binary outcomes, presentation of both absolute and relative effect size','برای هر پیامد اولیه و ثانویه، به تفکیک گروه:\n• تعداد شرکت‌کنندگانی که در تحلیل وارد شدند\n• تعداد شرکت‌کنندگانی که در زمان اندازه‌گیری پیامد داده داشتند\n• نتیجهٔ هر گروه و اندازهٔ اثر برآوردشده همراه با دقت آن (مانند فاصلهٔ اطمینان ۹۵٪)\n• برای پیامدهای دوحالتی، ارائهٔ هر دو اندازهٔ اثر مطلق و نسبی'),
+ I_('27','Harms','آسیب‌ها','All harms or unintended events in each group','همهٔ آسیب‌ها یا رخدادهای ناخواسته در هر گروه'),
+ I_('28','Ancillary analyses','تحلیل‌های جانبی','Any other analyses performed, including subgroup and sensitivity analyses, distinguishing pre-specified from post-hoc','هر تحلیل دیگری که انجام شد، از جمله تحلیل زیرگروه و حساسیت، با تفکیک تحلیل‌های از پیش تعیین‌شده از پسینی'),
+ S_('Discussion','بحث'),
+ I_('29','Interpretation','تفسیر','Interpretation consistent with results, balancing benefits and harms, and considering other relevant evidence','تفسیری سازگار با نتایج که فواید و آسیب‌ها را در برابر هم می‌سنجد و سایر شواهد مرتبط را در نظر می‌گیرد'),
+ I_('30','Limitations','محدودیت‌ها','Trial limitations, addressing sources of potential bias, imprecision, generalisability, and, if relevant, multiplicity of analyses','محدودیت‌های کارآزمایی، با پرداختن به منابع سوگیری احتمالی، عدم دقت، تعمیم‌پذیری و در صورت لزوم، تعدد تحلیل‌ها')
+ ]},
+
+strobe:{
+ short:'STROBE',fa:'مطالعه‌های مشاهده‌ای',
+ title_en:'STROBE Statement—Checklist of items that should be included in reports of observational studies',
+ title_fa:'بیانیهٔ STROBE: چک‌لیست مواردی که توصیه می‌شود در گزارش مطالعات مشاهده‌ای آورده شوند',
+ cite:'von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP; STROBE Initiative. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. Lancet. 2007;370(9596):1453–1457.',
+ doi:'https://doi.org/10.1016/S0140-6736(07)61602-X',site:'https://www.strobe-statement.org',
+ lic:'STROBE checklist v4 (combined), as distributed by the STROBE Initiative and the EQUATOR Network.',
+ tr:'ترجمهٔ فارسی: برگرفته از ترجمهٔ فارسی رسمی چک‌لیست STROBE که در سایت STROBE منتشر شده است (فقط حروف‌نگاری یکدست شده است).',
+ about:'چک‌لیست STROBE (نسخهٔ ۴، ۲۰۰۷) هنوز نسخهٔ جاری است. ۲۲ بند دارد و چند بند برای هر طرح متن جداگانه دارد؛ طرح مطالعه‌تان را انتخاب کنید تا فقط متن مربوط به آن دیده شود. بندهای ستاره‌دار (*) را برای موردها و شاهدها، یا گروه‌های مواجهه‌یافته و نیافته، جداگانه گزارش کنید.',
+ foot_en:['*Give information separately for cases and controls in case-control studies and, if applicable, for exposed and unexposed groups in cohort and cross-sectional studies.','Note: An Explanation and Elaboration article discusses each checklist item and gives methodological background and published examples of transparent reporting. The STROBE checklist is best used in conjunction with this article (freely available on the Web sites of PLoS Medicine, Annals of Internal Medicine, and Epidemiology). Information on the STROBE Initiative is available at www.strobe-statement.org.'],
+ foot_fa:['* اطلاعات را به شکل جداگانه برای موردها و شاهدها در مطالعات مورد-شاهدی، و در صورت وجود، برای مواجهه‌یافته‌ها و نیافته‌ها در مطالعات همگروهی و مقطعی ارائه دهید.','توضیح: مقاله‌ای توصیفی و تفصیلی (Explanation and Elaboration) دربارهٔ هر یک از بندهای این چک‌لیست بحث کرده و پیشینهٔ روش‌شناختی و نمونه‌هایی از گزارش‌دهی شفاف را آورده است. استفاده از این مقاله در کنار چک‌لیست STROBE بهترین نتیجه را دارد.'],
+ rows:[
+ S_('Title and abstract','عنوان و چکیده'),
+ I_('1a','Title and abstract','عنوان و چکیده','Indicate the study’s design with a commonly used term in the title or the abstract','با استفاده از واژه‌های متداول، به نوع مطالعه در عنوان یا چکیده اشاره نمایید'),
+ I_('1b','Title and abstract','عنوان و چکیده','Provide in the abstract an informative and balanced summary of what was done and what was found','در قسمت چکیده، خلاصه‌ای مفید و متوازن از آنچه انجام شده و آنچه به‌دست آمده ارائه دهید'),
+ S_('Introduction','مقدمه'),
+ I_('2','Background/rationale','پیش‌زمینه/استدلال انتخاب موضوع','Explain the scientific background and rationale for the investigation being reported','پیشینهٔ علمی و استدلال برای انجام مطالعهٔ حاضر را شرح دهید'),
+ I_('3','Objectives','اهداف','State specific objectives, including any prespecified hypotheses','اهداف اختصاصی مطالعه، مشتمل بر فرضیات از پیش تعیین‌شده را بیان نمایید'),
+ S_('Methods','روش‌ها'),
+ I_('4','Study design','نوع مطالعه','Present key elements of study design early in the paper','اجزای کلیدی نوع مطالعه را در قسمت‌های ابتدایی مقاله ارائه دهید'),
+ I_('5','Setting','محیط (زمان و مکان) پژوهش','Describe the setting, locations, and relevant dates, including periods of recruitment, exposure, follow-up, and data collection','بستر اجرای مطالعه (setting)، مکان(ها) و تاریخ‌های مرتبط، مشتمل بر مدت زمان(های) نمونه‌گیری، مواجهه، پیگیری و جمع‌آوری داده‌ها را توصیف کنید'),
+ I_('6a','Participants','شرکت‌کنندگان در مطالعه',
+  {co:'Give the eligibility criteria, and the sources and methods of selection of participants. Describe methods of follow-up',cc:'Give the eligibility criteria, and the sources and methods of case ascertainment and control selection. Give the rationale for the choice of cases and controls',cs:'Give the eligibility criteria, and the sources and methods of selection of participants'},
+  {co:'معیارهای ورود، منابع و روش‌های انتخاب شرکت‌کنندگان را بیان کنید. روش‌های پیگیری را توضیح دهید',cc:'معیارهای ورود، منابع و روش‌های تعیین موردها و انتخاب شاهدها را بیان کنید. منطق انتخاب موردها و شاهدها را توضیح دهید',cs:'معیارهای ورود، منابع و روش‌های انتخاب شرکت‌کنندگان را بیان کنید'}),
+ I_('6b','Participants','شرکت‌کنندگان در مطالعه',
+  {co:'For matched studies, give matching criteria and number of exposed and unexposed',cc:'For matched studies, give matching criteria and the number of controls per case'},
+  {co:'برای مطالعات همسان‌شده، معیارهای همسان‌سازی و تعداد افراد مواجهه‌یافته و نیافته را ارائه دهید',cc:'برای مطالعات همسان‌شده، معیارهای همسان‌سازی و تعداد شاهد به ازای هر مورد را ارائه دهید'}),
+ I_('7','Variables','متغیرها','Clearly define all outcomes, exposures, predictors, potential confounders, and effect modifiers. Give diagnostic criteria, if applicable','به شکلی واضح تمامی پیامدها، مواجهه‌ها، فاکتورهای پیش‌بینی‌کننده، مخدوش‌کننده‌های احتمالی و تعدیل‌کننده‌های اثر را تعریف کنید. در صورت وجود، معیارهای تشخیصی را ارائه دهید'),
+ I_('8','Data sources/ measurement','منابع داده‌ها/اندازه‌گیری','For each variable of interest, give sources of data and details of methods of assessment (measurement). Describe comparability of assessment methods if there is more than one group','برای هر یک از متغیرهای مورد مطالعه، منابع جمع‌آوری داده‌ها و روش‌های ارزیابی (اندازه‌گیری) را بیان کنید. در صورت وجود بیش از یک گروه، یکسان بودن روش‌های ارزیابی را توضیح دهید',{star:1}),
+ I_('9','Bias','سوگیری','Describe any efforts to address potential sources of bias','هرگونه تلاش برای برخورد با منابع احتمالی سوگیری را توصیف کنید'),
+ I_('10','Study size','حجم نمونه','Explain how the study size was arrived at','توضیح دهید که چگونه به این حجم نمونه رسیده‌اید'),
+ I_('11','Quantitative variables','متغیرهای کمی','Explain how quantitative variables were handled in the analyses. If applicable, describe which groupings were chosen and why','روش برخورد با متغیرهای کمی در تحلیل‌ها را توضیح دهید. در صورت وجود، شرح دهید که از چه گروه‌بندی‌هایی استفاده شده است و چرا'),
+ I_('12a','Statistical methods','روش‌های آماری','Describe all statistical methods, including those used to control for confounding','تمام روش‌های آماری، از جمله روش‌های به‌کارگرفته‌شده برای حذف اثرات مخدوش‌کنندگی را توصیف کنید'),
+ I_('12b','Statistical methods','روش‌های آماری','Describe any methods used to examine subgroups and interactions','روش‌های به‌کاررفته برای بررسی زیرگروه‌ها و اثرات متقابل را توصیف کنید'),
+ I_('12c','Statistical methods','روش‌های آماری','Explain how missing data were addressed','روش برخورد با داده‌های ناقص (missing) را شرح دهید'),
+ I_('12d','Statistical methods','روش‌های آماری',
+  {co:'If applicable, explain how loss to follow-up was addressed',cc:'If applicable, explain how matching of cases and controls was addressed',cs:'If applicable, describe analytical methods taking account of sampling strategy'},
+  {co:'در صورت وجود، روش برخورد با موارد پیگیری ناقص (loss to follow-up) را شرح دهید',cc:'در صورت وجود، روش برخورد با همسان‌سازی موردها و شاهدها را شرح دهید',cs:'در صورت وجود، تحلیل‌هایی را که با در نظر گرفتن روش نمونه‌گیری انجام شده‌اند توصیف کنید'}),
+ I_('12e','Statistical methods','روش‌های آماری','Describe any sensitivity analyses','هرگونه تحلیل حساسیت انجام‌شده را توصیف کنید'),
+ S_('Results','نتایج'),
+ I_('13a','Participants','شرکت‌کنندگان','Report numbers of individuals at each stage of study—eg numbers potentially eligible, examined for eligibility, confirmed eligible, included in the study, completing follow-up, and analysed','تعداد افراد در هر مرحله از مطالعه را گزارش نمایید؛ به عنوان مثال تعداد افرادی که به‌صورت بالقوه واجد شرایط بودند، به این منظور بررسی شدند، شرایطشان تأیید شد، وارد مطالعه شدند، دورهٔ پیگیری را به اتمام رساندند و مورد تحلیل قرار گرفتند',{star:1}),
+ I_('13b','Participants','شرکت‌کنندگان','Give reasons for non-participation at each stage','در هر مرحله دلایل عدم مشارکت را ارائه دهید',{star:1}),
+ I_('13c','Participants','شرکت‌کنندگان','Consider use of a flow diagram','استفاده از یک نمودار گردش کار را در نظر داشته باشید',{star:1}),
+ I_('14a','Descriptive data','داده‌های توصیفی','Give characteristics of study participants (eg demographic, clinical, social) and information on exposures and potential confounders','ویژگی‌های شرکت‌کنندگان (مانند ویژگی‌های جمعیت‌شناختی، بالینی و اجتماعی) و اطلاعات مربوط به مواجهه‌ها و مخدوش‌کننده‌های احتمالی را ذکر نمایید',{star:1}),
+ I_('14b','Descriptive data','داده‌های توصیفی','Indicate number of participants with missing data for each variable of interest','برای هر یک از متغیرهای مورد مطالعه، به تعداد شرکت‌کنندگانی که داده‌های ناقص دارند اشاره کنید',{star:1}),
+ I_('14c','Descriptive data','داده‌های توصیفی',{co:'Summarise follow-up time (eg, average and total amount)'},{co:'طول مدت پیگیری را خلاصه کنید (مثلاً به‌صورت مقادیر متوسط و کلی)'},{star:1}),
+ I_('15','Outcome data','داده‌های پیامد',
+  {co:'Report numbers of outcome events or summary measures over time',cc:'Report numbers in each exposure category, or summary measures of exposure',cs:'Report numbers of outcome events or summary measures'},
+  {co:'تعداد رویدادهای پیامد یا اندازه‌های خلاصه‌شدهٔ آن را در طول زمان گزارش کنید',cc:'تعداد در هر یک از گروه‌های مواجهه یا اندازه‌های خلاصه‌شدهٔ مواجهه را گزارش کنید',cs:'تعداد رویدادهای پیامد یا اندازه‌های خلاصه‌شدهٔ آن را گزارش کنید'},{star:1}),
+ I_('16a','Main results','نتایج اصلی','Give unadjusted estimates and, if applicable, confounder-adjusted estimates and their precision (eg, 95% confidence interval). Make clear which confounders were adjusted for and why they were included','برآوردهای خام و در صورت وجود، برآوردهای تصحیح‌شده برای مخدوش‌کننده‌ها و دقت آن‌ها (مانند حدود اطمینان ۹۵٪) را ارائه دهید. مشخص کنید که برای کدام مخدوش‌کننده‌ها تصحیح صورت گرفته است و دلیل انتخاب آن‌ها چیست'),
+ I_('16b','Main results','نتایج اصلی','Report category boundaries when continuous variables were categorized','در صورت گروه‌بندی متغیرهای پیوسته، کرانه‌های گروه‌بندی را گزارش کنید'),
+ I_('16c','Main results','نتایج اصلی','If relevant, consider translating estimates of relative risk into absolute risk for a meaningful time period','در صورت امکان، برای یک دورهٔ زمانی معنادار، برآوردهای خطر نسبی را به‌صورت خطر مطلق نیز ارائه نمایید'),
+ I_('17','Other analyses','سایر تحلیل‌ها','Report other analyses done—eg analyses of subgroups and interactions, and sensitivity analyses','سایر تحلیل‌هایی را که انجام شده گزارش کنید؛ مانند تحلیل زیرگروه‌ها و اثرات متقابل، و تحلیل‌های حساسیت'),
+ S_('Discussion','بحث'),
+ I_('18','Key results','نتایج کلیدی','Summarise key results with reference to study objectives','ضمن اشاره به اهداف مطالعه، یافته‌های مهم و کلیدی را خلاصه نمایید'),
+ I_('19','Limitations','محدودیت‌ها','Discuss limitations of the study, taking into account sources of potential bias or imprecision. Discuss both direction and magnitude of any potential bias','محدودیت‌های مطالعه را با در نظر گرفتن منابع احتمالی سوگیری یا کاهش دقت مطرح نمایید. دربارهٔ جهت و مقدار سوگیری‌های احتمالی بحث کنید'),
+ I_('20','Interpretation','تفسیر','Give a cautious overall interpretation of results considering objectives, limitations, multiplicity of analyses, results from similar studies, and other relevant evidence','با در نظر گرفتن اهداف، محدودیت‌ها، تعدد تحلیل‌های آماری، نتایج مطالعات مشابه و سایر شواهد مرتبط، تفسیری کلی و محتاطانه از نتایج ارائه دهید'),
+ I_('21','Generalisability','تعمیم‌پذیری','Discuss the generalisability (external validity) of the study results','دربارهٔ تعمیم‌پذیری (روایی بیرونی) نتایج مطالعه بحث کنید'),
+ S_('Other information','سایر اطلاعات'),
+ I_('22','Funding','تأمین بودجه','Give the source of funding and the role of the funders for the present study and, if applicable, for the original study on which the present article is based','منبع تأمین بودجه و نقش تأمین‌کنندگان مالی را در مطالعهٔ حاضر و در صورت وجود، در مطالعهٔ اولیه‌ای که این مقاله بر اساس آن تهیه شده است، ارائه کنید')
+ ]},
+
+prisma:{
+ short:'PRISMA 2020',fa:'مرور نظام‌مند',
+ title_en:'PRISMA 2020 Checklist',
+ title_fa:'چک‌لیست PRISMA 2020 برای گزارش مرورهای نظام‌مند',
+ cite:'Page MJ, McKenzie JE, Bossuyt PM, Boutron I, Hoffmann TC, Mulrow CD, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ. 2021;372:n71.',
+ doi:'https://doi.org/10.1136/bmj.n71',site:'https://www.prisma-statement.org',
+ lic:'This work is licensed under CC BY 4.0.',
+ tr:'ترجمهٔ فارسی: ترجمهٔ کاری هلکانو؛ مرجع، متن رسمی انگلیسی است.',
+ about:'PRISMA 2020 نسخهٔ جاری است و ۲۷ بند دارد. بند ۲ (چکیده) چک‌لیست جداگانهٔ ۱۲بندی دارد که می‌توانید همین‌جا اضافه کنید. نمودار جریان PRISMA 2020 هم باید در مقاله باشد. برای مرور حیطه‌ای (scoping) از PRISMA-ScR و برای پروتکل از PRISMA-P استفاده کنید.',
+ foot_en:[],foot_fa:[],
+ rows:[
+ S_('PRISMA 2020 for Abstracts','PRISMA 2020 برای چکیده',{abs:1}),
+ I_('A1','Title','عنوان','Identify the report as a systematic review.','گزارش را به‌عنوان یک مرور نظام‌مند معرفی کنید.',{abs:1}),
+ I_('A2','Objectives','اهداف','Provide an explicit statement of the main objective(s) or question(s) the review addresses.','بیانی صریح از هدف(ها) یا پرسش(های) اصلی مرور ارائه دهید.',{abs:1}),
+ I_('A3','Eligibility criteria','معیارهای واجد شرایط بودن','Specify the inclusion and exclusion criteria for the review.','معیارهای ورود و خروج مرور را مشخص کنید.',{abs:1}),
+ I_('A4','Information sources','منابع اطلاعاتی','Specify the information sources (e.g. databases, registers) used to identify studies and the date when each was last searched.','منابع اطلاعاتی (مثلاً پایگاه‌های داده، سامانه‌های ثبت) را که برای یافتن مطالعات به کار رفت و تاریخ آخرین جست‌وجوی هر یک را مشخص کنید.',{abs:1}),
+ I_('A5','Risk of bias','خطر سوگیری','Specify the methods used to assess risk of bias in the included studies.','روش‌های ارزیابی خطر سوگیری در مطالعات واردشده را مشخص کنید.',{abs:1}),
+ I_('A6','Synthesis of results','سنتز نتایج','Specify the methods used to present and synthesise results.','روش‌های ارائه و سنتز نتایج را مشخص کنید.',{abs:1}),
+ I_('A7','Included studies','مطالعات واردشده','Give the total number of included studies and participants and summarise relevant characteristics of studies.','تعداد کل مطالعات و شرکت‌کنندگان واردشده را بنویسید و ویژگی‌های مرتبط مطالعات را خلاصه کنید.',{abs:1}),
+ I_('A8','Synthesis of results','سنتز نتایج','Present results for main outcomes, preferably indicating the number of included studies and participants for each. If meta-analysis was done, report the summary estimate and confidence/credible interval. If comparing groups, indicate the direction of the effect (i.e. which group is favoured).','نتایج پیامدهای اصلی را ارائه کنید، ترجیحاً با ذکر تعداد مطالعات و شرکت‌کنندگان هر یک. اگر فراتحلیل انجام شد، برآورد خلاصه و فاصلهٔ اطمینان یا باورپذیری را گزارش کنید. اگر گروه‌ها مقایسه می‌شوند، جهت اثر را مشخص کنید (یعنی کدام گروه برتری دارد).',{abs:1}),
+ I_('A9','Limitations of evidence','محدودیت‌های شواهد','Provide a brief summary of the limitations of the evidence included in the review (e.g. study risk of bias, inconsistency and imprecision).','خلاصه‌ای کوتاه از محدودیت‌های شواهد واردشده در مرور ارائه کنید (مثلاً خطر سوگیری مطالعات، ناهمسانی و عدم دقت).',{abs:1}),
+ I_('A10','Interpretation','تفسیر','Provide a general interpretation of the results and important implications.','تفسیری کلی از نتایج و پیامدهای مهم آن ارائه کنید.',{abs:1}),
+ I_('A11','Funding','تأمین مالی','Specify the primary source of funding for the review.','منبع اصلی تأمین مالی مرور را مشخص کنید.',{abs:1}),
+ I_('A12','Registration','ثبت','Provide the register name and registration number.','نام سامانهٔ ثبت و شمارهٔ ثبت را ارائه کنید.',{abs:1}),
+ S_('Title','عنوان'),
+ I_('1','Title','عنوان','Identify the report as a systematic review.','گزارش را به‌عنوان یک مرور نظام‌مند معرفی کنید.'),
+ S_('Abstract','چکیده'),
+ I_('2','Abstract','چکیده','See the PRISMA 2020 for Abstracts checklist.','به چک‌لیست PRISMA 2020 برای چکیده‌ها مراجعه کنید (می‌توانید آن را با گزینهٔ بالای صفحه به همین چک‌لیست اضافه کنید).'),
+ S_('Introduction','مقدمه'),
+ I_('3','Rationale','منطق','Describe the rationale for the review in the context of existing knowledge.','منطق انجام مرور را در بستر دانش موجود شرح دهید.'),
+ I_('4','Objectives','اهداف','Provide an explicit statement of the objective(s) or question(s) the review addresses.','بیانی صریح از هدف(ها) یا پرسش(های) مرور ارائه دهید.'),
+ S_('Methods','روش‌ها'),
+ I_('5','Eligibility criteria','معیارهای واجد شرایط بودن','Specify the inclusion and exclusion criteria for the review and how studies were grouped for the syntheses.','معیارهای ورود و خروج مرور و چگونگی گروه‌بندی مطالعات برای سنتزها را مشخص کنید.'),
+ I_('6','Information sources','منابع اطلاعاتی','Specify all databases, registers, websites, organisations, reference lists and other sources searched or consulted to identify studies. Specify the date when each source was last searched or consulted.','همهٔ پایگاه‌های داده، سامانه‌های ثبت، وب‌سایت‌ها، سازمان‌ها، فهرست منابع و سایر منابعی را که برای یافتن مطالعات جست‌وجو یا بررسی شدند مشخص کنید. تاریخ آخرین جست‌وجو یا بررسی هر منبع را بنویسید.'),
+ I_('7','Search strategy','راهبرد جست‌وجو','Present the full search strategies for all databases, registers and websites, including any filters and limits used.','راهبرد کامل جست‌وجو را برای همهٔ پایگاه‌ها، سامانه‌های ثبت و وب‌سایت‌ها، همراه با هر فیلتر و محدودیت به‌کاررفته ارائه دهید.'),
+ I_('8','Selection process','فرایند انتخاب','Specify the methods used to decide whether a study met the inclusion criteria of the review, including how many reviewers screened each record and each report retrieved, whether they worked independently, and if applicable, details of automation tools used in the process.','روش‌های تصمیم‌گیری دربارهٔ احراز معیارهای ورود را مشخص کنید، از جمله اینکه چند داور هر رکورد و هر گزارش بازیابی‌شده را غربال کردند، آیا مستقل کار کردند، و در صورت کاربرد، جزئیات ابزارهای خودکارسازی به‌کاررفته.'),
+ I_('9','Data collection process','فرایند گردآوری داده‌ها','Specify the methods used to collect data from reports, including how many reviewers collected data from each report, whether they worked independently, any processes for obtaining or confirming data from study investigators, and if applicable, details of automation tools used in the process.','روش‌های گردآوری داده از گزارش‌ها را مشخص کنید، از جمله اینکه چند داور از هر گزارش داده گردآوری کردند، آیا مستقل کار کردند، هر فرایند دریافت یا تأیید داده از پژوهشگران مطالعات، و در صورت کاربرد، جزئیات ابزارهای خودکارسازی.'),
+ I_('10a','Data items','اقلام داده','List and define all outcomes for which data were sought. Specify whether all results that were compatible with each outcome domain in each study were sought (e.g. for all measures, time points, analyses), and if not, the methods used to decide which results to collect.','همهٔ پیامدهایی را که برایشان داده جست‌وجو شد فهرست و تعریف کنید. مشخص کنید آیا همهٔ نتایج سازگار با هر حوزهٔ پیامد در هر مطالعه جست‌وجو شد (مثلاً برای همهٔ سنجه‌ها، زمان‌ها و تحلیل‌ها) و اگر نه، با چه روشی تصمیم گرفتید کدام نتایج گردآوری شوند.'),
+ I_('10b','Data items','اقلام داده','List and define all other variables for which data were sought (e.g. participant and intervention characteristics, funding sources). Describe any assumptions made about any missing or unclear information.','همهٔ متغیرهای دیگری را که برایشان داده جست‌وجو شد فهرست و تعریف کنید (مثلاً ویژگی‌های شرکت‌کنندگان و مداخله، منابع مالی). هر فرضی را که دربارهٔ اطلاعات گمشده یا نامشخص در نظر گرفتید توصیف کنید.'),
+ I_('11','Study risk of bias assessment','ارزیابی خطر سوگیری مطالعات','Specify the methods used to assess risk of bias in the included studies, including details of the tool(s) used, how many reviewers assessed each study and whether they worked independently, and if applicable, details of automation tools used in the process.','روش‌های ارزیابی خطر سوگیری در مطالعات واردشده را مشخص کنید، شامل جزئیات ابزار(های) به‌کاررفته، تعداد داورانی که هر مطالعه را ارزیابی کردند و اینکه آیا مستقل کار کردند، و در صورت کاربرد، جزئیات ابزارهای خودکارسازی.'),
+ I_('12','Effect measures','سنجه‌های اثر','Specify for each outcome the effect measure(s) (e.g. risk ratio, mean difference) used in the synthesis or presentation of results.','برای هر پیامد، سنجه(های) اثری را که در سنتز یا ارائهٔ نتایج به کار رفت مشخص کنید (مثلاً نسبت خطر، تفاوت میانگین).'),
+ I_('13a','Synthesis methods','روش‌های سنتز','Describe the processes used to decide which studies were eligible for each synthesis (e.g. tabulating the study intervention characteristics and comparing against the planned groups for each synthesis (item #5)).','فرایند تصمیم‌گیری دربارهٔ اینکه کدام مطالعات برای هر سنتز واجد شرایط بودند توصیف کنید (مثلاً جدول‌بندی ویژگی‌های مداخلهٔ مطالعات و مقایسهٔ آن با گروه‌های برنامه‌ریزی‌شده برای هر سنتز (بند ۵)).'),
+ I_('13b','Synthesis methods','روش‌های سنتز','Describe any methods required to prepare the data for presentation or synthesis, such as handling of missing summary statistics, or data conversions.','هر روشی را که برای آماده‌سازی داده‌ها برای ارائه یا سنتز لازم بود توصیف کنید، مانند برخورد با آماره‌های خلاصهٔ گمشده یا تبدیل داده‌ها.'),
+ I_('13c','Synthesis methods','روش‌های سنتز','Describe any methods used to tabulate or visually display results of individual studies and syntheses.','هر روشی را که برای جدول‌بندی یا نمایش دیداری نتایج تک‌تک مطالعات و سنتزها به کار رفت توصیف کنید.'),
+ I_('13d','Synthesis methods','روش‌های سنتز','Describe any methods used to synthesize results and provide a rationale for the choice(s). If meta-analysis was performed, describe the model(s), method(s) to identify the presence and extent of statistical heterogeneity, and software package(s) used.','هر روشی را که برای سنتز نتایج به کار رفت توصیف و دلیل انتخابش را بیان کنید. اگر فراتحلیل انجام شد، مدل(ها)، روش(های) شناسایی وجود و میزان ناهمگونی آماری و نرم‌افزار(های) به‌کاررفته را توصیف کنید.'),
+ I_('13e','Synthesis methods','روش‌های سنتز','Describe any methods used to explore possible causes of heterogeneity among study results (e.g. subgroup analysis, meta-regression).','هر روشی را که برای بررسی علل احتمالی ناهمگونی میان نتایج مطالعات به کار رفت توصیف کنید (مثلاً تحلیل زیرگروه، فرارگرسیون).'),
+ I_('13f','Synthesis methods','روش‌های سنتز','Describe any sensitivity analyses conducted to assess robustness of the synthesized results.','هر تحلیل حساسیتی را که برای سنجش استواری نتایج سنتزشده انجام شد توصیف کنید.'),
+ I_('14','Reporting bias assessment','ارزیابی سوگیری گزارش‌دهی','Describe any methods used to assess risk of bias due to missing results in a synthesis (arising from reporting biases).','هر روشی را که برای ارزیابی خطر سوگیری ناشی از نتایج گمشده در یک سنتز (برخاسته از سوگیری‌های گزارش‌دهی) به کار رفت توصیف کنید.'),
+ I_('15','Certainty assessment','ارزیابی قطعیت','Describe any methods used to assess certainty (or confidence) in the body of evidence for an outcome.','هر روشی را که برای ارزیابی قطعیت (یا اطمینان) به مجموعهٔ شواهد یک پیامد به کار رفت توصیف کنید.'),
+ S_('Results','نتایج'),
+ I_('16a','Study selection','انتخاب مطالعات','Describe the results of the search and selection process, from the number of records identified in the search to the number of studies included in the review, ideally using a flow diagram.','نتایج فرایند جست‌وجو و انتخاب را، از تعداد رکوردهای شناسایی‌شده در جست‌وجو تا تعداد مطالعات واردشده در مرور، ترجیحاً با یک نمودار جریان توصیف کنید.'),
+ I_('16b','Study selection','انتخاب مطالعات','Cite studies that might appear to meet the inclusion criteria, but which were excluded, and explain why they were excluded.','مطالعاتی را که ممکن است به نظر برسد معیارهای ورود را دارند اما کنار گذاشته شدند ذکر کنید و دلیل کنار گذاشتنشان را توضیح دهید.'),
+ I_('17','Study characteristics','ویژگی‌های مطالعات','Cite each included study and present its characteristics.','هر مطالعهٔ واردشده را با استناد ذکر کنید و ویژگی‌هایش را ارائه دهید.'),
+ I_('18','Risk of bias in studies','خطر سوگیری در مطالعات','Present assessments of risk of bias for each included study.','ارزیابی‌های خطر سوگیری را برای هر مطالعهٔ واردشده ارائه کنید.'),
+ I_('19','Results of individual studies','نتایج تک‌تک مطالعات','For all outcomes, present, for each study: (a) summary statistics for each group (where appropriate) and (b) an effect estimate and its precision (e.g. confidence/credible interval), ideally using structured tables or plots.','برای همهٔ پیامدها و برای هر مطالعه این‌ها را ارائه کنید: (الف) آماره‌های خلاصهٔ هر گروه (در صورت مناسب بودن) و (ب) برآورد اثر و دقت آن (مثلاً فاصلهٔ اطمینان یا باورپذیری)، ترجیحاً با جدول‌ها یا نمودارهای ساختاریافته.'),
+ I_('20a','Results of syntheses','نتایج سنتزها','For each synthesis, briefly summarise the characteristics and risk of bias among contributing studies.','برای هر سنتز، ویژگی‌ها و خطر سوگیری مطالعات مشارکت‌کننده را به‌اختصار خلاصه کنید.'),
+ I_('20b','Results of syntheses','نتایج سنتزها','Present results of all statistical syntheses conducted. If meta-analysis was done, present for each the summary estimate and its precision (e.g. confidence/credible interval) and measures of statistical heterogeneity. If comparing groups, describe the direction of the effect.','نتایج همهٔ سنتزهای آماری انجام‌شده را ارائه کنید. اگر فراتحلیل انجام شد، برای هر یک برآورد خلاصه و دقت آن (مثلاً فاصلهٔ اطمینان یا باورپذیری) و سنجه‌های ناهمگونی آماری را بیاورید. اگر گروه‌ها مقایسه می‌شوند، جهت اثر را توصیف کنید.'),
+ I_('20c','Results of syntheses','نتایج سنتزها','Present results of all investigations of possible causes of heterogeneity among study results.','نتایج همهٔ بررسی‌های مربوط به علل احتمالی ناهمگونی میان نتایج مطالعات را ارائه کنید.'),
+ I_('20d','Results of syntheses','نتایج سنتزها','Present results of all sensitivity analyses conducted to assess the robustness of the synthesized results.','نتایج همهٔ تحلیل‌های حساسیتی را که برای سنجش استواری نتایج سنتزشده انجام شد ارائه کنید.'),
+ I_('21','Reporting biases','سوگیری‌های گزارش‌دهی','Present assessments of risk of bias due to missing results (arising from reporting biases) for each synthesis assessed.','ارزیابی‌های خطر سوگیری ناشی از نتایج گمشده (برخاسته از سوگیری‌های گزارش‌دهی) را برای هر سنتز ارزیابی‌شده ارائه کنید.'),
+ I_('22','Certainty of evidence','قطعیت شواهد','Present assessments of certainty (or confidence) in the body of evidence for each outcome assessed.','ارزیابی‌های قطعیت (یا اطمینان) به مجموعهٔ شواهد را برای هر پیامد ارزیابی‌شده ارائه کنید.'),
+ S_('Discussion','بحث'),
+ I_('23a','Discussion','بحث','Provide a general interpretation of the results in the context of other evidence.','تفسیری کلی از نتایج در بستر سایر شواهد ارائه کنید.'),
+ I_('23b','Discussion','بحث','Discuss any limitations of the evidence included in the review.','محدودیت‌های شواهد واردشده در مرور را بحث کنید.'),
+ I_('23c','Discussion','بحث','Discuss any limitations of the review processes used.','محدودیت‌های فرایندهای به‌کاررفته در مرور را بحث کنید.'),
+ I_('23d','Discussion','بحث','Discuss implications of the results for practice, policy, and future research.','پیامدهای نتایج برای عمل، سیاست‌گذاری و پژوهش‌های آینده را بحث کنید.'),
+ S_('Other information','سایر اطلاعات'),
+ I_('24a','Registration and protocol','ثبت و پروتکل','Provide registration information for the review, including register name and registration number, or state that the review was not registered.','اطلاعات ثبت مرور، شامل نام سامانهٔ ثبت و شمارهٔ ثبت را ارائه کنید، یا بنویسید که مرور ثبت نشده است.'),
+ I_('24b','Registration and protocol','ثبت و پروتکل','Indicate where the review protocol can be accessed, or state that a protocol was not prepared.','جای دسترسی به پروتکل مرور را مشخص کنید، یا بنویسید که پروتکلی تهیه نشده است.'),
+ I_('24c','Registration and protocol','ثبت و پروتکل','Describe and explain any amendments to information provided at registration or in the protocol.','هر تغییری را در اطلاعات ارائه‌شده هنگام ثبت یا در پروتکل توصیف و توضیح دهید.'),
+ I_('25','Support','حمایت','Describe sources of financial or non-financial support for the review, and the role of the funders or sponsors in the review.','منابع حمایت مالی یا غیرمالی مرور و نقش حامیان مالی یا پشتیبانان را در مرور توصیف کنید.'),
+ I_('26','Competing interests','تعارض منافع','Declare any competing interests of review authors.','هرگونه تعارض منافع نویسندگان مرور را اعلام کنید.'),
+ I_('27','Availability of data, code and other materials','دسترس‌پذیری داده‌ها، کد و سایر مواد','Report which of the following are publicly available and where they can be found: template data collection forms; data extracted from included studies; data used for all analyses; analytic code; any other materials used in the review.','گزارش کنید کدام‌یک از موارد زیر به‌صورت عمومی در دسترس است و کجا می‌توان آن را یافت: فرم‌های الگوی گردآوری داده؛ داده‌های استخراج‌شده از مطالعات واردشده؛ داده‌های به‌کاررفته در همهٔ تحلیل‌ها؛ کد تحلیلی؛ هر مادهٔ دیگری که در مرور به کار رفت.')
+ ]},
+
+cosmin:{
+ short:'COSMIN 2.0',fa:'ویژگی‌های اندازه‌گیری PROM',para:1,
+ title_en:'COSMIN Reporting Guideline for studies on measurement properties of patient-reported outcome measures, version 2.0',
+ title_fa:'راهنمای گزارش‌دهی COSMIN (نسخهٔ ۲.۰) برای مطالعات ویژگی‌های اندازه‌گیری ابزارهای گزارش‌شده توسط بیمار (PROM)',
+ cite:'Gagnier JJ, Tavares de Arruda G, Terwee CB, Mokkink LB, et al. COSMIN reporting guideline for studies on measurement properties of patient-reported outcome measures: version 2.0. Qual Life Res. 2025;34(7):1901–1911.',
+ doi:'https://doi.org/10.1007/s11136-025-03950-x',site:'https://www.cosmin.nl',
+ lic:'Item codes and names follow the official COSMIN Reporting Guideline 2.0 (© Amsterdam UMC). The full item text is not reproduced; use the official form from www.cosmin.nl.',
+ tr:'خلاصهٔ فارسی هلکانو از محتوای هر بند. متن کامل رسمی حق نشر دارد و باید فرم رسمی را از سایت COSMIN گرفت.',
+ about:'نسخهٔ ۲.۰ (۲۰۲۵) جایگزین نسخهٔ ۲۰۲۱ شده و سازندگانش توصیه کرده‌اند نسخهٔ ۱ دیگر به کار نرود. ۳۱ بند عمومی دارد که همیشه لازم است، و ۳۷ بند اختصاصی که فقط برای ویژگی‌هایی که سنجیده‌اید لازم است. ویژگی‌های اندازه‌گیری مطالعه‌تان را پایین انتخاب کنید. اگر محاسبه‌های CVR، CVI، کاپا یا آلفا را هنوز انجام نداده‌اید، از پیمانه کمک بگیرید.',
+ foot_en:['The COSMIN Reporting Guideline is modular: report all general items, and add the specific items only for the measurement properties that were studied.'],
+ foot_fa:['راهنمای COSMIN ماژولار است: همهٔ بندهای عمومی را گزارش کنید و بندهای اختصاصی را فقط برای ویژگی‌هایی که سنجیده‌اید اضافه کنید. چند بند به جای «عدد» توجیه می‌خواهند؛ دلیل انتخاب فرمول، فاصلهٔ زمانی، مدل یا معیارتان را هم بنویسید.'],
+ mods:[['cv','روایی محتوا','Content validity'],['sv','روایی ساختاری','Structural validity'],['ic','همسانی درونی','Internal consistency'],['ccv','روایی بین‌فرهنگی / ناوردایی اندازه‌گیری','Cross-cultural validity/measurement invariance'],['r','پایایی','Reliability'],['me','خطای اندازه‌گیری','Measurement error'],['criv','روایی ملاکی','Criterion validity'],['conv','آزمون فرضیه برای روایی سازه','Hypotheses testing for construct validity'],['resp','پاسخ‌گویی (Responsiveness)','Responsiveness']],
+ rows:[
+ S_('General: Title','عمومی: عنوان'),
+ I_('T1','Title','عنوان','Title','عنوان، گزارش را مطالعهٔ ویژگی‌های اندازه‌گیری مشخصِ یک PROM معین معرفی کند و سازهٔ مورد سنجش و جمعیت هدف را نام ببرد.'),
+ S_('General: Abstract','عمومی: چکیده'),
+ I_('A1','Objectives','هدف‌ها','Objectives','نام PROM (و نسخهٔ آن در صورت لزوم)، سازه، ویژگی‌های اندازه‌گیری بررسی‌شده و ویژگی‌های کلیدی مطالعه.'),
+ I_('A2','Design','طرح','Design','طرح مطالعه‌ای که برای سنجش ویژگی‌های اندازه‌گیری به کار رفت.'),
+ I_('A3','Methods','روش‌ها','Methods','خلاصهٔ اینکه هر ویژگی اندازه‌گیری چگونه ارزیابی شد.'),
+ I_('A4','Results','نتایج','Results','خلاصهٔ یافته‌های اصلی برای هر ویژگی اندازه‌گیری بررسی‌شده.'),
+ I_('A5','Discussion/Conclusions','بحث و نتیجه‌گیری','Discussion/Conclusions','معنای یافته‌ها با توجه به شواهد موجود دربارهٔ PROM، به‌اختصار.'),
+ S_('General: Introduction','عمومی: مقدمه'),
+ I_('I1','PROM','PROM','PROM','معرفی PROM با نام، نسخه (در صورت لزوم) و سازه‌ای که می‌سنجد.'),
+ I_('I2','Target population & context of use','جمعیت هدف و زمینهٔ کاربرد','Target population & context of use','جمعیت هدف و زمینهٔ کاربردی که PROM برای آن ساخته شده است.'),
+ I_('I3','State of knowledge & rationale','وضعیت دانش و منطق مطالعه','State of knowledge & rationale','خلاصهٔ دانسته‌ها و نادانسته‌ها دربارهٔ ویژگی‌های اندازه‌گیری PROM، توجیه مطالعهٔ تازه و استناد به مقاله‌های اصلی ساخت ابزار.'),
+ I_('I4','Objectives','هدف‌ها','Objectives','هدف‌های مطالعه با نام PROM و نسخه، ویژگی‌های اندازه‌گیری مورد بررسی و ویژگی‌های مرتبط نمونه.'),
+ S_('General: Methods','عمومی: روش‌ها'),
+ I_('GM1','Study design','طرح مطالعه','Study design','طرح مطالعه برای ارزیابی ویژگی‌های اندازه‌گیری.'),
+ I_('GM2','Participants','شرکت‌کنندگان','Participants','چگونگی انتخاب شرکت‌کنندگان، شامل معیارهای ورود و خروج.'),
+ I_('GM3','PROM details','جزئیات PROM','PROM details','جزئیات نسخهٔ اصلی و نسخهٔ مطالعه‌شدهٔ PROM: مدل مفهومی، ساختار، زبان، مقیاس پاسخ، دورهٔ یادآوری، جهت و الگوریتم نمره‌گذاری، محیط و شیوهٔ اجرا، دستورالعمل‌ها و کشور.'),
+ I_('GM4','Additional data collection','گردآوری دادهٔ اضافی','Additional data collection','چرایی و چگونگی گردآوری هر دادهٔ دیگر، مانند ابزارهای مقایسه‌ای و ویژگی‌های گروه‌ها، و شیوهٔ اجرای آن‌ها.'),
+ I_('GM5','Time points procedures','زمان‌های اندازه‌گیری','Time points procedures','همهٔ زمان‌های اندازه‌گیری.'),
+ I_('GM6','Justification for sample size','توجیه حجم نمونه','Justification for sample size','توجیه حجم نمونه برای تحلیل هر ویژگی اندازه‌گیری، از جمله برای زیرگروه‌ها.'),
+ I_('GM7','Statistical analyses','تحلیل‌های آماری','Statistical analyses','همهٔ تحلیل‌های آماری، معیارهای «ویژگی اندازه‌گیری خوب» و نام و نسخهٔ نرم‌افزار آماری.'),
+ I_('GM8','Missing data','داده‌های گمشده','Missing data','چگونگی برخورد با داده‌های گمشده.'),
+ I_('GM9','Unplanned analysis','تحلیل برنامه‌ریزی‌نشده','Unplanned analysis','هر تحلیل برنامه‌ریزی‌نشده و دلیل انجام آن.'),
+ S_('General: Results','عمومی: نتایج'),
+ I_('GR1','Participant characteristics','ویژگی‌های شرکت‌کنندگان','Participant characteristics','ویژگی‌های شرکت‌کنندگان، در صورت لزوم به تفکیک زیرگروه.'),
+ I_('GR2','Sample size','حجم نمونه','Sample size','تعداد کل شرکت‌کنندگان و حجم نمونهٔ هر تحلیل.'),
+ I_('GR3','Missing data','داده‌های گمشده','Missing data','میزان و دلایل داده‌های گمشده در هر تحلیل، برای PROM و هر ابزار دیگر.'),
+ I_('GR4','Results','نتایج','Results','نتایج همهٔ هدف‌ها.'),
+ S_('General: Discussion/Conclusions','عمومی: بحث و نتیجه‌گیری'),
+ I_('DC1','Measurement property evidence','شواهد ویژگی‌های اندازه‌گیری','Measurement property evidence','یافته‌های اصلی و اینکه هر ویژگی اندازه‌گیری کافی است یا ناکافی، همراه با دلیل.'),
+ I_('DC2','Practical relevance','اهمیت کاربردی','Practical relevance','پیامدهای عملی استفاده یا عدم استفاده از PROM.'),
+ I_('DC3','Strengths and limitations','نقاط قوت و محدودیت‌ها','Strengths and limitations','نقاط قوت، محدودیت‌ها و سوگیری‌های احتمالی مطالعه.'),
+ I_('DC4','Generalizability','تعمیم‌پذیری','Generalizability','تعمیم‌پذیری نتایج به جمعیت‌های دیگر.'),
+ I_('DC5','Instrument changes','تغییرات ابزار','Instrument changes','تغییراتی که PROM موجود نیاز دارد.'),
+ I_('DC6','Future research','پژوهش‌های آینده','Future research','پرسش‌ها یا فرضیه‌های تازه و پژوهش لازم برای پاسخ به آن‌ها.'),
+ I_('DC7','Conclusions','نتیجه‌گیری','Conclusions','نتیجه‌گیری کلی دربارهٔ استفاده از PROM.'),
+ S_('General: Other information','عمومی: سایر اطلاعات'),
+ I_('O1','Conflict of interest','تعارض منافع','Conflict of interest','اعلام هرگونه تعارض منافع، مانند مشارکت در ساخت PROM یا حمایت مالی یا سود تجاری.'),
+ S_('Content validity','روایی محتوا',{mod:'cv'}),
+ I_('CV1','Relevance (methods)','مرتبط بودن (روش‌ها)','Relevance (methods)','آیا و چگونه بیماران یا متخصصان مرتبط بودن دستورالعمل‌ها، گویه‌ها، گزینه‌های پاسخ و دورهٔ یادآوری را ارزیابی کردند.',{mod:'cv'}),
+ I_('CV2','Comprehensiveness (methods)','جامعیت (روش‌ها)','Comprehensiveness (methods)','آیا و چگونه بیماران یا متخصصان بررسی کردند که همهٔ مفاهیم کلیدی پوشش داده شده است.',{mod:'cv'}),
+ I_('CV3','Comprehensibility (methods)','قابل فهم بودن (روش‌ها)','Comprehensibility (methods)','آیا و چگونه قابل فهم بودن دستورالعمل‌ها، گویه‌ها، گزینه‌های پاسخ و دورهٔ یادآوری آزموده شد.',{mod:'cv'}),
+ I_('CV4','Relevance (results)','مرتبط بودن (نتایج)','Relevance (results)','آیا این اجزا برای سازه، جمعیت و زمینهٔ کاربرد مرتبط ارزیابی شدند.',{mod:'cv'}),
+ I_('CV5','Comprehensiveness (results)','جامعیت (نتایج)','Comprehensiveness (results)','آیا مفاهیم کلیدی به‌طور کامل گنجانده شده بودند.',{mod:'cv'}),
+ I_('CV6','Comprehensibility (results)','قابل فهم بودن (نتایج)','Comprehensibility (results)','آیا بیماران متن را همان‌طور که مقصود بود فهمیدند، یا متخصصان آن را مناسب دانستند.',{mod:'cv'}),
+ S_('Structural validity','روایی ساختاری',{mod:'sv'}),
+ I_('SV1','Rationale for approach','منطق رویکرد','Rationale for approach','توجیه رویکرد تحلیلی انتخاب‌شده (مثلاً تحلیل عاملی یا IRT/راش).',{mod:'sv'}),
+ I_('SV2','Statistical analyses (methods)','تحلیل‌های آماری (روش‌ها)','Statistical analyses (methods)','برای EFA یا CFA: مدل آزموده‌شده، روش برآورد، ماتریس همبستگی و معیارهای برازش. برای IRT/راش: مدل، برآورد، بررسی پیش‌فرض‌ها، معیارهای پارامتر و برازش و نرم‌افزار. برای رویکردهای دیگر: جزئیات آن‌ها.',{mod:'sv'}),
+ I_('SV3','Statistical analyses (results)','تحلیل‌های آماری (نتایج)','Statistical analyses (results)','برای EFA: بارهای عاملی، مقادیر ویژه و واریانس تبیین‌شده برای مدل اصلی و (در صورت وجود) بهترین مدل. برای CFA: بارهای عاملی و شاخص‌های برازش هر دو مدل. برای IRT/راش: برازش گویه و مدل، همهٔ پارامترها و نمودارهای مرتبط. برای رویکردهای دیگر: نتایج آن‌ها.',{mod:'sv'}),
+ S_('Internal consistency','همسانی درونی',{mod:'ic'}),
+ I_('IC1','Statistical analyses (methods)','تحلیل‌های آماری (روش‌ها)','Statistical analyses (methods)','نشان دادن تک‌بعدی بودن مقیاس یا خرده‌مقیاس‌ها و نبود وابستگی موضعی گویه‌ها، و توصیف آماره‌های همسانی درونی.',{mod:'ic'}),
+ I_('IC2','Statistical analyses (results)','تحلیل‌های آماری (نتایج)','Statistical analyses (results)','همسانی درونی جداگانه برای هر مقیاس یا خرده‌مقیاس تک‌بعدی.',{mod:'ic'}),
+ S_('Cross-cultural validity/measurement invariance','روایی بین‌فرهنگی / ناوردایی اندازه‌گیری',{mod:'ccv'}),
+ I_('CCV1','Group variable','متغیر گروه','Group variable','متغیری که گروه‌های مورد مقایسه را تعریف می‌کند.',{mod:'ccv'}),
+ I_('CCV2','Rationale for approach','منطق رویکرد','Rationale for approach','توجیه رویکرد انتخاب‌شده (مثلاً MGCFA، DIF با رگرسیون لجستیک یا روش دیگر).',{mod:'ccv'}),
+ I_('CCV3','Statistical analyses (methods)','تحلیل‌های آماری (روش‌ها)','Statistical analyses (methods)','برای MGCFA: مدل‌ها، برآورد، ماتریس همبستگی و معیارهای تغییر برازش. برای DIF: نحوهٔ محاسبهٔ نمرهٔ بیماران، مدل‌های رگرسیون و معیارهای علامت‌گذاری DIF. برای رویکردهای دیگر: جزئیات آن‌ها.',{mod:'ccv'}),
+ I_('CCV4','Statistical analyses (results)','تحلیل‌های آماری (نتایج)','Statistical analyses (results)','تغییر یا تفاوت برازش میان مدل‌های آزموده‌شده.',{mod:'ccv'}),
+ S_('Reliability','پایایی',{mod:'r'}),
+ I_('R1','Stability of patients (methods)','پایداری بیماران (روش‌ها)','Stability of patients (methods)','توجیه فرض پایدار بودن بیماران در سازهٔ مورد سنجش میان اندازه‌گیری‌های تکراری.',{mod:'r'}),
+ I_('R2','Statistical analyses (methods)','تحلیل‌های آماری (روش‌ها)','Statistical analyses (methods)','فرمول مشخص ICC یا کاپا و دلیل انتخاب آن.',{mod:'r'}),
+ I_('R3','Sources of variation (methods)','منابع تغییر (روش‌ها)','Sources of variation (methods)','منبع تغییری که عمداً میان اندازه‌گیری‌های تکراری تغییر داده شد.',{mod:'r'}),
+ I_('R4','Time interval (methods)','فاصلهٔ زمانی (روش‌ها)','Time interval (methods)','توجیه فاصلهٔ زمانی میان اندازه‌گیری‌ها.',{mod:'r'}),
+ I_('R5','Stability of patients (results)','پایداری بیماران (نتایج)','Stability of patients (results)','آیا بیماران در عمل میان اندازه‌گیری‌ها پایدار بودند.',{mod:'r'}),
+ I_('R6','Statistical analyses (results)','تحلیل‌های آماری (نتایج)','Statistical analyses (results)','مقادیر ICC یا کاپا همراه با سنجهٔ دقت (SE یا فاصلهٔ اطمینان)، و همهٔ مؤلفه‌های واریانس یا جدول‌های توافق.',{mod:'r'}),
+ S_('Measurement error','خطای اندازه‌گیری',{mod:'me'}),
+ I_('ME1','Stability of patients (methods)','پایداری بیماران (روش‌ها)','Stability of patients (methods)','توجیه فرض پایدار بودن بیماران میان اندازه‌گیری‌های تکراری.',{mod:'me'}),
+ I_('ME2','Statistical analyses (methods)','تحلیل‌های آماری (روش‌ها)','Statistical analyses (methods)','فرمول به‌کاررفته برای SEM، SDC، حدود توافق (LoA) یا درصد توافق و دلیل انتخاب آن.',{mod:'me'}),
+ I_('ME3','Sources of variation (methods)','منابع تغییر (روش‌ها)','Sources of variation (methods)','منبع تغییری که عمداً میان اندازه‌گیری‌های تکراری تغییر داده شد.',{mod:'me'}),
+ I_('ME4','Time interval (methods)','فاصلهٔ زمانی (روش‌ها)','Time interval (methods)','توجیه فاصلهٔ زمانی میان اندازه‌گیری‌ها.',{mod:'me'}),
+ I_('ME5','Stability of patients (results)','پایداری بیماران (نتایج)','Stability of patients (results)','آیا بیماران در عمل میان اندازه‌گیری‌ها پایدار بودند.',{mod:'me'}),
+ I_('ME6','Statistical analyses (results)','تحلیل‌های آماری (نتایج)','Statistical analyses (results)','آماره‌های محاسبه‌شده و سنجه‌های دقت آن‌ها، مؤلفه‌های واریانسِ به‌کاررفته در SEM، تغییر نظام‌مند برای LoA، یا جدول‌های توافق.',{mod:'me'}),
+ S_('Criterion validity','روایی ملاکی',{mod:'criv'}),
+ I_('CriV1','Criterion','ملاک','Criterion','توجیه اینکه ابزار مقایسه‌ای را می‌توان «استاندارد طلایی» معقولی دانست.',{mod:'criv'}),
+ I_('CriV2','Statistical analyses (methods)','تحلیل‌های آماری (روش‌ها)','Statistical analyses (methods)','آماره‌های به‌کاررفته و دلیل انتخاب آن‌ها (برای ملاک پیوسته: همبستگی یا AUC؛ برای ملاک دوحالتی: حساسیت و ویژگی).',{mod:'criv'}),
+ I_('CriV3','Statistical analyses (results)','تحلیل‌های آماری (نتایج)','Statistical analyses (results)','نتایج این آماره‌ها.',{mod:'criv'}),
+ S_('Hypotheses testing for construct validity','آزمون فرضیه برای روایی سازه',{mod:'conv'}),
+ I_('ConV1','Hypotheses (methods)','فرضیه‌ها (روش‌ها)','Hypotheses (methods)','هر فرضیه و منطق آن.',{mod:'conv'}),
+ I_('ConV2','Statistical analyses (methods)','تحلیل‌های آماری (روش‌ها)','Statistical analyses (methods)','همهٔ روش‌های آماری که برای آزمون فرضیه‌ها به کار رفت.',{mod:'conv'}),
+ I_('ConV3','Statistical analyses (results)','تحلیل‌های آماری (نتایج)','Statistical analyses (results)','همهٔ نتایج و اینکه هر یک با فرضیه‌اش همخوان است یا نه.',{mod:'conv'}),
+ S_('Responsiveness','پاسخ‌گویی',{mod:'resp'}),
+ I_('Resp1','Hypotheses (methods)','فرضیه‌ها (روش‌ها)','Hypotheses (methods)','هر فرضیه و منطق آن.',{mod:'resp'}),
+ I_('Resp2','Intervention/Exposure (methods)','مداخله یا مواجهه (روش‌ها)','Intervention/Exposure (methods)','هر مداخله یا مواجهه در فاصلهٔ میان اندازه‌گیری‌ها، یا ذکر اینکه مداخله‌ای انجام نشد.',{mod:'resp'}),
+ I_('Resp3','Statistical analyses (methods)','تحلیل‌های آماری (روش‌ها)','Statistical analyses (methods)','همهٔ روش‌های آماری که برای آزمون فرضیه‌ها به کار رفت.',{mod:'resp'}),
+ I_('Resp4','Statistical analyses (results)','تحلیل‌های آماری (نتایج)','Statistical analyses (results)','آماره‌ها و اینکه هر نتیجه با فرضیه‌اش همخوان است یا نه.',{mod:'resp'})
+ ]}
+};
+const DESIGNS={co:['مطالعهٔ همگروهی','Cohort study'],cc:['مطالعهٔ مورد-شاهدی','Case-control study'],cs:['مطالعهٔ مقطعی','Cross-sectional study']};
+</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const KEYS=['consort','strobe','prisma','cosmin'];
+const STL={y:['گزارش شد','✓','ok'],p:['ناقص','◐','warn'],n:['گزارش نشد','✕','bad'],na:['موضوعیت ندارد','—','na']};
+const LS='resid-v1';
+let S={tab:'intro',last:'consort',design:'co',mods:[],prismaAbs:false,showEn:true,filter:{},data:{consort:{},strobe:{},prisma:{},cosmin:{}},rp:{g:'',lang:'fa',title:'',who:'',sup:''}};
+try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&typeof o==='object'){S={...S,...o,data:{...S.data,...(o.data||{})},rp:{...S.rp,...(o.rp||{})},filter:{...(o.filter||{})}}}}catch(e){}
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}},200)};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ---- model ---- */
+const shown=(k,r)=>!(r.abs&&!S.prismaAbs)&&!(r.mod&&!S.mods.includes(r.mod));
+const items=k=>G[k].rows.filter(r=>r.id&&shown(k,r));
+const isOff=(k,it)=>k==='strobe'&&typeof it.en==='object'&&S.design!=='all'&&!it.en[S.design];
+const rec=(k,id)=>S.data[k][id]||{};
+const status=(k,it)=>isOff(k,it)?'na':(rec(k,it.id).s||'');
+function lines(k,it,lang){const v=lang==='en'?it.en:it.fa;if(typeof v!=='object')return String(v).split('\n').map(t=>({t}));
+ const ds=S.design==='all'?Object.keys(DESIGNS):[S.design];return ds.filter(d=>v[d]).map(d=>({d,t:v[d]}))}
+const plain=(k,it,lang)=>lines(k,it,lang).map(l=>(l.d?(lang==='en'?DESIGNS[l.d][1]+'—':DESIGNS[l.d][0]+': '):'')+l.t).join('\n')||(lang==='en'?String(Object.values(it.en)[0]):'');
+function stats(k){const c={tot:0,y:0,p:0,n:0,na:0,e:0};for(const it of items(k)){c.tot++;const s=status(k,it);c[s||'e']++}c.done=c.y+c.na;c.pct=c.tot?Math.round(100*c.done/c.tot):0;return c}
+const touched=k=>Object.values(S.data[k]).some(r=>r&&(r.s||r.loc||r.note));
+
+/* ---- checklist panels ---- */
+const CUP=k=>`<svg class="gcup" viewBox="0 0 100 104" aria-hidden="true"><clipPath id="cc-${k}"><path d="M14 22h64l-6 62c-1 7-6 11-13 11H33c-7 0-12-4-13-11z"/></clipPath>
+ <path d="M76 36c16-2 18 24 2 27" fill="none" stroke="#d9c6b1" stroke-width="7"/>
+ <path d="M14 22h64l-6 62c-1 7-6 11-13 11H33c-7 0-12-4-13-11z" fill="#f7eee3"/>
+ <g clip-path="url(#cc-${k})"><g class="lv" id="lv-${k}" style="transform:translateY(80px)"><rect x="0" y="20" width="100" height="90" fill="#8a5a38"/><path d="M0 20c12-4 22 4 34 0s22-4 34 0 22 4 32 0v6H0z" fill="#c89466"/></g></g>
+ <path d="M14 22h64l-6 62c-1 7-6 11-13 11H33c-7 0-12-4-13-11z" fill="none" stroke="#7a5236" stroke-width="2.4"/>
+ <ellipse cx="46" cy="22" rx="32" ry="4.5" fill="none" stroke="#7a5236" stroke-width="2.4"/>
+ <text x="46" y="64" text-anchor="middle" id="cupt-${k}">۰٪</text></svg>`;
+function optsHtml(k){let h='';
+ if(k==='strobe')h+=`<div><span class="hint">طرح مطالعه:</span> <span class="chips" data-opt="design">${[['co','همگروهی'],['cc','مورد-شاهدی'],['cs','مقطعی'],['all','همهٔ طرح‌ها']].map(([v,t])=>`<button class="chip" data-v="${v}" aria-pressed="${S.design===v}">${t}</button>`).join('')}</span></div>`;
+ if(k==='prisma')h+=`<label class="chk"><input type="checkbox" data-opt="abs" ${S.prismaAbs?'checked':''}> چک‌لیست ۱۲بندی چکیده (PRISMA 2020 for Abstracts) را هم اضافه کن</label>`;
+ if(k==='cosmin')h+=`<div style="flex-basis:100%"><span class="hint">ویژگی‌های اندازه‌گیری که در مطالعه سنجیده‌اید:</span><div class="chips" data-opt="mods" style="margin-top:4px">${G.cosmin.mods.map(([v,t])=>`<button class="chip" data-v="${v}" aria-pressed="${S.mods.includes(v)}">${t}</button>`).join('')}</div></div>`;
+ h+=`<label class="chk"><input type="checkbox" data-opt="en" ${S.showEn?'checked':''}> نمایش متن رسمی انگلیسی</label>`;
+ h+=`<span class="hint"><a href="${G[k].site}" target="_blank" rel="noopener">سایت رسمی</a> · <a href="${G[k].doi}" target="_blank" rel="noopener">مقالهٔ مرجع</a></span>`;
+ return h}
+function buildPanel(k){const g=G[k];const f=S.filter[k]||'all';
+ $('#p-'+k).innerHTML=`<div class="card"><div class="ring"></div><div class="ghead">${CUP(k)}<div><h2>${esc(g.short)}: ${esc(g.fa)}</h2><p class="en-t">${esc(g.title_en)}</p><div class="cnt" id="cnt-${k}"></div></div></div>
+ <p style="margin:12px 0 4px">${esc(g.about)} ${k==='cosmin'?'<a href="../peymaneh/">پیمانه را باز کنید ←</a>':''}</p><p class="hint" style="margin:0">${esc(g.tr)} <button class="lnk" data-tour="list">☕ راهنمای قدم‌به‌قدم</button></p>
+ <div class="opts noprint">${optsHtml(k)}</div></div>
+ <div class="filters noprint"><span class="hint">نمایش:</span><span class="chips" data-opt="filter">${[['all','همهٔ بندها'],['todo','بدون پاسخ'],['work','نیازمند کار (ناقص یا گزارش‌نشده)']].map(([v,t])=>`<button class="chip" data-v="${v}" aria-pressed="${f===v}">${t}</button>`).join('')}</span><span class="sp"></span><button class="btn ghost sm" data-next="${k}">برو به اولین بند بی‌پاسخ ↓</button></div>
+ <div id="list-${k}"></div>
+ <div class="card foot">${g.foot_fa.map(t=>`<p style="margin:0 0 6px">${esc(t)}</p>`).join('')}<p class="ltr" style="margin:6px 0 0">${esc(g.cite)} <a href="${g.doi}" target="_blank" rel="noopener">${esc(g.doi.replace('https://doi.org/','doi: '))}</a></p><p class="ltr" style="margin:4px 0 0">${esc(g.lic)}</p></div>
+ <div class="outbar noprint"><b>خروجی این چک‌لیست</b><button class="btn sm" data-exp="pdf:${k}">PDF</button><button class="btn sm ghost" data-exp="docx:${k}">Word</button><button class="btn sm ghost" data-exp="copy:${k}">کپی برای Word</button><span class="prog" id="prog-${k}"></span><span class="sp"></span><button class="btn sm ghost danger" data-clear="${k}">پاک کردن پاسخ‌ها</button><button class="lnk" data-go="report" data-g="${k}">گزارش انگلیسی برای مجله ←</button></div>`;
+ renderList(k)}
+function lineHtml(l,lang){if(!l.d)return esc(l.t);return`<span class="dl">${lang==='en'?`<i>${DESIGNS[l.d][1]}</i>—`:`<b>${DESIGNS[l.d][0]}:</b> `}${esc(l.t)}</span>`}
+function itemHtml(k,it){const r=rec(k,it.id),off=isOff(k,it),s=status(k,it);
+ const en=lines(k,it,'en');
+ const faH=lines(k,it,'fa').map(l=>l.d?lineHtml(l,'fa'):esc(l.t)).join('<br>');
+ const enH=G[k].para?'':`<div class="en-x">${en.map(l=>l.d?lineHtml(l,'en'):esc(l.t)).join('<br>')||esc(String(Object.values(it.en).join(' / ')))}</div>`;
+ return`<div class="it${off?' off':''}" id="it-${k}-${it.id}" data-k="${k}" data-id="${it.id}" data-s="${s}"${it.ind?' style="padding-inline-start:28px"':''}>
+ <div class="code">${esc(it.id)}</div><div>
+ <div class="tp">${esc(it.tf)}${it.star?' *':''}<span class="en">${esc(it.te)}</span></div>
+ <div class="fa">${off?`<span class="offmsg">این بند برای ${esc(DESIGNS[S.design][0])} متنی ندارد و در گزارش «موضوعیت ندارد» (N/A) نوشته می‌شود.</span>`:faH}</div>
+ ${off?'':enH}
+ <div class="ctl"><div class="seg" role="group" aria-label="وضعیت بند ${esc(it.id)}">${Object.entries(STL).map(([v,[t,ic]])=>`<button type="button" data-v="${v}" aria-pressed="${r.s===v}">${ic} ${t}</button>`).join('')}</div>
+ <input class="loc" type="text" value="${esc(r.loc||'')}" placeholder="صفحه یا بخش، مثلاً ص ۶ / روش‌ها" aria-label="محل گزارش بند ${esc(it.id)}">
+ <button type="button" class="notebtn${r.note?' has':''}">${r.note?'✎ یادداشت':'＋ یادداشت'}</button></div>
+ <textarea class="note" placeholder="مثلاً: فاصلهٔ اطمینان اضافه شود" ${r.note?'':'hidden'}>${esc(r.note||'')}</textarea>
+ </div></div>`}
+function renderList(k){const f=S.filter[k]||'all';const g=G[k];let h='',sec=null,buf='',lab='';
+ const pass=it=>{const s=status(k,it);return f==='all'||(f==='todo'&&!s)||(f==='work'&&(s==='p'||s==='n'))};
+ const flush=()=>{if(sec&&buf)h+=`<div class="sec" data-sec="${esc(sec.sec)}"><header><b>${esc(sec.fa)}</b><span class="en">${esc(sec.sec)}</span><span class="mini"></span></header>${buf}</div>`;buf=''};
+ for(const r of g.rows){if(!shown(k,r))continue;
+  if(r.sec){flush();sec=r;continue}
+  if(r.lab){lab=`<div class="lab">${esc(r.fa)} <span class="ltr hint">${esc(r.lab)}</span></div>`;continue}
+  if(pass(r)){if(lab){buf+=lab;lab=''}buf+=itemHtml(k,r)}}
+ flush();
+ $('#list-'+k).innerHTML=h||`<div class="card empty">${f==='all'?(k==='cosmin'?'':'بندی برای نمایش نیست.'):'در این فیلتر بندی نمانده است. آفرین! ☕'}</div>`;
+ if(k==='cosmin'&&!S.mods.length)$('#list-'+k).insertAdjacentHTML('beforeend','<div class="card empty">بالا ویژگی‌های اندازه‌گیری مطالعه‌تان را انتخاب کنید تا بندهای اختصاصی آن‌ها هم اضافه شود.</div>');
+ counts(k)}
+function counts(k){const c=stats(k);
+ const lv=$('#lv-'+k);if(lv)lv.style.transform=`translateY(${80-80*c.pct/100}px)`;
+ const t=$('#cupt-'+k);if(t){t.textContent=fd(c.pct)+'٪';t.style.fill=c.pct>45?'#fff':'#3a2a1f'}
+ const cn=$('#cnt-'+k);if(cn)cn.innerHTML=`<span class="pill ok">✓ ${fd(c.y)}</span><span class="pill warn">◐ ${fd(c.p)}</span><span class="pill bad">✕ ${fd(c.n)}</span><span class="pill na">— ${fd(c.na)}</span><span class="pill em">بی‌پاسخ ${fd(c.e)}</span><span class="hint">از ${fd(c.tot)} بند</span>`;
+ const pc=$('#pc-'+k);if(pc)pc.textContent=touched(k)?fd(c.pct)+'٪':'';
+ const pg=$('#prog-'+k);if(pg)pg.textContent=`${fd(c.done)} از ${fd(c.tot)} بند تکمیل`;
+ for(const sc of $$(`#list-${k} .sec`)){const its=$$('.it',sc);const d=its.filter(e=>e.dataset.s==='y'||e.dataset.s==='na').length;$('.mini',sc).textContent=`${fd(d)} از ${fd(its.length)}`}}
+
+/* ---- interactions ---- */
+function setRec(k,id,patch){const r={...rec(k,id),...patch};for(const x in r)if(!r[x])delete r[x];if(Object.keys(r).length)S.data[k][id]=r;else delete S.data[k][id];save()}
+document.addEventListener('click',e=>{
+ const sb=e.target.closest('.seg button');if(sb){const it=sb.closest('.it'),{k,id}=it.dataset;const v=rec(k,id).s===sb.dataset.v?'':sb.dataset.v;setRec(k,id,{s:v});
+  $$('.seg button',it).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));it.dataset.s=v;counts(k);
+  if(v==='na'&&!rec(k,id).loc){const l=$('.loc',it);l.placeholder='دلیل، مثلاً: کورسازی ممکن نبود'}return}
+ const nb=e.target.closest('.notebtn');if(nb){const ta=$('.note',nb.closest('.it'));ta.hidden=!ta.hidden;if(!ta.hidden)ta.focus();return}
+ const ch=e.target.closest('.chip');if(ch){const grp=ch.parentElement.dataset.opt,k=ch.closest('.panel').id.slice(2),v=ch.dataset.v;
+  if(grp==='design'){S.design=v;buildPanel('strobe')}
+  else if(grp==='mods'){S.mods=S.mods.includes(v)?S.mods.filter(x=>x!==v):[...S.mods,v];buildPanel('cosmin')}
+  else if(grp==='filter'){S.filter[k]=v;$$('.chip',ch.parentElement).forEach(b=>b.setAttribute('aria-pressed',b===ch));renderList(k)}
+  save();return}
+ const nx=e.target.closest('[data-next]');if(nx){const k=nx.dataset.next;const el=$$(`#list-${k} .it`).find(x=>!x.dataset.s);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');$('.seg button',el).focus({preventScroll:true});setTimeout(()=>el.classList.remove('flash'),1600)}else toast('همهٔ بندهای این صفحه پاسخ دارند');return}
+ const pk=e.target.closest('[data-pick]');if(pk){const [k,d]=pk.dataset.pick.split(':');
+  if(k==='other'){showOther();return}
+  if(d){S.design=d;buildPanel('strobe')}go(k);return}
+ const cl=e.target.closest('[data-clear]');if(cl){const k=cl.dataset.clear;if(!touched(k)){toast('چیزی برای پاک کردن نیست');return}
+  const bak=S.data[k];S.data[k]={};save();buildPanel(k);undoToast(()=>{S.data[k]=bak;save();buildPanel(k)});return}
+ const gb=e.target.closest('[data-go]');if(gb){if(gb.dataset.g){S.rp.g=gb.dataset.g;if(gb.closest('.outbar'))S.rp.lang='en'}go(gb.dataset.go);return}
+ const tb=e.target.closest('[data-tab]');if(tb){go(tb.dataset.tab);return}
+});
+function undoToast(fn){const d=document.createElement('div');d.className='toast';d.innerHTML='پاسخ‌ها پاک شد. <button class="lnk" style="color:#f3d3a8">برگردان</button>';document.body.appendChild(d);$('button',d).onclick=()=>{fn();d.remove()};setTimeout(()=>d.remove(),6000)}
+document.addEventListener('input',e=>{const t=e.target;const it=t.closest('.it');
+ if(it&&t.classList.contains('loc')){setRec(it.dataset.k,it.dataset.id,{loc:t.value.trim()?t.value:''})}
+ if(it&&t.classList.contains('note')){setRec(it.dataset.k,it.dataset.id,{note:t.value.trim()?t.value:''});const b=$('.notebtn',it);b.classList.toggle('has',!!t.value.trim());b.textContent=t.value.trim()?'✎ یادداشت':'＋ یادداشت'}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset.opt)return;
+ if(t.dataset.opt==='en'){S.showEn=t.checked;document.body.classList.toggle('hide-en',!S.showEn);$$('[data-opt=en]').forEach(x=>x.checked=S.showEn)}
+ if(t.dataset.opt==='abs'){S.prismaAbs=t.checked;buildPanel('prisma')}save()});
+function showOther(){const a=$('#pickAns');a.hidden=false;a.innerHTML=`<b>برای طرح‌های دیگر این راهنماهای رسمی را ببینید:</b>
+ <ul style="margin:6px 0 4px;padding-inline-start:20px;font-size:14.3px"><li>پژوهش کیفی: <span class="ltr">SRQR</span> یا <span class="ltr">COREQ</span></li><li>دقت تشخیصی: <span class="ltr">STARD 2015</span></li><li>گزارش مورد: <span class="ltr">CARE</span></li><li>پروتکل کارآزمایی: <span class="ltr">SPIRIT 2025</span></li><li>مدل پیش‌بینی (از جمله هوش مصنوعی): <span class="ltr">TRIPOD+AI</span></li><li>ارزشیابی اقتصادی: <span class="ltr">CHEERS 2022</span></li><li>بهبود کیفیت: <span class="ltr">SQUIRE 2.0</span></li><li>مرور حیطه‌ای: <span class="ltr">PRISMA-ScR</span>؛ مرور نظام‌مند ابزارهای اندازه‌گیری: <span class="ltr">PRISMA-COSMIN for OMIs 2024</span></li></ul>
+ <span class="hint">فهرست کامل در <a href="https://www.equator-network.org" target="_blank" rel="noopener">شبکهٔ EQUATOR</a>. اگر پیشنهاد چک‌لیست تازه‌ای برای «رسید» دارید، به کافه بگویید.</span>`}
+
+/* ---- tabs ---- */
+function go(tab){if(!$('#p-'+tab))tab='intro';S.tab=tab;if(G[tab])S.last=tab;
+ $$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab));
+ if(tab==='report'){if(!S.rp.g||!G[S.rp.g])S.rp.g=S.last;syncRp();renderReport()}
+ const tb=$(`.tab[data-tab="${tab}"]`);tb&&tb.scrollIntoView({inline:'nearest',block:'nearest'});
+ scrollTo({top:Math.min(scrollY,$('nav.tabs').offsetTop),behavior:'smooth'});save()}
+
+/* ---- report ---- */
+function syncRp(){$('#rp-g').value=S.rp.g;$('#rp-lang').value=S.rp.lang;$('#rp-title').value=S.rp.title;$('#rp-who').value=S.rp.who;$('#rp-sup').value=S.rp.sup}
+$('#rp-g').innerHTML=KEYS.map(k=>`<option value="${k}">${G[k].short}: ${G[k].fa}</option>`).join('');
+for(const id of ['g','lang','title','who','sup'])$('#rp-'+id).addEventListener('input',e=>{S.rp[id]=e.target.value;save();renderReport()});
+const today=lang=>new Date().toLocaleDateString(lang==='en'?'en-GB':'fa-IR',{year:'numeric',month:'long',day:'numeric'});
+function model(k){const g=G[k],rows=[];let sec=null;
+ for(const r of g.rows){if(!shown(k,r))continue;if(r.sec){sec=r;continue}if(r.lab||!r.id)continue;
+  if(sec){rows.push({sec:1,en:sec.sec,fa:sec.fa});sec=null}
+  const re=rec(k,r.id);rows.push({it:r,id:r.id,te:r.te,tf:r.tf,star:r.star,s:status(k,r),off:isOff(k,r),loc:re.loc||'',note:re.note||'',fa:isOff(k,r)?'—':plain(k,r,'fa'),en:isOff(k,r)?'—':(g.para?r.en:plain(k,r,'en'))})}
+ return{g,k,rows,c:stats(k)}}
+function extraMeta(k,lang){if(k==='strobe')return[[lang==='en'?'Study design':'طرح مطالعه',S.design==='all'?(lang==='en'?'All designs':'همهٔ طرح‌ها'):DESIGNS[S.design][lang==='en'?1:0]]];
+ if(k==='cosmin')return[[lang==='en'?'Measurement properties':'ویژگی‌های گزارش‌شده',S.mods.length?G.cosmin.mods.filter(m=>S.mods.includes(m[0])).map(m=>lang==='en'?m[2]:m[1]).join(lang==='en'?'; ':'، '):(lang==='en'?'General items only':'فقط بندهای عمومی')]];
+ if(k==='prisma'&&S.prismaAbs)return[[lang==='en'?'Includes':'شامل',lang==='en'?'PRISMA 2020 for Abstracts':'چک‌لیست چکیدهٔ PRISMA 2020']];return[]}
+const enLoc=r=>r.s==='y'?(r.loc||'Reported'):r.s==='p'?((r.loc?r.loc+' ':'')+'(partially reported)'):r.s==='n'?'Not reported':r.s==='na'?('N/A'+(r.loc?' – '+r.loc:'')):'';
+function reportHtml(k,lang){const M=model(k),g=M.g,c=M.c;
+ const meta=[[lang==='en'?'Manuscript title':'عنوان دست‌نوشته',S.rp.title],[lang==='en'?'Author':'نویسنده',S.rp.who],[lang==='en'?'Supervisor':'استاد راهنما',S.rp.sup],...extraMeta(k,lang),[lang==='en'?'Date':'تاریخ',today(lang)]].filter(x=>x[1]);
+ const mt=`<table class="meta">${meta.map(([a,b])=>`<tr><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</table>`;
+ if(lang==='en'){
+  return`<h1>${esc(g.title_en)}</h1>${mt}
+  <table><thead><tr><th>Section/Topic</th><th>No</th><th>Checklist item</th><th>Reported on page no.</th></tr></thead><tbody>${M.rows.map(r=>r.sec?`<tr class="rs"><td colspan="4">${esc(r.en)}</td></tr>`:`<tr><td>${esc(r.te)}</td><td class="c">${esc(r.id)}${r.star?'*':''}</td><td>${esc(r.en).replace(/\n/g,'<br>')}</td><td>${esc(enLoc(r))}</td></tr>`).join('')}</tbody></table>
+  ${g.foot_en.map(t=>`<p class="cite">${esc(t)}</p>`).join('')}<p class="cite">Citation: ${esc(g.cite)} ${esc(g.doi)}</p><p class="cite">${esc(g.lic)}</p>`}
+ const todo=M.rows.filter(r=>!r.sec&&(r.s==='p'||r.s==='n'||!r.s));
+ return`<h1>گزارش چک‌لیست ${esc(g.short)}</h1><p class="sub">${esc(g.title_fa)}</p>${mt}
+ <div class="sum"><span>تکمیل: <b>${fd(c.done)} از ${fd(c.tot)}</b> (${fd(c.pct)}٪)</span><span class="st-y">✓ گزارش شد: ${fd(c.y)}</span><span class="st-p">◐ ناقص: ${fd(c.p)}</span><span class="st-n">✕ گزارش نشد: ${fd(c.n)}</span><span class="st-na">— موضوعیت ندارد: ${fd(c.na)}</span><span class="st-e">بررسی‌نشده: ${fd(c.e)}</span></div>
+ <h2>کارهای باقی‌مانده</h2>${todo.length?`<ol>${todo.map(r=>`<li><b class="ltr">${esc(r.id)}</b> ${esc(r.tf)}: <span class="st-${r.s||'e'}">${r.s?STL[r.s][0]:'بررسی نشده'}</span>${r.note?' · '+esc(r.note):''}</li>`).join('')}</ol>`:'<p>همهٔ بندها تکمیل شده‌اند. ☕</p>'}
+ <h2>جدول چک‌لیست</h2>
+ <table><thead><tr><th>موضوع</th><th>بند</th><th>توصیه</th><th>وضعیت</th><th>محل در متن</th></tr></thead><tbody>${M.rows.map(r=>r.sec?`<tr class="rs"><td colspan="5">${esc(r.fa)} <span class="ltr" style="font-weight:400;font-size:11.5px">${esc(r.en)}</span></td></tr>`:`<tr><td>${esc(r.tf)}${r.star?' *':''}</td><td class="c ltr">${esc(r.id)}</td><td>${esc(r.fa).replace(/\n/g,'<br>')}${r.off?'':`<span class="enx">${esc(r.en).replace(/\n/g,'<br>')}</span>`}</td><td class="c"><span class="st-${r.s||'e'}">${r.s?STL[r.s][1]+' '+STL[r.s][0]:'—'}</span></td><td>${esc(r.loc)}${r.note?`<br><span class="hint">یادداشت: ${esc(r.note)}</span>`:''}</td></tr>`).join('')}</tbody></table>
+ ${g.foot_fa.map(t=>`<p style="font-size:12.5px;margin:4px 0">${esc(t)}</p>`).join('')}
+ <h2>منبع</h2><p class="cite">${esc(g.cite)} ${esc(g.doi)}</p><p class="cite">${esc(g.lic)}</p><p style="font-size:12.5px;margin:4px 0">${esc(g.tr)}</p><p class="hint" style="margin-top:10px">تهیه‌شده با «رسید»، چک‌لیست گزارش‌دهی کافه هلکانو</p>`}
+function renderReport(){const k=S.rp.g||S.last,lang=S.rp.lang;const el=$('#report');el.className='rep'+(lang==='en'?' en':'');el.dir=lang==='en'?'ltr':'rtl';el.innerHTML=reportHtml(k,lang)}
+
+/* ---- exports ---- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files,mime){const te=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const [name,str] of files){const nb=te.encode(name),data=te.encode(str),crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(lh.buffer),nb,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  cd.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+data.length}
+ const cdl=cd.reduce((s,x)=>s+x.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:mime})}
+const X=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+/* minimal WordprocessingML writer: paragraphs + tables, right-to-left aware */
+function docxBlob(blocks,rtl){
+ const LAT=/([A-Za-z][A-Za-z0-9 .,;:()\/\-–—%+=&'’"\[\]#*?]*[A-Za-z0-9)\].%*]|[A-Za-z])/g;
+ const run=(t,o,isR)=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Tahoma"/>${o.b?'<w:b/><w:bCs/>':''}${o.i?'<w:i/><w:iCs/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/>${isR?'<w:rtl/>':''}</w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+ const runs=(t,o,r)=>{if(!r)return run(t,o,false);let out='',last=0;String(t).replace(LAT,(m,_,i)=>{if(i>last)out+=run(t.slice(last,i),o,true);out+=run(m,o,false);last=i+m.length;return m});if(last<t.length)out+=run(t.slice(last),o,true);return out};
+ const para=(t,o={})=>{const r=o.ltr?false:rtl;return String(t).split('\n').map(line=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after??60}"/>${r?'<w:bidi/>':''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${line?runs(line,o,r):''}</w:p>`).join('')};
+ const B='<w:top w:val="single" w:sz="4" w:color="D8C6B2"/><w:left w:val="single" w:sz="4" w:color="D8C6B2"/><w:bottom w:val="single" w:sz="4" w:color="D8C6B2"/><w:right w:val="single" w:sz="4" w:color="D8C6B2"/><w:insideH w:val="single" w:sz="4" w:color="D8C6B2"/><w:insideV w:val="single" w:sz="4" w:color="D8C6B2"/>';
+ const cell=(c,w,o={})=>{c=typeof c==='object'&&c?c:{t:c};return`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${c.span?`<w:gridSpan w:val="${c.span}"/>`:''}${(c.fill||o.fill)?`<w:shd w:val="clear" w:color="auto" w:fill="${c.fill||o.fill}"/>`:''}</w:tcPr>${(c.parts||[{t:c.t??''}]).map(p=>para(p.t,{sz:p.sz||o.sz||18,b:p.b||o.b||c.b,color:p.color||c.color||o.color,ltr:p.ltr,i:p.i,jc:c.jc,after:20})).join('')||'<w:p/>'}</w:tc>`};
+ const table=b=>{const total=b.widths.reduce((a,x)=>a+x,0);return`<w:tbl><w:tblPr>${rtl?'<w:bidiVisual/>':''}<w:tblW w:w="${total}" w:type="dxa"/><w:tblBorders>${B}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${b.widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>
+  ${b.head?`<w:tr><w:trPr><w:tblHeader/></w:trPr>${b.head.map((h,i)=>cell(h,b.widths[i],{fill:'F3EBE1',b:1,color:'7A5236',sz:18})).join('')}</w:tr>`:''}
+  ${b.rows.map(r=>{let i=0;return`<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map(c=>{const sp=(c&&c.span)||1;const w=b.widths.slice(i,i+sp).reduce((a,x)=>a+x,0);i+=sp;return cell(c,w)}).join('')}</w:tr>`}).join('')}</w:tbl>${para('',{after:80})}`};
+ const body=blocks.map(b=>b.table?table(b):para(b.t,b)).join('');
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="900" w:bottom="1000" w:left="900" w:header="500" w:footer="500" w:gutter="0"/>${rtl?'<w:bidi/>':''}</w:sectPr></w:body></w:document>`;
+ return zipStore([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml',doc]],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+const SCOL={y:'3F6224',p:'8A5D00',n:'962C1C',na:'6F6259'};
+function docxFor(k,lang){const M=model(k),g=M.g,c=M.c,en=lang==='en';const bl=[];
+ bl.push({t:en?g.title_en:`گزارش چک‌لیست ${g.short}`,sz:30,b:1,color:'7A5236',after:60});
+ if(!en)bl.push({t:g.title_fa,sz:20,color:'7D6858',after:120});
+ const meta=[[en?'Manuscript title':'عنوان دست‌نوشته',S.rp.title],[en?'Author':'نویسنده',S.rp.who],[en?'Supervisor':'استاد راهنما',S.rp.sup],...extraMeta(k,lang),[en?'Date':'تاریخ',today(lang)]].filter(x=>x[1]);
+ meta.forEach(([a,b])=>bl.push({t:`${a}: ${b}`,sz:20,after:30}));
+ if(!en){bl.push({t:`تکمیل: ${fd(c.done)} از ${fd(c.tot)} بند (${fd(c.pct)}٪) · گزارش شد ${fd(c.y)} · ناقص ${fd(c.p)} · گزارش نشد ${fd(c.n)} · موضوعیت ندارد ${fd(c.na)} · بررسی‌نشده ${fd(c.e)}`,sz:20,b:1,before:100,after:120});
+  const todo=M.rows.filter(r=>!r.sec&&(r.s==='p'||r.s==='n'||!r.s));
+  bl.push({t:'کارهای باقی‌مانده',sz:24,b:1,color:'7A5236',before:120,keep:1});
+  if(todo.length)todo.forEach((r,i)=>bl.push({t:`${fd(i+1)}. بند ${r.id} (${r.tf}): ${r.s?STL[r.s][0]:'بررسی نشده'}${r.note?' · '+r.note:''}`,sz:19,after:20}));else bl.push({t:'همهٔ بندها تکمیل شده‌اند.',sz:20});
+  bl.push({t:'جدول چک‌لیست',sz:24,b:1,color:'7A5236',before:160,keep:1})}
+ const W=en?[2000,700,5500,1906]:[1800,650,4256,1300,2100];
+ const rows=M.rows.map(r=>{if(r.sec)return[{t:en?r.en:`${r.fa}  (${r.en})`,span:W.length,fill:'F8F1E8',b:1,color:'7A5236'}];
+  if(en)return[r.te,{t:r.id+(r.star?'*':''),jc:'center'},{parts:r.en.split('\n').map(t=>({t}))},enLoc(r)];
+  return[r.tf+(r.star?' *':''),{t:r.id,jc:'center'},{parts:[...r.fa.split('\n').map(t=>({t,sz:18})),...(r.off?[]:r.en.split('\n').map(t=>({t,sz:15,ltr:1,color:'6B5A4D'})))]},{t:r.s?STL[r.s][0]:'—',color:SCOL[r.s]||'A8998C',b:!!r.s,jc:'center'},{parts:[{t:r.loc},...(r.note?[{t:'یادداشت: '+r.note,sz:16,color:'7D6858'}]:[])]}]});
+ bl.push({table:1,widths:W,head:en?['Section/Topic','No','Checklist item','Reported on page no.']:['موضوع','بند','توصیه','وضعیت','محل در متن'],rows});
+ (en?g.foot_en:g.foot_fa).forEach(t=>bl.push({t,sz:17,after:40,ltr:en}));
+ bl.push({t:(en?'Citation: ':'')+g.cite+' '+g.doi,sz:16,ltr:1,after:30,before:60});bl.push({t:g.lic,sz:16,ltr:1,after:30});
+ if(!en){bl.push({t:g.tr,sz:16,after:30});bl.push({t:'تهیه‌شده با «رسید»، چک‌لیست گزارش‌دهی کافه هلکانو',sz:16,color:'7D6858'})}
+ return docxBlob(bl,!en)}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const fname=(k,ext)=>`${G[k].short.replace(/\s+/g,'-')}-checklist-${S.rp.lang}.${ext}`;
+function exportPdf(k){S.rp.g=k;renderReport();print()}
+function exportDocx(k){S.rp.g=k;dl(docxFor(k,S.rp.lang),fname(k,'docx'));toast('فایل Word دانلود شد')}
+async function exportCopy(k){S.rp.g=k;renderReport();const el=$('#report');const html=`<div dir="${S.rp.lang==='en'?'ltr':'rtl'}" style="font-family:Vazirmatn,Tahoma,sans-serif">${el.innerHTML}</div>`;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);toast('کپی شد؛ در Word بچسبانید')}
+ catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('کپی شد؛ در Word بچسبانید')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;const [x,k]=b.dataset.exp.split(':');({pdf:exportPdf,docx:exportDocx,copy:exportCopy})[x](k)});
+$('#rp-print').onclick=()=>exportPdf(S.rp.g);$('#rp-docx').onclick=()=>exportDocx(S.rp.g);$('#rp-copy').onclick=()=>exportCopy(S.rp.g);
+addEventListener('beforeprint',()=>renderReport());
+$('#bk-save').onclick=()=>{dl(new Blob([JSON.stringify({app:'resid',v:1,saved:new Date().toISOString(),state:S},null,1)],{type:'application/json'}),'resid-backup.json');toast('فایل پشتیبان دانلود شد')};
+$('#bk-load').onclick=()=>$('#bk-file').click();
+$('#bk-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());const st=o&&o.app==='resid'&&o.state;if(!st||typeof st.data!=='object')throw 0;
+ S={...S,...st,data:{consort:{},strobe:{},prisma:{},cosmin:{},...st.data},rp:{...S.rp,...(st.rp||{})}};save();init();toast('پشتیبان بازگردانی شد')}catch(err){toast('این فایل پشتیبان «رسید» نیست')}e.target.value=''};
+
+/* ================= GUIDED TOUR («باریستای راهنما») ================= */
+function listSteps(k){const P='#p-'+k;return[
+ {tab:k,s:P+' .ghead',t:'لیوان پیشرفت',x:'هر بندی که «گزارش شد» یا «موضوعیت ندارد» بزنید، لیوان کمی پرتر می‌شود. شمارنده‌های کنارش نشان می‌دهند چند بند ناقص، گزارش‌نشده یا بی‌پاسخ مانده است.'},
+ {s:P+' .opts',t:'تنظیمات این چک‌لیست',x:k==='strobe'?'طرح مطالعه‌تان را انتخاب کنید تا در بندهای چندطرحی فقط متن مربوط به شما دیده شود. نمایش متن انگلیسی را هم از همین‌جا روشن یا خاموش کنید.':k==='cosmin'?'ویژگی‌هایی را که سنجیده‌اید، مثلاً روایی محتوا و همسانی درونی، انتخاب کنید تا بندهای اختصاصی آن‌ها اضافه شود.':k==='prisma'?'اگر مجله چک‌لیست چکیده را هم می‌خواهد، تیک آن را بزنید. نمایش متن انگلیسی هم از همین‌جاست.':'متن رسمی انگلیسی را از همین‌جا نشان دهید یا پنهان کنید. پیوند سایت رسمی و مقالهٔ مرجع هم اینجاست.'},
+ {s:P+' .it:not(.off)',t:'هر بند',x:'بالا نام موضوع، وسط ترجمهٔ فارسی و زیرش متن رسمی انگلیسی آمده است. مرجع نهایی متن انگلیسی است.'},
+ {s:P+' .it:not(.off) .seg',t:'وضعیت را بزنید',x:'گزارش شد، ناقص، گزارش نشد یا موضوعیت ندارد. اگر اشتباه زدید، دوباره روی همان دکمه بزنید تا پاک شود.'},
+ {s:P+' .it:not(.off) .loc',t:'جای بند در متن',x:'شمارهٔ صفحه یا نام بخش را بنویسید، مثلاً «ص ۶، روش‌ها». همین در ستون Reported on page no. نسخهٔ انگلیسی می‌آید. برای «موضوعیت ندارد» دلیلش را بنویسید.'},
+ {s:P+' .filters',t:'فیلتر کارهای مانده',x:'با «نیازمند کار» فقط بندهای ناقص و گزارش‌نشده را می‌بینید؛ برای بازنویسی مقاله عالی است.'},
+ {s:P+' .outbar',t:'خروجی',x:'PDF یا Word همین چک‌لیست را بگیرید. «گزارش انگلیسی برای مجله» همان جدول رسمی با شمارهٔ صفحه را آماده می‌کند.'}]}
+function tourSteps(name){const k=G[S.tab]?S.tab:S.last;
+ if(name==='list')return listSteps(k);
+ return[{t:'به «رسید» خوش آمدید',x:'من باریستای راهنما هستم. اینجا هر بندی را که مجله خواسته در مقاله‌تان پیدا می‌کنید، تیک می‌زنید و آخر کار گزارش تحویل می‌گیرید؛ مثل رسیدی که همهٔ سفارش‌ها رویش تیک خورده است.'},
+  {tab:'intro',s:'#pick',t:'۱. چک‌لیست را انتخاب کنید',x:'نوع مطالعه‌تان را بزنید تا چک‌لیست درست باز شود. اگر مطمئن نیستید، «طرح دیگری دارم» راهنماهای دیگر را معرفی می‌کند.'},
+  {s:'nav.tabs .wrap',t:'۲. هر چک‌لیست یک زبانه',x:'عدد کنار هر زبانه درصد تکمیل آن است. پاسخ‌ها خودکار در همین مرورگر ذخیره می‌شوند.'},
+  ...listSteps(k),
+  {tab:'report',s:'#rpCard',t:'گزارش نهایی',x:'چک‌لیست، زبان گزارش و عنوان مقاله را انتخاب کنید. نسخهٔ فارسی برای استاد راهنما فهرست کارهای مانده را دارد و نسخهٔ انگلیسی برای ارسال به مجله است.'},
+  {s:'#tourBtn',t:'هر وقت گیر کردید',x:'این دکمه راهنما را دوباره باز می‌کند. نوش جان و موفق باشید!'}]}
+let TR=null;
+function tourStart(name){const steps=tourSteps(name);if(!steps)return;TR={name,steps,i:0};$('#tour').hidden=false;tourShow()}
+function tourEnd(){if(!TR)return;TR=null;$('#tour').hidden=true;try{localStorage.setItem('resid-tour','1')}catch(e){}}
+function tourShow(){const st=TR.steps[TR.i];
+ if(st.tab&&S.tab!==st.tab)go(st.tab);
+ let el=st.s?document.querySelector(st.s):null;
+ if(st.s&&(!el||!el.getClientRects().length)){return tourStep(TR.dir||1)}
+ const box=$('#tourHi'),card=$('#tourCard');
+ $('#tourT').textContent=st.t;$('#tourX').textContent=st.x;$('#tourN').textContent=`گام ${fd(TR.i+1)} از ${fd(TR.steps.length)}`;
+ $('#tourPrev').disabled=TR.i===0;$('#tourNext').textContent=TR.i===TR.steps.length-1?'تمام':'بعدی';
+ $('#tour').classList.toggle('nobox',!el);if(!el){box.hidden=true;card.classList.add('mid');card.style.cssText='';return}
+ card.classList.remove('mid');box.hidden=false;
+ el.scrollIntoView({block:'center',behavior:'smooth'});
+ setTimeout(tourPlace,380)}
+function tourPlace(){if(!TR)return;const st=TR.steps[TR.i];const el=st.s&&document.querySelector(st.s);if(!el)return;
+ const r=el.getBoundingClientRect(),box=$('#tourHi'),card=$('#tourCard'),pad=6;
+ const top=Math.max(4,r.top-pad),h=Math.min(innerHeight-8,r.bottom+pad)-top;
+ Object.assign(box.style,{left:Math.max(4,r.left-pad)+'px',top:top+'px',width:Math.min(innerWidth-8,r.width+2*pad)+'px',height:Math.max(20,h)+'px'});
+ const cw=Math.min(360,innerWidth-24),ch=card.offsetHeight;let y=top+h+12;if(y+ch>innerHeight-8)y=top-ch-12;if(y<8)y=Math.min(innerHeight-ch-8,Math.max(8,innerHeight/2-ch/2));
+ let x=r.left+r.width/2-cw/2;x=Math.max(12,Math.min(innerWidth-cw-12,x));
+ Object.assign(card.style,{left:x+'px',top:y+'px',width:cw+'px'})}
+function tourStep(d){if(!TR)return;TR.dir=d;TR.i+=d;if(TR.i>=TR.steps.length||TR.i<0)return tourEnd();tourShow()}
+addEventListener('resize',()=>TR&&tourPlace());addEventListener('scroll',()=>{if(TR){clearTimeout(tourPlace.t);tourPlace.t=setTimeout(tourPlace,60)}},{passive:true});
+addEventListener('keydown',e=>{if(!TR)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowLeft')tourStep(1);else if(e.key==='ArrowRight')tourStep(-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b){e.preventDefault();tourStart(b.dataset.tour)}},true);
+$('#tourNext').onclick=()=>tourStep(1);$('#tourPrev').onclick=()=>tourStep(-1);$('#tourClose').onclick=tourEnd;$('#tour .shade').onclick=tourEnd;
+
+/* ---- init ---- */
+function init(){document.body.classList.toggle('hide-en',!S.showEn);KEYS.forEach(buildPanel);go(S.tab||'intro')}
+init();
+try{if(!localStorage.getItem('resid-tour'))setTimeout(()=>{if(!TR)tourStart('main')},900)}catch(e){}
+</script>
+</body>
+</html>

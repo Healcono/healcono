@@ -848,6 +848,19 @@
    "hidden": false,
    "added": "2026-12-15",
    "icon": "beaker"
+  },
+  {
+   "id": "resid",
+   "title": "رسید",
+   "desc": "چک‌لیست تعاملی گزارش‌دهی پژوهش: CONSORT 2025، STROBE، PRISMA 2020 و COSMIN 2.0 به فارسی و با متن رسمی؛ تیک بزنید، صفحه را بنویسید و گزارش PDF یا Word بگیرید.",
+   "cat": "toolbox",
+   "url": "resid/",
+   "repo": "resid/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-15",
+   "icon": "receipt"
   }
  ]
 }
