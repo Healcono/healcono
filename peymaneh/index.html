@@ -140,6 +140,8 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 .rep ol.refs{font-size:12.5px;direction:ltr;text-align:left;padding-left:22px}
 .rep .eqs{direction:ltr;text-align:left;font-family:"Cambria Math","Times New Roman",serif;font-size:13.5px;background:#fbf8f4;padding:8px 12px;border-radius:6px}
 .rep caption{caption-side:top;text-align:right;font-weight:700;color:var(--brown);padding:4px 0;font-size:13px}
+.outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(90deg,#f6eadb,#fbf5ec);border:1px solid #e6d5c1;border-radius:16px;padding:10px 14px;margin:0 0 16px;position:sticky;bottom:10px;z-index:15;box-shadow:0 10px 24px -18px #3a2a1f88}
+.outbar b{color:var(--brown);margin-inline-end:4px}.outbar .sp{flex:1}
 /* learn */
 .lnk{border:0;background:none;color:var(--car);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;padding:0;font-size:inherit}
 .flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
@@ -377,6 +379,7 @@ ol.refs li{margin-bottom:4px}
   <div class="drop" data-drop="face"><textarea id="face-txt" spellcheck="false" placeholder="داده‌ها را از اکسل کپی کنید و اینجا بچسبانید. سطر اول می‌تواند نام گویه‌ها باشد."></textarea></div>
   <ul class="msgs" id="face-msgs"></ul>
  </div>
+ <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:face">PDF</button><button class="btn sm ghost" data-exp="xlsx:face">اکسل</button><button class="btn sm ghost" data-exp="word:face">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
  <div id="face-out"></div>
  <details class="fx"><summary>فرمول و معیار</summary>
   <div class="eq">Impact Score = Frequency × Importance</div>
@@ -420,6 +423,7 @@ ol.refs li{margin-bottom:4px}
   <div class="row noprint" style="margin-top:10px"><button class="btn ghost sm" id="cv-add">＋ افزودن گویه</button><button class="btn ghost sm" id="cv-add5">＋ پنج گویه</button><span class="hint">می‌توانید یک بلوک از اکسل را روی هر خانه بچسبانید تا از همان خانه پر شود.</span></div>
   <ul class="msgs" id="cv-msgs"></ul>
  </div>
+ <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:cv">PDF</button><button class="btn sm ghost" data-exp="xlsx:cv">اکسل</button><button class="btn sm ghost" data-exp="word:cv">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
  <div id="cv-out"></div>
  <details class="fx"><summary>فرمول‌ها و معیارها</summary>
   <p><b>نسبت روایی محتوا (CVR)، لاوشه:</b> <span class="n">ne</span> تعداد داورانی است که «ضروری است» را انتخاب کرده‌اند و <span class="n">N</span> کل داوران.</p>
@@ -470,6 +474,7 @@ ol.refs li{margin-bottom:4px}
   <div class="row" style="margin-bottom:8px"><button class="btn ghost sm" id="rel-dimfill">نام‌گذاری ابعاد با الگو…</button><button class="btn ghost sm" id="rel-revneg">معکوس کردن گویه‌های با همبستگی منفی</button></div>
   <div class="tw" style="max-height:340px"><table><thead><tr><th>#</th><th style="text-align:right">گویه</th><th>معکوس</th><th>بُعد</th></tr></thead><tbody id="rel-items"></tbody></table></div>
  </div>
+ <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:rel">PDF</button><button class="btn sm ghost" data-exp="xlsx:rel">اکسل</button><button class="btn sm ghost" data-exp="word:rel">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
  <div id="rel-out"></div>
  <details class="fx"><summary>فرمول‌ها و معیارها</summary>
   <div class="eq">α = [k / (k − 1)] · [1 − Σσ²<sub>i</sub> / σ²<sub>T</sub>]</div>
@@ -491,6 +496,7 @@ ol.refs li{margin-bottom:4px}
 <section class="panel" id="p-cf">
  <h2>اثر سقف و کف</h2>
  <p class="lead">اگر بیش از ۱۵٪ پاسخ‌دهندگان کمترین یا بیشترین نمرهٔ ممکن را بگیرند، ابزار نمی‌تواند تفاوت افراد در آن انتهای طیف یا تغییرشان را در طول زمان نشان دهد (McHorney و Tarlov، ۱۹۹۵؛ Terwee و همکاران، ۲۰۰۷). محاسبه با همان داده و تنظیمات بخش پایایی انجام می‌شود، با همان گویه‌های معکوس و ابعاد. <button class="lnk" data-go="learn" data-a="g-cf">این مفهوم چیست؟</button> · <button class="lnk" data-go="road" data-a="st9">جایش در نقشهٔ راه</button></p>
+ <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:cf">PDF</button><button class="btn sm ghost" data-exp="xlsx:cf">اکسل</button><button class="btn sm ghost" data-exp="word:cf">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
  <div id="cf-out"></div>
 </section>
 
@@ -508,7 +514,7 @@ ol.refs li{margin-bottom:4px}
    <div class="row" style="margin-top:12px">
     <button class="btn" id="rp-print">چاپ یا ذخیرهٔ PDF</button>
     <button class="btn ghost" id="rp-copy">کپی برای Word</button>
-    <button class="btn ghost" id="rp-csv">دانلود جدول‌ها (CSV برای اکسل)</button>
+    <button class="btn ghost" id="rp-csv">دانلود اکسل</button>
    </div>
    <p class="hint" style="margin-bottom:0">در پنجرهٔ چاپ، مقصد را «Save as PDF» بگذارید.</p>
   </div>
@@ -534,7 +540,7 @@ const Psy=(()=>{
  const critLawshe=N=>{if(!(N>=5))return null;const ks=Object.keys(LAWSHE).map(Number).filter(k=>k<=N);const t=Math.max(...ks);return{cvr:LAWSHE[t],tabled:t,exact:t===N,src:'lawshe'}};
  const round2=x=>Math.round(x*100+1e-9)/100;
  const kLabel=k=>k==null||!isFinite(k)?null:k>0.74?{t:'عالی',s:'ok'}:k>=0.60?{t:'خوب',s:'ok'}:k>=0.40?{t:'متوسط',s:'warn'}:{t:'ضعیف',s:'bad'};
- const worst=a=>{const r={bad:3,warn:2,ok:1};const v=a.filter(Boolean);if(!v.length)return null;const nn=v.filter(x=>x!=='na');if(!nn.length)return'na';return nn.reduce((m,x)=>r[x]>r[m]?x:m)};
+ const worst=a=>{const r={bad:4,warn:3,na:2,ok:1};const v=a.filter(Boolean);if(!v.length)return null;return v.reduce((m,x)=>r[x]>r[m]?x:m)};
  function cvRow(r,o){// r: {e,u,n,r4,r3,r2,r1} numbers or null; o:{crit:'ayre'|'lawshe',basis:'strict'|'relax'}
   const z=v=>v==null?0:v,out={};
   const hasCvr=[r.e,r.u,r.n].some(v=>v!=null),hasCvi=[r.r4,r.r3,r.r2,r.r1].some(v=>v!=null);
@@ -956,19 +962,19 @@ const REFS={
  cosmin:'Mokkink LB, de Vet HCW, Prinsen CAC, et al. COSMIN Risk of Bias checklist for systematic reviews of patient-reported outcome measures. Quality of Life Research. 2018;27(5):1171–1179.',
  terwee:'Terwee CB, Bot SDM, de Boer MR, et al. Quality criteria were proposed for measurement properties of health status questionnaires. Journal of Clinical Epidemiology. 2007;60(1):34–42.',
  mchorney:'McHorney CA, Tarlov AR. Individual-patient monitoring in clinical practice: are available health status surveys adequate? Quality of Life Research. 1995;4(4):293–307.'};
-let CSVROWS=[];
-function renderReport(){
+let CSVROWS=[],SHEETS={};const addRows=(sh,...rows)=>{CSVROWS.push(...rows);(SHEETS[sh]=SHEETS[sh]||[]).push(...rows)};
+function renderReport(only){const want=k=>!only||only===k;SHEETS={};
  latin=S.rp.digits==='en';
  const title=S.rp.title.trim(),who=S.rp.who.trim();
  const today=new Date();let jd='';try{jd=new Intl.DateTimeFormat(latin?'fa-IR-u-nu-latn':'fa-IR',{dateStyle:'long'}).format(today)}catch(e){}
  const refs=new Set();const parts=[];CSVROWS=[];let sec=0;
  // face
- if(FACE){sec++;['juniper','lacasse'].forEach(r=>refs.add(r));const F=FACE;
+ if(FACE&&want('face')){sec++;['juniper','lacasse'].forEach(r=>refs.add(r));const F=FACE;
   parts.push(`<h2>${nI(sec)}. روایی صوری کمّی</h2><p class="meth">برای سنجش روایی صوری کمّی، ${nI(F.n)} نفر از گروه هدف اهمیت هر گویه را در طیف لیکرت پنج‌قسمتی (۱ = اصلاً مهم نیست تا ۵ = کاملاً مهم است) نمره دادند. نمرهٔ تأثیر هر گویه از حاصل‌ضرب فراوانی (نسبت پاسخ‌دهندگانی که نمرهٔ ۴ یا ۵ داده‌اند) در میانگین نمرهٔ اهمیت به دست آمد و نمرهٔ ۱٫۵ یا بیشتر مناسب در نظر گرفته شد (Juniper و همکاران، ۱۹۹۷؛ Lacasse و همکاران، ۲۰۰۲). از ${nI(F.k)} گویه، ${nI(F.ok)} گویه نمرهٔ تأثیر ۱٫۵ یا بیشتر داشت${F.k-F.ok?` و ${nI(F.k-F.ok)} گویه برای بازنگری علامت خورد`:''}.</p>
   <table><caption>جدول ${nI(sec)}-۱. نمرهٔ تأثیر گویه‌ها</caption><thead><tr><th>#</th><th>گویه</th><th>فراوانی</th><th>اهمیت</th><th>نمرهٔ تأثیر</th><th>نتیجه</th></tr></thead><tbody>${F.res.map((r,i)=>`<tr><td>${nI(i+1)}</td><td class="t">${esc(r.lab)}</td><td>${r.n?fmt(r.freq):'—'}</td><td>${r.n?fmt(r.mean):'—'}</td><td>${r.n?fmt(r.impact):'—'}</td><td>${r.n?pill(r.status,r.status==='ok'?'مناسب':'بازنگری'):'—'}</td></tr>`).join('')}</tbody></table>`);
-  CSVROWS.push(['روایی صوری کمّی'],['#','گویه','n','فراوانی','میانگین اهمیت','نمرهٔ تأثیر','نتیجه'],...F.res.map((r,i)=>[i+1,r.lab,r.n,r.n?r.freq.toFixed(3):'',r.n?r.mean.toFixed(3):'',r.n?r.impact.toFixed(3):'',r.status==='ok'?'مناسب':'بازنگری']),[])}
+  addRows('روایی صوری',['روایی صوری کمّی'],['#','گویه','n','فراوانی','میانگین اهمیت','نمرهٔ تأثیر','نتیجه'],...F.res.map((r,i)=>[i+1,r.lab,r.n,r.n?r.freq.toFixed(3):'',r.n?r.mean.toFixed(3):'',r.n?r.impact.toFixed(3):'',r.status==='ok'?'مناسب':'بازنگری']),[])}
  // content validity
- if(CV&&CV.used.length){sec++;const C=CV,s=C.sum,N=C.Nm,Nc=C.Ncm;const crit=N?(S.cv.crit==='lawshe'?Psy.critLawshe(N):Psy.critAyre(N)):null;
+ if(CV&&CV.used.length&&want('cv')){sec++;const C=CV,s=C.sum,N=C.Nm,Nc=C.Ncm;const crit=N?(S.cv.crit==='lawshe'?Psy.critLawshe(N):Psy.critAyre(N)):null;
   ['lawshe',S.cv.crit==='ayre'?'ayre':null,'lynn','polit06','polit07','cicchetti',S.cv.crit2!=='مربوط بودن'?'waltz':null].filter(Boolean).forEach(r=>refs.add(r));
   const hasCvr=s.kCvr>0,hasCvi=s.kIcvi>0;
   let m=`روایی محتوای کمّی با نظر ${nI(N||Nc)} متخصص بررسی شد. `;
@@ -981,9 +987,9 @@ function renderReport(){
   <table><caption>جدول ${nI(sec)}-۱. CVR، I-CVI و کاپای اصلاح‌شدهٔ گویه‌ها${N?` (<span class="n">N = ${nI(N)}</span>)`:''}</caption><thead><tr><th>#</th><th>گویه</th>${hasCvr?'<th>ضروری</th><th>مفید</th><th>غیرضروری</th><th>CVR</th><th>CVR آسان‌گیر</th>':''}${hasCvi?'<th>A (۳ یا ۴)</th><th>I-CVI</th><th>P<sub>c</sub></th><th>K*</th><th>ارزیابی K*</th>':''}<th>حکم</th></tr></thead><tbody>
   ${C.res.map((r,i)=>[r,i]).filter(([r])=>r.N||r.Ncvi).map(([r,i])=>{const row=S.cv.rows[i];return`<tr><td>${nI(i+1)}</td><td class="t">${esc(r.t||'گویهٔ '+fd(i+1))}</td>${hasCvr?`<td>${nI(numv(row.e)||0)}</td><td>${nI(numv(row.u)||0)}</td><td>${nI(numv(row.n)||0)}</td><td>${fmt(r.cvr)}</td><td>${fmt(r.cvrRelax)}</td>`:''}${hasCvi?`<td>${r.A!=null?nI(r.A):'—'}</td><td>${fmt(r.icvi)}</td><td>${fmt(r.pc,3)}</td><td>${fmt(r.kappa)}</td><td>${r.kLab?esc(r.kLab.t):'—'}</td>`:''}<td>${pill(r.status)}</td></tr>`}).join('')}</tbody></table>
   ${hasCvi?`<table style="margin-top:8px"><caption>جدول ${nI(sec)}-۲. شاخص روایی محتوای کل مقیاس</caption><thead><tr><th>شاخص</th><th>همهٔ گویه‌ها (${nI(s.kIcvi)})</th><th>گویه‌های حفظ‌شده (${nI(s.kKept)})</th><th>معیار</th></tr></thead><tbody><tr><td>S-CVI/Ave</td><td>${fmt(s.sAve)}</td><td>${fmt(s.sAveKept)}</td><td>${fmt(0.9)} ≥</td></tr><tr><td>S-CVI/UA</td><td>${fmt(s.sUA)}</td><td>${fmt(s.sUAKept)}</td><td>${fmt(0.8)} ≥</td></tr></tbody></table>`:''}`);
-  CSVROWS.push(['روایی محتوا'],['#','گویه','ضروری','مفید','غیرضروری','N','CVR','CVR آسان‌گیر','کاملاً مرتبط','بازبینی','اصلاح اساسی','نامرتبط','N','I-CVI','Pc','K*','ارزیابی K*','حکم'],...C.res.map((r,i)=>{const w=S.cv.rows[i];return[i+1,r.t,w.e,w.u,w.n,r.N??'',r.cvr!=null?r.cvr.toFixed(3):'',r.cvrRelax!=null?r.cvrRelax.toFixed(3):'',w.r4,w.r3,w.r2,w.r1,r.Ncvi??'',r.icvi!=null?r.icvi.toFixed(3):'',r.pc!=null?r.pc.toFixed(4):'',r.kappa!=null?r.kappa.toFixed(3):'',r.kLab?r.kLab.t:'',r.status?PILL[r.status].slice(2):'']}).filter((x,i)=>C.res[i].N||C.res[i].Ncvi),['S-CVI/Ave',s.sAve?.toFixed(3)??''],['S-CVI/UA',s.sUA?.toFixed(3)??''],[])}
+  addRows('روایی محتوا',['روایی محتوا'],['#','گویه','ضروری','مفید','غیرضروری','N','CVR','CVR آسان‌گیر','کاملاً مرتبط','بازبینی','اصلاح اساسی','نامرتبط','N','I-CVI','Pc','K*','ارزیابی K*','حکم'],...C.res.map((r,i)=>{const w=S.cv.rows[i];return[i+1,r.t,w.e,w.u,w.n,r.N??'',r.cvr!=null?r.cvr.toFixed(3):'',r.cvrRelax!=null?r.cvrRelax.toFixed(3):'',w.r4,w.r3,w.r2,w.r1,r.Ncvi??'',r.icvi!=null?r.icvi.toFixed(3):'',r.pc!=null?r.pc.toFixed(4):'',r.kappa!=null?r.kappa.toFixed(3):'',r.kLab?r.kLab.t:'',r.status?PILL[r.status].slice(2):'']}).filter((x,i)=>C.res[i].N||C.res[i].Ncvi),['S-CVI/Ave',s.sAve?.toFixed(3)??''],['S-CVI/UA',s.sUA?.toFixed(3)??''],[])}
  // reliability
- if(REL&&REL.R[0].a){sec++;['cronbach','feldt','nunnally','streiner03','streiner15','cosmin','terwee'].forEach(r=>refs.add(r));const {D,R}=REL,A=R[0].a;
+ if(REL&&REL.R[0].a){const {D,R}=REL,A=R[0].a;if(want('rel')){sec++;['cronbach','feldt','nunnally','streiner03','streiner15','cosmin','terwee'].forEach(r=>refs.add(r));
   const revs=D.labels.filter((_,j)=>S.rel.rev[j]);
   let m=`پایایی به روش همسانی درونی با ضریب آلفای کرونباخ (Cronbach، ۱۹۵۱) روی داده‌های ${nI(A.n)} پاسخ‌دهنده بررسی شد${R[0].drop?` (${nI(R[0].drop)} پاسخ‌دهنده به‌دلیل دادهٔ گمشده کنار گذاشته شد)`:''}. ${revs.length?`پیش از محاسبه، نمرهٔ ${nI(revs.length)} گویهٔ منفی معکوس شد. `:''}فاصلهٔ اطمینان ۹۵٪ آلفا به روش Feldt (۱۹۶۵) محاسبه شد. آلفای ۰٫۷۰ یا بیشتر قابل قبول در نظر گرفته شد (Nunnally و Bernstein، ۱۹۹۴؛ Terwee و همکاران، ۲۰۰۷) و همبستگی اصلاح‌شدهٔ گویه با کل کمتر از ۰٫۳۰ نشانهٔ نیاز به بازبینی گویه بود. آلفای کرونباخ کل مقیاس ${fmtT(A.alpha,3)} (فاصلهٔ اطمینان ۹۵٪: ${fmtT(A.ci[0],3)} تا ${fmtT(A.ci[1],3)}) به دست آمد`;
   if(R.length>1)m+=` و آلفای ابعاد ${R.slice(1).filter(s=>s.a).map(s=>`«${esc(s.name)}» ${fmtT(s.a.alpha,3)}`).join('، ')} بود`;
@@ -991,28 +997,66 @@ function renderReport(){
   parts.push(`<h2>${nI(sec)}. پایایی: همسانی درونی</h2><p class="meth">${m}</p>
   <table><caption>جدول ${nI(sec)}-۱. آلفای کرونباخ</caption><thead><tr><th>مقیاس</th><th>گویه</th><th>n</th><th>α</th><th>فاصلهٔ اطمینان ۹۵٪</th><th>α استانداردشده</th><th>میانگین r میان گویه‌ها</th></tr></thead><tbody>${R.filter(s=>s.a).map(s=>`<tr><td class="t">${esc(s.name)}</td><td>${nI(s.idx.length)}</td><td>${nI(s.a.n)}</td><td><b>${fmt(s.a.alpha,3)}</b></td><td>${fmt(s.a.ci[0],3)} تا ${fmt(s.a.ci[1],3)}</td><td>${fmt(s.a.std,3)}</td><td>${fmt(s.a.rbar,3)}</td></tr>`).join('')}</tbody></table>
   ${R.filter(s=>s.a).map((s,si)=>`<table style="margin-top:8px"><caption>جدول ${nI(sec)}-${nI(si+2)}. آمار گویه‌ها: ${esc(s.name)}</caption><thead><tr><th>#</th><th>گویه</th><th>میانگین</th><th>انحراف معیار</th><th>همبستگی اصلاح‌شده با کل</th><th>α در صورت حذف</th><th>نتیجه</th></tr></thead><tbody>${s.a.items.map((it,ii)=>{const j=s.idx[ii],l=Psy.itemLabel(it,s.a.alpha);return`<tr><td>${nI(j+1)}</td><td class="t">${esc(D.labels[j])}${S.rel.rev[j]?' (معکوس)':''}</td><td>${fmt(it.mean)}</td><td>${fmt(it.sd)}</td><td>${fmt(it.r,3)}</td><td>${fmt(it.alphaDel,3)}</td><td>${pill(l.s,l.t)}</td></tr>`}).join('')}</tbody></table>`).join('')}`);
-  CSVROWS.push(['پایایی'],['مقیاس','گویه','n','alpha','CI پایین','CI بالا','alpha استاندارد','میانگین r'],...R.filter(s=>s.a).map(s=>[s.name,s.idx.length,s.a.n,s.a.alpha.toFixed(3),s.a.ci[0].toFixed(3),s.a.ci[1].toFixed(3),s.a.std.toFixed(3),s.a.rbar.toFixed(3)]),[]);
-  for(const s of R.filter(s=>s.a))CSVROWS.push(['آمار گویه‌ها: '+s.name],['#','گویه','میانگین','SD','همبستگی اصلاح‌شده','alpha در صورت حذف'],...s.a.items.map((it,ii)=>[s.idx[ii]+1,D.labels[s.idx[ii]],it.mean.toFixed(3),it.sd.toFixed(3),isFinite(it.r)?it.r.toFixed(3):'',isFinite(it.alphaDel)?it.alphaDel.toFixed(3):'']),[]);
+  addRows('پایایی',['پایایی'],['مقیاس','گویه','n','alpha','CI پایین','CI بالا','alpha استاندارد','میانگین r'],...R.filter(s=>s.a).map(s=>[s.name,s.idx.length,s.a.n,s.a.alpha.toFixed(3),s.a.ci[0].toFixed(3),s.a.ci[1].toFixed(3),s.a.std.toFixed(3),s.a.rbar.toFixed(3)]),[]);
+  for(const s of R.filter(s=>s.a))addRows('پایایی',['آمار گویه‌ها: '+s.name],['#','گویه','میانگین','SD','همبستگی اصلاح‌شده','alpha در صورت حذف'],...s.a.items.map((it,ii)=>[s.idx[ii]+1,D.labels[s.idx[ii]],it.mean.toFixed(3),it.sd.toFixed(3),isFinite(it.r)?it.r.toFixed(3):'',isFinite(it.alphaDel)?it.alphaDel.toFixed(3):'']),[]);
+  }
   // ceiling/floor
-  renderCF();if(CF){sec++;['mchorney','terwee'].forEach(r=>refs.add(r));const rs=CF.R.filter(s=>s.cf);
+  renderCF();if(CF&&want('cf')){sec++;['mchorney','terwee'].forEach(r=>refs.add(r));const rs=CF.R.filter(s=>s.cf);
    const fl=rs.filter(s=>s.cf.floor>0.15),ce=rs.filter(s=>s.cf.ceil>0.15);
    parts.push(`<h2>${nI(sec)}. اثر سقف و کف</h2><p class="meth">اثر سقف و کف به‌صورت درصد پاسخ‌دهندگانی که کمترین یا بیشترین نمرهٔ ممکن را در کل مقیاس${rs.length>1?' و هر زیرمقیاس':''} گرفته‌اند محاسبه شد. وجود این اثر در صورتی پذیرفته شد که بیش از ۱۵٪ پاسخ‌دهندگان کمترین یا بیشترین نمره را گرفته باشند (McHorney و Tarlov، ۱۹۹۵؛ Terwee و همکاران، ۲۰۰۷). ${!fl.length&&!ce.length?'در هیچ‌یک از مقیاس‌ها اثر سقف یا کف مشاهده نشد.':`${fl.length?'اثر کف در '+fl.map(s=>'«'+esc(s.name)+'»').join('، '):''}${fl.length&&ce.length?' و ':''}${ce.length?'اثر سقف در '+ce.map(s=>'«'+esc(s.name)+'»').join('، '):''} مشاهده شد.`}</p>
    <table><caption>جدول ${nI(sec)}-۱. اثر سقف و کف</caption><thead><tr><th>مقیاس</th><th>n</th><th>بازهٔ ممکن</th><th>میانگین (انحراف معیار)</th><th>کف</th><th>سقف</th></tr></thead><tbody>${rs.map(s=>`<tr><td class="t">${esc(s.name)}</td><td>${nI(s.cf.n)}</td><td>${fmt(s.minP,0)} تا ${fmt(s.maxP,0)}</td><td>${fmt(s.cf.mean)} (${fmt(s.cf.sd)})</td><td>${pct(s.cf.floor)}</td><td>${pct(s.cf.ceil)}</td></tr>`).join('')}</tbody></table>`);
-   CSVROWS.push(['اثر سقف و کف'],['مقیاس','n','کمینهٔ ممکن','بیشینهٔ ممکن','٪ کف','٪ سقف'],...rs.map(s=>[s.name,s.cf.n,s.minP,s.maxP,(s.cf.floor*100).toFixed(1),(s.cf.ceil*100).toFixed(1)]),[])}}
+   addRows('سقف و کف',['اثر سقف و کف'],['مقیاس','n','کمینهٔ ممکن','بیشینهٔ ممکن','٪ کف','٪ سقف'],...rs.map(s=>[s.name,s.cf.n,s.minP,s.maxP,(s.cf.floor*100).toFixed(1),(s.cf.ceil*100).toFixed(1)]),[])}}
  const order=Object.keys(REFS).filter(k=>refs.has(k));
- const eqs=[];if(FACE)eqs.push('Impact Score = Frequency × Importance');if(CV&&CV.used.length)eqs.push('CVR = (nₑ − N/2) / (N/2)','I-CVI = A / N;  Pc = C(N,A)·0.5ᴺ;  K* = (I-CVI − Pc) / (1 − Pc)','S-CVI/Ave = Σ I-CVI / k;  S-CVI/UA = items with I-CVI = 1 / k');if(REL&&REL.R[0].a)eqs.push('α = [k/(k−1)]·[1 − Σσ²ᵢ / σ²ₜ];  95% CI (Feldt) = [1 − (1−α)·F₀.₉₇₅ , 1 − (1−α)·F₀.₀₂₅],  df = (n−1, (n−1)(k−1))','Floor/Ceiling (%) = respondents at min/max possible score / n × 100;  criterion > 15%');
+ const eqs=[];if(FACE&&want('face'))eqs.push('Impact Score = Frequency × Importance');if(CV&&CV.used.length&&want('cv'))eqs.push('CVR = (nₑ − N/2) / (N/2)','I-CVI = A / N;  Pc = C(N,A)·0.5ᴺ;  K* = (I-CVI − Pc) / (1 − Pc)','S-CVI/Ave = Σ I-CVI / k;  S-CVI/UA = items with I-CVI = 1 / k');if(REL&&REL.R[0].a&&want('rel'))eqs.push('α = [k/(k−1)]·[1 − Σσ²ᵢ / σ²ₜ];  95% CI (Feldt) = [1 − (1−α)·F₀.₉₇₅ , 1 − (1−α)·F₀.₀₂₅],  df = (n−1, (n−1)(k−1))');if(REL&&REL.R[0].a&&want('cf'))eqs.push('Floor/Ceiling (%) = respondents at min/max possible score / n × 100;  criterion > 15%');
  $('#report').innerHTML=parts.length?`<h1>${esc(title||'گزارش روایی و پایایی ابزار')}</h1><div class="sub">${who?esc(who)+' · ':''}${jd} · محاسبه با پیمانه، کافه هلکانو</div>${parts.join('')}
   <h2>فرمول‌ها</h2><div class="eqs">${eqs.map(esc).join('<br>')}</div><h2>منابع</h2><ol class="refs">${order.map(k=>`<li>${esc(REFS[k])}</li>`).join('')}</ol>`
   :`<p style="text-align:center;color:var(--soft)">هنوز داده‌ای وارد نشده است. یکی از بخش‌ها را پر کنید یا «بارگذاری دادهٔ نمونه» را بزنید.</p>`;
  latin=false}
 $('#rp-title').oninput=e=>{S.rp.title=e.target.value;save();renderReport()};$('#rp-who').oninput=e=>{S.rp.who=e.target.value;save();renderReport()};
 $('#rp-digits').onchange=e=>{S.rp.digits=e.target.value;save();renderReport()};
-$('#rp-print').onclick=()=>{renderReport();print()};
-$('#rp-copy').onclick=async()=>{renderReport();const el=$('#report');const html=`<div dir="rtl" style="font-family:Vazirmatn,Tahoma,sans-serif">${el.innerHTML}</div>`;
+/* ---- exports ---- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){const te=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const [name,str] of files){const nb=te.encode(name),data=te.encode(str),crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(lh.buffer),nb,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  cd.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+data.length}
+ const cdl=cd.reduce((s,x)=>s+x.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(sheets){const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+ const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+ const names=Object.keys(sheets);const files=[];
+ names.forEach((n,si)=>{const rows=sheets[n];const w=Math.max(1,...rows.map(r=>r.length));
+  const isTitle=r=>r.length===1&&typeof r[0]==='string'&&r[0];
+  const body=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=col(ci)+(ri+1);if(v==null||v==='')return'';const hdr=isTitle(r)||(ri>0&&isTitle(rows[ri-1]));
+   if(typeof v==='number'||/^-?\d+(\.\d+)?$/.test(String(v)))return`<c r="${ref}"${hdr?' s="1"':''}><v>${Number(v)}</v></c>`;return`<c r="${ref}" t="inlineStr"${hdr?' s="1"':''}><is><t xml:space="preserve">${x(v)}</t></is></c>`}).join('')}</row>`).join('');
+  const cols=[...Array(w)].map((_,i)=>`<col min="${i+1}" max="${i+1}" width="${i===1?46:14}" customWidth="1"/>`).join('');
+  files.push([`xl/worksheets/sheet${si+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews><cols>${cols}</cols><sheetData>${body}</sheetData></worksheet>`])});
+ const sn=n=>x(n.replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31));
+ files.unshift(['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${names.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n,i)=>`<sheet name="${sn(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${names.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="11"/><color rgb="FF7A5236"/><name val="Tahoma"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3EBE1"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
+ return zipStore(files)}
+let printOnly=null;
+const SECNAME={face:'روایی صوری',cv:'روایی محتوا',rel:'پایایی',cf:'سقف و کف'};
+function exportPdf(only){renderReport(only);if(!$('#report table')){toast('هنوز نتیجه‌ای برای خروجی نیست');renderReport();return}printOnly=only||'all';print()}
+async function exportWord(only){renderReport(only);const el=$('#report');if(!el.querySelector('table')){toast('هنوز نتیجه‌ای برای خروجی نیست');renderReport();return}
+ const html=`<div dir="rtl" style="font-family:Vazirmatn,Tahoma,sans-serif">${el.innerHTML}</div>`;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);toast('کپی شد؛ در Word بچسبانید')}
- catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('کپی شد')}};
-$('#rp-csv').onclick=()=>{renderReport();if(!CSVROWS.length){toast('هنوز نتیجه‌ای نیست');return}dl('peymaneh-results.csv',csv(CSVROWS))};
-addEventListener('beforeprint',()=>{if(S.tab!=='report')renderReport()});
+ catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('کپی شد؛ در Word بچسبانید')}
+ if(only)renderReport()}
+function exportXlsx(only){renderReport(only);const sh=SHEETS;if(!Object.keys(sh).length){toast('هنوز نتیجه‌ای برای خروجی نیست');return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(xlsx(sh));a.download=`peymaneh-${only||'all'}.xlsx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('فایل اکسل دانلود شد');if(only)renderReport()}
+$('#rp-print').onclick=()=>exportPdf();
+$('#rp-copy').onclick=()=>exportWord();
+$('#rp-csv').onclick=()=>exportXlsx();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;const [k,sec]=b.dataset.exp.split(':');({pdf:exportPdf,xlsx:exportXlsx,word:exportWord})[k](sec)});
+addEventListener('beforeprint',()=>{if(!printOnly)renderReport()});
+addEventListener('afterprint',()=>{if(printOnly&&printOnly!=='all')renderReport();printOnly=null});
 
 /* ================= LEARN: glossary + roadmap refs ================= */
 const GLOSS=[
