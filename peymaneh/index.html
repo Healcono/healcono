@@ -141,6 +141,7 @@ details.fx summary{cursor:pointer;color:var(--brown);font-weight:700;padding:6px
 .rep .eqs{direction:ltr;text-align:left;font-family:"Cambria Math","Times New Roman",serif;font-size:13.5px;background:#fbf8f4;padding:8px 12px;border-radius:6px}
 .rep caption{caption-side:top;text-align:right;font-weight:700;color:var(--brown);padding:4px 0;font-size:13px}
 .outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(90deg,#f6eadb,#fbf5ec);border:1px solid #e6d5c1;border-radius:16px;padding:10px 14px;margin:0 0 16px;position:sticky;bottom:10px;z-index:15;box-shadow:0 10px 24px -18px #3a2a1f88}
+.outbar .danger{color:var(--bad);border-color:#e9c2b8}.outbar .danger:hover{background:var(--badb)}
 .outbar b{color:var(--brown);margin-inline-end:4px}.outbar .sp{flex:1}
 /* learn */
 .lnk{border:0;background:none;color:var(--car);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;padding:0;font-size:inherit}
@@ -372,14 +373,14 @@ ol.refs li{margin-bottom:4px}
    <button class="btn ghost sm" data-tpl="face">دانلود قالب</button>
    <button class="btn ghost sm" data-demo="face">دادهٔ نمونه</button>
    <button class="btn ghost sm" data-tr="face">جابه‌جایی سطر و ستون</button>
-   <button class="btn ghost sm" data-clear="face">پاک کردن</button>
+   
    <label class="f" style="flex-direction:row;align-items:center;gap:6px">ستون اول:
     <select data-idcol="face"><option value="auto">تشخیص خودکار</option><option value="1">شناسهٔ پاسخ‌دهنده است</option><option value="0">گویه است</option></select></label>
   </div>
   <div class="drop" data-drop="face"><textarea id="face-txt" spellcheck="false" placeholder="داده‌ها را از اکسل کپی کنید و اینجا بچسبانید. سطر اول می‌تواند نام گویه‌ها باشد."></textarea></div>
   <ul class="msgs" id="face-msgs"></ul>
  </div>
- <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:face">PDF</button><button class="btn sm ghost" data-exp="xlsx:face">اکسل</button><button class="btn sm ghost" data-exp="word:face">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
+ <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:face">PDF</button><button class="btn sm ghost" data-exp="xlsx:face">اکسل</button><button class="btn sm ghost" data-exp="word:face">کپی برای Word</button><span class="sp"></span><button class="btn sm ghost danger" data-clear="face">پاک کردن داده‌ها</button><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
  <div id="face-out"></div>
  <details class="fx"><summary>فرمول و معیار</summary>
   <div class="eq">Impact Score = Frequency × Importance</div>
@@ -400,7 +401,7 @@ ol.refs li{margin-bottom:4px}
    <label class="btn ghost sm"><input type="file" accept=".xlsx,.csv,.tsv,.txt" hidden data-up="cv">بارگذاری اکسل</label>
    <button class="btn ghost sm" data-tpl="cv">دانلود قالب</button>
    <button class="btn ghost sm" data-demo="cv">دادهٔ نمونه</button>
-   <button class="btn ghost sm" data-clear="cv">پاک کردن</button>
+   
   </div>
   <div class="row" style="margin-bottom:6px">
    <label class="f">مقدار بحرانی CVR
@@ -423,7 +424,7 @@ ol.refs li{margin-bottom:4px}
   <div class="row noprint" style="margin-top:10px"><button class="btn ghost sm" id="cv-add">＋ افزودن گویه</button><button class="btn ghost sm" id="cv-add5">＋ پنج گویه</button><span class="hint">می‌توانید یک بلوک از اکسل را روی هر خانه بچسبانید تا از همان خانه پر شود.</span></div>
   <ul class="msgs" id="cv-msgs"></ul>
  </div>
- <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:cv">PDF</button><button class="btn sm ghost" data-exp="xlsx:cv">اکسل</button><button class="btn sm ghost" data-exp="word:cv">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
+ <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:cv">PDF</button><button class="btn sm ghost" data-exp="xlsx:cv">اکسل</button><button class="btn sm ghost" data-exp="word:cv">کپی برای Word</button><span class="sp"></span><button class="btn sm ghost danger" data-clear="cv">پاک کردن داده‌ها</button><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
  <div id="cv-out"></div>
  <details class="fx"><summary>فرمول‌ها و معیارها</summary>
   <p><b>نسبت روایی محتوا (CVR)، لاوشه:</b> <span class="n">ne</span> تعداد داورانی است که «ضروری است» را انتخاب کرده‌اند و <span class="n">N</span> کل داوران.</p>
@@ -456,7 +457,7 @@ ol.refs li{margin-bottom:4px}
    <button class="btn ghost sm" data-tpl="rel">دانلود قالب</button>
    <button class="btn ghost sm" data-demo="rel">دادهٔ نمونه</button>
    <button class="btn ghost sm" data-tr="rel">جابه‌جایی سطر و ستون</button>
-   <button class="btn ghost sm" data-clear="rel">پاک کردن</button>
+   
    <label class="f" style="flex-direction:row;align-items:center;gap:6px">ستون اول:
     <select data-idcol="rel"><option value="auto">تشخیص خودکار</option><option value="1">شناسهٔ پاسخ‌دهنده است</option><option value="0">گویه است</option></select></label>
   </div>
@@ -474,7 +475,7 @@ ol.refs li{margin-bottom:4px}
   <div class="row" style="margin-bottom:8px"><button class="btn ghost sm" id="rel-dimfill">نام‌گذاری ابعاد با الگو…</button><button class="btn ghost sm" id="rel-revneg">معکوس کردن گویه‌های با همبستگی منفی</button></div>
   <div class="tw" style="max-height:340px"><table><thead><tr><th>#</th><th style="text-align:right">گویه</th><th>معکوس</th><th>بُعد</th></tr></thead><tbody id="rel-items"></tbody></table></div>
  </div>
- <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:rel">PDF</button><button class="btn sm ghost" data-exp="xlsx:rel">اکسل</button><button class="btn sm ghost" data-exp="word:rel">کپی برای Word</button><span class="sp"></span><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
+ <div class="outbar noprint"><b>خروجی این بخش</b><button class="btn sm" data-exp="pdf:rel">PDF</button><button class="btn sm ghost" data-exp="xlsx:rel">اکسل</button><button class="btn sm ghost" data-exp="word:rel">کپی برای Word</button><span class="sp"></span><button class="btn sm ghost danger" data-clear="rel">پاک کردن داده‌ها</button><button class="lnk" data-go="report">گزارش کامل همهٔ بخش‌ها ←</button></div>
  <div id="rel-out"></div>
  <details class="fx"><summary>فرمول‌ها و معیارها</summary>
   <div class="eq">α = [k / (k − 1)] · [1 − Σσ²<sub>i</sub> / σ²<sub>T</sub>]</div>
