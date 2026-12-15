@@ -835,6 +835,19 @@
    "hidden": false,
    "added": "2026-12-13",
    "icon": "check"
+  },
+  {
+   "id": "peymaneh",
+   "title": "پیمانه",
+   "desc": "آزمایشگاه روایی و پایایی: CVR، CVI، کاپا، آلفای کرونباخ و اثر سقف و کف، با گزارش PDF آمادهٔ پایان‌نامه.",
+   "cat": "toolbox",
+   "url": "peymaneh/",
+   "repo": "peymaneh/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-15",
+   "icon": "beaker"
   }
  ]
 }
