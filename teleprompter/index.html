@@ -51,16 +51,14 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:8px 14px
 #bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 #status{color:var(--dim);white-space:nowrap}
 #clock{font-variant-numeric:tabular-nums;color:#b9bec5}
-#editor{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;gap:10px;padding:16px clamp(16px,5vw,60px)}
+#editor{position:absolute;inset:0;z-index:10;background:var(--bg);display:none;flex-direction:column;gap:10px;padding:16px clamp(16px,5vw,60px)}
 #editor.open{display:flex}
 #editor h2{margin:0;font-size:22px}
 #editor p{margin:0;color:#9aa1a9;font-size:14px}
 #script{flex:1;width:100%;resize:none;border-radius:12px;border:1px solid var(--line);background:#11151a;padding:16px;font-size:18px;line-height:1.8;unicode-bidi:plaintext}
 #editor .row{display:flex;gap:8px;flex-wrap:wrap}
 #toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#232a32;border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:15px;max-width:min(90%,560px);text-align:center;display:none;z-index:5}
-.auto-only{display:none}
-body.auto .auto-only{display:inline-flex}
-body.auto .voice-only{display:none}
+body:not(.auto) .auto-only,body.auto .voice-only{display:none!important}
 @media(max-width:700px){header h1{display:none}:root{--fs:30px}input[type=range]{width:80px}}
 @media(prefers-reduced-motion:reduce){#text span{transition:none}#mic.live .dot{animation:none}}
 </style>
@@ -96,7 +94,7 @@ body.auto .voice-only{display:none}
   <div id="toast" role="status"></div>
   <section id="editor">
     <h2>متن خود را اینجا بنویسید یا بچسبانید</h2>
-    <p>هر خط خالی یک پاراگراف جدید است. متن در همین مرورگر ذخیره می‌شود.</p>
+    <p>هر خط یک پاراگراف است. با Ctrl+Enter نمایش می‌دهید و با Esc بیرون می‌آیید. با دوبار کلیک روی متن پرامپتر هم به این صفحه می‌آیید.</p>
     <textarea id="script" spellcheck="false"></textarea>
     <div class="row">
       <button class="btn on" id="saveBtn">نمایش روی پرامپتر</button>
@@ -316,7 +314,10 @@ $('mirrorBtn').onclick=()=>{store.mirror=!store.mirror;save();applySet()};
 $('resetBtn').onclick=()=>{pos=0;spoken=[];partial=[];lastLen=0;store.el=0;t0=Date.now();clock();save();paint();jump(true)};
 $('fsBtn').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('تمام‌صفحه در این نما مجاز نیست.'))};
 $('text').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null){pos=+i;spoken=[];partial=[];lastLen=0;paint();jump()}});
-$('editBtn').onclick=()=>{$('script').value=store.text||SAMPLE;$('editor').classList.add('open');$('script').focus()};
+const openEd=()=>{$('script').value=store.text||SAMPLE;$('editor').classList.add('open');$('script').focus()};
+$('editBtn').onclick=openEd;
+$('text').addEventListener('dblclick',openEd);
+$('script').addEventListener('keydown',e=>{if(e.key==='Escape')$('cancelBtn').click();else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('saveBtn').click()}});
 $('cancelBtn').onclick=()=>$('editor').classList.remove('open');
 $('sampleBtn').onclick=()=>{$('script').value=SAMPLE};
 $('saveBtn').onclick=()=>{store.text=$('script').value;save();$('editor').classList.remove('open');render(store.text);spoken=[];partial=[];lastLen=0};
