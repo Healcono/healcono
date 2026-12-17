@@ -51,6 +51,7 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:8px 14px
 #bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 #status{color:var(--dim);white-space:nowrap}
 #clock{font-variant-numeric:tabular-nums;color:#b9bec5}
+#resume{position:absolute;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);display:none;background:var(--rec);border-color:var(--rec);color:#fff;font-weight:600;font-size:18px;min-height:56px;padding:0 24px}
 #editor{position:absolute;inset:0;z-index:10;background:var(--bg);display:none;flex-direction:column;gap:10px;padding:16px clamp(16px,5vw,60px)}
 #editor.open{display:flex}
 #editor h2{margin:0;font-size:22px}
@@ -92,6 +93,7 @@ body:not(.auto) .auto-only,body.auto .voice-only{display:none!important}
   <div id="fadeT"></div><div id="fadeB"></div>
   <div id="guide"></div>
   <div id="toast" role="status"></div>
+  <button id="resume" class="btn">میکروفون قطع شد — برای ادامه بزنید</button>
   <section id="editor">
     <h2>متن خود را اینجا بنویسید یا بچسبانید</h2>
     <p>هر خط یک پاراگراف است. با Ctrl+Enter نمایش می‌دهید و با Esc بیرون می‌آیید. با دوبار کلیک روی متن پرامپتر هم به این صفحه می‌آیید.</p>
@@ -193,65 +195,101 @@ function step(){
 }
 
 // ---------- alignment: find where the speaker is ----------
-function align(){
-  const all=spoken.concat(partial);
-  if(all.length===lastLen&&!partial.length)return;
-  lastLen=all.length;
-  const tail=all.slice(-8);if(!tail.length||!words.length)return;
-  const lo=Math.max(0,pos-15),hi=Math.min(words.length,pos+60);
+// anchor = last position confirmed by matching words; creep = guessed advance while words are heard but not matched
+let anchor=0,miss=0,creep=0;
+function sw(tail,lo,hi,ref,backPen){
   const m=tail.length,n=hi-lo,G=.35;
-  let prev=new Float32Array(n+1),cur=new Float32Array(n+1);
-  let best=-1,bestE=-1;
+  let prev=new Float32Array(n+1),cur=new Float32Array(n+1),best=-1,bestE=-1,raw=0;
   for(let i=1;i<=m;i++){
     cur[0]=0;
     for(let j=1;j<=n;j++){
       const wd=words[lo+j-1],s=sim(tail[i-1],wd.n);
-      const diag=prev[j-1]+(s?s*wd.w:-.5);
-      cur[j]=Math.max(0,diag,prev[j]-G,cur[j-1]-G);
-      if(i>=m-2&&s){
-        const e=lo+j-1,d=e-pos+1;
-        const pen=d>=0?d*.012:-d*.12;
-        const sc_=cur[j]-pen-(m-i)*.3;
-        if(sc_>best){best=sc_;bestE=e}
+      cur[j]=Math.max(0,prev[j-1]+(s?s*wd.w:-.5),prev[j]-G,cur[j-1]-G);
+      if(i>=m-3&&s){
+        const e=lo+j-1,d=e+1-ref;
+        const v=cur[j]-(d>=0?d*.01:-d*backPen)-(m-i)*.3;
+        if(v>best){best=v;bestE=e;raw=cur[j]}
       }
     }
     [prev,cur]=[cur,prev];
   }
-  if(bestE<0)return;
-  const d=bestE+1-pos;
-  const need=d>=0&&d<=3?.75:d<0?2.4:1.7;
-  if(best>=need&&bestE+1!==pos){pos=bestE+1;paint();jump()}
+  return {best,bestE,raw};
+}
+function moveTo(p){p=Math.max(0,Math.min(words.length,p));if(p!==pos){pos=p;paint();jump()}}
+function align(){
+  const all=spoken.concat(partial);
+  const grown=Math.max(0,all.length-lastLen);
+  if(all.length===lastLen&&!partial.length)return;
+  lastLen=all.length;
+  const tail=all.slice(-8);if(!tail.length||!words.length)return;
+  // 1) local search around the last confirmed spot
+  const ref=Math.max(anchor,pos-creep);
+  let r=sw(tail,Math.max(0,ref-25),Math.min(words.length,pos+80),ref,.08);
+  let d=r.bestE+1-ref;
+  let need=d>=0&&d<=4?.75:d<0?2.2:1.6;
+  // 2) lost for a while: search the whole text, but demand several solid matches
+  if((r.bestE<0||r.best<need)&&miss>=6){
+    const g=sw(all.slice(-7),0,words.length,ref,.002);
+    if(g.bestE>=0&&g.raw>=3){r=g;need=0}
+  }
+  if(r.bestE>=0&&r.best>=need){
+    anchor=r.bestE+1;miss=0;creep=0;moveTo(anchor);return;
+  }
+  // 3) words are coming in but none match: keep drifting forward gently so the text never freezes
+  if(grown){
+    miss+=grown;
+    if(miss>2&&creep<30){const c=Math.min(grown,30-creep);creep+=c;moveTo(pos+Math.round(c*.8))}
+  }
 }
 
 // ---------- speech engines ----------
-let dict=null,native=null,listening=false,t0=0,tick=0;
+let dict=null,native=null,listening=false,want=false,t0=0,tick=0,lastHeard=0;
 window.claude?.use?.('dictation').then(d=>{dict=d;if(d){
-  d.onPartial(({text})=>{partial=split(text);showHeard(text);align()});
-  d.onFinal(({text})=>{partial=[];spoken.push(...split(text));if(spoken.length>200)spoken=spoken.slice(-60);showHeard('');align()});
+  d.onPartial(({text})=>{lastHeard=Date.now();partial=split(text);showHeard(text);align()});
+  d.onFinal(({text})=>{lastHeard=Date.now();partial=[];spoken.push(...split(text));trim();showHeard('');align()});
   d.onState(({state,reason})=>{
     setLive(state!=='idle');
     $('status').textContent=state==='starting'?'در حال آماده‌سازی…':state==='listening'?'در حال گوش دادن':state==='finishing'?'در حال اتمام…':'آماده';
-    if(state==='idle'&&reason)explain(reason);
+    if(state==='idle'){
+      if(want&&!/^(stopped|viewer_stopped|not_granted|unavailable)$/.test(reason||'')){
+        // try to carry on by itself; if the platform needs a click, show a big resume button
+        dict.start(langOpt()).catch(()=>showResume(true));
+      }else{want=false;if(reason)explain(reason)}
+    }else showResume(false);
   });
 }}).catch(()=>{});
+const trim=()=>{if(spoken.length>300){const k=spoken.length-80;spoken=spoken.slice(k);lastLen=Math.max(0,lastLen-k)}};
+const langOpt=()=>{const l=$('lang').value;return l?{language:l}:undefined};
 
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const LANGS={fa:'fa-IR',en:'en-US',ar:'ar-SA'};
-let finalsSeen='';
+let srAlive=false,srTimer=0;
 function nativeStart(){
-  native=new SR();native.continuous=true;native.interimResults=true;
-  native.lang=LANGS[$('lang').value]||navigator.language;
-  native.onresult=e=>{
+  if(native){try{native.onend=null;native.abort()}catch(e){}}
+  const r=new SR();native=r;r.continuous=true;r.interimResults=true;
+  r.lang=LANGS[$('lang').value]||navigator.language;
+  r.onstart=()=>{srAlive=true;$('status').textContent='در حال گوش دادن'};
+  r.onresult=e=>{
+    lastHeard=Date.now();
     let fin='',int='';
-    for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];(r.isFinal?(fin+=' '+r[0].transcript):(int+=' '+r[0].transcript))}
-    if(fin){spoken.push(...split(fin));partial=[]}
+    for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];x.isFinal?(fin+=' '+x[0].transcript):(int+=' '+x[0].transcript)}
+    if(fin){spoken.push(...split(fin));trim()}
     partial=split(int);showHeard(int||fin);align();
   };
-  native.onerror=e=>{if(e.error==='not-allowed'){toast('دسترسی به میکروفون داده نشد.');listening=false}};
-  native.onend=()=>{if(listening){try{native.start()}catch(e){}}else setLive(false)};
-  native.start();listening=true;setLive(true);$('status').textContent='در حال گوش دادن';
+  r.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;toast('دسترسی به میکروفون داده نشد. از نماد قفل کنار نشانی صفحه اجازه دهید.')}
+    else if(e.error==='network')$('status').textContent='اتصال تشخیص گفتار قطع شد؛ دوباره وصل می‌شود…';
+  };
+  r.onend=()=>{srAlive=false;partial=[];
+    // Chrome ends recognition after silences or about a minute: restart a fresh one at once
+    if(want){clearTimeout(srTimer);srTimer=setTimeout(()=>{if(want&&!srAlive)nativeStart()},250)}else setLive(false)};
+  try{r.start()}catch(e){}
+  want=true;setLive(true);
 }
+// watchdog: if the browser silently stopped listening, start it again
+setInterval(()=>{if(want&&!dict&&SR&&!srAlive)nativeStart()},4000);
 
+function showResume(on){$('resume').style.display=on?'flex':'none'}
 function setLive(on){
   listening=on;$('mic').classList.toggle('live',on);
   $('micLbl').textContent=on?'توقف':'شروع گوش دادن';
@@ -270,13 +308,14 @@ function explain(r){if(MSG[r])toast(MSG[r])}
 let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',5000)}
 
 function toggleMic(){
+  showResume(false);
   if(dict){
-    if(dict.active()){dict.stop().catch(()=>{});return}
-    const lang=$('lang').value;
-    dict.start(lang?{language:lang}:undefined).catch(e=>explain(e?.code));
+    if(dict.active()){want=false;dict.stop().catch(()=>{});return}
+    want=true;
+    dict.start(langOpt()).catch(e=>{want=false;explain(e?.code)});
     return;
   }
-  if(SR){if(listening){listening=false;native&&native.stop();setLive(false)}else nativeStart();return}
+  if(SR){if(want){want=false;try{native&&native.stop()}catch(e){}setLive(false)}else nativeStart();return}
   toast('تشخیص گفتار در این مرورگر در دسترس نیست. صفحه را در Chrome یا Edge باز کنید، یا از حالت «اسکرول با سرعت ثابت» استفاده کنید.');
 }
 
@@ -306,27 +345,28 @@ function applySet(){
 ['size','rline','speed','mode','lang'].forEach(id=>{
   if(store[id]!=null)$(id).value=store[id];
   $(id).addEventListener('input',()=>{store[id]=$(id).value;save();applySet();if(id!=='speed')jump(true);
-    if(id==='mode'){if(playing)togglePlay();if(dict?.active())dict.stop().catch(()=>{});else if(listening&&native){listening=false;native.stop();setLive(false)}}});
+    if(id==='mode'){if(playing)togglePlay();want=false;if(dict?.active())dict.stop().catch(()=>{});else if(native){try{native.stop()}catch(e){}setLive(false)}}});
 });
 $('mic').onclick=toggleMic;
+$('resume').onclick=toggleMic;
 $('play').onclick=togglePlay;
 $('mirrorBtn').onclick=()=>{store.mirror=!store.mirror;save();applySet()};
-$('resetBtn').onclick=()=>{pos=0;spoken=[];partial=[];lastLen=0;store.el=0;t0=Date.now();clock();save();paint();jump(true)};
+$('resetBtn').onclick=()=>{pos=0;anchor=0;miss=0;creep=0;spoken=[];partial=[];lastLen=0;store.el=0;t0=Date.now();clock();save();paint();jump(true)};
 $('fsBtn').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('تمام‌صفحه در این نما مجاز نیست.'))};
-$('text').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null){pos=+i;spoken=[];partial=[];lastLen=0;paint();jump()}});
+$('text').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null){pos=anchor=+i;miss=creep=0;spoken=[];partial=[];lastLen=0;paint();jump()}});
 const openEd=()=>{$('script').value=store.text||SAMPLE;$('editor').classList.add('open');$('script').focus()};
 $('editBtn').onclick=openEd;
 $('text').addEventListener('dblclick',openEd);
 $('script').addEventListener('keydown',e=>{if(e.key==='Escape')$('cancelBtn').click();else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('saveBtn').click()}});
 $('cancelBtn').onclick=()=>$('editor').classList.remove('open');
 $('sampleBtn').onclick=()=>{$('script').value=SAMPLE};
-$('saveBtn').onclick=()=>{store.text=$('script').value;save();$('editor').classList.remove('open');render(store.text);spoken=[];partial=[];lastLen=0};
+$('saveBtn').onclick=()=>{store.text=$('script').value;save();$('editor').classList.remove('open');render(store.text);anchor=miss=creep=0;spoken=[];partial=[];lastLen=0};
 sc.addEventListener('wheel',()=>{if(anim){cancelAnimationFrame(anim);anim=0}},{passive:true});
 addEventListener('keydown',e=>{
   if($('editor').classList.contains('open')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.code==='Space'){e.preventDefault();$('mode').value==='auto'?togglePlay():toggleMic()}
-  else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();pos=Math.min(words.length-1,pos+5);paint();jump()}
-  else if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();pos=Math.max(0,pos-5);paint();jump()}
+  else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();pos=anchor=Math.min(words.length-1,pos+5);miss=creep=0;paint();jump()}
+  else if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();pos=anchor=Math.max(0,pos-5);miss=creep=0;paint();jump()}
   else if(e.key==='Home'){$('resetBtn').click()}
 });
 addEventListener('resize',()=>jump(true));
