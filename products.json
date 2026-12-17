@@ -900,6 +900,19 @@
    "hidden": false,
    "added": "2026-12-17",
    "icon": "mic"
+  },
+  {
+   "id": "neshast",
+   "title": "نشست",
+   "desc": "صورت‌جلسه‌نویس زنده: گفتار جلسه یا کلاس را با زمان و نام گوینده به متن فارسی تبدیل می‌کند؛ تصمیم‌ها، کارهای بعدی با مسئول و مهلت، و نکته‌ها را علامت بزنید و صورت‌جلسه را Word یا PDF بگیرید.",
+   "cat": "learning",
+   "url": "neshast/",
+   "repo": "neshast/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-17",
+   "icon": "minutes"
   }
  ]
 }

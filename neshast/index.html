@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نشست · صورت‌جلسه‌نویس زنده</title>
+<meta name="claude:search" content="A live Persian meeting-minutes taker: it listens to a meeting or class, turns speech into text with timestamps and speakers, and lets you mark decisions, action items with owner and deadline, and notes. Ends with a formatted minutes report exported to Word or PDF. Warm café-style cream and coffee-brown design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf6f1;--paper:#fffdf9;--ink:#3a2a1f;--soft:#7d6858;--brown:#7a5236;--deep:#f1e6d9;--car:#b8834a;--line:#eadfd2;
+--dec:#2f5d8a;--decb:#e1ecf6;--act:#3f6224;--actb:#e5eed8;--note:#8a5d00;--noteb:#fbeecb;--rec:#c0392b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 85% 15%,#e8c9a440,transparent 70%),radial-gradient(45vw 45vw at 8% 80%,#d9b48a33,transparent 70%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:#fffdf9ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:22px;font-weight:800;color:var(--brown);line-height:1.1}
+.brand small{display:block;color:var(--soft);font-size:13px}
+.btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.btn:hover{background:var(--deep)}
+.btn.pri{background:var(--brown);border-color:var(--brown);color:#fff}
+.btn.pri:hover{background:#65432c}
+#mic{min-width:170px;justify-content:center;background:var(--rec);border-color:var(--rec);color:#fff;font-weight:700}
+#mic .dot{width:11px;height:11px;border-radius:50%;background:#fff}
+#mic.live{background:#fff;color:var(--rec)}
+#mic.live .dot{background:var(--rec);animation:p 1s infinite}
+@keyframes p{50%{opacity:.2}}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brown);min-width:64px;text-align:center}
+main{max-width:1320px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 #0000000a}
+.card h2{margin:0 0 8px;font-size:17px;color:var(--brown);display:flex;align-items:center;gap:8px}
+.card h2 .n{margin-inline-start:auto;font-size:13px;color:var(--soft);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:2px}
+input[type=text],input[type=date],select,textarea{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 10px;font-size:16px}
+textarea{resize:vertical;min-height:60px}
+#people{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.chip{min-height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.chip.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.chip kbd{font:12px Vazirmatn;opacity:.6}
+.chip .x{border:0;background:none;padding:0 2px;opacity:.6}
+#addP{width:150px;min-height:36px;border-radius:999px}
+.left{display:flex;flex-direction:column;gap:16px}
+#log{display:flex;flex-direction:column;gap:2px;max-height:62vh;overflow:auto;padding-inline-end:4px}
+.seg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;padding:8px 10px;border-radius:12px;border:1px solid transparent}
+.seg:hover{background:#fbf5ee;border-color:var(--line)}
+.seg .t{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:4px;text-align:center;line-height:1.3}
+.seg .t b{display:block;color:var(--brown);font-size:12.5px}
+.seg .tx{outline:0;border-radius:6px;padding:2px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.seg .tx:focus{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.seg .ops{display:flex;gap:4px;opacity:.35;transition:opacity .15s}
+.seg:hover .ops,.seg:focus-within .ops,.seg.last .ops{opacity:1}
+.op{min-height:32px;min-width:32px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13px;padding:0 8px}
+.op.d{color:var(--dec)}.op.a{color:var(--act)}.op.n{color:var(--note)}.op.del{color:#a33}
+.seg.k-d{background:var(--decb)}.seg.k-a{background:var(--actb)}.seg.k-n{background:var(--noteb)}
+.tag{font-size:12px;border-radius:6px;padding:0 6px;margin-inline-start:6px;font-weight:700}
+.tag.d{background:var(--dec);color:#fff}.tag.a{background:var(--act);color:#fff}.tag.n{background:var(--note);color:#fff}
+#partial{color:var(--soft);font-style:italic;padding:6px 12px;min-height:30px}
+#empty{color:var(--soft);text-align:center;padding:30px 10px}
+#empty b{display:block;color:var(--brown);font-size:18px;margin-bottom:4px}
+.manual{display:flex;gap:8px;margin-top:8px}
+.manual input{flex:1}
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:84px}
+@media(max-width:900px){.side{position:static}}
+.list{display:flex;flex-direction:column;gap:6px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:start;padding:8px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.item .num{font-weight:800;color:var(--soft);min-width:18px;text-align:center}
+.item .tx{outline:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .meta{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap}
+.item .meta select,.item .meta input{min-height:34px;font-size:14px;padding:2px 8px}
+.item.done .tx{text-decoration:line-through;color:var(--soft)}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:var(--act);margin-top:4px}
+.addrow{display:flex;gap:6px;margin-top:6px}.addrow input{flex:1;min-height:38px}
+.sd h2{border-bottom:3px solid}.sd.dec h2{border-color:var(--dec);color:var(--dec)}.sd.act h2{border-color:var(--act);color:var(--act)}.sd.note h2{border-color:var(--note);color:var(--note)}
+.muted{color:var(--soft);font-size:13px}
+.help{font-size:13px;color:var(--soft);margin:6px 0 0}
+.help kbd{background:var(--deep);border-radius:4px;padding:0 5px;font:12px Vazirmatn}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:50;display:none;max-width:90vw;text-align:center}
+#modal{position:fixed;inset:0;background:#0006;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+#modal .card{max-width:520px;width:100%}
+#past{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin:10px 0}
+#past button{text-align:start;justify-content:space-between}
+#report{display:none}
+footer{max-width:1320px;margin:0 auto;padding:6px 16px 24px;color:var(--soft);font-size:13px}
+@media(prefers-reduced-motion:reduce){#mic.live .dot{animation:none}}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ body{background:#fff;font-size:12px}
+ body::before,header,main,footer,#toast,#modal{display:none!important}
+ #report{display:block}
+ #report h1{font-size:20px;color:var(--brown);margin:0 0 4px}
+ #report h2{font-size:15px;margin:14px 0 6px;border-bottom:2px solid var(--line);padding-bottom:2px;color:var(--brown)}
+ #report ol{list-style-type:persian}
+ #report table{width:100%;border-collapse:collapse}
+ #report td,#report th{border:1px solid var(--line);padding:4px 6px;text-align:start;vertical-align:top}
+ #report th{background:var(--deep)}
+ #report .meta div{margin:1px 0}
+ #report .tr p{margin:2px 0}
+ #report .tr .ti{color:var(--soft);font-size:10px;margin-inline-end:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 18h26l-2.4 18.2A5 5 0 0 1 27.7 41H16.3a5 5 0 0 1-4.9-4.8z" fill="#7a5236"/><path d="M35 22h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#7a5236" stroke-width="3"/><path d="M17 26v6M22 24v10M27 27v4" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round"/><path d="M17 13c0-3 3-3 3-6M24 13c0-3 3-3 3-6" fill="none" stroke="#b8834a" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div><b>نشست</b><small>صورت‌جلسه‌نویس زنده</small></div>
+  </div>
+  <span id="clock" title="مدت ضبط">00:00</span>
+  <button class="btn" id="mic" title="میانبر: Ctrl+Space"><span class="dot"></span><span id="micL">شروع ضبط گفتار</span></button>
+  <button class="btn pri" id="bDocx">خروجی Word</button>
+  <button class="btn" id="bPdf">PDF</button>
+  <button class="btn" id="bCopy">کپی متن</button>
+  <button class="btn" id="bNew">جلسه‌ی جدید</button>
+  <button class="btn" id="bPast">جلسه‌های قبلی</button>
+</div></header>
+
+<main>
+  <div class="left">
+    <section class="card" aria-label="مشخصات جلسه">
+      <h2>مشخصات جلسه</h2>
+      <div class="grid">
+        <label class="f">عنوان جلسه<input type="text" id="mTitle" placeholder="مثلاً جلسه‌ی گروه آموزشی"></label>
+        <label class="f">تاریخ<input type="text" id="mDate"></label>
+        <label class="f">مکان یا پیوند<input type="text" id="mPlace" placeholder="اتاق جلسات / آنلاین"></label>
+        <label class="f">رئیس جلسه<input type="text" id="mChair"></label>
+        <label class="f">دبیر (صورت‌جلسه‌نویس)<input type="text" id="mSec"></label>
+        <label class="f">زبان گفتار<select id="mLang"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option></select></label>
+      </div>
+      <label class="f" style="margin-top:8px">دستور جلسه (هر بند در یک خط)<textarea id="mAgenda" rows="2"></textarea></label>
+      <div id="people"></div>
+      <p class="help">گوینده‌ی فعلی را با کلیک روی نامش یا کلید <kbd>Alt</kbd>+شماره انتخاب کنید تا گفتار بعدی به نام او ثبت شود.</p>
+    </section>
+
+    <section class="card" aria-label="متن جلسه">
+      <h2>متن جلسه <span class="n" id="segN"></span></h2>
+      <div id="log"></div>
+      <div id="empty"><b>آماده‌ی شنیدن</b>روی «شروع ضبط گفتار» بزنید. هر جمله با زمان و نام گوینده اینجا ثبت می‌شود و می‌توانید متن را همین‌جا اصلاح کنید.</div>
+      <div id="partial"></div>
+      <div class="manual"><input type="text" id="manual" placeholder="نوشتن دستی یک جمله و Enter"><button class="btn" id="manualB">افزودن</button></div>
+      <p class="help">روی هر جمله: <b style="color:var(--dec)">تصمیم</b>، <b style="color:var(--act)">کار</b> یا <b style="color:var(--note)">نکته</b>. برای آخرین جمله: <kbd>Alt</kbd>+<kbd>D</kbd> تصمیم، <kbd>Alt</kbd>+<kbd>A</kbd> کار بعدی، <kbd>Alt</kbd>+<kbd>N</kbd> نکته. اگر بخشی از متن را انتخاب کنید، فقط همان بخش ثبت می‌شود.</p>
+    </section>
+  </div>
+
+  <aside class="side">
+    <section class="card sd dec"><h2>تصمیم‌ها <span class="n" id="nD"></span></h2><div class="list" id="lD"></div>
+      <div class="addrow"><input type="text" data-add="d" placeholder="افزودن تصمیم و Enter"></div></section>
+    <section class="card sd act"><h2>کارهای بعدی <span class="n" id="nA"></span></h2><div class="list" id="lA"></div>
+      <div class="addrow"><input type="text" data-add="a" placeholder="افزودن کار و Enter"></div></section>
+    <section class="card sd note"><h2>نکته‌ها <span class="n" id="nN"></span></h2><div class="list" id="lN"></div>
+      <div class="addrow"><input type="text" data-add="n" placeholder="افزودن نکته و Enter"></div></section>
+  </aside>
+</main>
+<footer>همه‌چیز فقط در همین مرورگر ذخیره می‌شود. تشخیص گفتار در Chrome و Edge کار می‌کند. نشست · از ابزارهای کافه هلکانو</footer>
+
+<div id="report"></div>
+<div id="toast" role="status"></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="card"><h2 id="mdT"></h2><div id="mdB"></div><div class="addrow" id="mdA"></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const jdate=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(d);
+const hm=d=>new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(d);
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return fd(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'))};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const KIND={d:'تصمیم',a:'کار بعدی',n:'نکته'};
+
+// ---------- state ----------
+const blank=()=>({id:uid(),created:Date.now(),title:'',date:jdate(new Date()),place:'',chair:'',sec:'',lang:'fa',agenda:'',people:[],speaker:-1,segs:[],items:[],elapsed:0});
+let DB={cur:null,list:[]};
+try{DB=JSON.parse(localStorage.getItem('neshast-db'))||DB}catch(e){}
+let M=DB.list.find(m=>m.id===DB.cur);
+if(!M){M=blank();DB.list.unshift(M);DB.cur=M.id}
+let saveT=0;
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('neshast-db',JSON.stringify(DB))}catch(e){toast('ذخیره نشد: حافظه‌ی مرورگر پر است یا در دسترس نیست.')}},300)};
+let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
+
+// ---------- meeting info ----------
+const F={mTitle:'title',mDate:'date',mPlace:'place',mChair:'chair',mSec:'sec',mLang:'lang',mAgenda:'agenda'};
+function loadInfo(){for(const k in F)$(k).value=M[F[k]]||'';if(!M.lang)$('mLang').value='fa'}
+for(const k in F)$(k).addEventListener('input',()=>{M[F[k]]=$(k).value;save()});
+
+function renderPeople(){
+  const box=$('people');
+  box.innerHTML=M.people.map((p,i)=>`<span class="chip${M.speaker===i?' on':''}" data-sp="${i}" role="button" tabindex="0">${esc(p)}${i<9?`<kbd>${fd(i+1)}</kbd>`:''}<button class="x" data-rm="${i}" aria-label="حذف ${esc(p)}">×</button></span>`).join('')
+   +`<input type="text" id="addP" placeholder="+ نام حاضر و Enter">`;
+  $('addP').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){e.target.value.split(/[،,]/).map(s=>s.trim()).filter(Boolean).forEach(n=>M.people.push(n));save();renderPeople();renderSide();$('addP').focus()}};
+}
+$('people').addEventListener('click',e=>{
+  const rm=e.target.closest('[data-rm]');
+  if(rm){const i=+rm.dataset.rm;M.people.splice(i,1);if(M.speaker===i)M.speaker=-1;else if(M.speaker>i)M.speaker--;save();renderPeople();renderSide();return}
+  const c=e.target.closest('[data-sp]');if(c){setSpeaker(+c.dataset.sp)}
+});
+function setSpeaker(i){M.speaker=M.speaker===i?-1:i;save();renderPeople()}
+
+// ---------- transcript ----------
+function segHTML(s,i){
+  const kinds=M.items.filter(it=>it.seg===s.id).map(it=>it.k);
+  const k=kinds[0];
+  return `<div class="seg${k?' k-'+k:''}" data-id="${s.id}"><div class="t">${s.who?`<b>${esc(s.who)}</b>`:''}${mmss(s.at)}</div>`
+   +`<div class="tx" contenteditable="true" spellcheck="false">${esc(s.text)}</div>`
+   +`<div class="ops"><button class="op d" data-mk="d" title="تصمیم">تصمیم</button><button class="op a" data-mk="a" title="کار بعدی">کار</button><button class="op n" data-mk="n" title="نکته">نکته</button><button class="op del" data-del aria-label="حذف جمله">×</button></div></div>`;
+}
+function renderLog(){
+  const log=$('log');const atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<60;
+  log.innerHTML=M.segs.map(segHTML).join('');
+  log.lastElementChild?.classList.add('last');
+  $('empty').hidden=M.segs.length>0;
+  $('segN').textContent=M.segs.length?fd(M.segs.length)+' جمله':'';
+  if(atEnd)log.scrollTop=log.scrollHeight;
+}
+function addSeg(text){
+  text=text.trim();if(!text)return;
+  const who=M.speaker>=0?M.people[M.speaker]:'';
+  M.segs.push({id:uid(),at:elapsedNow(),clock:Date.now(),who,text});
+  save();renderLog();
+}
+$('log').addEventListener('input',e=>{const row=e.target.closest('.seg');if(!row)return;const s=M.segs.find(x=>x.id===row.dataset.id);if(s){s.text=e.target.textContent;save()}});
+$('log').addEventListener('click',e=>{
+  const row=e.target.closest('.seg');if(!row)return;
+  const s=M.segs.find(x=>x.id===row.dataset.id);
+  if(e.target.closest('[data-del]')){M.segs=M.segs.filter(x=>x!==s);M.items=M.items.filter(it=>it.seg!==s.id);save();renderLog();renderSide();return}
+  const mk=e.target.closest('[data-mk]');if(mk)mark(mk.dataset.mk,s);
+});
+// keep the text the user selected inside a sentence, so a click on a mark button can use just that part
+let lastSel='';
+document.addEventListener('selectionchange',()=>{const t=String(getSelection()).trim();if(t)lastSel=t});
+function mark(k,s){
+  let text=s.text;
+  const sel=String(getSelection()).trim()||lastSel;
+  if(sel&&s.text.includes(sel))text=sel;
+  lastSel='';
+  M.items.push({id:uid(),k,text,seg:s.id,who:'',due:'',done:false});
+  save();renderLog();renderSide();
+  toast(`به «${k==='d'?'تصمیم‌ها':k==='a'?'کارهای بعدی':'نکته‌ها'}» اضافه شد`);
+}
+$('manual').onkeydown=e=>{if(e.key==='Enter'){addSeg(e.target.value);e.target.value=''}};
+$('manualB').onclick=()=>{addSeg($('manual').value);$('manual').value=''};
+
+// ---------- side lists ----------
+function renderSide(){
+  for(const k of ['d','a','n']){
+    const its=M.items.filter(i=>i.k===k);
+    $('n'+k.toUpperCase()).textContent=its.length?fd(its.length):'';
+    $('l'+k.toUpperCase()).innerHTML=its.length?its.map((it,i)=>`<div class="item${it.done?' done':''}" data-it="${it.id}">`
+      +(k==='a'?`<input type="checkbox" data-f="done" ${it.done?'checked':''} aria-label="انجام شد">`:`<span class="num">${fd(i+1)}</span>`)
+      +`<div class="tx" contenteditable="true" data-f="text">${esc(it.text)}</div><button class="op del" data-rmit aria-label="حذف">×</button>`
+      +(k==='a'?`<div class="meta"><select data-f="who" aria-label="مسئول"><option value="">مسئول…</option>${M.people.map(p=>`<option${p===it.who?' selected':''}>${esc(p)}</option>`).join('')}${it.who&&!M.people.includes(it.who)?`<option selected>${esc(it.who)}</option>`:''}</select><input type="text" data-f="due" value="${esc(it.due)}" placeholder="مهلت، مثلاً ۱۵ دی" aria-label="مهلت"></div>`:'')
+      +`</div>`).join(''):`<div class="muted">هنوز چیزی ثبت نشده است.</div>`;
+  }
+}
+const side=document.querySelector('.side');
+side.addEventListener('input',e=>{const row=e.target.closest('[data-it]');if(!row)return;const it=M.items.find(x=>x.id===row.dataset.it);const f=e.target.dataset.f;if(!it||!f)return;
+  it[f]=f==='done'?e.target.checked:f==='text'?e.target.textContent:e.target.value;if(f==='done')row.classList.toggle('done',it.done);save()});
+side.addEventListener('click',e=>{const b=e.target.closest('[data-rmit]');if(!b)return;const id=b.closest('[data-it]').dataset.it;M.items=M.items.filter(x=>x.id!==id);save();renderSide();renderLog()});
+document.querySelectorAll('[data-add]').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim()){M.items.push({id:uid(),k:inp.dataset.add,text:inp.value.trim(),seg:null,who:'',due:'',done:false});inp.value='';save();renderSide()}});
+
+// ---------- clock ----------
+let runStart=0,tick=0;
+const elapsedNow=()=>M.elapsed+(runStart?Date.now()-runStart:0);
+function clock(){$('clock').textContent=mmss(elapsedNow())}
+function setLive(on){
+  $('mic').classList.toggle('live',on);$('micL').textContent=on?'توقف ضبط':(M.segs.length?'ادامه‌ی ضبط':'شروع ضبط گفتار');
+  if(on&&!runStart){runStart=Date.now();tick=setInterval(clock,500)}
+  if(!on&&runStart){M.elapsed+=Date.now()-runStart;runStart=0;clearInterval(tick);save();clock()}
+}
+
+// ---------- speech engines ----------
+let dict=null,native=null,want=false,srAlive=false,srTimer=0;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const LANGS={fa:'fa-IR',en:'en-US',ar:'ar-SA'};
+const showPartial=t=>{$('partial').textContent=t?(M.speaker>=0?M.people[M.speaker]+': ':'')+t+' …':''};
+window.claude?.use?.('dictation').then(d=>{dict=d;if(!d)return;
+  d.onPartial(({text})=>showPartial(text));
+  d.onFinal(({text})=>{showPartial('');addSeg(text)});
+  d.onState(({state,reason})=>{setLive(state!=='idle');
+    if(state==='idle'&&want&&!/^(stopped|viewer_stopped|not_granted|unavailable)$/.test(reason||''))d.start({language:M.lang||'fa'}).catch(()=>{want=false;toast('ضبط قطع شد؛ برای ادامه دوباره روی دکمه بزنید.')});
+    else if(state==='idle')want=false;});
+}).catch(()=>{});
+function nativeStart(){
+  if(native){try{native.onend=null;native.abort()}catch(e){}}
+  const r=new SR();native=r;r.continuous=true;r.interimResults=true;r.lang=LANGS[M.lang]||'fa-IR';
+  r.onstart=()=>{srAlive=true};
+  r.onresult=e=>{let int='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)addSeg(x[0].transcript);else int+=x[0].transcript}showPartial(int)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;setLive(false);toast('دسترسی به میکروفون داده نشد. از نماد قفل کنار نشانی صفحه اجازه دهید.')}};
+  r.onend=()=>{srAlive=false;showPartial('');if(want){clearTimeout(srTimer);srTimer=setTimeout(()=>{if(want&&!srAlive)nativeStart()},250)}else setLive(false)};
+  try{r.start()}catch(e){}
+  want=true;setLive(true);
+}
+setInterval(()=>{if(want&&!dict&&SR&&!srAlive)nativeStart()},4000);
+function toggleMic(){
+  if(dict){if(dict.active()){want=false;dict.stop().catch(()=>{})}else{want=true;dict.start({language:M.lang||'fa'}).catch(e=>{want=false;toast(e?.code==='not_granted'?'اجازه‌ی میکروفون داده نشده است.':'ضبط گفتار شروع نشد؛ دوباره امتحان کنید.')})}return}
+  if(SR){if(want){want=false;try{native.stop()}catch(e){}setLive(false)}else nativeStart();return}
+  toast('تشخیص گفتار در این مرورگر در دسترس نیست. صفحه را در Chrome یا Edge باز کنید؛ تا آن موقع می‌توانید جمله‌ها را دستی بنویسید.');
+}
+$('mic').onclick=toggleMic;
+
+// ---------- keyboard ----------
+addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.code==='Space'){e.preventDefault();toggleMic();return}
+  if(!e.altKey)return;
+  const map={KeyD:'d',KeyA:'a',KeyN:'n'};
+  if(map[e.code]){e.preventDefault();const s=M.segs[M.segs.length-1];if(s)mark(map[e.code],s);else toast('هنوز جمله‌ای ثبت نشده است.');return}
+  const m=/^Digit([1-9])$/.exec(e.code);if(m&&M.people[m[1]-1]!=null){e.preventDefault();setSpeaker(m[1]-1)}
+});
+
+// ---------- report model (shared by Word, PDF and copy) ----------
+function model(){
+  const meta=[['عنوان',M.title||'صورت‌جلسه'],['تاریخ',M.date],['مکان',M.place],['رئیس جلسه',M.chair],['دبیر',M.sec],['مدت',M.elapsed||runStart?mmss(elapsedNow()):''],['حاضران',M.people.join('، ')]].filter(x=>x[1]);
+  const agenda=M.agenda.split('\n').map(s=>s.trim()).filter(Boolean);
+  const by=k=>M.items.filter(i=>i.k===k);
+  return {meta,agenda,dec:by('d'),act:by('a'),note:by('n')};
+}
+function reportHTML(){
+  const R=model();
+  return `<h1>${esc(M.title||'صورت‌جلسه')}</h1><div class="meta">${R.meta.slice(1).map(([a,b])=>`<div><b>${a}:</b> ${esc(b)}</div>`).join('')}</div>`
+   +(R.agenda.length?`<h2>دستور جلسه</h2><ol>${R.agenda.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`:'')
+   +`<h2>تصمیم‌ها</h2>`+(R.dec.length?`<ol>${R.dec.map(d=>`<li>${esc(d.text)}</li>`).join('')}</ol>`:'<p>تصمیمی ثبت نشد.</p>')
+   +`<h2>کارهای بعدی</h2>`+(R.act.length?`<table><tr><th>#</th><th>کار</th><th>مسئول</th><th>مهلت</th><th>وضعیت</th></tr>${R.act.map((a,i)=>`<tr><td>${fd(i+1)}</td><td>${esc(a.text)}</td><td>${esc(a.who)||'—'}</td><td>${esc(a.due)||'—'}</td><td>${a.done?'انجام شد':'باز'}</td></tr>`).join('')}</table>`:'<p>کاری ثبت نشد.</p>')
+   +(R.note.length?`<h2>نکته‌ها</h2><ul>${R.note.map(n=>`<li>${esc(n.text)}</li>`).join('')}</ul>`:'')
+   +(M.segs.length?`<h2>متن کامل جلسه</h2><div class="tr">${M.segs.map(s=>`<p><span class="ti">${mmss(s.at)}</span>${s.who?`<b>${esc(s.who)}:</b> `:''}${esc(s.text)}</p>`).join('')}</div>`:'')
+   +`<p style="color:#7d6858;font-size:10px;margin-top:16px">تهیه‌شده با «نشست»، صورت‌جلسه‌نویس کافه هلکانو</p>`;
+}
+function reportText(){
+  const R=model();const L=[];
+  L.push(M.title||'صورت‌جلسه');R.meta.slice(1).forEach(([a,b])=>L.push(`${a}: ${b}`));
+  if(R.agenda.length){L.push('','دستور جلسه:');R.agenda.forEach((a,i)=>L.push(`${fd(i+1)}. ${a}`))}
+  L.push('','تصمیم‌ها:');R.dec.length?R.dec.forEach((d,i)=>L.push(`${fd(i+1)}. ${d.text}`)):L.push('—');
+  L.push('','کارهای بعدی:');R.act.length?R.act.forEach((a,i)=>L.push(`${fd(i+1)}. ${a.text}${a.who?' | مسئول: '+a.who:''}${a.due?' | مهلت: '+a.due:''}${a.done?' | انجام شد':''}`)):L.push('—');
+  if(R.note.length){L.push('','نکته‌ها:');R.note.forEach(n=>L.push('• '+n.text))}
+  if(M.segs.length){L.push('','متن کامل جلسه:');M.segs.forEach(s=>L.push(`[${mmss(s.at)}] ${s.who?s.who+': ':''}${s.text}`))}
+  return L.join('\n');
+}
+
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files,mime){const te=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const [name,str] of files){const nb=te.encode(name),data=te.encode(str),crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(lh.buffer),nb,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  cd.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+data.length}
+ const cdl=cd.reduce((s,x)=>s+x.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:mime})}
+const X=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+/* minimal WordprocessingML writer: paragraphs + tables, right-to-left aware */
+function docxBlob(blocks,rtl){
+ const LAT=/([A-Za-z][A-Za-z0-9 .,;:()\/\-–—%+=&'’"\[\]#*?]*[A-Za-z0-9)\].%*]|[A-Za-z])/g;
+ const run=(t,o,isR)=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Tahoma"/>${o.b?'<w:b/><w:bCs/>':''}${o.i?'<w:i/><w:iCs/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/>${isR?'<w:rtl/>':''}</w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+ const runs=(t,o,r)=>{if(!r)return run(t,o,false);let out='',last=0;String(t).replace(LAT,(m,_,i)=>{if(i>last)out+=run(t.slice(last,i),o,true);out+=run(m,o,false);last=i+m.length;return m});if(last<t.length)out+=run(t.slice(last),o,true);return out};
+ const para=(t,o={})=>{const r=o.ltr?false:rtl;return String(t).split('\n').map(line=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after??60}"/>${r?'<w:bidi/>':''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${line?runs(line,o,r):''}</w:p>`).join('')};
+ const B='<w:top w:val="single" w:sz="4" w:color="D8C6B2"/><w:left w:val="single" w:sz="4" w:color="D8C6B2"/><w:bottom w:val="single" w:sz="4" w:color="D8C6B2"/><w:right w:val="single" w:sz="4" w:color="D8C6B2"/><w:insideH w:val="single" w:sz="4" w:color="D8C6B2"/><w:insideV w:val="single" w:sz="4" w:color="D8C6B2"/>';
+ const cell=(c,w,o={})=>{c=typeof c==='object'&&c?c:{t:c};return`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${c.span?`<w:gridSpan w:val="${c.span}"/>`:''}${(c.fill||o.fill)?`<w:shd w:val="clear" w:color="auto" w:fill="${c.fill||o.fill}"/>`:''}</w:tcPr>${(c.parts||[{t:c.t??''}]).map(p=>para(p.t,{sz:p.sz||o.sz||18,b:p.b||o.b||c.b,color:p.color||c.color||o.color,ltr:p.ltr,i:p.i,jc:c.jc,after:20})).join('')||'<w:p/>'}</w:tc>`};
+ const table=b=>{const total=b.widths.reduce((a,x)=>a+x,0);return`<w:tbl><w:tblPr>${rtl?'<w:bidiVisual/>':''}<w:tblW w:w="${total}" w:type="dxa"/><w:tblBorders>${B}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${b.widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>
+  ${b.head?`<w:tr><w:trPr><w:tblHeader/></w:trPr>${b.head.map((h,i)=>cell(h,b.widths[i],{fill:'F3EBE1',b:1,color:'7A5236',sz:18})).join('')}</w:tr>`:''}
+  ${b.rows.map(r=>{let i=0;return`<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map(c=>{const sp=(c&&c.span)||1;const w=b.widths.slice(i,i+sp).reduce((a,x)=>a+x,0);i+=sp;return cell(c,w)}).join('')}</w:tr>`}).join('')}</w:tbl>${para('',{after:80})}`};
+ const body=blocks.map(b=>b.table?table(b):para(b.t,b)).join('');
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="900" w:bottom="1000" w:left="900" w:header="500" w:footer="500" w:gutter="0"/>${rtl?'<w:bidi/>':''}</w:sectPr></w:body></w:document>`;
+ return zipStore([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml',doc]],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+
+
+function docxReport(){
+  const R=model(),bl=[];const C='7A5236';
+  bl.push({t:M.title||'صورت‌جلسه',sz:32,b:1,color:C,after:80});
+  R.meta.slice(1).forEach(([a,b])=>bl.push({t:`${a}: ${b}`,sz:20,after:20}));
+  const H=t=>bl.push({t,sz:25,b:1,color:C,before:200,after:80,keep:1});
+  if(R.agenda.length){H('دستور جلسه');R.agenda.forEach((a,i)=>bl.push({t:`${fd(i+1)}. ${a}`,sz:21,after:30}))}
+  H('تصمیم‌ها');R.dec.length?R.dec.forEach((d,i)=>bl.push({t:`${fd(i+1)}. ${d.text}`,sz:21,after:40})):bl.push({t:'تصمیمی ثبت نشد.',sz:20});
+  H('کارهای بعدی');
+  if(R.act.length)bl.push({table:1,widths:[600,5000,1700,1500,1300],head:['#','کار','مسئول','مهلت','وضعیت'],rows:R.act.map((a,i)=>[{t:fd(i+1),jc:'center'},a.text,a.who||'—',a.due||'—',{t:a.done?'انجام شد':'باز',color:a.done?'3F6224':'962C1C',b:1}])});
+  else bl.push({t:'کاری ثبت نشد.',sz:20});
+  if(R.note.length){H('نکته‌ها');R.note.forEach(n=>bl.push({t:'• '+n.text,sz:21,after:30}))}
+  if(M.segs.length){H('متن کامل جلسه');bl.push({table:1,widths:[900,1700,7500],head:['زمان','گوینده','متن'],rows:M.segs.map(s=>[{t:mmss(s.at),jc:'center'},s.who||'—',s.text])})}
+  bl.push({t:'تهیه‌شده با «نشست»، صورت‌جلسه‌نویس کافه هلکانو',sz:16,color:'7D6858',before:200});
+  return docxBlob(bl,true);
+}
+const fname=ext=>{const d=new Date(M.created||Date.now());return `neshast-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.${ext}`};
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+$('bDocx').onclick=()=>{try{dl(docxReport(),fname('docx'));toast('فایل Word دانلود شد')}catch(e){toast('ساخت فایل Word انجام نشد.')}};
+$('bPdf').onclick=()=>{$('report').innerHTML=reportHTML();try{print()}catch(e){toast('چاپ در این نما مجاز نیست.')}};
+addEventListener('beforeprint',()=>{$('report').innerHTML=reportHTML()});
+$('bCopy').onclick=async()=>{const txt=reportText();try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([`<div dir="rtl" style="font-family:Tahoma">${reportHTML()}</div>`],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);toast('کپی شد؛ در Word یا پیام‌رسان بچسبانید')}catch(e){try{await navigator.clipboard.writeText(txt);toast('متن کپی شد')}catch(_){toast('کپی مجاز نشد.')}}};
+
+// ---------- meetings: new / past ----------
+function modal(title,body,actions){$('mdT').textContent=title;$('mdB').innerHTML=body;$('mdA').innerHTML='';actions.forEach(([l,fn,pri])=>{const b=document.createElement('button');b.className='btn'+(pri?' pri':'');b.textContent=l;b.onclick=()=>{closeModal();fn&&fn()};$('mdA').append(b)});$('modal').style.display='flex'}
+const closeModal=()=>{$('modal').style.display='none'};
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function openMeeting(m){if(want)toggleMic();M=m;DB.cur=m.id;save();renderAll()}
+$('bNew').onclick=()=>modal('جلسه‌ی جدید','<p>جلسه‌ی فعلی در «جلسه‌های قبلی» می‌ماند و یک صفحه‌ی خالی باز می‌شود. حاضران همین جلسه را نگه دارم؟</p>',[
+  ['بله، با همین حاضران',()=>{const n=blank();n.people=[...M.people];n.chair=M.chair;n.sec=M.sec;n.lang=M.lang;DB.list.unshift(n);openMeeting(n)},1],
+  ['صفحه‌ی کاملاً خالی',()=>{const n=blank();DB.list.unshift(n);openMeeting(n)}],['انصراف']]);
+$('bPast').onclick=()=>{
+  modal('جلسه‌های قبلی',`<div id="past">${DB.list.map(m=>`<div class="addrow"><button class="btn" style="flex:1" data-open="${m.id}"><span>${esc(m.title||'بی‌عنوان')}${m.id===M.id?' (باز)':''}</span><span class="muted">${esc(m.date)} · ${fd(m.segs.length)} جمله</span></button>${m.id===M.id?'':`<button class="btn" data-drop="${m.id}" aria-label="حذف">×</button>`}</div>`).join('')}</div>`,[['بستن']]);
+  $('past').onclick=e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-drop]');
+    if(o){closeModal();openMeeting(DB.list.find(m=>m.id===o.dataset.open))}
+    if(d){const m=DB.list.find(x=>x.id===d.dataset.drop);modal('حذف جلسه',`<p>«${esc(m.title||'بی‌عنوان')}» برای همیشه از این مرورگر پاک شود؟</p>`,[['حذف',()=>{DB.list=DB.list.filter(x=>x!==m);save();toast('حذف شد')},1],['انصراف']])}};
+};
+
+function renderAll(){loadInfo();renderPeople();renderLog();renderSide();clock();setLive(false)}
+renderAll();
+}
+</script>
+</body>
+</html>
