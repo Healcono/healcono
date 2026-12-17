@@ -887,6 +887,19 @@
    "hidden": false,
    "added": "2026-12-15",
    "icon": "lens"
+  },
+  {
+   "id": "teleprompter",
+   "title": "تله‌پرامپتر هوشمند",
+   "desc": "تله‌پرامپتری که صدای شما را می‌شنود، گفتار را به متن تبدیل می‌کند و متن را هم‌پای خواندن‌تان جلو می‌برد؛ با حالت اسکرول خودکار، آینه و قلم بزرگ.",
+   "cat": "learning",
+   "url": "teleprompter/",
+   "repo": "teleprompter/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-17",
+   "icon": "mic"
   }
  ]
 }
