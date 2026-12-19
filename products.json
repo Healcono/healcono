@@ -926,6 +926,19 @@
    "hidden": false,
    "added": "2026-12-19",
    "icon": "search"
+  },
+  {
+   "id": "abzarsaz",
+   "title": "ابزارساز: تمرین ساخت پرسشنامه",
+   "desc": "بازی تمرینی اصول علمی ساخت و روان‌سنجی پرسشنامه در ۱۲ مرحله: نگارش گویه، روایی صوری و محتوا (CVR و CVI)، تحلیل عاملی، پایایی، ترجمه و COSMIN؛ با مسئله‌های محاسباتی، مرور فاصله‌دار و جلسه دفاع.",
+   "cat": "research",
+   "url": "abzarsaz/",
+   "repo": "abzarsaz/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-19",
+   "icon": "check"
   }
  ]
 }
