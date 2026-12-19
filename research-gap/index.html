@@ -55,6 +55,7 @@
     .hc-head { background: color-mix(in srgb, var(--deep) 78%, transparent); }
     .hc-mark { background: var(--brown); box-shadow: 0 6px 14px -8px #7a5236aa; }
     .hc-brand { color: var(--brown); font-weight: 800; letter-spacing: -.2px; }
+    details.theory-ex > summary::-webkit-details-marker { display:none; }
     .foot { display:flex; flex-direction:column; align-items:center; gap:12px; padding:36px 16px 8px; color:var(--soft); font-size:13px; }
     .foot .row { display:flex; gap:14px; }
     .soc { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--brown); border:1px solid var(--line); background:var(--paper); transition:background .2s,color .2s; }
@@ -184,6 +185,9 @@
         <nav class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl w-full sm:w-auto overflow-x-auto" role="tablist">
           <button data-tab="learn" class="tab-btn flex-1 sm:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm">
             شروع و آموزش
+          </button>
+          <button data-tab="theory" class="tab-btn flex-1 sm:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            سطوح نظریه
           </button>
           <button data-tab="game" class="tab-btn flex-1 sm:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
             بازی سناریوها
@@ -354,6 +358,164 @@
         <div id="badges-preview-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           <!-- Dynamically populated by JS -->
         </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB: THEORY LEVELS (macro / middle-range / micro) ================= -->
+    <section id="tab-theory" class="tab-panel">
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 mb-6">
+        <span class="inline-flex items-center bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1 rounded-full text-xs font-bold mb-3">سطوح نظریه در پژوهش</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-3">نظریهٔ کلان، میان‌رده و <span class="text-indigo-600">میکروتئوری</span></h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          میکروتئوری (Micro-theory) یا نظریهٔ خُرد، اصطلاحی شناخته‌شده در علوم اجتماعی، اقتصاد، روان‌شناسی، پرستاری و علوم سلامت است.
+          نظریه‌ها را معمولاً بر اساس <strong>دامنهٔ شمول (Scope)</strong> و <strong>سطح انتزاع (Level of Abstraction)</strong> در سه سطح می‌چینند:
+          کلان (Macro/Grand)، میان‌رده (Middle-range) و خُرد (Micro).
+        </p>
+      </div>
+
+      <!-- Comparison table -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 mb-6">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4">مقایسهٔ سه سطح</h3>
+        <p class="sm:hidden text-[11px] text-slate-500 -mt-2 mb-3">برای دیدن همهٔ ستون‌ها جدول را به چپ بکشید.</p>
+        <div class="overflow-x-auto -mx-1">
+          <table class="w-full min-w-[640px] text-xs sm:text-sm text-right border-collapse">
+            <thead>
+              <tr class="text-slate-900">
+                <th class="p-3 border-b-2 border-slate-200 w-[16%] font-bold text-slate-500">ویژگی</th>
+                <th class="p-3 border-b-2 border-slate-200 font-extrabold">کلان<span class="block text-[11px] font-medium text-slate-500">Grand / Macro</span></th>
+                <th class="p-3 border-b-2 border-slate-200 font-extrabold">میان‌رده<span class="block text-[11px] font-medium text-slate-500">Middle-Range</span></th>
+                <th class="p-3 border-b-2 border-indigo-300 font-extrabold text-indigo-700 bg-indigo-50/60">خُرد<span class="block text-[11px] font-medium text-indigo-600">Micro-theory</span></th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-600 leading-relaxed align-top">
+              <tr>
+                <td class="p-3 border-b border-slate-100 font-bold text-slate-700">دامنه و تمرکز</td>
+                <td class="p-3 border-b border-slate-100">بسیار گسترده؛ نظام‌های اجتماعی، ساختارهای بزرگ و الگوهای کلی همهٔ جوامع</td>
+                <td class="p-3 border-b border-slate-100">متوسط؛ یک پدیده یا حوزهٔ مشخص که در عمل آزمون‌پذیر است</td>
+                <td class="p-3 border-b border-slate-100 bg-indigo-50/40">بسیار محدود؛ تعامل روزمرهٔ بین‌فردی، رفتار در یک موقعیت خاص یا یک حلقهٔ علّی کوچک</td>
+              </tr>
+              <tr>
+                <td class="p-3 border-b border-slate-100 font-bold text-slate-700">سطح انتزاع</td>
+                <td class="p-3 border-b border-slate-100">بسیار بالا و فلسفی؛ معمولاً مستقیم سنجیدنی نیست</td>
+                <td class="p-3 border-b border-slate-100">متعادل؛ پلی میان نظریهٔ انتزاعی و شواهد تجربی</td>
+                <td class="p-3 border-b border-slate-100 bg-indigo-50/40">بسیار پایین و عینی؛ نزدیک به داده و واقعیت میدان</td>
+              </tr>
+              <tr>
+                <td class="p-3 border-b border-slate-100 font-bold text-slate-700">تعمیم‌پذیری</td>
+                <td class="p-3 border-b border-slate-100">بسیار زیاد؛ تقریباً در همهٔ فرهنگ‌ها و زمان‌ها</td>
+                <td class="p-3 border-b border-slate-100">متوسط تا زیاد</td>
+                <td class="p-3 border-b border-slate-100 bg-indigo-50/40">محدود به بستر، جمعیت یا موقعیت خاص</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-700">مثال در سلامت</td>
+                <td class="p-3">چارچوب عوامل اجتماعی مؤثر بر سلامت؛ نظریهٔ سیستم‌های اکولوژیک</td>
+                <td class="p-3">مدل اعتقاد بهداشتی (HBM)؛ نظریهٔ رفتار برنامه‌ریزی‌شده (TPB)</td>
+                <td class="p-3 bg-indigo-50/40">ارتباط پزشک و بیمار در یک ویزیت ۵ دقیقه‌ای؛ سازوکار اثر یک یادآور پیامکی بر مصرف دارو</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Lens -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6">
+          <p class="text-xs font-bold text-slate-500 mb-1">نگاه پژوهشگر</p>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-2">نظریهٔ کلان، زاویهٔ دید کلی</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">کمک می‌کند بفهمید کل سیستم چگونه کار می‌کند؛ مثلاً ساختار قدرت یا نابرابری اقتصادی چگونه بر سلامت جامعه اثر می‌گذارد.</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-indigo-200 p-5 sm:p-6">
+          <p class="text-xs font-bold text-indigo-600 mb-1">نگاه پژوهشگر</p>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-2">میکروتئوری، ذره‌بین</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">یک اتفاق کوچک، لحظه‌ای و موقعیت‌محور را دقیق توضیح می‌دهد؛ مثلاً چرا کاربر اپلیکیشن سلامت درست در لحظهٔ دریافت اعلان، آن را می‌بندد و برنامه را ترک می‌کند.</p>
+        </div>
+      </div>
+
+      <!-- Uses -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 mb-6">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4">کاربردها در پژوهش و عمل</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
+          <div>
+            <p class="font-bold text-slate-800 mb-2">نظریه‌های کلان و عام</p>
+            <ul class="space-y-2 list-disc pr-5 marker:text-slate-400">
+              <li><strong class="text-slate-700">سیاست‌گذاری و تحلیل سیستمی:</strong> وقتی هدف، تحلیل ساختارهای بزرگ مثل سیاست‌های سلامت، عدالت در دسترسی یا فرهنگ سازمانی است.</li>
+              <li><strong class="text-slate-700">چارچوب کلی پایان‌نامه یا مقاله:</strong> نشان می‌دهد پژوهش بر چه پارادایم و فلسفهٔ علمی استوار است.</li>
+              <li><strong class="text-slate-700">تبیین پدیده‌های پیچیده:</strong> وقتی چند عامل در سطوح مختلف درگیرند و موضوع را نمی‌توان به یک رفتار ساده فروکاست.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-bold text-indigo-700 mb-2">میکروتئوری</p>
+            <ul class="space-y-2 list-disc pr-5 marker:text-indigo-300">
+              <li><strong class="text-slate-700">طراحی مداخلهٔ دقیق و عملیاتی:</strong> در آموزش سلامت دیجیتال، رابط کاربری یا تغییر رفتار، یک «سازوکار کوچک» مثل جمله‌بندی یک پیام بهداشتی را طراحی و آزمون می‌کنید.</li>
+              <li><strong class="text-slate-700">مطالعهٔ تعامل چهره‌به‌چهره:</strong> گفت‌وگو، اعتمادسازی یا سوءتفاهم در لحظه‌های خاص، مثل تعامل پرستار و سالمند یا معلم و دانش‌آموز.</li>
+              <li><strong class="text-slate-700">ارزشیابی برنامه (Program Theory):</strong> برای هر گام کوچک مداخله یک فرضیهٔ علّی دقیق تعریف می‌شود تا روشن شود کدام جزء کار می‌کند و کدام نه.</li>
+              <li><strong class="text-slate-700">پر کردن شکاف نظری در مقیاس کوچک:</strong> بازنگری یک نظریهٔ کلان معمولاً از توان یک پایان‌نامه خارج است، اما توسعه یا اصلاح یک میکروتئوری در یک جمعیت یا بستر خاص واقع‌بینانه، آزمون‌پذیر و ارزشمند است.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="mt-5 text-sm text-slate-700 bg-slate-50 border border-slate-200/70 rounded-2xl p-4 leading-relaxed">
+          <strong>این سطوح رقیب هم نیستند.</strong> بسیاری از پژوهش‌های قوی از یک نظریهٔ کلان یا میان‌رده برای دیدن تصویر بزرگ و از یک میکروتئوری برای تبیین جزئیات و طراحی مداخله در میدان بهره می‌برند.
+        </p>
+      </div>
+
+      <!-- Combining macro + micro -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 mb-6">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-2">ترکیب کلان و خُرد برای ساختن شکاف نظری</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+          نظریهٔ کلان بستر ساختاری را نشان می‌دهد و میکروتئوری سازوکار لحظه‌ای و عملیاتی را. کنار هم گذاشتن این دو، یک <strong class="text-slate-800">شکاف نظری دقیق و قابل‌دفاع</strong> می‌سازد:
+          مدل‌های کلان معمولاً جزئیات مداخلهٔ دیجیتال را توضیح نمی‌دهند و میکروتئوری‌ها بدون نگاه کلان، نابرابری‌ها و عوامل زمینه‌ای را نادیده می‌گیرند.
+        </p>
+
+        <div class="space-y-3" id="theory-examples">
+          <details class="theory-ex group border border-slate-200 rounded-2xl" open>
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-4">
+              <span class="font-bold text-slate-900 text-sm sm:text-base"><span class="text-indigo-600 ml-1">مثال ۱</span> رها کردن اپلیکیشن‌های مدیریت دیابت توسط سالمندان</span>
+              <svg class="w-5 h-5 text-slate-400 shrink-0 transition group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-4 pb-4 grid gap-3 text-sm text-slate-600 leading-relaxed">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div class="bg-slate-50 rounded-xl p-3"><p class="text-[11px] font-bold text-slate-500 mb-1">نظریهٔ کلان</p>چارچوب عوامل اجتماعی مؤثر بر سلامت (SDOH) یا مدل بوم‌شناختی اجتماعی؛ اثر دسترسی دیجیتال، حمایت اجتماعی و نابرابری اقتصادی بر سلامت.</div>
+                <div class="bg-indigo-50/60 rounded-xl p-3"><p class="text-[11px] font-bold text-indigo-600 mb-1">میکروتئوری</p>نظریهٔ بار شناختی (Cognitive Load Theory) در سطح تعامل کاربر با صفحه؛ اثر منوی شلوغ و اصطلاحات پیچیده بر ترک برنامه در کمتر از ۱۰ ثانیه.</div>
+              </div>
+              <blockquote class="border-r-4 border-violet-400 bg-violet-50/50 rounded-l-xl p-3 text-slate-700"><p class="text-[11px] font-bold text-violet-700 mb-1">جملهٔ شکاف نظری</p>«مطالعات پیشین با تکیه بر چارچوب‌های کلانِ عدالت دیجیتال، عمدتاً نشان داده‌اند که سالمندان مناطق محروم کمتر از اپلیکیشن‌های سلامت استفاده می‌کنند؛ اما توضیح نمی‌دهند در لحظهٔ ورود کاربر به اپلیکیشن، فشار بار شناختی چگونه با محدودیت‌های زمینه‌ای (مانند سواد دیجیتال پایین و نبود حمایت خانواده) تعامل می‌کند و به ترک برنامه می‌انجامد.»</blockquote>
+              <p><strong class="text-slate-800">نتیجه برای پژوهش:</strong> طراحی ساده‌شدهٔ رابط کاربری را به‌عنوان متغیر میانجی در دل یک بستر نابرابر آزمون کنید.</p>
+            </div>
+          </details>
+
+          <details class="theory-ex group border border-slate-200 rounded-2xl">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-4">
+              <span class="font-bold text-slate-900 text-sm sm:text-base"><span class="text-indigo-600 ml-1">مثال ۲</span> ویدئوهای کوتاه آموزش سلامت در برابر اطلاعات غلط</span>
+              <svg class="w-5 h-5 text-slate-400 shrink-0 transition group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-4 pb-4 grid gap-3 text-sm text-slate-600 leading-relaxed">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div class="bg-slate-50 rounded-xl p-3"><p class="text-[11px] font-bold text-slate-500 mb-1">نظریهٔ کلان</p>نظریهٔ علل بنیادی (Fundamental Cause Theory)؛ چرا گروه‌های دارای سرمایهٔ اجتماعی و اقتصادی بالاتر همیشه دسترسی و بهره‌وری بهتری از دانش پزشکی تازه دارند.</div>
+                <div class="bg-indigo-50/60 rounded-xl p-3"><p class="text-[11px] font-bold text-indigo-600 mb-1">میکروتئوری</p>نظریهٔ ایمن‌سازی ذهنی (Inoculation Theory) در یک پیام ۱۵ ثانیه‌ای؛ هشدار پیشاپیش دربارهٔ یک شایعهٔ مشخص، مقاومت ذهنی مخاطب را در همان لحظهٔ تماشا بالا می‌برد.</div>
+              </div>
+              <blockquote class="border-r-4 border-violet-400 bg-violet-50/50 rounded-l-xl p-3 text-slate-700"><p class="text-[11px] font-bold text-violet-700 mb-1">جملهٔ شکاف نظری</p>«نظریه‌های کلان توضیح می‌دهند چرا اطلاعات نادرست سلامت در جوامع با سواد سلامت پایین‌تر بیشتر پخش می‌شود، اما سازوکار طراحی پیام برای خنثی‌سازی آن را ارائه نمی‌دهند. در مقابل، ایمن‌سازی ذهنی عمدتاً در شرایط آزمایشگاهی و روی جمعیت‌های همگن آزمون شده است؛ بنابراین هنوز روشن نیست ساخت پیام ویدئویی در چند ثانیهٔ نخست تا چه اندازه می‌تواند اثر شکاف سرمایهٔ اجتماعی را تعدیل کند.»</blockquote>
+              <p><strong class="text-slate-800">نتیجه برای پژوهش:</strong> به‌جای سنجش صرفِ آگاهی، بررسی کنید کدام الگوی میکروپیام برای گروه‌های مختلف اقتصادی‌ـ‌اجتماعی کارآمدتر است.</p>
+            </div>
+          </details>
+
+          <details class="theory-ex group border border-slate-200 rounded-2xl">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-4">
+              <span class="font-bold text-slate-900 text-sm sm:text-base"><span class="text-indigo-600 ml-1">مثال ۳</span> تلنگرهای دیجیتال برای کاهش کم‌تحرکی در محیط کار</span>
+              <svg class="w-5 h-5 text-slate-400 shrink-0 transition group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-4 pb-4 grid gap-3 text-sm text-slate-600 leading-relaxed">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div class="bg-slate-50 rounded-xl p-3"><p class="text-[11px] font-bold text-slate-500 mb-1">نظریهٔ کلان</p>تفکر سیستمی و فرهنگ سازمانی (Organizational Systems Theory)؛ ساختار زمانی کار، هنجارهای مدیران و محیط فیزیکی چگونه رفتار کارکنان را شکل می‌دهند.</div>
+                <div class="bg-indigo-50/60 rounded-xl p-3"><p class="text-[11px] font-bold text-indigo-600 mb-1">میکروتئوری</p>مدل رفتاری فاگ (Fogg Behavior Model) در جزء «زمان‌بندی محرک» (Prompt Timing)؛ ارسال یادآور درست در لحظه‌ای که فرد انگیزه و فرصت کوتاه دارد، مثلاً ۲ دقیقه میان دو جلسه.</div>
+              </div>
+              <blockquote class="border-r-4 border-violet-400 bg-violet-50/50 rounded-l-xl p-3 text-slate-700"><p class="text-[11px] font-bold text-violet-700 mb-1">جملهٔ شکاف نظری</p>«مدل‌های رفتار خُرد پیش‌بینی می‌کنند هرچه یادآور دیجیتال دقیق‌تر زمان‌بندی شود، رفتار بیشتر رخ می‌دهد؛ اما معمولاً هنجارهای سازمانی را نادیده می‌گیرند. هنوز به‌خوبی تبیین نشده است که زمان‌بندی یادآور در محیط‌هایی با فرهنگ کار مداوم و بی‌وقفه چگونه عمل می‌کند یا چرا به خستگی از اعلان (Notification Fatigue) می‌انجامد.»</blockquote>
+              <p><strong class="text-slate-800">نتیجه برای پژوهش:</strong> مطالعه می‌تواند نشان دهد حتی بهترین میکرومداخلهٔ دیجیتال هم ممکن است در یک ساختار سازمانی ناسازگار شکست بخورد یا نتیجهٔ معکوس بدهد.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button type="button" data-goto="game" class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-2xl shadow-sm transition text-sm">آزمودن خود در سناریوها</button>
       </div>
     </section>
 
@@ -1262,6 +1424,7 @@
         renderScenario();
       });
 
+      document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
       // Concept card expand/collapse
       document.querySelectorAll('.concept-toggle').forEach(btn => {
         btn.addEventListener('click', () => {
