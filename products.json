@@ -913,6 +913,19 @@
    "hidden": false,
    "added": "2026-12-17",
    "icon": "minutes"
+  },
+  {
+   "id": "research-gap",
+   "title": "چالش داوری شکاف پژوهشی",
+   "desc": "بازی آموزشی داوری: سه نوع شکاف پژوهشی (دانشی، نظری، روش‌شناختی) را بشناسید، در ۱۲ سناریوی واقعی تشخیص دهید و با چک‌لیست داوری، پروپوزال خود را برای دفاع آماده کنید.",
+   "cat": "research",
+   "url": "research-gap/",
+   "repo": "research-gap/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-19",
+   "icon": "search"
   }
  ]
 }
