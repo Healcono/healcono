@@ -319,7 +319,8 @@
    "guess": false,
    "hidden": false,
    "added": "2026-12-11",
-   "icon": "drop"
+   "icon": "drop",
+   "logo": "logos/plastino.png"
   },
   {
    "id": "eco-friend",
@@ -332,7 +333,8 @@
    "guess": true,
    "hidden": false,
    "added": "2026-12-11",
-   "icon": "leaf"
+   "icon": "leaf",
+   "logo": "logos/eco-friend.png"
   },
   {
    "id": "masanehyar",
@@ -345,7 +347,8 @@
    "guess": true,
    "hidden": false,
    "added": "2026-12-11",
-   "icon": "pulse"
+   "icon": "pulse",
+   "logo": "https://cdn.imgurl.ir/uploads/v69370_LOGO.png"
   },
   {
    "id": "publich-health-calendar",
