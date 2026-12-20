@@ -703,7 +703,8 @@
    "guess": false,
    "hidden": false,
    "added": "2026-12-20",
-   "icon": "shield"
+   "icon": "shield",
+   "logo": "logos/sors.png"
   },
   {
    "id": "solutionbox",
