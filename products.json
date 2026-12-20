@@ -724,6 +724,20 @@
    "logo": "https://paptest.vercel.app/img/logo.png"
   },
   {
+   "id": "hestia",
+   "title": "هستیا",
+   "desc": "آموزش رفتارهای پیشگیری از عفونت‌های منتقله جنسی، با درس‌ها، دغدغه‌ها، فیلم، آزمونک و بازی‌های آموزشی.",
+   "cat": "health",
+   "url": "https://hestia-nine-tau.vercel.app/",
+   "repo": "https://hestia-nine-tau.vercel.app/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-20",
+   "icon": "shield",
+   "logo": "https://hestia-nine-tau.vercel.app/img/favicon.png"
+  },
+  {
    "id": "solutionbox",
    "title": "جعبهٔ راه‌حل‌ها",
    "desc": "مجموعه‌ای از راه‌حل‌ها (هنوز صفحهٔ منتشرشده ندارد).",
