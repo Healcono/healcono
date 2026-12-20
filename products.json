@@ -710,6 +710,20 @@
    "logo": "logos/sors.png"
   },
   {
+   "id": "paptest",
+   "title": "پاپ تست",
+   "desc": "آموزش علمی تست پاپ اسمیر و پیشگیری از سرطان دهانه رحم، با درس‌ها، باورهای رایج، پرسش‌های پرتکرار، واژه‌نامه و دستیار پرسش و پاسخ علمی.",
+   "cat": "health",
+   "url": "https://paptest.vercel.app/",
+   "repo": "https://paptest.vercel.app/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-20",
+   "icon": "heart",
+   "logo": "https://paptest.vercel.app/img/logo.png"
+  },
+  {
    "id": "solutionbox",
    "title": "جعبهٔ راه‌حل‌ها",
    "desc": "مجموعه‌ای از راه‌حل‌ها (هنوز صفحهٔ منتشرشده ندارد).",
