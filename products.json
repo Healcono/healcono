@@ -693,6 +693,19 @@
    "icon": "chart"
   },
   {
+   "id": "sors",
+   "title": "سورس (SORS)",
+   "desc": "سواد سلامت رسانه‌ای: دورهٔ تعاملی ۱۰ درسی با آزمون، بازی و «دستیار سورس» برای تشخیص خبرها و منابع نادرست سلامت.",
+   "cat": "health",
+   "url": "https://mediahealth.vercel.app/",
+   "repo": "https://mediahealth.vercel.app/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-20",
+   "icon": "shield"
+  },
+  {
    "id": "solutionbox",
    "title": "جعبهٔ راه‌حل‌ها",
    "desc": "مجموعه‌ای از راه‌حل‌ها (هنوز صفحهٔ منتشرشده ندارد).",
