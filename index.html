@@ -103,6 +103,9 @@ nav.chips{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.55);backd
 .contact button{border:0;cursor:pointer;font-weight:700}.contact button[disabled]{opacity:.6;cursor:wait}
 .contact .msg{margin-top:12px;font-size:15px;line-height:1.8;min-height:1em}.contact .msg.ok{color:#2f7a4a}.contact .msg.err{color:#b23b30}
 .credit{text-align:center;font-size:12px;color:var(--soft);margin:-24px 16px 28px}.credit a{color:inherit}
+.brand-sub{color:var(--car);font-weight:500;letter-spacing:2.5px;text-transform:uppercase;font-size:clamp(12px,1.3vw,15px);margin-top:6px}
+.hero p.quote{margin:14px auto 0;font-size:clamp(16px,1.8vw,19px);color:var(--brown)}
+.quote .by{display:block;font-size:13px;color:var(--soft);margin-top:4px}
 .empty{text-align:center;color:var(--soft);padding:48px 0}
 .foot{display:flex;justify-content:center;gap:14px;padding:32px 16px 40px}.soc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--brown);border:1px solid var(--line);background:var(--paper);transition:background .2s,color .2s}.soc:hover{background:var(--brown);color:#fff}.soc svg{width:22px;height:22px}.soc:focus-visible{outline:3px solid var(--car);outline-offset:2px}
 @media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.title{grid-column:1/-1;grid-row:1;padding-bottom:4px}.cup{width:min(46vw,200px)}.hero .cup{justify-self:center}.hero .gram{justify-self:center}}
@@ -150,7 +153,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <path d="M140 120c8-6 32-6 40 0c-8 5-32 5-40 0z" fill="#c89466"/>
   </svg>
   <div class="title"><h1 class="brand">Healcono</h1>
-  <p>یادگیری با طعم در کافه هلکانو</p></div>
+  <div class="brand-sub" lang="en" dir="ltr">Health Content Operation</div>
+  <p class="quote">«تکنولوژی به رویاها جان می‌بخشد»<span class="by">رویا صادقی</span></p></div>
   <button class="gram" id="gram" type="button" aria-pressed="false" aria-label="پخش موسیقی">
  <span class="tip" id="gtip">موسیقی کافه</span>
  <svg viewBox="0 0 120 120" aria-hidden="true">
