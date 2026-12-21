@@ -772,7 +772,7 @@ function host(){
     const r=rk[o.id];if(r){g.fillStyle=['#a8432f','#8a5a35','#6b7a4e'][r-1];g.beginPath();g.arc(NW/2-2,-it.h/2+2,19,0,7);g.fill();g.fillStyle='#fff8ea';g.textAlign='center';g.font=`800 17px ${FONT}`;g.fillText(fa(r),NW/2-2,-it.h/2+8)}
     g.restore()}
    x=cx-CG}
-  g.textAlign='right';g.font=`500 18px ${FONT}`;g.fillStyle='rgba(243,239,228,.6)';g.fillText('دیوار ایده · بارش فکری کافه هلکانو · cafehealcono.vercel.app',W-M,H-30);
+  g.textAlign='right';g.font=`500 18px ${FONT}`;g.fillStyle='rgba(243,239,228,.6)';g.fillText('دیوار ایده · بارش فکری کافه هلکانو · healcono.vercel.app',W-M,H-30);
   g.textAlign='left';g.fillStyle='rgba(243,239,228,.45)';g.font=`500 15px ${FONT}`;g.fillText('Powered by Healcono',M,H-30);
   return cv;
  }
@@ -813,7 +813,7 @@ function host(){
     y+=h}
    y+=26}
   if(!sections.length){g.textAlign='center';g.font=`500 28px ${FONT}`;g.fillStyle='rgba(59,42,26,.6)';g.fillText('هنوز ایده‌ای روی دیوار نیست.',W/2,y+80)}
-  const last=pages[pages.length-1].getContext('2d');last.textAlign='left';last.font=`500 18px ${FONT}`;last.fillStyle='rgba(90,58,34,.55)';last.fillText('Powered by Healcono · cafehealcono.vercel.app',M,H-110);
+  const last=pages[pages.length-1].getContext('2d');last.textAlign='left';last.font=`500 18px ${FONT}`;last.fillStyle='rgba(90,58,34,.55)';last.fillText('Powered by Healcono · healcono.vercel.app',M,H-110);
   return pages;
  }
  function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
