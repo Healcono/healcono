@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تله‌پرامپتر هوشمند صوتی</title>
-<meta name="claude:search" content="A smart teleprompter that listens to the speaker, turns speech into text and scrolls the script to follow where they are reading. Paste a Persian or English script, press the microphone and read; the current word is highlighted on a dark prompter screen. Also has a constant-speed auto-scroll mode, mirror mode and adjustable font size.">
+<meta name="claude:search" content="A smart teleprompter whose text glides upward smoothly like film end credits at an adjustable speed, and which can also listen to the speaker, turns speech into text and scroll the script to follow where the speaker is reading. Paste a Persian or English script, press play after a 3-2-1 countdown, or use the microphone; dark prompter screen with mirror mode and adjustable font size.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,12 @@ input[type=range]{width:110px;accent-color:var(--acc)}
 #text span.d{color:var(--done)}
 #text span.c{color:var(--ink);background:rgba(255,197,49,.16);box-shadow:0 -3px 0 var(--acc) inset}
 #text span.n{color:var(--ink)}
-.mirror #text{transform:scaleX(-1)}
+#text{transform:translateY(var(--fy,0px))}
+body.auto #text span{color:var(--ink)}
+body.auto #text span.d{color:var(--done)}
+body.auto #text span.c{background:none;box-shadow:none}
+#speed{direction:ltr}
+.mirror #text{transform:translateY(var(--fy,0px)) scaleX(-1)}
 #guide{position:absolute;inset-inline:0;top:var(--rl);height:0;border-top:2px dashed rgba(255,197,49,.45);pointer-events:none}
 #guide::before,#guide::after{content:"";position:absolute;top:-11px;border:10px solid transparent}
 #guide::before{right:0;border-right-color:var(--acc)}
@@ -52,6 +57,11 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:8px 14px
 #status{color:var(--dim);white-space:nowrap}
 #clock{font-variant-numeric:tabular-nums;color:#b9bec5}
 #resume{position:absolute;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);display:none;background:var(--rec);border-color:var(--rec);color:#fff;font-weight:600;font-size:18px;min-height:56px;padding:0 24px}
+#cd{position:absolute;inset:0;z-index:7;display:none;align-items:center;justify-content:center;font-size:min(40vh,220px);font-weight:800;color:var(--acc);background:rgba(11,13,16,.55);pointer-events:none}
+#play{min-width:120px;justify-content:center;font-weight:700}
+.spd{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#b9bec5}
+.spd button{min-width:44px;font-size:20px;justify-content:center;padding:0}
+.spd b{min-width:2.2em;text-align:center;color:var(--ink);font-size:16px}
 #editor{position:absolute;inset:0;z-index:10;background:var(--bg);display:none;flex-direction:column;gap:10px;padding:16px clamp(16px,5vw,60px)}
 #editor.open{display:flex}
 #editor h2{margin:0;font-size:22px}
@@ -70,8 +80,8 @@ body:not(.auto) .auto-only,body.auto .voice-only{display:none!important}
   <button class="btn voice-only" id="mic" title="میانبر: Space"><span class="dot"></span><span id="micLbl">شروع گوش دادن</span></button>
   <button class="btn auto-only" id="play" title="میانبر: Space">▶ پخش</button>
   <select id="mode" aria-label="حالت">
+    <option value="auto">حرکت خودکار (تیتراژی)</option>
     <option value="voice">دنبال کردن صدا</option>
-    <option value="auto">اسکرول با سرعت ثابت</option>
   </select>
   <select id="lang" class="voice-only" aria-label="زبان گفتار">
     <option value="fa">فارسی</option>
@@ -79,7 +89,7 @@ body:not(.auto) .auto-only,body.auto .voice-only{display:none!important}
     <option value="ar">العربية</option>
     <option value="">زبان مرورگر</option>
   </select>
-  <label class="ctl auto-only">سرعت <input type="range" id="speed" min="10" max="200" value="55"></label>
+  <span class="spd auto-only">سرعت <button class="btn" id="slower" aria-label="آهسته‌تر" title="کلید ↓">−</button><input type="range" id="speed" min="4" max="150" value="30" aria-label="سرعت"><b id="spv">۳۰</b><button class="btn" id="faster" aria-label="تندتر" title="کلید ↑">+</button></span>
   <label class="ctl">اندازه <input type="range" id="size" min="22" max="110" value="46"></label>
   <label class="ctl">خط خواندن <input type="range" id="rline" min="15" max="70" value="35"></label>
   <button class="btn" id="mirrorBtn" title="برای شیشه‌ی تله‌پرامپتر">آینه</button>
@@ -93,6 +103,7 @@ body:not(.auto) .auto-only,body.auto .voice-only{display:none!important}
   <div id="fadeT"></div><div id="fadeB"></div>
   <div id="guide"></div>
   <div id="toast" role="status"></div>
+  <div id="cd" aria-live="assertive"></div>
   <button id="resume" class="btn">میکروفون قطع شد — برای ادامه بزنید</button>
   <section id="editor">
     <h2>متن خود را اینجا بنویسید یا بچسبانید</h2>
@@ -185,6 +196,7 @@ function jump(now){
   const s=spans[Math.min(pos,spans.length-1)];if(!s)return;
   const line=sc.clientHeight*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rl'))/100;
   target=Math.max(0,s.offsetTop-line+s.offsetHeight*.15);
+  if(playing){y=target;return}
   if(now){sc.scrollTop=target;return}
   if(!anim)anim=requestAnimationFrame(step);
 }
@@ -319,21 +331,54 @@ function toggleMic(){
   toast('تشخیص گفتار در این مرورگر در دسترس نیست. صفحه را در Chrome یا Edge باز کنید، یا از حالت «اسکرول با سرعت ثابت» استفاده کنید.');
 }
 
-// ---------- auto-scroll mode ----------
-let playing=false,lastT=0;
+// ---------- auto-scroll mode: smooth, credits-like ----------
+// y keeps the exact (fractional) position; whole pixels go to scrollTop and the remainder to a translate, so even very slow speeds glide
+let playing=false,lastT=0,y=0,cdT=0,cdN=0;
+const fsK=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))/46;
+function place(){
+  const max=sc.scrollHeight-sc.clientHeight;
+  y=Math.max(0,Math.min(max,y));
+  sc.scrollTop=Math.floor(y);
+  $('text').style.setProperty('--fy',-(y-sc.scrollTop).toFixed(2)+'px');
+  return y>=max-1;
+}
 function autoStep(t){
   if(!playing)return;
-  const dt=lastT?(t-lastT)/1000:0;lastT=t;
-  sc.scrollTop+=$('speed').value*dt*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))/46);
-  const line=sc.scrollTop+sc.clientHeight*$('rline').value/100;
-  let i=pos;while(i<spans.length-1&&spans[i+1].offsetTop<=line-4)i++;
+  const dt=lastT?Math.min(.1,(t-lastT)/1000):0;lastT=t;
+  y+=$('speed').value*fsK()*dt;
+  const end=place();
+  const line=y+sc.clientHeight*$('rline').value/100;
+  let i=pos;
+  while(i<spans.length-1&&spans[i+1].offsetTop<=line-4)i++;
+  while(i>0&&spans[i].offsetTop>line+4)i--;
   if(i!==pos){pos=i;paint()}
+  if(end){stopPlay();toast('پایان متن');return}
   requestAnimationFrame(autoStep);
 }
-function togglePlay(){
-  playing=!playing;$('play').textContent=playing?'❚❚ مکث':'▶ پخش';$('play').classList.toggle('on',playing);
-  if(playing){lastT=0;anim&&cancelAnimationFrame(anim);anim=0;requestAnimationFrame(autoStep);setLive(true)}else setLive(false);
+function setPlayBtn(){$('play').textContent=playing||cdN?'❚❚ مکث':'▶ پخش';$('play').classList.toggle('on',playing||!!cdN)}
+function stopPlay(){
+  clearInterval(cdT);cdN=0;$('cd').style.display='none';
+  if(playing){playing=false;setLive(false)}
+  $('text').style.setProperty('--fy','0px');setPlayBtn();
 }
+function startPlay(){
+  anim&&cancelAnimationFrame(anim);anim=0;
+  y=sc.scrollTop;playing=true;lastT=0;setLive(true);setPlayBtn();requestAnimationFrame(autoStep);
+}
+function togglePlay(){
+  if(playing||cdN){stopPlay();return}
+  // 3-2-1 countdown before the text starts to move
+  cdN=3;$('cd').textContent=fd(cdN);$('cd').style.display='flex';setPlayBtn();
+  cdT=setInterval(()=>{cdN--;if(cdN>0){$('cd').textContent=fd(cdN)}else{clearInterval(cdT);cdN=0;$('cd').style.display='none';startPlay()}},1000);
+}
+const fd=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function setSpeed(v,show){
+  v=Math.max(4,Math.min(150,Math.round(v)));$('speed').value=v;$('spv').textContent=fd(v);store.speed=v;save();
+  if(show)toast('سرعت '+fd(v));
+}
+$('slower').onclick=()=>setSpeed(+$('speed').value-(+$('speed').value>20?4:2),true);
+$('faster').onclick=()=>setSpeed(+$('speed').value+(+$('speed').value>=20?4:2),true);
+sc.addEventListener('wheel',e=>{if(playing){e.preventDefault();y+=e.deltaY;place()}},{passive:false});
 
 // ---------- controls ----------
 function applySet(){
@@ -342,36 +387,38 @@ function applySet(){
   document.body.classList.toggle('auto',$('mode').value==='auto');
   $('stage').classList.toggle('mirror',!!store.mirror);$('mirrorBtn').classList.toggle('on',!!store.mirror);
 }
+if(store.v!==2){store.mode='auto';store.v=2;if(+store.speed>150)store.speed=30;save()}
 ['size','rline','speed','mode','lang'].forEach(id=>{
   if(store[id]!=null)$(id).value=store[id];
-  $(id).addEventListener('input',()=>{store[id]=$(id).value;save();applySet();if(id!=='speed')jump(true);
-    if(id==='mode'){if(playing)togglePlay();want=false;if(dict?.active())dict.stop().catch(()=>{});else if(native){try{native.stop()}catch(e){}setLive(false)}}});
+  $(id).addEventListener('input',()=>{store[id]=$(id).value;save();applySet();if(id==='speed')$('spv').textContent=fd($('speed').value);else jump(true);
+    if(id==='mode'){stopPlay();want=false;if(dict?.active())dict.stop().catch(()=>{});else if(native){try{native.stop()}catch(e){}setLive(false)}}});
 });
 $('mic').onclick=toggleMic;
 $('resume').onclick=toggleMic;
 $('play').onclick=togglePlay;
 $('mirrorBtn').onclick=()=>{store.mirror=!store.mirror;save();applySet()};
-$('resetBtn').onclick=()=>{pos=0;anchor=0;miss=0;creep=0;spoken=[];partial=[];lastLen=0;store.el=0;t0=Date.now();clock();save();paint();jump(true)};
+$('resetBtn').onclick=()=>{stopPlay();y=0;pos=0;anchor=0;miss=0;creep=0;spoken=[];partial=[];lastLen=0;store.el=0;t0=Date.now();clock();save();paint();jump(true)};
 $('fsBtn').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('تمام‌صفحه در این نما مجاز نیست.'))};
 $('text').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null){pos=anchor=+i;miss=creep=0;spoken=[];partial=[];lastLen=0;paint();jump()}});
-const openEd=()=>{$('script').value=store.text||SAMPLE;$('editor').classList.add('open');$('script').focus()};
+const openEd=()=>{stopPlay();$('script').value=store.text||SAMPLE;$('editor').classList.add('open');$('script').focus()};
 $('editBtn').onclick=openEd;
 $('text').addEventListener('dblclick',openEd);
 $('script').addEventListener('keydown',e=>{if(e.key==='Escape')$('cancelBtn').click();else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('saveBtn').click()}});
 $('cancelBtn').onclick=()=>$('editor').classList.remove('open');
 $('sampleBtn').onclick=()=>{$('script').value=SAMPLE};
-$('saveBtn').onclick=()=>{store.text=$('script').value;save();$('editor').classList.remove('open');render(store.text);anchor=miss=creep=0;spoken=[];partial=[];lastLen=0};
+$('saveBtn').onclick=()=>{stopPlay();store.text=$('script').value;save();$('editor').classList.remove('open');render(store.text);anchor=miss=creep=0;spoken=[];partial=[];lastLen=0};
 sc.addEventListener('wheel',()=>{if(anim){cancelAnimationFrame(anim);anim=0}},{passive:true});
 addEventListener('keydown',e=>{
   if($('editor').classList.contains('open')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.code==='Space'){e.preventDefault();$('mode').value==='auto'?togglePlay():toggleMic()}
+  else if($('mode').value==='auto'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();(e.key==='ArrowUp'?$('faster'):$('slower')).click()}
   else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();pos=anchor=Math.min(words.length-1,pos+5);miss=creep=0;paint();jump()}
   else if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();pos=anchor=Math.max(0,pos-5);miss=creep=0;paint();jump()}
   else if(e.key==='Home'){$('resetBtn').click()}
 });
 addEventListener('resize',()=>jump(true));
 
-applySet();render(store.text||SAMPLE);
+applySet();$('spv').textContent=fd($('speed').value);render(store.text||SAMPLE);
 }
 </script>
 </body>
