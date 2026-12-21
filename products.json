@@ -53,7 +53,7 @@
   {
    "id": "extention-livan",
    "title": "لیوان",
-   "desc": "یادآور شاد و خصوصی نوشیدن آب؛ لیوانی لبخندزن که با هر جرعه پرتر می‌شود.",
+   "desc": "یادآور شاد نوشیدن آب؛ لیوانی که با هر جرعه پرتر می‌شود.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/Extention-Livan",
    "repo": "https://github.com/Healcono/Extention-Livan",
@@ -67,7 +67,7 @@
   {
    "id": "bladdy-extension",
    "title": "مثانهٔ من",
-   "desc": "یادآور مهربان و خصوصی برای استراحت و رفتن به دستشویی، مخصوص پشت‌میزنشین‌ها.",
+   "desc": "یادآور مهربان استراحت و دستشویی برای پشت‌میزنشین‌ها.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/bladdy-extension",
    "repo": "https://github.com/Healcono/bladdy-extension",
@@ -81,7 +81,7 @@
   {
    "id": "payam-extension",
    "title": "پیام",
-   "desc": "هر چند ساعت یک پیام کوتاه و زیبا: شعر فارسی، حکمت و جمله‌های مثبت.",
+   "desc": "هر چند ساعت یک شعر، حکمت یا جملهٔ مثبت کوتاه.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/payam-extension",
    "repo": "https://github.com/Healcono/payam-extension",
@@ -95,7 +95,7 @@
   {
    "id": "sanjeh-extension",
    "title": "سنجه",
-   "desc": "اعتبارسنج اطلاعات سلامت: با یک کلیک ببین منبع، تاریخ، نویسنده و تبلیغ صفحه چطور است و نمرهٔ اعتماد بگیر.",
+   "desc": "با یک کلیک ببینید یک صفحهٔ سلامت چقدر قابل اعتماد است.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/sanjeh-extension",
    "repo": "https://github.com/Healcono/sanjeh-extension",
@@ -109,7 +109,7 @@
   {
    "id": "dafter",
    "title": "دفتر",
-   "desc": "متن را انتخاب کن و با یک میان‌بر، همراه آدرس صفحه در دفترت ذخیره کن.",
+   "desc": "متن هر صفحه را با یک میان‌بر، همراه آدرسش ذخیره کنید.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/dafter",
    "repo": "https://github.com/Healcono/dafter",
@@ -136,7 +136,7 @@
   {
    "id": "doi-finder",
    "title": "یابندهٔ DOI",
-   "desc": "عنوان مقاله را بنویسید تا DOI آن را بگیرید. نزدیک‌ترین نتیجه‌ها را نشان می‌دهد تا مقالهٔ درست را انتخاب کنید.",
+   "desc": "عنوان مقاله را بنویسید و DOI درستش را پیدا کنید.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/doi-finder",
    "repo": "https://github.com/Healcono/doi-finder",
@@ -164,7 +164,7 @@
   {
    "id": "retraction-check",
    "title": "بررسی مقالهٔ بازپس‌گرفته",
-   "desc": "بررسی اینکه مقاله‌ای که می‌خوانید بازپس‌گرفته (Retracted) شده یا نه.",
+   "desc": "بفهمید مقاله‌ای که می‌خوانید بازپس‌گرفته شده یا نه.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/retraction-check",
    "repo": "https://github.com/Healcono/retraction-check",
@@ -311,7 +311,7 @@
   {
    "id": "plastino",
    "title": "پلاستینو",
-   "desc": "زندگی روزمرهٔ شما چقدر با میکروپلاستیک تماس دارد؟ میکروپلاستیک و سلامت.",
+   "desc": "زندگی روزمرهٔ شما چقدر با میکروپلاستیک تماس دارد؟",
    "cat": "health",
    "url": "https://plastinoo.vercel.app/",
    "repo": "https://github.com/Healcono/plastino",
@@ -325,7 +325,7 @@
   {
    "id": "eco-friend",
    "title": "اکوفرند",
-   "desc": "همراه سبک زندگی دوستدار محیط زیست و سلامت.",
+   "desc": "همراه شما برای سبک زندگی سالم و دوستدار محیط زیست.",
    "cat": "health",
    "url": "https://eco-friendapp.vercel.app/",
    "repo": "https://eco-friendapp.vercel.app/",
@@ -339,7 +339,7 @@
   {
    "id": "masanehyar",
    "title": "مثانه‌یار",
-   "desc": "راهنمای آموزشی سلامت مثانه.",
+   "desc": "دستیار خودمراقبتی و آموزش پیشگیری از سرطان مثانه.",
    "cat": "health",
    "url": "https://masanehyar.vercel.app/",
    "repo": "https://masanehyar.vercel.app/",
@@ -389,7 +389,7 @@
   {
    "id": "salt-hunt",
    "title": "شکار نمک",
-   "desc": "بازی ۶۰ ثانیه‌ای فشار خون: نمک ۳۵ غذا را حدس بزنید؛ با عدد سدیم و منبع علمی هر غذا.",
+   "desc": "بازی ۶۰ ثانیه‌ای: نمک پنهان غذاها را شکار کنید.",
    "cat": "games",
    "url": "salt-hunt/",
    "repo": "salt-hunt/",
@@ -402,7 +402,7 @@
   {
    "id": "drzarei",
    "title": "درس‌های من",
-   "desc": "دوره‌ها، درس‌ها و منابع آموزشی دکتر زارعی.",
+   "desc": "دوره‌ها، درس‌ها و منابع آموزشی من در یک‌جا.",
    "cat": "learning",
    "url": "https://drzarei.vercel.app/",
    "repo": "https://drzarei.vercel.app/",
@@ -499,7 +499,7 @@
   {
    "id": "kte",
    "title": "ترجمان دانش",
-   "desc": "سامانهٔ تخصصی ترجمان دانش (KTE).",
+   "desc": "سامانهٔ ترجمان دانش؛ از یافتهٔ پژوهشی تا عمل.",
    "cat": "sites",
    "url": "https://ktetmu.vercel.app/",
    "repo": "https://github.com/Healcono/KTE",
@@ -512,7 +512,7 @@
   {
    "id": "defayaar",
    "title": "دفایار",
-   "desc": "دستیار تخصصی پایان‌نامه.",
+   "desc": "دستیار گام‌به‌گام نوشتن و دفاع از پایان‌نامه.",
    "cat": "research",
    "url": "https://defayar.vercel.app/",
    "repo": "https://github.com/Healcono/Defayaar",
@@ -537,7 +537,7 @@
   {
    "id": "ai.dashboard",
    "title": "داشبورد نگارش هوشمند",
-   "desc": "استفاده از هوش مصنوعی در نگارش علمی.",
+   "desc": "به‌کارگیری درست هوش مصنوعی در نگارش علمی.",
    "cat": "research",
    "url": "https://aidashboard1.vercel.app/",
    "repo": "https://github.com/Healcono/ai.dashboard",
@@ -562,7 +562,7 @@
   {
    "id": "gamer",
    "title": "بیانیهٔ GAMER",
-   "desc": "راهنمای گزارش استفاده از هوش مصنوعی مولد در پژوهش پزشکی.",
+   "desc": "راهنمای گزارش استفاده از هوش مصنوعی مولد در پژوهش.",
    "cat": "research",
    "url": "https://gamerstatment.netlify.app/",
    "repo": "https://github.com/Healcono/GAMER",
@@ -587,7 +587,7 @@
   {
    "id": "ethic",
    "title": "اخلاق در پژوهش پزشکی",
-   "desc": "پورتال تخصصی اخلاق در پژوهش‌های پزشکی، دانشگاه تربیت مدرس.",
+   "desc": "پورتال اخلاق در پژوهش‌های پزشکی، دانشگاه تربیت مدرس.",
    "cat": "research",
    "url": "https://healcono.github.io/ethic/",
    "repo": "https://github.com/Healcono/ethic",
@@ -599,8 +599,8 @@
   },
   {
    "id": "reference-check-learning",
-   "title": "آزمایشگاه ارزیابی شواهد (Reference Check)",
-   "desc": "ابزار آموزشی فارسی برای ارزیابی منابع و شواهد پژوهشی.",
+   "title": "آزمایشگاه ارزیابی شواهد",
+   "desc": "تمرین ارزیابی منابع و شواهد پژوهشی به فارسی.",
    "cat": "research",
    "url": "https://healcono.github.io/Reference-Check-Learning/",
    "repo": "https://github.com/Healcono/Reference-Check-Learning",
@@ -685,7 +685,7 @@
   {
    "id": "dashboard-salamat",
    "title": "داشبورد ارزیابی سلامت",
-   "desc": "داشبورد تعاملی ارزیابی سلامت.",
+   "desc": "سلامت خود را با یک داشبورد تعاملی ارزیابی کنید.",
    "cat": "health",
    "url": "https://healcono.github.io/Dashboard-Salamat/",
    "repo": "https://github.com/Healcono/Dashboard-Salamat",
@@ -698,7 +698,7 @@
   {
    "id": "sors",
    "title": "سورس (SORS)",
-   "desc": "سواد سلامت رسانه‌ای: دورهٔ تعاملی ۱۰ درسی با آزمون، بازی و «دستیار سورس» برای تشخیص خبرها و منابع نادرست سلامت.",
+   "desc": "سواد سلامت رسانه‌ای: خبر نادرست سلامت را تشخیص دهید.",
    "cat": "health",
    "url": "https://mediahealth.vercel.app/",
    "repo": "https://mediahealth.vercel.app/",
@@ -712,7 +712,7 @@
   {
    "id": "paptest",
    "title": "پاپ تست",
-   "desc": "آموزش علمی تست پاپ اسمیر و پیشگیری از سرطان دهانه رحم، با درس‌ها، باورهای رایج، پرسش‌های پرتکرار، واژه‌نامه و دستیار پرسش و پاسخ علمی.",
+   "desc": "همه‌چیز دربارهٔ تست پاپ و پیشگیری از سرطان دهانه رحم.",
    "cat": "health",
    "url": "https://paptest.vercel.app/",
    "repo": "https://paptest.vercel.app/",
@@ -726,7 +726,7 @@
   {
    "id": "hestia",
    "title": "هستیا",
-   "desc": "آموزش رفتارهای پیشگیری از عفونت‌های منتقله جنسی، با درس‌ها، دغدغه‌ها، فیلم، آزمونک و بازی‌های آموزشی.",
+   "desc": "آموزش پیشگیری از عفونت‌های منتقله جنسی، با بازی و فیلم.",
    "cat": "health",
    "url": "https://hestia-nine-tau.vercel.app/",
    "repo": "https://hestia-nine-tau.vercel.app/",
@@ -764,7 +764,7 @@
   {
    "id": "creama",
    "title": "CREMA Studio",
-   "desc": "بوتیک رنگ و بافت؛ لندینگ‌پیج فروشگاهی.",
+   "desc": "بوتیک رنگ و بافت؛ لندینگ‌پیج یک فروشگاه.",
    "cat": "sites",
    "url": "https://healcono.github.io/creama/",
    "repo": "https://github.com/Healcono/creama",
@@ -777,7 +777,7 @@
   {
    "id": "animation-styles",
    "title": "وندان",
-   "desc": "کتابخانهٔ ۳۲ سبک انیمیشن با نمونه و پرامپت آماده؛ جستجو کن و با یک کلیک کپی کن.",
+   "desc": "۳۲ سبک انیمیشن با نمونه و پرامپت آمادهٔ کپی.",
    "cat": "sites",
    "url": "animation-styles/",
    "repo": "animation-styles/",
@@ -790,7 +790,7 @@
   {
    "id": "board",
    "title": "تخته‌سیاه",
-   "desc": "تختهٔ گچی برای جلسه‌ها و کلاس‌ها: با قلم دیجیتال بنویسید، شکل و یادداشت چسبان بگذارید، چند صفحه بسازید و PDF بگیرید.",
+   "desc": "تختهٔ گچی دیجیتال برای کلاس و جلسه، با خروجی PDF.",
    "cat": "learning",
    "url": "board/",
    "repo": "board/",
@@ -803,7 +803,7 @@
   {
    "id": "vote",
    "title": "پرسه",
-   "desc": "رأی‌گیری زنده برای جلسه‌ها: نظرسنجی، ابر کلمات، مقیاس ۱ تا ۵، کوییز و پرسش و پاسخ؛ حاضران با اسکن QR از گوشی پاسخ می‌دهند.",
+   "desc": "رأی‌گیری و کوییز زنده؛ حاضران با اسکن QR پاسخ می‌دهند.",
    "cat": "learning",
    "url": "vote/",
    "repo": "vote/",
@@ -816,7 +816,7 @@
   {
    "id": "wall",
    "title": "دیوار ایده",
-   "desc": "بارش فکری زنده روی دیوار آجری کافه: حاضران با اسکن QR از گوشی ایده می‌چسبانند، با دانهٔ قهوه رأی می‌دهند و شما ایده‌ها را در دسته‌ها می‌چینید.",
+   "desc": "بارش فکری زنده: حاضران با گوشی ایده می‌چسبانند.",
    "cat": "learning",
    "url": "wall/",
    "repo": "wall/",
@@ -829,7 +829,7 @@
   {
    "id": "textmarker",
    "title": "تکست‌مارکر",
-   "desc": "متن انتخاب‌شده در صفحه‌های وب را با رنگ سبز یا صورتی هایلایت کنید و با یک کلیک پاکش کنید.",
+   "desc": "متن صفحه‌های وب را سبز یا صورتی هایلایت کنید.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/Textmarker",
    "repo": "https://github.com/Healcono/Textmarker",
@@ -843,7 +843,7 @@
   {
    "id": "fontfinder",
    "title": "فونت‌یاب",
-   "desc": "متنی را در صفحه انتخاب کنید تا نام فونت، اندازه، وزن و فاصلهٔ خطوط آن را ببینید.",
+   "desc": "نام، اندازه و وزن فونت هر متن را ببینید.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/Fontfinder",
    "repo": "https://github.com/Healcono/Fontfinder",
@@ -857,7 +857,7 @@
   {
    "id": "toolbox",
    "title": "ToolBox",
-   "desc": "کتابخانهٔ پرسشنامه‌ها و ابزارهای پژوهشی معتبر با فرم تعاملی و نمره‌دهی.",
+   "desc": "کتابخانهٔ پرسشنامه‌های معتبر با فرم و نمره‌دهی.",
    "cat": "toolbox",
    "url": "https://zareitoolbox.vercel.app/",
    "repo": "https://github.com/Healcono/TOOLBOX",
@@ -871,7 +871,7 @@
   {
    "id": "measuretools",
    "title": "سازندهٔ پرسشنامه COSMIN",
-   "desc": "طراحی و استانداردسازی گام‌به‌گام پرسشنامه طبق راهنمای COSMIN؛ از مفهوم‌سازی سازه تا روایی، پایایی و پاسخ‌پذیری، با دستیار هوشمند.",
+   "desc": "ساخت گام‌به‌گام پرسشنامه طبق راهنمای COSMIN.",
    "cat": "toolbox",
    "url": "https://measuretools.vercel.app/",
    "repo": "https://github.com/Healcono/Measure",
@@ -884,7 +884,7 @@
   {
    "id": "peymaneh",
    "title": "پیمانه",
-   "desc": "آزمایشگاه روایی و پایایی: CVR، CVI، کاپا، آلفای کرونباخ و اثر سقف و کف، با گزارش PDF آمادهٔ پایان‌نامه.",
+   "desc": "محاسبهٔ روایی و پایایی پرسشنامه، با گزارش PDF.",
    "cat": "toolbox",
    "url": "peymaneh/",
    "repo": "peymaneh/",
@@ -897,7 +897,7 @@
   {
    "id": "resid",
    "title": "رسید",
-   "desc": "چک‌لیست تعاملی گزارش‌دهی پژوهش: CONSORT 2025، STROBE، PRISMA 2020 و COSMIN 2.0 به فارسی و با متن رسمی؛ تیک بزنید، صفحه را بنویسید و گزارش PDF یا Word بگیرید.",
+   "desc": "چک‌لیست‌های CONSORT، STROBE و PRISMA به فارسی.",
    "cat": "toolbox",
    "url": "resid/",
    "repo": "resid/",
@@ -910,7 +910,7 @@
   {
    "id": "azmoonyab",
    "title": "آزمون‌یاب",
-   "desc": "انتخاب آزمون آماری درست با چند پرسش ساده: آزمون پیشنهادی با دلیل، پیش‌فرض‌ها، جایگزین ناپارامتری، اندازهٔ اثر، مسیر SPSS و منابع، با گزارش PDF و Word.",
+   "desc": "با چند پرسش ساده، آزمون آماری درست را پیدا کنید.",
    "cat": "toolbox",
    "url": "azmoonyab/",
    "repo": "azmoonyab/",
@@ -923,7 +923,7 @@
   {
    "id": "mahak",
    "title": "محک",
-   "desc": "ارزیابی کیفیت جزوه، پمفلت، پوستر یا ویدیوی آموزش سلامت با PEMAT (قابلیت فهم و اجرا) و DISCERN، با چند ارزیاب، توافق ارزیاب‌ها، پیشنهاد بهبود و گزارش PDF، اکسل و Word.",
+   "desc": "ارزیابی کیفیت مواد آموزش سلامت با PEMAT و DISCERN.",
    "cat": "learning",
    "url": "mahak/",
    "repo": "mahak/",
@@ -936,7 +936,7 @@
   {
    "id": "teleprompter",
    "title": "تله‌پرامپتر هوشمند",
-   "desc": "تله‌پرامپتری که صدای شما را می‌شنود، گفتار را به متن تبدیل می‌کند و متن را هم‌پای خواندن‌تان جلو می‌برد؛ با حالت اسکرول خودکار، آینه و قلم بزرگ.",
+   "desc": "تله‌پرامپتری که صدایتان را می‌شنود و هم‌پایتان جلو می‌رود.",
    "cat": "learning",
    "url": "teleprompter/",
    "repo": "teleprompter/",
@@ -949,7 +949,7 @@
   {
    "id": "neshast",
    "title": "نشست",
-   "desc": "صورت‌جلسه‌نویس ساده: عنوان، مکان، زمان، حاضرین و غایبین و دستور جلسه را بنویسید، «شروع ضبط» را بزنید تا گفتار جلسه خودکار تایپ شود، و صورت‌جلسه را با جدول امضا Word یا PDF بگیرید.",
+   "desc": "صورت‌جلسه‌نویس با تایپ خودکار گفتار و خروجی Word.",
    "cat": "learning",
    "url": "neshast/",
    "repo": "neshast/",
@@ -962,7 +962,7 @@
   {
    "id": "research-gap",
    "title": "چالش داوری شکاف پژوهشی",
-   "desc": "بازی آموزشی داوری: سه نوع شکاف پژوهشی (دانشی، نظری، روش‌شناختی) را بشناسید، در ۱۲ سناریوی واقعی تشخیص دهید و با چک‌لیست داوری، پروپوزال خود را برای دفاع آماده کنید.",
+   "desc": "بازی داوری: شکاف پژوهشی را در ۱۲ سناریو تشخیص دهید.",
    "cat": "research",
    "url": "research-gap/",
    "repo": "research-gap/",
@@ -975,7 +975,7 @@
   {
    "id": "abzarsaz",
    "title": "ابزارساز: تمرین ساخت پرسشنامه",
-   "desc": "بازی تمرینی اصول علمی ساخت و روان‌سنجی پرسشنامه در ۱۲ مرحله: نگارش گویه، روایی صوری و محتوا (CVR و CVI)، تحلیل عاملی، پایایی، ترجمه و COSMIN؛ با مسئله‌های محاسباتی، مرور فاصله‌دار و جلسه دفاع.",
+   "desc": "بازی تمرینی ساخت و روان‌سنجی پرسشنامه در ۱۲ مرحله.",
    "cat": "research",
    "url": "abzarsaz/",
    "repo": "abzarsaz/",

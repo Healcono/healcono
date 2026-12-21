@@ -67,6 +67,9 @@ nav.chips{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.55);backd
 .ico svg{width:28px;height:28px}.ico img{width:34px;height:34px;object-fit:contain}
 .item h3{margin:0;font-size:17px;line-height:1.4}
 .item p{margin:2px 0 0;color:var(--soft);font-size:14px;line-height:1.6}
+.item h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:3.2em}
+.cell{display:flex}.cell>.item{flex:1}
 .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:#fff;transition:background .2s}
 .item:hover .go{background:var(--car)}
 .go svg{width:20px;height:20px}
@@ -207,7 +210,7 @@ const card=(p,i)=>{
  const ext=p.kind==='ext',hasPage=!/github\.com\//.test(p.url);
  const href=ext?(p.download||p.repo):hasPage?p.url:p.repo,lab=ext?'دریافت و نصب':'باز کردن';
  const dl=ext&&p.download&&!/^https?:/.test(p.download);
- return `<div class="cell"><a style="--i:${i}" class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${p.logo?`<img src="${esc(p.logo)}" alt="" width="34" height="34" loading="lazy" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))"><template>${svg(p.icon||(ext?'puzzle':'globe'))}</template>`:svg(p.icon||(ext?'puzzle':'globe'))}</span><div><h3>${esc(p.title)}${isNew?'<span class="new">تازه</span>':''}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a><button class="fav" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}" title="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}">${svg('star')}</button></div>`};
+ return `<div class="cell"><a style="--i:${i}" class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${p.logo?`<img src="${esc(p.logo)}" alt="" width="34" height="34" loading="lazy" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))"><template>${svg(p.icon||(ext?'puzzle':'globe'))}</template>`:svg(p.icon||(ext?'puzzle':'globe'))}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a><button class="fav" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}" title="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}">${svg('star')}</button></div>`};
 let launch='';
 const moveInd=()=>{const a=$('chips').querySelector('.chip[aria-pressed=true]'),ind=$('ind');if(!a||!ind)return;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`;ind.style.left='0';a.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})};
 addEventListener('resize',()=>moveInd());const chipsRO=new ResizeObserver(()=>moveInd());chipsRO.observe($('chips'));
