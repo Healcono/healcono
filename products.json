@@ -400,6 +400,19 @@
    "icon": "game"
   },
   {
+   "id": "dideban",
+   "title": "دیدبان",
+   "desc": "اتاق کنترل اینفودمیک: خبر نادرست سلامت را شکار کنید.",
+   "cat": "games",
+   "url": "https://dideban-tau.vercel.app/",
+   "repo": "https://dideban-tau.vercel.app/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-21",
+   "icon": "shield"
+  },
+  {
    "id": "drzarei",
    "title": "درس‌های من",
    "desc": "دوره‌ها، درس‌ها و منابع آموزشی من در یک‌جا.",
