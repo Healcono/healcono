@@ -700,7 +700,7 @@
    "title": "داشبورد ارزیابی سلامت",
    "desc": "سلامت خود را با یک داشبورد تعاملی ارزیابی کنید.",
    "cat": "health",
-   "url": "https://healcono.github.io/Dashboard-Salamat/",
+   "url": "https://dashboardsalamat.vercel.app/",
    "repo": "https://github.com/Healcono/Dashboard-Salamat",
    "kind": "web",
    "guess": true,
