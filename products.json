@@ -602,7 +602,7 @@
    "title": "اخلاق در پژوهش پزشکی",
    "desc": "پورتال اخلاق در پژوهش‌های پزشکی، دانشگاه تربیت مدرس.",
    "cat": "research",
-   "url": "https://healcono.github.io/ethic/",
+   "url": "https://ethic-med-tmu.vercel.app/",
    "repo": "https://github.com/Healcono/ethic",
    "kind": "web",
    "guess": false,
