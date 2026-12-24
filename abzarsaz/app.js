@@ -4,14 +4,20 @@ const BOX_DAYS = [0, 0, 1, 3, 7, 16]; // فاصله مرور هر جعبه لا�
 const DAILY = 60;
 const TITLES = ['دانشجوی تازه‌کار','گویه‌نویس','ارزیاب محتوا','تحلیلگر عاملی','روان‌سنج','داور ابزار','استاد ابزارسازی'];
 const fa = (n, d = 0) => (+(+n).toFixed(d)).toLocaleString('fa-IR', {maximumFractionDigits: d});
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const THEN = '<svg class="ar" role="img" aria-label="سپس"><use href="#i-then"/></svg>';
+const stars = n => `<span class="st" role="img" aria-label="${fa(n)} ستاره">${[1, 2, 3].map(k => `<svg class="${k <= n ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</span>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ // وزیرمتن پیکان و زیرنویس لاتین ندارد؛ این‌ها کشیده می‌شوند تا فونت دیگری وارد متن نشود
+ .replace(/[→←]/g, THEN).replace(/[ₑᵢₜ]/g, c => `<sub>${{'ₑ':'e','ᵢ':'i','ₜ':'t'}[c]}</sub>`);
 const ic = n => `<svg><use href="#i-${n}"/></svg>`;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
 const $app = document.getElementById('app');
 
 let S = {xp:0, days:{}, streak:0, last:0, stars:{}, box:{}, stat:{}, boss:0, lessons:{}};
-let view = 'home', run = null;
+let view = 'home', run = null, part = 'th';
+// چهار بخش مسیر، هر کدام سه مرحله پشت سر هم
+const PHASES = ['نوشتن گویه‌ها', 'روایی و پیش‌آزمون', 'تحلیل عاملی و روایی سازه', 'پایایی، ترجمه و گزارش'];
 
 function load(d) {
  try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) Object.assign(S, j); } catch (e) {}
@@ -80,7 +86,7 @@ function start(mode, arg) {
   items = items.slice(0, 15); name = 'جلسه دفاع'; hearts = 3;
  }
  run = {mode, arg, name, items, i:0, first:{}, ok:0, total:items.length, combo:0, best:0, xp:0, hearts, wrong:[], answered:false, pick:[], requeued:{}};
- view = 'quiz'; render();
+ openQuiz();
 }
 
 function answer(ok, given) {
@@ -118,43 +124,60 @@ function finish() {
 
 // ── نمایش
 function hdr() {
- document.getElementById('c-streak').textContent = fa(S.streak && (S.last >= today() - 1) ? S.streak : 0);
- document.getElementById('c-xp').textContent = fa(S.xp);
- document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.v === view));
+ const b = document.getElementById('back'), home = view === 'home';
+ b.href = home ? '../' : '#' + (view === 'lesson' ? 'map' : '');
+ b.innerHTML = '<svg class="ar" aria-hidden="true"><use href="#i-back"/></svg>' + (home ? 'بازگشت به کافه هلکانو' : view === 'lesson' ? 'مسیر' : 'صفحهٔ اول');
+ document.body.classList.toggle('focus', view === 'quiz');
 }
 
+function nextStage() {
+ const i = STAGES.findIndex((s, i) => unlocked(i) && !(S.stars[s.id] > 0));
+ return i >= 0 ? i : STAGES.findIndex(s => (S.stars[s.id] || 0) < 3);
+}
+const door = (attrs, icon, t, d) => `<button class="door" ${attrs}><span class="ic">${ic(icon)}</span><span><b>${t}</b><span class="dd">${d}</span></span></button>`;
+
 function home() {
- const l = level(S.xp), a = lvlStart(l), b = lvlStart(l + 1), p = (S.xp - a) / (b - a) * 100;
- const nextI = STAGES.findIndex((s, i) => unlocked(i) && !(S.stars[s.id] > 0));
- const ni = nextI < 0 ? STAGES.findIndex(s => (S.stars[s.id] || 0) < 3) : nextI;
- const nd = due().length, tx = todayXp();
- return `<section class="hero"><div class="wrap">
-  <h1>هر روز ده دقیقه، تا جلسه دفاع</h1>
-  <p>اصول علمی ساخت پرسشنامه را مرحله به مرحله تمرین کنید. هر اشتباه یک بار دیگر در همان جلسه و بعد در روزهای بعد برمی‌گردد تا ماندگار شود.</p>
-  <div class="lvl"><div><div class="bar"><i style="width:${p}%"></i></div></div><b>سطح ${fa(l)}: ${title(l)}</b>
-  <small>${fa(S.xp - a)} از ${fa(b - a)} امتیاز تا سطح بعد</small><small>هدف امروز: ${fa(Math.min(tx, DAILY))} از ${fa(DAILY)}</small></div>
-  <div class="acts">
-   <button class="act main" data-act="lesson" data-v="${STAGES[Math.max(0, ni)].id}">${ic('play')}<div><b>${nextI < 0 && ni < 0 ? 'تمرین آزاد' : 'ادامه مسیر'}</b><span>${esc(STAGES[Math.max(0, ni)].n)}</span></div></button>
-   <button class="act" data-act="start" data-v="review">${ic('repeat')}<div><b>مرور هوشمند</b><span>${nd ? fa(nd) + ' سؤال آماده مرور' : 'سؤال‌های قبلی، با ترتیب تازه'}</span></div></button>
-   <button class="act" data-act="go" data-v="calc">${ic('calc')}<div><b>تمرین محاسبه</b><span>CVR، CVI، آلفا، AVE و…</span></div></button>
-   <button class="act" data-act="start" data-v="boss">${ic('shield')}<div><b>جلسه دفاع</b><span>۱۵ سؤال، ۳ جان${S.boss ? '، بهترین: ' + fa(S.boss) + '٪' : ''}</span></div></button>
-  </div></div></section>
-  <main><div class="wrap"><h2>مسیر ساخت ابزار</h2><div class="map">${STAGES.map((s, i) => {
-   const st = S.stars[s.id] || 0, lk = !unlocked(i);
-   return `<button class="node ${st ? 'done' : ''} ${i === ni ? 'next' : ''} ${lk ? 'lock' : ''}" data-act="lesson" data-v="${s.id}" ${lk ? 'aria-disabled="true"' : ''}>
-    <span class="ic">${ic(lk ? 'lock' : s.ic)}</span><span><span class="num">مرحله ${fa(i + 1)}</span><b>${esc(s.n)}</b><span class="st" aria-label="${fa(st)} ستاره">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span></span></button>`;
-  }).join('')}</div>
-  <p class="soft">هر مرحله با کسب دست‌کم یک ستاره (۶۰٪ پاسخ درست در اولین تلاش) مرحله بعد را باز می‌کند. ۸۰٪ دو ستاره و ۱۰۰٪ سه ستاره.</p></div></main>`;
+ const ni = nextStage(), i = Math.max(0, ni), passed = STAGES.filter(s => S.stars[s.id] > 0).length, nd = due().length;
+ return `<main class="lobby"><div class="wrap">
+  <h1>هر روز ده دقیقه، تا جلسهٔ دفاع</h1>
+  <p class="sub">ساخت پرسشنامه را مرحله به مرحله تمرین کنید.</p>
+  <button class="go-on" data-act="lesson" data-v="${STAGES[i].id}"><span class="t"><b>${ni < 0 ? 'تمرین آزاد' : S.xp ? 'ادامهٔ مسیر' : 'شروع مسیر'}</b><span class="dd">مرحلهٔ ${fa(i + 1)}: ${esc(STAGES[i].n)}</span>
+   <span class="dots" role="img" aria-label="${fa(passed)} مرحله از ${fa(STAGES.length)} گذرانده شده">${STAGES.map(s => `<i class="${S.stars[s.id] > 0 ? 'on' : ''}"></i>`).join('')}</span></span><span class="pl">${ic('play')}</span></button>
+  <div class="doors">
+   ${door('data-act="go" data-v="map"', 'path', 'همهٔ مراحل', 'مسیر ۱۲ مرحله‌ای')}
+   ${door('data-act="go" data-v="calc"', 'repeat', 'تمرین', nd ? fa(nd) + ' سؤال آمادهٔ مرور' : 'مرور، محاسبه و دفاع')}
+   ${door('data-act="go" data-v="sheet"', 'book', 'برگهٔ آستانه‌ها', 'معیارها و منابع')}
+  </div>
+  <div class="quiet"><button data-act="go" data-v="me">پیشرفت من</button><button data-act="go" data-v="about">راهنما</button></div>
+ </div></main>`;
+}
+
+function map() {
+ const ni = nextStage();
+ return `<main><div class="wrap"><h2>مسیر ساخت ابزار</h2><p class="lead">با ۶۰٪ پاسخ درست، مرحلهٔ بعد باز می‌شود.</p>
+  <div class="phases">${PHASES.map((ph, k) => `<section class="card"><h3>${ph}</h3>${STAGES.slice(k * 3, k * 3 + 3).map((s, x) => {
+   const i = k * 3 + x, st = S.stars[s.id] || 0, lk = !unlocked(i);
+   return `<button class="node ${st ? 'done' : ''} ${i === ni ? 'next' : ''} ${lk ? 'lock' : ''}" data-act="lesson" data-v="${s.id}"><span class="n">${fa(i + 1)}</span><span class="t">${esc(s.n)}</span>${lk ? `<svg class="lk" role="img" aria-label="قفل"><use href="#i-lock"/></svg>` : st ? stars(st) : ''}</button>`;
+  }).join('')}</section>`).join('')}</div></div></main>`;
+}
+
+function about() {
+ return `<main><div class="wrap"><h2>راهنما</h2><div class="card lesson">
+  <ol><li>هر مرحله یک درس کوتاه و حدود ده سؤال دارد.</li>
+  <li>هر اشتباه یک بار دیگر در همان جلسه و بعد در روزهای بعد برمی‌گردد تا ماندگار شود.</li>
+  <li>۶۰٪ پاسخ درست در اولین تلاش یک ستاره دارد و مرحلهٔ بعد را باز می‌کند. ۸۰٪ دو ستاره و ۱۰۰٪ سه ستاره دارد.</li>
+  <li>هدف هر روز ${fa(DAILY)} امتیاز است.</li></ol></div>
+  <div class="card"><h3>پیش از استفاده بدانید</h3><p class="soft" style="margin:0">ابزارساز یک ابزار آموزشی است و جای کتاب‌های مرجع روان‌سنجی و نظر استاد راهنما را نمی‌گیرد. معیارها از منابع فهرست‌شده در «برگهٔ آستانه‌ها» آمده‌اند؛ برخی (مثل نمره تأثیر ۱٫۵) قرارداد رایج‌اند، نه قانون. پیشرفت شما فقط در همین مرورگر ذخیره می‌شود.</p></div></div></main>`;
 }
 
 function lesson(id) {
  const i = stageIdx(id), s = STAGES[i];
- if (!unlocked(i)) return `<main><div class="wrap"><div class="card"><h2>${esc(s.n)}</h2><p>این مرحله هنوز قفل است. اول مرحله «${esc(STAGES[i - 1].n)}» را با دست‌کم یک ستاره تمام کنید.</p><div class="row"><button class="btn" data-act="lesson" data-v="${STAGES[i - 1].id}">رفتن به مرحله قبل</button><button class="btn ghost" data-act="go" data-v="home">بازگشت</button></div></div></div></main>`;
+ if (!unlocked(i)) return `<main><div class="wrap"><div class="card"><h2>${esc(s.n)}</h2><p>این مرحله هنوز قفل است. اول مرحله «${esc(STAGES[i - 1].n)}» را با دست‌کم یک ستاره تمام کنید.</p><div class="row"><button class="btn" data-act="lesson" data-v="${STAGES[i - 1].id}">رفتن به مرحله قبل</button><button class="btn ghost" data-act="go" data-v="map">بازگشت</button></div></div></div></main>`;
  const nQ = Q.filter(q => q.s === id).length, g = gensOf(id).length;
  return `<main><div class="wrap"><div class="card lesson"><span class="tag">مرحله ${fa(i + 1)} از ${fa(STAGES.length)} · ${fa(nQ)} سؤال${g ? ' + ' + fa(g) + ' نوع مسئله محاسباتی' : ''}</span>
   <h2>${esc(s.n)}</h2><ol>${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
   <p class="soft" style="font-size:14px">منابع: ${s.src.map(k => esc(SRC[k][0].split('(')[0].trim())).join('؛ ')}</p>
-  <div class="row"><button class="btn" data-act="start" data-v="stage" data-a="${id}">${ic('play')} شروع تمرین</button><button class="btn ghost" data-act="go" data-v="home">بازگشت به مسیر</button></div></div></div></main>`;
+  <div class="row"><button class="btn" data-act="start" data-v="stage" data-a="${id}">شروع تمرین</button></div></div></div></main>`;
 }
 
 function quiz() {
@@ -176,8 +199,8 @@ function quiz() {
  }
  let fb = '';
  if (done) {
-  const right = q.t === 'num' ? `پاسخ درست: ${fa(q.ans, 2)}. ` : (q.t === 'order' ? `ترتیب درست: ${q.o.map(esc).join(' ← ')}. ` : '');
-  fb = `<div class="fb ${run.lastOk ? 'ok' : 'bad'} pop"><h3>${run.lastOk ? 'آفرین! درست است' + (run.gain ? ` · +${fa(run.gain)} امتیاز` : '') : 'نه دقیقاً'}${run.lastOk && run.combo >= 3 ? ` <span class="combo">· ${fa(run.combo)} پاسخ پیاپی</span>` : ''}</h3>
+  const right = q.t === 'num' ? `پاسخ درست: ${fa(q.ans, 2)}. ` : (q.t === 'order' ? `ترتیب درست: ${q.o.map(esc).join(` ${THEN} `)}. ` : '');
+  fb = `<div class="fb ${run.lastOk ? 'ok' : 'bad'} pop"><h3>${run.lastOk ? 'آفرین! درست است' + (run.gain ? ` · +${fa(run.gain)} امتیاز` : '') : 'نه دقیقاً'}${run.lastOk && run.combo >= 3 ? ` <span>· ${fa(run.combo)} پاسخ پیاپی</span>` : ''}</h3>
    <p>${run.lastOk ? '' : right}${esc(q.e)}</p>${!run.lastOk && run.mode !== 'boss' ? '<p class="soft" style="font-size:14px;margin-top:6px">این سؤال یک بار دیگر آخر همین جلسه برمی‌گردد.</p>' : ''}</div>
    <div class="row"><button class="btn" data-act="next" id="nextbtn">ادامه</button></div>`;
  }
@@ -192,17 +215,27 @@ function result() {
  const msg = r.mode === 'boss' ? (r.hearts > 0 ? (r.acc >= .8 ? 'از پس جلسه دفاع برآمدید.' : 'دفاع کردید، ولی چند جا لرزید. مرور کنید و دوباره بیایید.') : 'جان‌ها تمام شد. اشکالی ندارد؛ همین اشتباه‌ها مرور فردای شماست.')
   : r.stars === 3 ? 'بی‌نقص!' : r.stars ? 'خوب بود. اشتباه‌ها در مرور هوشمند برمی‌گردند.' : 'برای باز شدن مرحله بعد ۶۰٪ لازم است. یک بار دیگر.';
  return `<main><div class="wrap"><div class="card"><span class="tag">${esc(r.name)}</span><h2>${msg}</h2>
-  ${r.mode !== 'calc' && r.mode !== 'review' ? `<div class="big" aria-label="${fa(r.stars)} ستاره">${'★'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}</div>` : ''}
-  <div class="stats"><div class="stat"><b>${fa(r.acc * 100)}٪</b><span>درست در اولین تلاش</span></div><div class="stat"><b>+${fa(r.xp)}</b><span>امتیاز این جلسه</span></div><div class="stat"><b>${fa(r.best)}</b><span>بیشترین پاسخ پیاپی</span></div><div class="stat"><b>${fa(S.streak)}</b><span>روز پیاپی تمرین</span></div></div>
-  ${r.wrong.length ? `<h3>مرور اشتباه‌ها</h3>${r.wrong.map(q => `<div class="mist"><p><b>${esc(q.t === 'flaw' ? q.q + ' → ' + q.o[q.a] : q.q)}</b></p>${q.t === 'mc' || q.t === 'tf' ? `<p>پاسخ: ${esc(q.o[q.a])}</p>` : q.t === 'num' ? `<p>پاسخ: ${fa(q.ans, 2)}</p>` : q.t === 'order' ? `<p>${q.o.map(esc).join(' ← ')}</p>` : ''}<p class="soft">${esc(q.e)}</p></div>`).join('')}` : ''}
+  ${r.mode !== 'calc' && r.mode !== 'review' ? `<div class="big">${stars(r.stars)}</div>` : ''}
+  <p class="score">${fa(r.acc * 100)}٪ درست در اولین تلاش</p>
+  <p class="soft">${fa(r.xp)} امتیاز این جلسه · بیشترین پاسخ پیاپی: ${fa(r.best)} · ${fa(S.streak)} روز پیاپی تمرین</p>
+  ${r.wrong.length ? `<h3 class="wrongs">مرور اشتباه‌ها</h3>${r.wrong.map(q => `<div class="mist"><p><b>${esc(q.t === 'flaw' ? q.q + ' → ' + q.o[q.a] : q.q)}</b></p>${q.t === 'mc' || q.t === 'tf' ? `<p>پاسخ: ${esc(q.o[q.a])}</p>` : q.t === 'num' ? `<p>پاسخ: ${fa(q.ans, 2)}</p>` : q.t === 'order' ? `<p>${q.o.map(esc).join(` ${THEN} `)}</p>` : ''}<p class="soft">${esc(q.e)}</p></div>`).join('')}` : ''}
   <div class="row">${r.mode === 'stage' && pass && stageIdx(r.arg) < STAGES.length - 1 ? `<button class="btn" data-act="lesson" data-v="${STAGES[stageIdx(r.arg) + 1].id}">مرحله بعد</button>` : ''}
-  <button class="btn ${pass && r.mode === 'stage' ? 'ghost' : ''}" data-act="again">دوباره</button><button class="btn ghost" data-act="go" data-v="home">مسیر</button></div></div></div></main>`;
+  <button class="btn ${pass && r.mode === 'stage' ? 'ghost' : ''}" data-act="again">دوباره</button><button class="btn ghost" data-act="go" data-v="${r.mode === 'stage' ? 'map' : 'calc'}">${r.mode === 'stage' ? 'مسیر' : 'تمرین‌ها'}</button></div></div></div></main>`;
 }
 
 function calcView() {
- return `<main><div class="wrap"><h2>تمرین محاسبه</h2><p class="soft">هر بار اعداد تازه ساخته می‌شوند. ۸ مسئله در هر جلسه.</p>
-  <div class="row" style="margin-bottom:16px"><button class="btn" data-act="start" data-v="calc">${ic('bolt')} ترکیبی از همه</button></div>
-  <div class="gens">${Object.entries(GEN).map(([k, g]) => `<button data-act="start" data-v="calc" data-a="${k}"><b>${esc(g.n)}</b><br><span class="soft" style="font-size:13px">${esc(STAGES[stageIdx(g.s)].n)}</span></button>`).join('')}</div></div></main>`;
+ const nd = due().length;
+ return `<main><div class="wrap"><h2>تمرین</h2><p class="lead">یکی را انتخاب کنید.</p><div class="list">
+   ${door('data-act="start" data-v="review"', 'repeat', 'مرور هوشمند', nd ? fa(nd) + ' سؤال آمادهٔ مرور' : 'سؤال‌های قبلی، با ترتیب تازه')}
+   ${door('data-act="go" data-v="nums"', 'calc', 'تمرین محاسبه', 'مسئله با اعداد تازه، ۸ مسئله در هر جلسه')}
+   ${door('data-act="start" data-v="boss"', 'shield', 'جلسهٔ دفاع', `۱۵ سؤال، ۳ جان${S.boss ? '، بهترین: ' + fa(S.boss) + '٪' : ''}`)}
+  </div></div></main>`;
+}
+
+function numsView() {
+ return `<main><div class="wrap"><h2>تمرین محاسبه</h2><p class="lead">هر بار اعداد تازه ساخته می‌شوند. ۸ مسئله در هر جلسه.</p>
+  <button class="btn" data-act="start" data-v="calc">ترکیبی از همه</button>
+  <h3 style="margin-top:24px">یا فقط یک شاخص</h3><div class="opts grid">${Object.entries(GEN).map(([k, g]) => `<button class="opt" data-act="start" data-v="calc" data-a="${k}">${esc(g.n)}</button>`).join('')}</div></div></main>`;
 }
 
 function sheet() {
@@ -234,28 +267,44 @@ function sheet() {
   ['پیش‌آزمون نسخه ترجمه','۳۰ تا ۴۰ نفر','بیتون ۲۰۰۰'],
   ['اثر کف و سقف','> ۱۵٪ در کمترین یا بیشترین نمره = مشکل','ترویی ۲۰۰۷'],
   ['SEM و SDC','SEM = SD×√(1−ICC)؛ SDC = ۱٫۹۶×√2×SEM','—']];
- return `<main><div class="wrap"><h2>برگه آستانه‌ها</h2><p class="soft">همه معیارها یک جا، برای مرور پیش از جلسه.</p>
-  <div class="card scroll"><table><thead><tr><th>شاخص</th><th>معیار</th><th>منبع</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <h2 style="margin-top:24px">جدول مقادیر بحرانی CVR (لاوشه ۱۹۷۵)</h2>
-  <div class="law">${Object.entries(LAWSHE).map(([n, v]) => `<div>${fa(n)} نفر<b>${fa(v, 2)}</b></div>`).join('')}</div>
-  <p class="soft" style="font-size:14px">جدول اصلی در N = ۸ ناهنجاری دارد. ویلسون و همکاران (۲۰۱۲) و آیر و اسکالی (۲۰۱۴) مقادیر دقیق‌تری محاسبه کرده‌اند؛ اگر داور شما سخت‌گیر است، به آن‌ها ارجاع دهید.</p>
-  <h2 style="margin-top:24px">منابع</h2><ol class="src">${Object.values(SRC).map(([t, u]) => `<li>${esc(t)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">پیوند</a>` : ''}</li>`).join('')}</ol></div></main>`;
+ const groups = [['گویه و روایی محتوا', 0, 6], ['نمونه و تحلیل عاملی اکتشافی', 6, 12], ['تحلیل عاملی تأییدی و روایی سازه', 12, 21], ['پایایی، ترجمه و تفسیرپذیری', 21, rows.length]];
+ const seg = [['th', 'معیارها'], ['law', 'جدول CVR'], ['src', 'منابع']];
+ const body = part === 'law' ? `<div class="card"><h3>مقادیر بحرانی CVR (لاوشه ۱۹۷۵)</h3><div class="law">${Object.entries(LAWSHE).map(([n, v]) => `<div>${fa(n)} نفر<b>${fa(v, 2)}</b></div>`).join('')}</div>
+   <p class="soft small" style="margin-bottom:0">جدول اصلی در N = ۸ ناهنجاری دارد. ویلسون و همکاران (۲۰۱۲) و آیر و اسکالی (۲۰۱۴) مقادیر دقیق‌تری محاسبه کرده‌اند؛ اگر داور شما سخت‌گیر است، به آن‌ها ارجاع دهید.</p></div>`
+  : part === 'src' ? `<div class="card"><ol class="src">${Object.values(SRC).map(([t, u]) => `<li>${esc(t)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">پیوند</a>` : ''}</li>`).join('')}</ol></div>`
+  : groups.map(([t, a, b]) => `<section class="card"><h3>${t}</h3>${rows.slice(a, b).map(r => `<dl class="th"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}${r[2] === '—' ? '' : `<small>${esc(r[2])}</small>`}</dd></dl>`).join('')}</section>`).join('');
+ return `<main><div class="wrap"><h2>برگهٔ آستانه‌ها</h2><p class="lead">همهٔ معیارها یک جا، برای مرور پیش از جلسه.</p>
+  <div class="seg">${seg.map(([k, t]) => `<button data-act="part" data-v="${k}" aria-pressed="${part === k}">${t}</button>`).join('')}</div>${body}</div></main>`;
 }
 
 function me() {
  const l = level(S.xp), seen = Object.keys(S.box).filter(k => byId[k]).length, mastered = Object.entries(S.box).filter(([k, b]) => byId[k] && b.b >= 4).length;
  const days = Array.from({length:14}, (_, i) => today() - 13 + i);
  const mx = Math.max(DAILY, ...days.map(d => S.days[d] || 0));
- return `<main><div class="wrap"><h2>پیشرفت من</h2>
-  <div class="stats"><div class="stat"><b>${fa(l)}</b><span>${title(l)}</span></div><div class="stat"><b>${fa(S.xp)}</b><span>کل امتیاز</span></div><div class="stat"><b>${fa(seen)} از ${fa(Q.length)}</b><span>سؤال دیده‌شده</span></div><div class="stat"><b>${fa(mastered)}</b><span>سؤال تثبیت‌شده (جعبه ۴ و ۵)</span></div><div class="stat"><b>${S.boss ? fa(S.boss) + '٪' : '—'}</b><span>بهترین جلسه دفاع</span></div></div>
-  <div class="card"><h3 style="margin-top:0">دقت در هر مرحله</h3><div class="weak">${STAGES.map(s => { const x = S.stat[s.id]; const p = x && x.t ? x.c / x.t * 100 : 0; return `<div><span>${esc(s.n)}</span><div class="bar"><i style="width:${p}%;background:${p >= 80 ? 'var(--ok)' : p >= 60 ? 'var(--car)' : 'var(--bad)'}"></i></div><span>${x ? fa(p) + '٪' : '—'}</span></div>`; }).join('')}</div></div>
-  <div class="card" style="margin-top:12px"><h3 style="margin-top:0">امتیاز ۱۴ روز اخیر</h3><div style="display:flex;align-items:flex-end;gap:4px;height:110px">${days.map(d => `<div title="${fa(S.days[d] || 0)}" style="flex:1;background:${(S.days[d] || 0) >= DAILY ? 'var(--car)' : 'var(--car2)'};height:${Math.max(4, (S.days[d] || 0) / mx * 100)}%;border-radius:6px 6px 0 0"></div>`).join('')}</div><p class="soft" style="font-size:14px;margin-bottom:0">ستون پررنگ یعنی هدف روزانه (${fa(DAILY)} امتیاز) کامل شده است.</p></div>
-  <div class="row"><button class="btn ghost" data-act="reset">شروع دوباره از صفر</button><span id="resetq" class="soft"></span></div></div></main>`;
+ const a = lvlStart(l), b = lvlStart(l + 1), streak = S.last >= today() - 1 ? S.streak : 0;
+ return `<main><div class="wrap"><h2>پیشرفت من</h2><p class="lead">هدف امروز: ${fa(Math.min(todayXp(), DAILY))} از ${fa(DAILY)} امتیاز</p>
+  <div class="card"><div class="lvl"><b>سطح ${fa(l)}: ${title(l)}</b><span class="soft small">${fa(S.xp - a)} از ${fa(b - a)} تا سطح بعد</span></div><div class="bar" style="margin:10px 0 14px"><i style="width:${(S.xp - a) / (b - a) * 100}%"></i></div>
+   <dl class="facts"><div><dt>کل امتیاز</dt><dd>${fa(S.xp)}</dd></div><div><dt>روزهای پیاپی تمرین</dt><dd>${fa(streak)}</dd></div><div><dt>سؤال دیده‌شده</dt><dd>${fa(seen)} از ${fa(Q.length)}</dd></div><div><dt>سؤال تثبیت‌شده</dt><dd>${fa(mastered)}</dd></div><div><dt>بهترین جلسهٔ دفاع</dt><dd>${S.boss ? fa(S.boss) + '٪' : '—'}</dd></div></dl></div>
+  <div class="card"><h3>۱۴ روز اخیر</h3><div class="days">${days.map(d => `<i title="${fa(S.days[d] || 0)}" class="${(S.days[d] || 0) >= DAILY ? 'full' : ''}" style="height:${Math.max(4, (S.days[d] || 0) / mx * 100)}%"></i>`).join('')}</div><p class="soft small" style="margin:0">ستون پررنگ یعنی هدف آن روز کامل شده است.</p></div>
+  <details class="card"><summary>دقت در هر مرحله</summary><div class="weak">${STAGES.map(s => { const x = S.stat[s.id]; const p = x && x.t ? x.c / x.t * 100 : 0; return `<div class="r"><span>${esc(s.n)}</span><div class="bar"><i style="width:${p}%;${x && p < 60 ? 'background:var(--bad)' : ''}"></i></div><span>${x ? fa(p) + '٪' : '—'}</span></div>`; }).join('')}</div></details>
+  <div class="row"><button class="back" data-act="reset">شروع دوباره از صفر</button><span id="resetq" class="small" style="color:var(--bad)" role="status"></span></div></div></main>`;
 }
+
+const VIEWS = {home, map, about, quiz, result, calc:calcView, nums:numsView, sheet, me};
+// نشانی بعد از # صفحه را مشخص می‌کند تا دکمه بازگشت گوشی یک قدم عقب برود، نه بیرون از برنامه
+function route() {
+ const [v, id] = location.hash.slice(1).split('/');
+ if (v === 'quiz' && run && run.items) return;
+ if (v === 'lesson' && stageIdx(id) >= 0) { view = 'lesson'; run = {lesson:id}; }
+ else { view = v !== 'quiz' && v !== 'result' && Object.hasOwn(VIEWS, v) ? v : 'home'; run = null; }
+ window.scrollTo(0, 0); render();
+}
+const go = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
+function openQuiz() { view = 'quiz'; if (location.hash !== '#quiz') location.hash = 'quiz'; render(); }
 
 function render() {
  hdr();
- $app.innerHTML = view === 'home' ? home() : view === 'lesson' ? lesson(run && run.lesson || STAGES[0].id) : view === 'quiz' ? quiz() : view === 'result' ? result() : view === 'calc' ? calcView() : view === 'sheet' ? sheet() : me();
+ $app.innerHTML = view === 'lesson' ? lesson(run.lesson) : (VIEWS[view] || home)();
  if (view === 'quiz') { const n = document.getElementById(run.answered ? 'nextbtn' : 'numin'); if (n) n.focus({preventScroll:true}); }
 }
 
@@ -265,14 +314,15 @@ let resetArm = 0;
 document.addEventListener('click', e => {
  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
  const act = b.dataset.act, v = b.dataset.v;
- if (act === 'go') { view = v; window.scrollTo(0, 0); render(); }
- else if (act === 'lesson') { run = {lesson:v}; view = 'lesson'; window.scrollTo(0, 0); render(); }
+ if (act === 'go') go(v);
+ else if (act === 'part') { part = v; render(); }
+ else if (act === 'lesson') go('lesson/' + v);
  else if (act === 'start') { start(v, b.dataset.a); window.scrollTo(0, 0); }
  else if (act === 'opt' && !run.answered) { const q = run.items[run.i]; answer(+v === q.a, +v); }
  else if (act === 'pick' && !run.answered) { const q = run.items[run.i]; run.pick.push(+v); if (run.pick.length === q.o.length) answer(run.pick.every((x, k) => x === k), null); else render(); }
  else if (act === 'unpick' && !run.answered) { run.pick = run.pick.filter(x => x !== +v); render(); }
  else if (act === 'next') { next(); window.scrollTo(0, 0); }
- else if (act === 'quit') { view = 'home'; run = null; render(); }
+ else if (act === 'quit') location.replace('#' + (run.mode === 'stage' ? 'map' : 'calc'));
  else if (act === 'again') { start(run.mode, run.arg); window.scrollTo(0, 0); }
  else if (act === 'reset') {
   if (resetArm && Date.now() - resetArm < 5000) { S = {xp:0, days:{}, streak:0, last:0, stars:{}, box:{}, stat:{}, boss:0, lessons:{}}; save(); resetArm = 0; render(); }
@@ -295,6 +345,7 @@ document.addEventListener('keydown', e => {
  if (!run.answered && d >= 1 && d <= 9) { const btns = document.querySelectorAll('.opts .opt'); if (btns[d - 1]) btns[d - 1].click(); }
 });
 
-const boot = d => { load(d); render(); };
+window.addEventListener('hashchange', route);
+const boot = d => { load(d); route(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }
