@@ -779,10 +779,10 @@
    "title": "CREMA Studio",
    "desc": "بوتیک رنگ و بافت؛ لندینگ‌پیج یک فروشگاه.",
    "cat": "sites",
-   "url": "https://healcono.github.io/creama/",
-   "repo": "https://github.com/Healcono/creama",
+   "url": "https://creama-tan.vercel.app/",
+   "repo": "https://creama-tan.vercel.app/",
    "kind": "web",
-   "guess": true,
+   "guess": false,
    "hidden": false,
    "added": "2026-12-11",
    "icon": "palette"
