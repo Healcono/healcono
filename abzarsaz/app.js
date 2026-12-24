@@ -345,6 +345,8 @@ document.addEventListener('keydown', e => {
  if (!run.answered && d >= 1 && d <= 9) { const btns = document.querySelectorAll('.opts .opt'); if (btns[d - 1]) btns[d - 1].click(); }
 });
 
+window.hcLeaving = () => view === 'quiz' && run && (run.i > 0 || run.answered)
+ ? 'امتیازهایتان ذخیره شده، ولی این دور تمرین نیمه‌کاره می‌ماند و باید از اول شروع شود.' : '';
 window.addEventListener('hashchange', route);
 const boot = d => { load(d); route(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
