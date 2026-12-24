@@ -110,6 +110,11 @@ footer{color:var(--soft);font-size:13px;padding:24px 0;border-top:1px solid var(
 @keyframes pop{50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){header .wrap{gap:8px}.chip{padding:3px 9px}.node:nth-child(n){margin-inline-start:0}.weak div{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
+.hc-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;font-size:14px;font-weight:500;color:inherit;text-decoration:none;white-space:nowrap}
+.hc-back:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.hc-back:focus-visible,.hc-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.hc-bar{direction:rtl;padding:6px 16px}
+@media print{.hc-back,.hc-bar{display:none!important}}
 </style>
 </head>
 <body>
@@ -138,6 +143,7 @@ footer{color:var(--soft);font-size:13px;padding:24px 0;border-top:1px solid var(
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></symbol>
 </svg>
 
+<div class="hc-bar"><a class="hc-back" href="../"><span aria-hidden="true">→</span>بازگشت به کافه هلکانو</a></div>
 <header><div class="wrap">
  <div class="brand"><svg><use href="#i-logo"/></svg>ابزارساز</div>
  <div class="chip fire" title="روزهای پیاپی تمرین"><svg><use href="#i-fire"/></svg><span id="c-streak">۰</span></div>
