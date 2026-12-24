@@ -581,7 +581,7 @@
    "repo": "https://github.com/Healcono/GAMER",
    "kind": "web",
    "guess": false,
-   "hidden": false,
+   "hidden": true,
    "added": "2026-12-11",
    "icon": "clip"
   },
@@ -600,7 +600,7 @@
   {
    "id": "ethic",
    "title": "اخلاق در پژوهش پزشکی",
-   "desc": "پورتال اخلاق در پژوهش‌های پزشکی، دانشگاه تربیت مدرس.",
+   "desc": "پورتال اخلاق در پژوهش‌های پزشکی، دانشگاه تربیت مدرس، همراه با چک‌لیست GAMER.",
    "cat": "research",
    "url": "https://ethic-med-tmu.vercel.app/",
    "repo": "https://github.com/Healcono/ethic",
