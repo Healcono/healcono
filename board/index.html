@@ -78,7 +78,7 @@ body.drawing .dock,body.drawing .pager{opacity:.12;pointer-events:none}
 label.custom{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;cursor:pointer;position:relative}
 label.custom::after{content:"+";width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);color:#fff;text-shadow:0 0 3px #000}
 label.custom input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.menu{flex-direction:column;min-width:250px;gap:2px;max-height:calc(100dvh - 16px);overflow-y:auto}
+.menu{flex-direction:column;min-width:250px;gap:2px;max-height:calc(100dvh - 16px - var(--hc-bar,0px));overflow-y:auto}
 .menu .lbl{font-size:12px;opacity:.65;padding:2px 8px}
 .seg{display:flex;gap:4px;padding:0 4px 4px}
 .fly .seg button{flex:1;width:auto;height:34px;font:inherit;font-size:13px;border:1px solid var(--brd)}
@@ -739,9 +739,11 @@ function fitText(o){const r=o.x+o.w,m=cx.ink;m.save();m.font=FONT(o.fs);o.w=Math
 function pickSize(i){S.size=Math.max(0,Math.min(3,i));updSize();save();
   if(TE){TE.fs=FS[S.size];txt.style.fontSize=TE.fs+'px';placeTM();setTimeout(()=>txt.focus(),0);return;}
   const tx=sels.filter(o=>o.t==='x');if(tx.length){const s=ser();tx.forEach(o=>{o.fs=FS[S.size];fitText(o);});redraw();pushHist(s);}}
-function openFly(id,btn){const f=$(id),was=!f.hidden;closeFly();if(was)return;f.hidden=false;const r=btn.getBoundingClientRect();
-  f.style.right=(innerWidth-r.left+8)+'px';f.style.top=Math.max(8,Math.min(innerHeight-f.offsetHeight-8,r.top+r.height/2-f.offsetHeight/2))+'px';}
-function closeFly(){document.querySelectorAll('.fly').forEach(f=>f.hidden=true);}
+function openFly(id,btn){const f=$(id),was=!f.hidden;closeFly();if(was)return;f.hidden=false;window.hcBar?.refresh();const r=btn.getBoundingClientRect(),bar=document.querySelector('.hc-bar')?.offsetHeight||0;
+  f.style.right=(innerWidth-r.left+8)+'px';f.style.top=Math.max(8,Math.min(innerHeight-bar-f.offsetHeight-8,r.top+r.height/2-f.offsetHeight/2))+'px';}
+function closeFly(){document.querySelectorAll('.fly').forEach(f=>f.hidden=true);window.hcBar?.refresh();}
+// The board fills the screen, so the shared bottom bar shows only while the ⋮ menu is open.
+window.hcBarHidden=()=>$('#flyMenu').hidden;
 function buildColors(){const f=$('#flyColor');f.innerHTML=PAL[page().slide?'light':S.theme].map((c,i)=>`<button class="swb${S.color===i?' on':''}" data-c="${i}" style="--c:${c}" title="رنگ ${fa(i+1)} (${i+1})" aria-label="رنگ ${fa(i+1)}"></button>`).join('')+
   `<label class="custom swb${typeof S.color==='string'?' on':''}" title="رنگ دلخواه"><input type="color" aria-label="رنگ دلخواه" value="${typeof S.color==='string'?S.color:'#ff6b6b'}"></label>`;
   f.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>pickColor(+b.dataset.c));
@@ -1120,5 +1122,6 @@ let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnima
   if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load(FONT(20)),document.fonts.load('17px Vazirmatn')]).then(()=>redraw()).catch(()=>{});
   if(first)setTimeout(()=>toast('با قلم، ماوس یا انگشت بنویسید · راهنما: کلید ? یا منوی ⋮'),600);})();
 </script>
+<script src="../bar.js" data-theme="dark" data-pad="none"></script>
 </body>
 </html>

@@ -147,7 +147,7 @@ body.hide-en .it .en-x{display:none}
 .foot{font-size:13px;color:var(--soft)}
 .foot .ltr{display:block;text-align:left}
 /* export bar */
-.outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(90deg,#ececea,#f6f6f4);border:1px solid #d9d9d5;border-radius:16px;padding:10px 14px;margin:0 0 16px;position:sticky;bottom:10px;z-index:15;box-shadow:0 10px 24px -18px #33343188}
+.outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(90deg,#ececea,#f6f6f4);border:1px solid #d9d9d5;border-radius:16px;padding:10px 14px;margin:0 0 16px;position:sticky;bottom:calc(10px + var(--hc-bar,0px));z-index:15;box-shadow:0 10px 24px -18px #33343188}
 .outbar .danger{color:var(--bad);border-color:#dfc3ba}.outbar .danger:hover{background:var(--badb)}
 .outbar b{color:var(--main);margin-inline-end:4px}.outbar .sp{flex:1}
 .outbar .prog{font-size:13px;color:var(--soft)}
@@ -190,7 +190,7 @@ body.hide-en .it .en-x{display:none}
  .rep.en table:not(.meta) td:nth-child(4):not(:empty)::before{content:"Page: ";color:var(--soft)}
 }
 @media(max-width:420px){.ring{inset-inline-end:-8px}}
-.toast{position:fixed;bottom:22px;left:50%;translate:-50% 0;background:#333431;color:#fff;border-radius:12px;padding:9px 18px;z-index:99;font-size:14px;box-shadow:0 12px 30px -12px #000;animation:fadein .25s}
+.toast{position:fixed;bottom:calc(22px + var(--hc-bar,0px));left:50%;translate:-50% 0;background:#333431;color:#fff;border-radius:12px;padding:9px 18px;z-index:99;font-size:14px;box-shadow:0 12px 30px -12px #000;animation:fadein .25s}
 .credit{display:block;text-align:center;font-size:12.5px;color:var(--soft);padding:10px 0 26px;text-decoration:none}
 .credit b{color:var(--main)}
 /* tour */
@@ -666,6 +666,7 @@ const LS='resid-v1';
 let S={tab:'intro',last:'consort',design:'co',mods:[],prismaAbs:false,showEn:true,filter:{},data:{consort:{},strobe:{},prisma:{},cosmin:{}},rp:{g:'',lang:'fa',title:'',who:'',sup:''}};
 try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&typeof o==='object'){S={...S,...o,data:{...S.data,...(o.data||{})},rp:{...S.rp,...(o.rp||{})},filter:{...(o.filter||{})}}}}catch(e){}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}},200)};
+addEventListener('pagehide',()=>{if(saveT)try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}});
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 /* ---- model ---- */
@@ -920,5 +921,6 @@ function init(){document.body.classList.toggle('hide-en',!S.showEn);KEYS.forEach
 init();
 try{if(!localStorage.getItem('resid-tour'))setTimeout(()=>{if(!TR)tourStart('main')},900)}catch(e){}
 </script>
+<script src="../bar.js"></script>
 </body>
 </html>

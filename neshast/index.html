@@ -8,20 +8,20 @@
 <style>@font-face { font-family: 'Vazirmatn'; src: url('../fonts/vazirmatn.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
 :where(button, input, textarea, select, kbd, code, pre) { font-family: inherit; }</style>
 <style>
-:root{color-scheme:light;--bg:#f4ede4;--paper:#fffdf9;--ink:#2f241c;--soft:#7d6858;--brown:#7a5236;--line:#e3d5c4;--rec:#c0392b}
+:root{color-scheme:light;--bg:#f3f3f0;--paper:#ffffff;--ink:#222a24;--soft:#626762;--brown:#56675a;--line:#d8dad5;--rec:#c0392b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid #b8834a;outline-offset:2px}
-.tools{position:sticky;top:0;z-index:5;background:#f4ede4ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+:focus-visible{outline:2px solid #64776a;outline-offset:2px}
+.tools{position:sticky;top:0;z-index:5;background:#f3f3f0ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .tools .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .brand{margin-inline-end:auto;font-weight:800;color:var(--brown);font-size:19px}
 .brand small{font-weight:500;color:var(--soft);font-size:13px;margin-inline-start:6px}
 .btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:500}
-.btn:hover{background:#efe3d4}
+.btn:hover{background:#e6e8e4}
 .btn.pri{background:var(--brown);border-color:var(--brown);color:#fff}
-.sheet{max-width:900px;margin:18px auto 40px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px #7a52361a;padding:clamp(18px,5vw,48px)}
+.sheet{max-width:900px;margin:18px auto 40px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px #56675a1a;padding:clamp(18px,5vw,48px)}
 .bism{text-align:center;font-weight:700;font-size:18px;color:var(--brown);margin:0 0 6px}
 .head{text-align:center;font-size:24px;font-weight:800;margin:0 0 18px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin-bottom:10px}
@@ -42,7 +42,7 @@ textarea{resize:vertical;line-height:1.9}
 #body:focus{border-color:var(--brown)}
 #partial{color:var(--soft);font-style:italic;min-height:28px;padding:4px 6px}
 .hint{color:var(--soft);font-size:13px;margin:4px 0 0}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:50;display:none;max-width:90vw;text-align:center}
+#toast{position:fixed;bottom:calc(20px + var(--hc-bar,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:50;display:none;max-width:90vw;text-align:center}
 #modal{position:fixed;inset:0;background:#0006;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
 #modal .box{background:var(--paper);border-radius:14px;padding:18px;max-width:520px;width:100%}
 #modal h3{margin:0 0 8px;color:var(--brown)}
@@ -61,9 +61,9 @@ textarea{resize:vertical;line-height:1.9}
  #report .c{text-align:center}
  #report h1{text-align:center;font-size:19px;margin:2px 0 12px}
  #report table{width:100%;border-collapse:collapse;margin:6px 0}
- #report td,#report th{border:1px solid #b9a690;padding:5px 7px;text-align:start;vertical-align:top}
- #report th{background:#f1e6d9;width:22%}
- #report .bd{border-top:2px solid #7a5236;margin-top:12px;padding-top:8px;white-space:pre-wrap}
+ #report td,#report th{border:1px solid #9fb1a2;padding:5px 7px;text-align:start;vertical-align:top}
+ #report th{background:#e3e4e0;width:22%}
+ #report .bd{border-top:2px solid #56675a;margin-top:12px;padding-top:8px;white-space:pre-wrap}
  #report h2{font-size:14px;margin:14px 0 4px}
 }
 </style>
@@ -188,6 +188,7 @@ function toggleMic(){
   toast('تشخیص گفتار در این مرورگر در دسترس نیست. صفحه را در Chrome یا Edge باز کنید.');
 }
 $('mic').onclick=toggleMic;
+window.hcLeaving=()=>$('mic').classList.contains('live')?'ضبط هنوز روشن است. اگر بروید ضبط قطع می‌شود، ولی متن تایپ‌شده تا اینجا ذخیره می‌ماند.':'';
 addEventListener('keydown',e=>{if(e.ctrlKey&&e.code==='Space'){e.preventDefault();toggleMic()}});
 
 // ---------- outputs ----------
@@ -276,5 +277,6 @@ $('bPast').onclick=()=>{
 load();setLive(false);
 }
 </script>
+<script src="../bar.js"></script>
 </body>
 </html>

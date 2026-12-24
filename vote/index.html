@@ -29,12 +29,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ib:hover{background:var(--hov)}
 .ib.on{background:var(--acc);color:var(--accfg)}
 .num{font-feature-settings:"tnum"}
-.credit{position:fixed;left:14px;bottom:10px;z-index:30;font-size:11px;letter-spacing:.2px;color:var(--fg);opacity:.32;text-decoration:none;transition:opacity .2s}
+.credit{position:fixed;left:14px;bottom:calc(10px + var(--hc-bar,0px));z-index:30;font-size:11px;letter-spacing:.2px;color:var(--fg);opacity:.32;text-decoration:none;transition:opacity .2s}
 .credit b{font-weight:700}
 .credit:hover{opacity:.8}
 
 /* ---------- presenter ---------- */
-#host{display:grid;grid-template-columns:340px 1fr;height:100dvh}
+#host{display:grid;grid-template-columns:340px 1fr;height:calc(100dvh - var(--hc-bar,0px))}
 body.present #host{grid-template-columns:0 1fr}
 body.present #side{visibility:hidden}
 #side{background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -133,10 +133,10 @@ body.noqr .join{display:none}
 .hero h2{font-size:clamp(24px,3vw,40px);margin:0 0 10px}
 .hero p{color:var(--mut);font-size:16px;line-height:2;margin:0 auto 18px;max-width:520px}
 .hero .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 18px;border-radius:12px;font-size:14px;z-index:50;box-shadow:var(--shadow);animation:tin .25s}
+.toast{position:fixed;bottom:calc(70px + var(--hc-bar,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 18px;border-radius:12px;font-size:14px;z-index:50;box-shadow:var(--shadow);animation:tin .25s}
 @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
 @media (max-width:820px){
- #host{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:100dvh}
+ #host{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:calc(100dvh - var(--hc-bar,0px))}
  #side{border-left:0;border-bottom:1px solid var(--line);max-height:none}
  #qlist{max-height:46vh}
  #stage{min-height:80dvh}
@@ -539,6 +539,8 @@ function host(){
   const a=q.asks||{};return{ups:Object.keys(a).filter(id=>a[id].ups[c]),asked:Object.values(a).filter(x=>x.by===c).length};
  }
  function ack(c,extra){pool.pub(TOPIC(S.room)+'/a/'+c,JSON.stringify({n:stamp(),...extra}),false)}
+ window.hcBarHidden=()=>document.body.classList.contains('present');
+ window.hcLeaving=()=>seen.size?'شرکت‌کننده‌ها هنوز وصل‌اند. جلسه ذخیره می‌ماند، ولی تا برنگردید پاسخ تازه‌ای نمی‌رسد.':'';
  function onIn(topic,raw){
   let m;try{m=JSON.parse(raw)}catch(e){return}
   if(!m||typeof m.c!=='string'||m.c.length>40||!m.m||seen.has(m.m))return;
@@ -866,7 +868,7 @@ function host(){
  $('chartBtn').onclick=()=>{S.cols=!S.cols;lastKind='';save();draw()};
  $('resetBtn').onclick=()=>{const q=A();if(!q||!nResp(q))return;if(!confirm('همهٔ پاسخ‌های این سؤال پاک شود؟'))return;q.votes={};q.words={};q.asks={};q.hidden=[];q.colors={};q.rev=false;q.open=true;q.hide=q.type==='quiz';q.id=rid(8);S.active=q.id;lastKind='';save();renderList();draw();publish()};
  $('qrBtn').onclick=()=>{S.noqr=!S.noqr;document.body.classList.toggle('noqr',S.noqr);save();updCtr();setTimeout(draw,50)};
- $('presBtn').onclick=()=>{document.body.classList.toggle('present');updCtr();setTimeout(()=>{lastKind=lastKind.startsWith('cloud')?lastKind:'';draw()},60)};
+ $('presBtn').onclick=()=>{document.body.classList.toggle('present');window.hcBar?.refresh();updCtr();setTimeout(()=>{lastKind=lastKind.startsWith('cloud')?lastKind:'';draw()},60)};
  $('fullBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
  $('themeBtn').onclick=()=>{S.light=!S.light;document.body.classList.toggle('black',S.light);save()};
  $('copyBtn').onclick=()=>{const t=joinURL();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('لینک کپی شد؛ در چت جلسه بفرستید'),()=>prompt('لینک را کپی کنید:',t))};
@@ -908,7 +910,7 @@ function host(){
 
 /* ================= PARTICIPANT ================= */
 function participant(){
- $('part').hidden=false;document.body.classList.add('isPart');
+ $('part').hidden=false;document.body.classList.add('isPart');window.hcBarHidden=()=>true; // the audience only votes
  const B=$('pBody');
  if(!room){
   $('pCode').parentNode.hidden=true;$('pNet').textContent='ورود به پرسه';$('pDot').hidden=true;
@@ -996,5 +998,6 @@ function participant(){
  render();
 }
 </script>
+<script src="../bar.js" data-theme="dark"></script>
 </body>
 </html>

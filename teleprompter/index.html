@@ -303,7 +303,7 @@ setInterval(()=>{if(want&&!dict&&SR&&!srAlive)nativeStart()},4000);
 
 function showResume(on){$('resume').style.display=on?'flex':'none'}
 function setLive(on){
-  listening=on;$('mic').classList.toggle('live',on);
+  listening=on;$('mic').classList.toggle('live',on);window.hcBar?.refresh();
   $('micLbl').textContent=on?'توقف':'شروع گوش دادن';
   if(on&&!tick){t0=Date.now()-(store.el||0);tick=setInterval(clock,500)}
   if(!on&&tick){clearInterval(tick);tick=0;store.el=Date.now()-t0}
@@ -355,7 +355,7 @@ function autoStep(t){
   if(end){stopPlay();toast('پایان متن');return}
   requestAnimationFrame(autoStep);
 }
-function setPlayBtn(){$('play').textContent=playing||cdN?'❚❚ مکث':'▶ پخش';$('play').classList.toggle('on',playing||!!cdN)}
+function setPlayBtn(){$('play').textContent=playing||cdN?'❚❚ مکث':'▶ پخش';$('play').classList.toggle('on',playing||!!cdN);window.hcBar?.refresh()}
 function stopPlay(){
   clearInterval(cdT);cdN=0;$('cd').style.display='none';
   if(playing){playing=false;setLive(false)}
@@ -398,6 +398,9 @@ $('resume').onclick=toggleMic;
 $('play').onclick=togglePlay;
 $('mirrorBtn').onclick=()=>{store.mirror=!store.mirror;save();applySet()};
 $('resetBtn').onclick=()=>{stopPlay();y=0;pos=0;anchor=0;miss=0;creep=0;spoken=[];partial=[];lastLen=0;store.el=0;t0=Date.now();clock();save();paint();jump(true)};
+// The shared bottom bar stays away while the text is moving or the microphone is listening.
+window.hcBarHidden=()=>playing||!!cdN||listening;
+window.hcLeaving=()=>$('editor').classList.contains('open')&&$('script').value!==(store.text||SAMPLE)?'متن تازه هنوز ذخیره نشده است. برای نگه داشتنش اول «نمایش روی پرامپتر» را بزنید.':'';
 $('fsBtn').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('تمام‌صفحه در این نما مجاز نیست.'))};
 $('text').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null){pos=anchor=+i;miss=creep=0;spoken=[];partial=[];lastLen=0;paint();jump()}});
 const openEd=()=>{stopPlay();$('script').value=store.text||SAMPLE;$('editor').classList.add('open');$('script').focus()};
@@ -421,5 +424,6 @@ addEventListener('resize',()=>jump(true));
 applySet();$('spv').textContent=fd($('speed').value);render(store.text||SAMPLE);
 }
 </script>
+<script src="../bar.js" data-theme="dark"></script>
 </body>
 </html>

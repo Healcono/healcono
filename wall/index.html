@@ -21,9 +21,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bricks{background-color:#6b3322;background-image:var(--brick);background-size:var(--bs)}
 .light{position:fixed;inset:0;pointer-events:none;z-index:15;background:linear-gradient(rgba(45,22,10,.16),rgba(45,22,10,.16)),radial-gradient(ellipse 60% 45% at 50% -8%,rgba(255,190,110,.26),transparent 70%),radial-gradient(ellipse 35% 30% at 12% 0,rgba(255,200,130,.14),transparent 70%),radial-gradient(ellipse 35% 30% at 88% 0,rgba(255,200,130,.14),transparent 70%),radial-gradient(ellipse at 50% 55%,transparent 52%,rgba(20,9,4,.5))}
-.credit{position:fixed;right:14px;bottom:8px;z-index:40;font-size:11px;color:var(--chalk);opacity:.38;text-decoration:none;transition:opacity .2s;text-shadow:0 1px 2px #000}
+.credit{position:fixed;right:14px;bottom:calc(8px + var(--hc-bar,0px));z-index:40;font-size:11px;color:var(--chalk);opacity:.38;text-decoration:none;transition:opacity .2s;text-shadow:0 1px 2px #000}
 .credit b{font-weight:700}.credit:hover{opacity:.85}
-.toast{position:fixed;bottom:28px;left:50%;translate:-50% 0;z-index:200;background:#2a1b10;color:var(--chalk);border:1px solid rgba(232,184,106,.35);padding:10px 16px;border-radius:12px;box-shadow:0 14px 30px -10px #000;font-size:14px;display:flex;align-items:center;gap:12px;animation:tin .35s cubic-bezier(.2,1.2,.4,1)}
+.toast{position:fixed;bottom:calc(28px + var(--hc-bar,0px));left:50%;translate:-50% 0;z-index:200;background:#2a1b10;color:var(--chalk);border:1px solid rgba(232,184,106,.35);padding:10px 16px;border-radius:12px;box-shadow:0 14px 30px -10px #000;font-size:14px;display:flex;align-items:center;gap:12px;animation:tin .35s cubic-bezier(.2,1.2,.4,1)}
 .toast button{background:var(--acc);color:var(--accfg);border:0;border-radius:8px;padding:4px 12px;font-weight:700}
 @keyframes tin{from{opacity:0;translate:-50% 20px}}
 .dot{width:9px;height:9px;border-radius:50%;background:#c9a24a;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(0,0,0,.15)}
@@ -72,7 +72,7 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .sw.on{background:#8a5a35}.sw.on::after{right:21px}
 
 /* ---------- the wall ---------- */
-#wall{position:fixed;inset:62px 0 0 0;overflow:auto;background-attachment:local;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(255,235,210,.3) transparent;transition:inset .45s cubic-bezier(.4,0,.2,1)}
+#wall{position:fixed;inset:62px 0 var(--hc-bar,0px) 0;overflow:auto;background-attachment:local;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(255,235,210,.3) transparent;transition:inset .45s cubic-bezier(.4,0,.2,1)}
 #cols{display:flex;align-items:flex-start;gap:22px;padding:22px 24px 120px;min-width:100%;width:max-content;min-height:100%}
 .col{flex:none;position:relative;border-radius:18px;padding:52px 14px 18px;background:rgba(30,15,8,.26);box-shadow:inset 0 0 0 1px rgba(255,235,210,.07),0 0 0 0 transparent;transition:background .25s,box-shadow .25s}
 .col.over{background:rgba(255,205,140,.16);box-shadow:inset 0 0 0 2px rgba(232,184,106,.7)}
@@ -145,7 +145,7 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #empty svg{width:104px;height:104px}
 
 /* ---------- join card ---------- */
-#join{position:fixed;left:20px;bottom:24px;z-index:25;width:214px;color:var(--ink);background:#f4e9cf;padding:22px 16px 12px;rotate:-2deg;text-align:center;box-shadow:0 22px 36px -14px rgba(0,0,0,.85);background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.45),transparent 55%);transition:width .4s,rotate .3s,translate .45s cubic-bezier(.4,0,.2,1)}
+#join{position:fixed;left:20px;bottom:calc(24px + var(--hc-bar,0px));z-index:25;width:214px;color:var(--ink);background:#f4e9cf;padding:22px 16px 12px;rotate:-2deg;text-align:center;box-shadow:0 22px 36px -14px rgba(0,0,0,.85);background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.45),transparent 55%);transition:width .4s,rotate .3s,translate .45s cubic-bezier(.4,0,.2,1)}
 #join::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,250,235,.72);rotate:3deg}
 #join .ttl{font-weight:800;font-size:15px;margin-bottom:8px}
 #qr svg{width:100%;height:auto;display:block;background:#fffaf0;padding:8px;border-radius:6px}
@@ -418,6 +418,7 @@ function host(){
  // Ideas and votes are sent as *retained* messages (…/n/<who>/<id>, …/v/<who>), so the brokers keep
  // them while this page is closed; the wall picks them up when it opens and then clears each idea.
  let awayN=0,awayT;
+ window.hcBarHidden=()=>document.body.classList.contains('present');
  function onIn(topic,raw){
   if(!raw)return;
   let m;try{m=JSON.parse(raw)}catch(e){return}
@@ -543,7 +544,7 @@ function host(){
  const tgSort=()=>{setK('sort',!S.sort);toast(S.sort?'ایده‌ها بر اساس رأی چیده شدند':'ترتیب دستی')};
  const tgQr=()=>{S.noqr=!S.noqr;save();updBtns()};
  const zoom=d=>{S.z=Math.min(1.8,Math.max(.7,+(S.z+d).toFixed(2)));save();updBtns();render()};
- const tgPres=()=>{document.body.classList.toggle('present');updBtns();setTimeout(render,460);idle()};
+ const tgPres=()=>{document.body.classList.toggle('present');window.hcBar?.refresh();updBtns();setTimeout(render,460);idle()};
  const tgFull=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
  $('openBtn').onclick=$('dOpen').onclick=tgOpen;$('voteBtn').onclick=$('dVote').onclick=tgVote;$('showBtn').onclick=$('dShow').onclick=tgShow;$('sortBtn').onclick=$('dSort').onclick=tgSort;
  $('qrBtn').onclick=$('dQr').onclick=$('joinX').onclick=tgQr;$('presBtn').onclick=$('dExit').onclick=tgPres;$('dFull').onclick=tgFull;$('dZi').onclick=()=>zoom(.1);$('dZo').onclick=()=>zoom(-.1);
@@ -851,7 +852,7 @@ function host(){
 
 /* ================================================================== PARTICIPANT */
 function participant(){
- $('part').hidden=false;document.body.style.overflow='auto';
+ $('part').hidden=false;document.body.style.overflow='auto';window.hcBarHidden=()=>true; // the audience only sends ideas
  const B=$('pBody');
  const CK='healcono-wall-cid';let cid=localStorage.getItem(CK);if(!cid){cid=rid(12);try{localStorage.setItem(CK,cid)}catch(e){}}
  let st=null,stT=0,ackN=0,mine={votes:[],ideas:[]},tab='write',pending=null,vpend={},msg={t:'',c:''},sentList=[],wasVoting=false,seq=0;
@@ -932,5 +933,6 @@ function participant(){
  window.__wallP={onMsg,get st(){return st},get mine(){return mine}};
 }
 </script>
+<script src="../bar.js" data-theme="dark" data-pad="none"></script>
 </body>
 </html>
