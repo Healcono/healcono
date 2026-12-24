@@ -173,6 +173,23 @@ body.hide-en .it .en-x{display:none}
 .rep .cite{font-size:12px;color:#565753;direction:ltr;text-align:left}
 .rep.en{direction:ltr;text-align:left}
 .rep .st-y{color:var(--ok);font-weight:700}.rep .st-p{color:#75613c;font-weight:700}.rep .st-n{color:var(--bad);font-weight:700}.rep .st-na{color:var(--na)}.rep .st-e{color:#8b8c88}
+/* on a phone each report row becomes a small block instead of a table wider than the screen; print is unaffected */
+@media screen and (max-width:640px){
+ .rep{padding:18px 16px}
+ .rep table:not(.meta),.rep table:not(.meta) tbody{display:block}
+ .rep table:not(.meta) thead{display:none}
+ .rep table:not(.meta) tr{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;border:1px solid #d8d8d4;border-top:0;padding:9px 11px}
+ .rep table:not(.meta) tr:first-child{border-top:1px solid #d8d8d4}
+ .rep table:not(.meta) td{border:0;padding:0;overflow-wrap:anywhere}
+ .rep table:not(.meta) tr.rs{background:#f1f1ef}
+ .rep tr:not(.rs)>td:nth-child(1):not(:only-child){flex:1;color:var(--soft)}
+ .rep .meta td:nth-child(n){flex:none;color:inherit;white-space:normal}
+ .rep table:not(.meta) tr:not(.rs)>td:nth-child(2){order:-1;font-weight:700}
+ .rep table:not(.meta) tr:not(.rs)>td:nth-child(3){flex:0 0 100%}
+ .rep table:not(.meta) td:nth-child(5):not(:empty)::before{content:"محل: ";color:var(--soft)}
+ .rep.en table:not(.meta) td:nth-child(4):not(:empty)::before{content:"Page: ";color:var(--soft)}
+}
+@media(max-width:420px){.ring{inset-inline-end:-8px}}
 .toast{position:fixed;bottom:22px;left:50%;translate:-50% 0;background:#333431;color:#fff;border-radius:12px;padding:9px 18px;z-index:99;font-size:14px;box-shadow:0 12px 30px -12px #000;animation:fadein .25s}
 .credit{display:block;text-align:center;font-size:12.5px;color:var(--soft);padding:10px 0 26px;text-decoration:none}
 .credit b{color:var(--main)}
