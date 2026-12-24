@@ -178,6 +178,31 @@ main.band{flex:1;width:100%;padding-block:clamp(20px,4vh,48px)}
 body:not(.in-room) .foot,body:not(.in-room) .credit{display:none}
 .contact{width:100%;margin-top:0;margin-bottom:32px}
 @media(max-width:600px){.item{padding:14px}.item p{min-height:0}.grid{gap:10px}}
+/* Phones: the whole lobby, contact link included, fits between the browser's bars without scrolling.
+   The doors take whatever height is left, so short and tall screens both look full. */
+@media(max-width:700px){
+body:not(.in-room) header.hero.band{padding-block:12px 10px}
+body:not(.in-room) .brand{font-size:36px}
+.brand-sub{font-size:9.5px;letter-spacing:.8px;white-space:nowrap}
+body:not(.in-room) .hero p.quote{margin-top:4px;padding-top:0;line-height:1.6}
+.quote .by{margin-top:0;font-size:12px}
+body:not(.in-room) main.band{display:flex;padding-block:clamp(10px,2.6vh,26px) 6px}
+body:not(.in-room) main .wrap{flex:1;display:flex;flex-direction:column}
+body:not(.in-room) #menu{flex:1;display:flex;flex-direction:column}
+body:not(.in-room) #menu .grid{align-content:start}
+.find{width:100%;height:46px;flex:none;margin-bottom:clamp(8px,2.2vh,22px)}
+.lobby{flex:1;display:flex;flex-direction:column;width:100%}
+.lobby h2{font-size:19px;line-height:1.5;margin-bottom:clamp(6px,1.6vh,16px)}
+.doors{gap:12px;flex:1;max-height:400px;grid-auto-rows:1fr}
+.door{justify-content:center;padding:8px 13px;gap:clamp(4px,1.2vh,12px);border-radius:20px}
+.door .di{width:clamp(34px,6.6vh,50px);height:clamp(34px,6.6vh,50px);border-radius:14px}
+.door b{font-size:clamp(14.5px,4vw,16px)}
+.door span.dd{font-size:13px;line-height:1.55;margin-top:0}
+.quiet{margin-top:clamp(2px,1vh,12px)}
+}
+@media(max-width:700px) and (max-height:620px){.cup,.gram,.hero .gram{width:58px;height:58px}.quote .by{display:inline;margin-inline-start:6px}.brand{font-size:30px}}
+@media(max-width:700px) and (max-height:530px){.door span.dd{display:none}}
+@media(min-width:701px) and (max-height:760px){header.hero.band{padding-block:10px}main.band{padding-block:18px 8px}.door{padding-block:18px}.quiet{margin-top:10px}}
 </style>
 </head>
 <body>
