@@ -7,8 +7,8 @@
 <meta name="description" content="دیوار ایده: بارش فکری زنده روی دیوار آجری کافه؛ حاضران با اسکن QR از گوشی ایده می‌چسبانند، با دانهٔ قهوه رأی می‌دهند و ارائه‌دهنده ایده‌ها را دسته‌بندی می‌کند.">
 <meta name="theme-color" content="#3d2716">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='%238a3f2a'/%3E%3Cpath d='M1 10.5h30M1 20h30M11 1v9.5M22 1v9.5M6 10.5V20M17 10.5V20M27 10.5V20M11 20v11M22 20v11' stroke='%23c9b59a' stroke-width='1.6'/%3E%3Crect x='9' y='8' width='14' height='15' rx='1' fill='%23f4e9cf' transform='rotate(-6 16 15)'/%3E%3Crect x='13' y='6.5' width='6' height='3' fill='%23e8b86a' transform='rotate(-6 16 15)'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>@font-face { font-family: 'Vazirmatn'; src: url('../fonts/vazirmatn.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+:where(button, input, textarea, select, kbd, code, pre) { font-family: inherit; }</style>
 <style>
 :root{--ink:#3b2a1a;--chalk:#f3efe4;--acc:#e8b86a;--accfg:#2a1f14;--slate:#25362e;--wood:#6b4426;--z:1;--nw:calc(232px*var(--z));--bs:272px 140px}
 *{box-sizing:border-box}
@@ -150,7 +150,7 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #join .ttl{font-weight:800;font-size:15px;margin-bottom:8px}
 #qr svg{width:100%;height:auto;display:block;background:#fffaf0;padding:8px;border-radius:6px}
 #join .url{font-size:11.5px;opacity:.7;margin-top:8px;direction:ltr;word-break:break-all}
-#join .code{font:800 26px/1.2 Vazirmatn,monospace;letter-spacing:5px;color:#8a5a35;direction:ltr}
+#join .code{font:800 26px/1.2 Vazirmatn,Tahoma,sans-serif;letter-spacing:5px;color:#8a5a35;direction:ltr}
 #join .jb{display:flex;gap:6px;margin-top:8px}#join .jb button{flex:1;border:1px solid rgba(59,42,26,.3);background:rgba(255,255,255,.35);border-radius:9px;padding:6px 4px;font-size:12.5px;font-weight:700;color:#5a3a22;transition:background .2s}#join .jb button:hover{background:#fff}
 #join .x{position:absolute;top:6px;left:6px;width:26px;height:26px;border:0;background:transparent;border-radius:7px;color:#5a3a22;display:grid;place-items:center;padding:0}
 #join .x:hover{background:rgba(90,58,34,.12)}
@@ -250,7 +250,7 @@ body.present.idle{cursor:none}
 @keyframes pulse{50%{opacity:.5}}
 .vi.mineI::before{content:"ایدهٔ شما";position:absolute;top:-8px;left:12px;font-size:10.5px;background:#5a3a22;color:#f4e9cf;border-radius:99px;padding:0 8px}
 .codef{display:flex;gap:8px}
-.codef input{flex:1;min-width:0;font:800 22px/1 Vazirmatn,monospace;letter-spacing:4px;text-align:center;padding:14px;border-radius:14px;border:2px solid rgba(243,239,228,.3);background:rgba(0,0,0,.35);color:var(--chalk);text-transform:uppercase}
+.codef input{flex:1;min-width:0;font:800 22px/1 Vazirmatn,Tahoma,sans-serif;letter-spacing:4px;text-align:center;padding:14px;border-radius:14px;border:2px solid rgba(243,239,228,.3);background:rgba(0,0,0,.35);color:var(--chalk);text-transform:uppercase}
 .wait{text-align:center;padding:50px 10px;line-height:2;text-shadow:0 1px 3px #000}
 .cupw{position:relative;display:inline-block;width:104px;height:104px;--steam:90,58,34}
 .cupw svg{width:104px;height:104px;position:relative}
