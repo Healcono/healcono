@@ -7,8 +7,8 @@
 <meta name="description" content="تختهٔ گچی برای جلسه‌ها و کلاس‌ها: با قلم دیجیتال بنویسید، شکل و یادداشت چسبان بگذارید، چند صفحه بسازید و PDF بگیرید.">
 <meta name="theme-color" content="#25362e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='20' rx='3' fill='%2325362e' stroke='%238a5a35' stroke-width='2'/%3E%3Cpath d='M8 17l4-5 4 3 6-6' stroke='%23f3efe4' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 28l4-4 4 4' stroke='%238a5a35' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>@font-face { font-family: 'Vazirmatn'; src: url('../fonts/vazirmatn.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+:where(button, input, textarea, select, kbd, code, pre) { font-family: inherit; }</style>
 <style>
 :root{--hla:.55;--uibg:rgba(24,30,27,.88);--uifg:#efe9dc;--brd:rgba(255,255,255,.12);--hov:rgba(255,255,255,.09);--acc:#e8b86a}
 body.light{--hla:.38;--uibg:rgba(255,255,255,.94);--uifg:#2e2018;--brd:rgba(0,0,0,.1);--hov:rgba(0,0,0,.06);--acc:#e0a95a}
@@ -84,7 +84,7 @@ label.custom input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cu
 .fly .seg button{flex:1;width:auto;height:34px;font:inherit;font-size:13px;border:1px solid var(--brd)}
 .fly .mi{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;height:auto;padding:9px 10px;font:inherit;font-size:14px;text-align:start;color:var(--uifg);text-decoration:none;border-radius:10px;cursor:pointer}
 .mi:hover{background:var(--hov)}
-.mi kbd{margin-inline-start:auto;font:12px/1 Vazirmatn,monospace;opacity:.6;border:1px solid var(--brd);border-radius:5px;padding:3px 6px}
+.mi kbd{margin-inline-start:auto;font:12px/1 Vazirmatn,Tahoma,sans-serif;opacity:.6;border:1px solid var(--brd);border-radius:5px;padding:3px 6px}
 .mi.danger{color:#ff8a7a}
 body.light .mi.danger{color:#c2453a}
 .mi input{accent-color:var(--acc);width:16px;height:16px;margin:0}
@@ -95,7 +95,7 @@ body.light .mi.danger{color:#c2453a}
 .help h2{margin:0 0 6px;font-size:20px}
 .help p{margin:0 0 14px;line-height:1.9;font-size:14px;opacity:.85}
 .help dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px;font-size:14px}
-.help dt{font-family:monospace,Vazirmatn;direction:ltr;text-align:right}
+.help dt{font-family:Vazirmatn,Tahoma,sans-serif;direction:ltr;text-align:right}
 .help dt kbd{border:1px solid var(--brd);border-radius:5px;padding:1px 6px;font-size:12px}
 .help dd{margin:0;opacity:.85}
 .btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 22px;background:var(--acc);color:#1d1a16;cursor:pointer}
@@ -177,8 +177,8 @@ body.light .hg .sand{fill:#c99a45}
 .jqr svg{width:100%;height:100%;display:block}
 .jinfo h3{margin:0 0 6px;font-size:22px}
 .jinfo p{margin:0;font-size:14px;opacity:.75;line-height:1.8}
-.jurl{font:600 15px/1.6 monospace,Vazirmatn;word-break:break-all;margin:4px 0 8px;text-align:right}
-.jcode{font-size:15px}.jcode b{font:700 30px/1.2 monospace,Vazirmatn;letter-spacing:4px;margin-inline-start:6px}
+.jurl{font:600 15px/1.6 Vazirmatn,Tahoma,sans-serif;word-break:break-all;margin:4px 0 8px;text-align:right}
+.jcode{font-size:15px}.jcode b{font:700 30px/1.2 Vazirmatn,Tahoma,sans-serif;letter-spacing:4px;margin-inline-start:6px}
 .jst{font-size:13px;opacity:.75;margin:6px 0 12px;display:flex;align-items:center;gap:6px}
 .jdot{width:9px;height:9px;border-radius:50%;background:#c9a24a;display:inline-block}.jdot.ok{background:#5aa04a}.jdot.bad{background:#c2453a}
 .jbtns{display:flex;gap:6px;flex-wrap:wrap}

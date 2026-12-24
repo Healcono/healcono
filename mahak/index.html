@@ -7,8 +7,8 @@
 <meta name="description" content="محک: ارزیابی جزوه، پمفلت، پوستر و ویدیوی آموزش سلامت با ابزارهای PEMAT (قابلیت فهم و قابلیت اجرا، نسخهٔ چاپی و دیداری-شنیداری) و DISCERN (۱۶ پرسش اعتبار و کیفیت اطلاعات درمانی)، با چند ارزیاب، توافق ارزیاب‌ها، پیشنهاد بهبود و گزارش PDF، اکسل و Word.">
 <meta name="theme-color" content="#f1e6d9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237a5236'/%3E%3Cpath d='M7 10h16l-2 15a3 3 0 0 1-3 2.5h-6A3 3 0 0 1 9 25z' fill='%23f4e8da'/%3E%3Ccircle cx='17' cy='17' r='4' fill='none' stroke='%237a5236' stroke-width='1.8'/%3E%3Cpath d='M20 20l3.5 3.5' stroke='%237a5236' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M15.3 17l1.2 1.2 2-2.2' fill='none' stroke='%23b8834a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>@font-face { font-family: 'Vazirmatn'; src: url('../fonts/vazirmatn.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+:where(button, input, textarea, select, kbd, code, pre) { font-family: inherit; }</style>
 <style>
 /* VOICE: a careful health-education reviewer in a warm café; IDEA: «محک», the touchstone that tests a leaflet or video the way a barista tastes a cup. */
 :root{color-scheme:light;--bg:#faf6f1;--paper:#fffdf9;--ink:#3a2a1f;--soft:#7d6858;--brown:#7a5236;--deep:#f1e6d9;--car:#b8834a;--line:#eadfd2;
@@ -67,7 +67,7 @@ h3{font-size:18px;margin:0 0 8px;color:var(--brown)}
 .btn svg{width:18px;height:18px;flex:none}
 label.f{display:inline-flex;flex-direction:column;gap:3px;font-size:13px;color:var(--soft)}
 select,input[type=text],input[type=number]{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;min-height:40px;color:var(--ink);font-size:14.5px}
-textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;direction:ltr;white-space:pre;resize:vertical;tab-size:8}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;font-family:Vazirmatn,Tahoma,sans-serif;font-size:13px;direction:ltr;white-space:pre;resize:vertical;tab-size:8}
 .hint{font-size:13px;color:var(--soft)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
@@ -241,7 +241,7 @@ ol.refs li{margin-bottom:4px}
 .it .no{width:38px;height:38px;border-radius:50%;background:#f3e9dd;color:var(--brown);display:grid;place-items:center;font-weight:800;font-size:15px;grid-row:span 3}
 .it.done .no{background:radial-gradient(circle at 35% 30%,#a8754c,#5e3b24);color:#fff}
 .it .q{font-size:15.3px;font-weight:500;line-height:1.8}
-.it .en{direction:ltr;text-align:left;font-size:12.5px;color:var(--soft);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.it .en{direction:ltr;text-align:left;font-size:12.5px;color:var(--soft);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.55}
 body.noen .it .en{display:none}
 .it details{font-size:13.5px;color:var(--soft)}
 .it details summary{cursor:pointer;color:var(--car);font-weight:700;font-size:12.5px;width:max-content}
@@ -320,7 +320,7 @@ body.rv header.hero,body.rv nav.tabs,body.rv main,body.rv .credit{display:none!i
 .rvprog i{display:block;height:100%;background:linear-gradient(90deg,#b8834a,#7a5236);border-radius:9px;transition:width .3s}
 .rvmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:14px;flex-wrap:wrap;gap:6px}
 .rvq{font-size:21px;font-weight:700;line-height:1.8;margin:4px 0 6px;color:var(--ink)}
-.rven{direction:ltr;text-align:left;font-size:13.5px;color:var(--soft);font-family:Georgia,serif;margin-bottom:8px}
+.rven{direction:ltr;text-align:left;font-size:13.5px;color:var(--soft);font-family:Vazirmatn,Tahoma,sans-serif;margin-bottom:8px}
 .rvh{font-size:15px;color:var(--soft);background:#fbf6ef;border-radius:12px;padding:8px 12px;margin:8px 0}
 .rvans{display:grid;gap:10px;margin-top:14px}
 .rvans button{min-height:62px;border-radius:16px;border:2px solid #e3d3c0;background:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
@@ -930,11 +930,11 @@ const fname=ext=>`mahak-${(M().title||'report').replace(/[\\\/:*?"<>|]/g,'').tri
 function exportPdf(){if(!renderReport()){toast('اول به گویه‌ها جواب دهید');return}const prev=S.tab;go('report');setTimeout(()=>{print();if(prev!=='report')go(prev)},150)}
 function exportXlsx(){if(!hasData()&&S.mats.length<2){toast('اول به گویه‌ها جواب دهید');return}dl(xlsx(buildSheets()),fname('xlsx'));toast('فایل اکسل دانلود شد')}
 function exportDoc(){if(!renderReport()){toast('اول به گویه‌ها جواب دهید');return}
- const css='body{font-family:Tahoma,Vazirmatn,sans-serif;direction:rtl;font-size:11pt;line-height:1.7;color:#3a2a1f}h1{font-size:17pt;color:#7a5236;text-align:center;margin:0}h2{font-size:13pt;color:#7a5236;margin:14pt 0 4pt}.sub{text-align:center;color:#7d6858;font-size:9.5pt}table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #d9c9b6;padding:3pt 5pt;vertical-align:top;text-align:center}td.t{text-align:right}th{background:#f3ebe1;color:#7a5236}.meth{background:#fbf6ef;border-right:3pt solid #b8834a;padding:6pt 9pt;text-align:justify}ol.refs{direction:ltr;text-align:left;font-size:9pt}.grid div{display:inline-block;border:1px solid #d9c9b6;padding:4pt 10pt;margin:2pt;text-align:center}.grid b{display:block;font-size:15pt;color:#7a5236}';
+ const css='body{font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;font-size:11pt;line-height:1.7;color:#3a2a1f}h1{font-size:17pt;color:#7a5236;text-align:center;margin:0}h2{font-size:13pt;color:#7a5236;margin:14pt 0 4pt}.sub{text-align:center;color:#7d6858;font-size:9.5pt}table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #d9c9b6;padding:3pt 5pt;vertical-align:top;text-align:center}td.t{text-align:right}th{background:#f3ebe1;color:#7a5236}.meth{background:#fbf6ef;border-right:3pt solid #b8834a;padding:6pt 9pt;text-align:justify}ol.refs{direction:ltr;text-align:left;font-size:9pt}.grid div{display:inline-block;border:1px solid #d9c9b6;padding:4pt 10pt;margin:2pt;text-align:center}.grid b{display:block;font-size:15pt;color:#7a5236}';
  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>گزارش محک</title><style>${css}</style></head><body dir="rtl">${$('#report').innerHTML}</body></html>`;
  dl(new Blob(['﻿',html],{type:'application/msword'}),fname('doc'));toast('فایل Word دانلود شد')}
 async function exportCopy(){if(!renderReport()){toast('اول به گویه‌ها جواب دهید');return}const el=$('#report');
- const html=`<div dir="rtl" style="font-family:Tahoma,Vazirmatn,sans-serif">${el.innerHTML}</div>`;
+ const html=`<div dir="rtl" style="font-family:Vazirmatn,Tahoma,sans-serif">${el.innerHTML}</div>`;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);toast('کپی شد؛ در Word بچسبانید')}
  catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('کپی شد؛ در Word بچسبانید')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;({pdf:exportPdf,xlsx:exportXlsx,doc:exportDoc,copy:exportCopy})[b.dataset.exp]()});
@@ -1093,7 +1093,7 @@ function rvPrintHtml(){const fm=rvMat();const r=fm.raters[0];const today=new Int
  if(fm.use.pemat){const p=peScore(r,fm);h+=`<h2>${verName(fm)}: قابلیت فهم ${fd(p.u.pct)}٪ · قابلیت اجرا ${fd(p.a.pct)}٪</h2><table><thead><tr><th style="width:34px">#</th><th>گویه</th><th style="width:80px">جواب</th></tr></thead><tbody>${peItems(fm).map(i=>`<tr><td>${fd(i.n)}</td><td class="t">${esc(i.fa)}</td><td>${ansTxt(r.pe[i.n])}</td></tr>`).join('')}</tbody></table>`}
  if(fm.use.discern){const d=diScore(r,fm);h+=`<h2>DISCERN: ${fm.noS2?`بخش ۱ ${fd(d.s1)} از ۴۰`:`جمع ${fd(d.tot)} از ۷۵`} · کیفیت کلی ${fd(d.q16)} از ۵</h2><table><thead><tr><th style="width:34px">#</th><th>پرسش</th><th style="width:80px">نمره</th></tr></thead><tbody>${diItems(fm).map(i=>`<tr><td>${fd(i.n)}</td><td class="t">${esc(i.fa)}</td><td>${diVal(r,i.n)==null?'—':fd(diVal(r,i.n))}</td></tr>`).join('')}</tbody></table>`}
  if(RV.a.note.trim())h+=`<h2>یادداشت داور</h2><p>${esc(RV.a.note).replace(/\n/g,'<br>')}</p>`;
- h+=`<h2>کد نتیجه (برای وارد کردن در محک)</h2><p style="direction:ltr;text-align:left;font-family:monospace;font-size:9px;word-break:break-all;background:#fbf8f4;padding:6px;border-radius:6px">${esc(rvCode())}</p>`;
+ h+=`<h2>کد نتیجه (برای وارد کردن در محک)</h2><p style="direction:ltr;text-align:left;font-family:Vazirmatn,Tahoma,sans-serif;font-size:9px;word-break:break-all;background:#fbf8f4;padding:6px;border-radius:6px">${esc(rvCode())}</p>`;
  return h}
 $('#rv').addEventListener('click',async e=>{const {st,a}=RV;const t=e.target;
  if(t.closest('#rvGo')){if(!a.name.trim()){toast('لطفاً نام خود را بنویسید');$('#rvName').focus();return}rvGoTo(1);return}
