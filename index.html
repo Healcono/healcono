@@ -134,7 +134,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:600px){.gram{width:140px;height:140px}}
 
 /* Lobby: the entrance shows four doors only; everything else is one step inside */
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body{display:flex;flex-direction:column}
 [hidden]{display:none!important}
 header.hero.band{padding-block:clamp(14px,2.4vh,28px)}
 .hero .wrap{max-width:900px;align-items:center}
@@ -230,6 +230,26 @@ body:not(.in-room) #menu .grid{align-content:start}
 @keyframes s-breathe{from{transform:scale(.97)}to{transform:scale(1.015)}}
 @keyframes s-out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.splash .in,.splash .in *{animation:none!important}.s-steam{display:none}.show-splash .splash{animation:s-out .3s linear 2s forwards}}
+/* With the shared bottom bar (bar.js): the lobby is only the doors; search and contact live in the bar */
+body{min-height:100vh;min-height:100dvh}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.mini{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 10px 24px -22px #4b5650aa;text-decoration:none;font-size:15px;font-weight:500;line-height:1.5}
+.mini:hover{background:#fff}.mini:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.mini .ico{flex:none;width:38px;height:38px;border-radius:12px}.mini .ico svg{width:20px;height:20px}.mini .ico img{width:26px;height:26px}
+.room h3.gt a{color:inherit;text-decoration:none}.room h3.gt a:hover{text-decoration:underline;text-underline-offset:6px}
+.in-room main.band{padding-block:clamp(14px,2.4vh,28px) 28px}
+.find{margin-bottom:20px}
+.contact{margin-bottom:12px}
+@media(max-width:700px){
+.all{grid-template-columns:1fr 1fr;gap:8px}.mini{font-size:13.5px;padding:7px 8px;gap:8px}
+.at-contact main.band{display:none}
+.contact{margin-top:14px;padding:0 14px}.contact .box{padding:16px;border-radius:20px}
+.contact h2{font-size:20px}.contact h2 .hi{display:none}.contact .sub{margin:4px 0 10px;font-size:14px;line-height:1.7}
+.contact .row2{grid-template-columns:1fr 1fr;gap:10px}.contact label{font-size:13px;margin-bottom:3px}
+.contact input{padding:7px 12px;border-radius:12px;margin-bottom:10px}.contact textarea{min-height:84px;padding:8px 12px;border-radius:12px;margin-bottom:10px}
+.contact .msg{margin-top:4px;font-size:14px}
+.foot{padding:4px 16px 8px}.credit{margin-bottom:10px;font-size:11px}
+}
 </style>
 <script>
 // Decided before first paint, so the lobby never flashes under the splash. Skipped on links to a room.
@@ -324,7 +344,7 @@ if(r.classList.contains('show-splash')){
  </div>
 </header>
 
-<main class="band"><div class="wrap"><label class="find" id="find" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="نام ابزار را می‌دانید؟ جست‌وجو کنید" autocomplete="off" aria-label="جست‌وجوی ابزار"></label><div id="menu" aria-live="polite"></div></div></main>
+<main class="band"><div class="wrap"><label class="find" id="find" for="q" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="جست‌وجوی ابزار" autocomplete="off" aria-label="جست‌وجوی ابزار"></label><div id="menu" aria-live="polite"></div></div></main>
 <section class="contact" id="contact" hidden><div class="box">
  <h2><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>تماس با ما</h2>
  <p class="sub">پیشنهاد ابزار تازه، گزارش مشکل یا هر پیامی دارید، همین‌جا بنویسید. یا مستقیم ایمیل بزنید: <a href="mailto:healcono@gmail.com">healcono@gmail.com</a></p>
@@ -357,38 +377,40 @@ let favs=[];try{favs=JSON.parse(localStorage.getItem('hc-favs')||'[]')}catch(e){
 const saveFavs=()=>{try{localStorage.setItem('hc-favs',JSON.stringify(favs))}catch(e){}};
 const IC={"minutes": "M6 3h12v18H6zM9 7h6M9 11h6M9 15h3M15.5 14.5l1.2 1.2 2.3-2.4", "mic": "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7", "lens": "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM15.3 15.3 20 20M7.8 10.6l1.9 1.9 3.6-3.6", "receipt": "M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21zM9 8.5l1 1 2-2M9 13.5l1 1 2-2M14 9h1.5M14 14h1.5", "beaker": "M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7.6 14h8.8", "wall": "M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19", "vote": "M4 6h9M4 12h15M4 18h6M17 4l2 2 3-3", "board": "M3 4h18v13H3zM8 21l4-4 4 4M7 13l3-4 3 3 4-5", "star": "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z", "film": "M4 5h16v14H4zM8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4", "open": "M8 16 16 8M9 8h7v7", "download": "M12 4v11m-5-5 5 5 5-5M5 20h14", "cup": "M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8zM6.6 9h10.8", "bell": "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4", "msg": "M4 5h16v11H9l-5 4z", "note": "M6 3h12v18H6zM9 3v18M12 8h3M12 12h3", "link": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1", "search": "M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4", "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16h.01", "marker": "M15 4l5 5-9 9H6v-5zM4 21h8", "font": "M5 20 12 4l7 16M8 14h8", "leaf": "M5 19C5 10 11 5 20 5c0 9-5 15-14 15zM5 19l7-7", "drop": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z", "pulse": "M3 12h4l2-5 4 10 2-5h6", "chart": "M5 20v-8M12 20V5M19 20v-5M3 20h18", "cap": "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5", "book": "M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z", "spark": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z", "clip": "M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M9 12h6M9 16h4", "scale": "M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z", "check": "M4 6l1.5 1.5L8 5M11 6h9M4 12l1.5 1.5L8 11M11 12h9M4 18l1.5 1.5L8 17M11 18h9", "bulb": "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z", "palette": "M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8zM7.5 11h.01M10 7h.01M15 7.5h.01", "globe": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "puzzle": "M5 7h3.5a2.5 2.5 0 1 1 5 0H17v3.5a2.5 2.5 0 1 1 0 5V19H5v-4a2 2 0 1 0 0-4z", "heart": "M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "game": "M6 9h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v4M6 13h4M16 12h.01M18 14h.01"};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]||IC.globe}"/></svg>`;
+const icon=p=>{const ext=p.kind==='ext';return `${p.logo?`<img src="${esc(p.logo)}" alt="" width="34" height="34" loading="lazy" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))"><template>${svg(p.icon||(ext?'puzzle':'globe'))}</template>`:svg(p.icon||(ext?'puzzle':'globe'))}`};
 const card=(p,i)=>{
  const on=favs.includes(p.id);
  const ext=p.kind==='ext',hasPage=!/github\.com\//.test(p.url);
  const href=ext?(p.download||p.repo):hasPage?p.url:p.repo,lab=ext?'دریافت و نصب':'باز کردن';
  const dl=ext&&p.download&&!/^https?:/.test(p.download);
- return `<div class="cell"><a style="--i:${i}" class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${p.logo?`<img src="${esc(p.logo)}" alt="" width="34" height="34" loading="lazy" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))"><template>${svg(p.icon||(ext?'puzzle':'globe'))}</template>`:svg(p.icon||(ext?'puzzle':'globe'))}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a><button class="fav" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}" title="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}">${svg('star')}</button></div>`};
+ return `<div class="cell"><a style="--i:${i}" class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${icon(p)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a><button class="fav" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}" title="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}">${svg('star')}</button></div>`};
 const animate=()=>{const m=$('menu');m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')};
-// The address after # picks the page: nothing = lobby, a category id = its room, plus favorites and contact.
+// The address after # picks the page: nothing = lobby, a category id = its room, plus tools, search, favorites and contact.
 const place=()=>location.hash.slice(1);
-const back=`<a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>خانه</a>`;
+const mini=p=>{const ext=p.kind==='ext',dl=ext&&p.download&&!/^https?:/.test(p.download),out=!dl&&/^https?:/.test(ext?(p.download||p.repo):p.url);return `<a class="mini" href="${esc(ext?(p.download||p.repo):p.url)}" ${dl?`download="${esc(p.id)}.zip"`:out?'target="_blank" rel="noopener"':''}><span class="ico">${icon(p)}</span><span>${esc(p.title)}</span></a>`};
 const grid=items=>`<div class="grid">${items.map(card).join('')}</div>`;
-const room=(title,desc,body)=>`<section class="room">${back}<h2>${esc(title)}</h2><p class="rd">${esc(desc)}</p>${body}</section>`;
+const room=(title,desc,body)=>`<section class="room"><h2>${esc(title)}</h2><p class="rd">${esc(desc)}</p>${body}</section>`;
 const render=()=>{
  const vis=data.products.filter(p=>!p.hidden),words=norm(q).split(/\s+/).filter(Boolean);
  const fav=favs.map(id=>vis.find(p=>p.id===id)).filter(Boolean);
- const at=place(),c=data.categories.find(c=>c.id===at),inside=!!c||at==='favorites'||at==='contact';
- document.body.classList.toggle('in-room',inside);
- $('find').hidden=inside;$('contact').hidden=at!=='contact';
+ const at=place(),c=data.categories.find(c=>c.id===at),inside=!!c||['tools','search','favorites','contact'].includes(at);
+ document.body.classList.toggle('in-room',inside);document.body.classList.toggle('at-contact',at==='contact');
+ $('find').hidden=at!=='search';$('contact').hidden=at!=='contact';
  let html;
- if(at==='contact')html=back;
+ if(at==='contact')html='';
  else if(at==='favorites')html=room('محبوب‌های من','فقط در همین مرورگر ذخیره می‌شود',fav.length?`<div style="height:20px"></div>${grid(fav)}`:'<div class="empty">هنوز ابزاری را ستاره نزده‌اید.</div>');
- else if(c){
+ else if(at==='tools')html=`<section class="room"><h2>همهٔ ابزارها</h2>${(fav.length?[{id:'favorites',title:'محبوب‌های من',l:fav}]:[]).concat(data.categories.map(c=>({...c,l:vis.filter(p=>p.cat===c.id&&!p.fromFeed)}))).map(c=>`<h3 class="gt"><a href="#${esc(c.id)}">${esc(c.title)}</a></h3><div class="all">${c.l.map(mini).join('')}</div>`).join('')}</section>`;
+ else if(at==='search'){
+  const found=words.length?vis.filter(p=>words.every(w=>norm(p.title+' '+p.desc+' '+p.id).includes(w))):[];
+  html=!words.length?'<div class="empty">نام ابزار یا کارتان را بنویسید؛ مثلاً «پرسشنامه» یا «تخته».</div>':found.length?grid(found):'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>';
+ }else if(c){
   const items=vis.filter(p=>p.cat===c.id&&!p.fromFeed),known=c.groups||[];
   const rest=items.filter(p=>!known.includes(p.group));
   html=room(c.title,c.desc,known.map(g=>[g,items.filter(p=>p.group===g)]).concat([['ابزارهای دیگر',rest]]).filter(([,l])=>l.length).map(([g,l])=>`<h3 class="gt">${esc(g)}</h3>${grid(l)}`).join(''));
- }else if(words.length){
-  const found=vis.filter(p=>words.every(w=>norm(p.title+' '+p.desc+' '+p.id).includes(w)));
-  html=found.length?grid(found):'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>';
- }else html=`<div class="lobby"><h2>برای چه کاری آمده‌اید؟</h2><nav class="doors" aria-label="بخش‌ها">${data.categories.map(c=>`<a class="door" href="#${esc(c.id)}"><span class="di">${svg(c.icon)}</span><span><b>${esc(c.title)}</b><span class="dd">${esc(c.desc)}</span></span></a>`).join('')}</nav><div class="quiet">${fav.length?'<a href="#favorites">محبوب‌های من</a>':''}<a href="#contact">تماس با ما</a></div></div>`;
+ }else html=`<div class="lobby"><h2>برای چه کاری آمده‌اید؟</h2><nav class="doors" aria-label="بخش‌ها">${data.categories.map(c=>`<a class="door" href="#${esc(c.id)}"><span class="di">${svg(c.icon)}</span><span><b>${esc(c.title)}</b><span class="dd">${esc(c.desc)}</span></span></a>`).join('')}</nav></div>`;
  $('menu').innerHTML=html;
 };
-addEventListener('hashchange',()=>{q='';$('q').value='';render();animate();scrollTo(0,0)});
+addEventListener('hashchange',()=>{q='';$('q').value='';render();animate();scrollTo(0,0);if(place()==='search')$('q').focus()});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;e.preventDefault();const id=b.dataset.id,y=b.getBoundingClientRect().top;
  favs=favs.includes(id)?favs.filter(x=>x!==id):[id,...favs];saveFavs();render();
  const nb=[...$('menu').querySelectorAll('.fav')].find(x=>x.dataset.id===id)||$('menu').querySelector(`.fav[data-id="${CSS.escape(id)}"]`);
@@ -443,5 +465,6 @@ f.addEventListener('submit',async e=>{
 });
 }
 </script>
+<script src="bar.js"></script>
 </body>
 </html>
