@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دسکینو · میز کار شخصی · کافه هلکانو</title>
+<meta name="description" content="دسکینو: میز کار شخصی شما در مرورگر. کارهای امروز، یادداشت، تقویم شمسی، ابزارهای هلکانو و لینک‌های هر روز، یک جا و مرتب. بدون ثبت‌نام.">
+<meta name="theme-color" content="#d9dcd7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2356675a'/%3E%3Cpath d='M5 11h22M8 11v14M24 11v14M16 11v7h8M12 11V6h8v5' fill='none' stroke='%23f3f3f0' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Vazirmatn;src:url('../fonts/vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#30342f;--soft:#5a605a;--green:#56675a;--deep:#435247;--sage:#6f8271;--paper:#fdfcf9;--line:#dfe1db;--bg:#f3f3f0;--hc-bar:0px}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+body{font:15px/1.8 Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:#dddad3;height:calc(100dvh - var(--hc-bar));min-height:470px;display:flex;flex-direction:column;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+h1{font-size:23px;font-weight:700;color:var(--deep);line-height:1.6}
+h2{font-size:16px;font-weight:700;color:var(--deep)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--green);flex:none}
+.ib [d^="M4.500 12h1"]{stroke-width:3}
+.ib:hover{background:#ffffff80}
+
+/* header */
+.top{height:64px;flex:none;background:#d9dcd7;padding:0 40px;display:flex;align-items:center;gap:14px;color:var(--green)}
+.top b{font-size:27px;font-weight:800}
+.tabs{display:flex;gap:4px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.tabs button{min-height:42px;padding:0 17px;border-radius:99px;color:#444e46;white-space:nowrap;flex:none}
+.tabs button:hover{background:#ffffff70}
+.tabs .on{background:var(--green)!important;color:#fff;font-weight:600}
+.tabs .new{display:flex;align-items:center;gap:6px}.tabs .new svg{width:17px;height:17px}
+.date{color:#4c524c;font-weight:500;white-space:nowrap;min-height:44px;padding:0 8px;border-radius:12px}
+button.date:hover{background:#ffffff80}
+.name{display:flex;align-items:center;gap:4px;font-size:21px;font-weight:800;min-height:44px;margin-inline-end:auto}
+.name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.name svg{width:18px;height:18px}
+
+/* the desk */
+.surf{position:relative;flex:1;min-height:0;padding:16px 40px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;background:radial-gradient(120% 90% at 25% 0,#efede8,#dddad3 60%,#d2cfc7)}
+.srch{position:relative;width:min(520px,100%);z-index:6;flex:none}
+.srch label{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:99px;background:#fffffff0;box-shadow:0 6px 14px -10px #2b312c88;color:var(--green)}
+.srch label:focus-within{outline:2px solid var(--sage)}
+.srch input{flex:1;border:0;background:none;outline:none;font-size:16px;color:var(--ink);height:100%}
+.srch input::placeholder{color:#626762;opacity:1;font-size:15px}
+.res{position:absolute;inset:52px 0 auto;background:#fff;border-radius:18px;box-shadow:0 20px 44px -16px #1f262199;padding:8px;max-height:min(420px,60dvh);overflow:auto}
+.res a{display:flex;align-items:center;gap:12px;min-height:46px;padding:4px 12px;border-radius:12px}
+.res a:hover,.res a:focus-visible{background:#eef0ec}.res svg{color:var(--sage);width:20px;height:20px}
+.res small{color:var(--soft);font-size:13px;margin-inline-start:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.res hr{border:0;border-top:1px solid var(--line);margin:6px 10px}
+.mat{position:relative;flex:1;min-height:0;width:min(766px,100%);max-height:470px;background:linear-gradient(150deg,#74857a,#5f7165);border-radius:18px;box-shadow:0 10px 22px -12px #2b312c88,inset 0 0 0 1px #ffffff1f;padding:24px 30px 14px;display:flex;flex-direction:column;gap:18px}
+.mat::after{content:"";position:absolute;inset:7px;border:1px dashed #ffffff38;border-radius:12px;pointer-events:none}
+.nb{flex:1;min-height:0;display:flex;background:var(--paper);border-radius:8px;box-shadow:0 16px 26px -14px #1f2621b3,0 2px 4px #1f262126;position:relative}
+.nb.two::after{content:"";position:absolute;inset:0 calc(50% - 22px);background:linear-gradient(90deg,#0000,#2e362f1c 48%,#2e362f30 50%,#2e362f1c 52%,#0000);pointer-events:none}
+.pg{flex:1;display:flex;flex-direction:column;padding:8px 24px 10px}
+.pg>header,.paper>header{display:flex;align-items:center;justify-content:space-between;min-height:42px}
+.pg .ib{margin-inline-end:-11px;color:var(--sage)}
+.lined{flex:1;min-height:0;overflow:auto;border-top:1px solid #e0e3dc;background:repeating-linear-gradient(#0000 0 37px,#e6e8e2 37px 38px) local;scrollbar-width:thin;scrollbar-color:#c5cdc4 #0000}
+textarea.lined{width:100%;border-width:1px 0 0;resize:none;line-height:38px;padding:0;outline-offset:4px;color:#4b514b}
+textarea::placeholder,.addt input::placeholder{color:#707670;opacity:1}
+.t{display:flex;align-items:center;min-height:38px;gap:4px}
+.t .ck{width:38px;height:38px;display:grid;place-items:center;margin-inline-start:-9px;flex:none}
+.t .ck i{width:20px;height:20px;border:1.700px solid #8b968c;border-radius:7px;display:grid;place-items:center;color:#fff}.t .ck svg{width:14px;height:14px;stroke-width:3}
+.t .tx{flex:1;text-align:start;line-height:26px;padding:6px 0;overflow-wrap:anywhere}
+.t.d .tx{color:#6d736d;text-decoration:line-through}.t.d i{background:var(--sage);border-color:var(--sage)}
+.addt{display:flex;align-items:center;height:38px;gap:8px}.addt svg{width:18px;height:18px;color:var(--sage)}
+.addt input{flex:1;border:0;background:none;height:100%;font-size:16px;outline:none}
+.addt input::placeholder{font-size:15px}
+.tools{flex:none;display:flex;justify-content:safe center;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:1;padding:4px 2px}
+.tool{width:92px;flex:none;text-align:center;color:#fff;font-size:13.500px;font-weight:500;line-height:1.5}
+.tool div{width:54px;height:54px;border-radius:15px;background:var(--paper);color:var(--green);display:grid;place-items:center;margin:0 auto 5px;box-shadow:0 8px 14px -8px #1f2621aa;transition:transform .15s}
+.tool:hover div{transform:translateY(-2px)}
+.tool span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool.add{position:sticky;inset-inline-end:-2px;background:linear-gradient(to left,#0000,#687a6e 14px)}
+.tool.add div{background:#7f8f84;color:#fff;box-shadow:inset 0 0 0 1px #ffffff66}
+.tool:focus-visible{outline-color:#fff;outline-offset:-1px;border-radius:12px}
+
+.paper{background:var(--paper);border-radius:5px;padding:8px 18px 14px;box-shadow:0 12px 20px -12px #2b312c99,0 1px 3px #2b312c22}
+.obj{position:absolute;touch-action:none;cursor:grab;z-index:2}.obj.mv{cursor:grabbing;z-index:5;filter:drop-shadow(0 12px 12px #2b312c44)}
+.obj.paper{width:234px}.obj svg.pic{width:100%;height:100%;stroke:none;pointer-events:none}
+.cal{border-top:9px solid var(--green)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13.500px;row-gap:1px}
+.grid span{color:#646a64;font-size:12.500px;line-height:24px}
+.grid button{height:28px;border-radius:8px;position:relative}.grid button:hover{background:#e9ece7}
+.grid .fr{color:#8d4a3c}.grid .now{background:var(--green)!important;color:#fff;font-weight:700}
+.grid .ev::after{content:"";position:absolute;bottom:2px;inset-inline-start:calc(50% - 2px);width:4px;height:4px;border-radius:9px;background:#a98c4f}
+.mon{display:flex;align-items:center}.mon h2{flex:1;text-align:center}.mon button{width:36px;height:36px;display:grid;place-items:center;color:var(--sage);border-radius:10px}.mon svg{width:18px;height:18px}
+.evs li{border-top:1px solid var(--line);padding:7px 0;font-size:14px;line-height:1.7}.evs small{display:block;color:var(--soft);font-size:12.500px}
+.evs button{display:block;width:100%;text-align:start}
+.empty{color:var(--soft);font-size:14px}
+.pen{width:9px;height:170px;transform:rotate(9deg);border-radius:6px 6px 5px 5px;background:linear-gradient(90deg,#2f3a33,#5b6b60 45%,#2f3a33);box-shadow:6px 8px 9px -3px #2b312c77}
+.pen::before{content:"";position:absolute;top:32%;width:100%;height:5px;background:#b9a274}
+.pen::after{content:"";position:absolute;bottom:-11px;left:1.500px;border:3px solid #0000;border-top:11px solid #b9a274;border-bottom:0}
+.low{display:flex;gap:14px;width:100%;height:112px;flex:none;align-items:center}
+.low .paper{flex:1;height:100%;padding:4px 16px 8px;display:flex;flex-direction:column}
+.low .paper h2{line-height:32px}.low textarea{flex:1;border:0;background:none;resize:none;line-height:26px;font-size:16px;width:100%;padding:0;color:#4b514b;outline-offset:4px}
+.low .cup{width:112px;height:112px;flex:none}.low svg{width:100%;height:100%;stroke:none}
+
+/* drawers in the desk's front */
+.front{flex:none;height:96px;padding:12px 40px 14px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(#c3bfb5,#b8b4a9);border-top:5px solid #e9e6df}
+.dw{flex:1 0 190px;background:linear-gradient(#d8d5cd,#cfccc3);border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff66,0 2px 5px #4a4a4233;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-weight:600;color:#354138;transition:transform .15s;padding:0 10px}
+.dw:hover{transform:translateY(3px)}
+.dw span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dw small{font-weight:400;font-size:13px;color:#494f49;margin-inline-start:7px}
+.dw u{width:88px;height:7px;border-radius:9px;background:linear-gradient(#c9b48a,#9c8659);box-shadow:0 3px 3px -1px #4a4a4266}
+.dw.new{flex:0 0 58px;background:none;box-shadow:inset 0 0 0 1px #ffffff99;color:#4a544c}
+
+/* entrance */
+.lobby{flex:1;width:min(520px,100%);display:flex;flex-direction:column;gap:14px;justify-content:center;text-align:center;overflow:auto;padding:4px}
+.lobby p{color:var(--soft)}
+.door{display:flex;gap:16px;align-items:center;text-align:start;background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 24px -20px #2f3a3199;width:100%;transition:transform .15s}
+.door:hover{transform:translateY(-2px)}
+.door b{display:block;font-size:17px}.door span span{color:var(--soft);font-size:14.500px;line-height:1.75;display:block}
+.sq{width:50px;height:50px;border-radius:15px;background:var(--green);color:#fff;display:grid;place-items:center;flex:none}.sq.l{background:#e5e9e4;color:var(--green)}
+.txt{color:var(--deep);text-decoration:underline;text-underline-offset:5px;min-height:44px;padding:0 10px;align-self:center}
+.lobby .mat{flex:none;padding:20px 20px 12px;gap:14px;text-align:start}
+.slip{background:var(--paper);border-radius:8px;padding:10px 18px;box-shadow:0 12px 20px -14px #1f2621b3}
+.slip li{line-height:1.9}
+
+/* sheets */
+.btn{min-height:48px;border-radius:14px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;padding:0 20px}
+.btn:hover{background:#4a5a4e}.btn.o{background:#fff;color:#435247;box-shadow:inset 0 0 0 1px #c6ccc4}.btn.o:hover{background:#f0f2ee}
+.btn.x{background:none;color:#8b3626}.btn.x:hover{background:#f6e7e3}
+dialog{border:0;padding:0;margin:auto;width:min(520px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 24px));border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 30px 70px -24px #1f2621cc;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#2a302b73}
+dialog>header{display:flex;align-items:center;gap:6px;padding:10px 20px;padding-inline-end:10px;flex:none;background:#d9dcd7}
+dialog>header h2{flex:1;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd{padding:18px 20px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.bd p{color:#4b514b;font-size:14.500px}.bd p.err{color:#8b3626;font-weight:500}
+.f{display:grid;gap:4px;font-weight:500;font-size:14.500px}
+.f input,.f select,.f textarea{height:48px;border:1px solid #c6ccc4;border-radius:12px;background:#fff;padding:0 14px;font-size:16px;width:100%}
+.f textarea{height:88px;padding:10px 14px;direction:ltr;text-align:left;font-size:13px;resize:none;word-break:break-all}
+.f input[type=url]{direction:ltr;text-align:left}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1}
+.ck2{display:flex;gap:12px;align-items:center;min-height:40px}.ck2 input{width:20px;height:20px;accent-color:var(--green);flex:none}.ck2 small{color:var(--soft);margin-inline-start:auto}
+.mn{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;text-align:start;padding:4px 14px;border-radius:14px;background:#fff}
+.mn:hover{background:#e9ece7}.mn svg{color:var(--sage)}.mn small{display:block;color:var(--soft);font-size:13px;line-height:1.5}.mn.on{box-shadow:inset 0 0 0 2px var(--sage)}
+.bd.menu{gap:8px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px}
+.pick button{background:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:9px;text-align:start;font-size:14px;line-height:1.5;min-height:56px}
+.pick svg{width:20px;height:20px;color:var(--sage)}.pick [aria-pressed=true]{background:var(--green);color:#fff}.pick [aria-pressed=true] svg{color:#fff}
+.bd ol{padding-inline-start:22px;color:#4b514b;font-size:14.500px}
+.addr{direction:ltr;text-align:center;background:#fff;border-radius:12px;padding:10px;overflow-wrap:anywhere}
+dialog.drawer{background:linear-gradient(#a9a598,#bdb9ae 90px,#c4c0b5);border:9px solid #dedbd3;border-top:0;border-radius:16px 16px 12px 12px;width:min(640px,calc(100vw - 24px))}
+.drawer .bd{padding:18px 16px;gap:10px;box-shadow:inset 0 14px 18px -12px #4a4a4288;flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cd{background:var(--paper);border-radius:9px;display:flex;align-items:center;box-shadow:0 7px 12px -8px #2b312caa}
+.cd a{flex:1;display:flex;gap:12px;align-items:center;padding:9px 14px;padding-inline-end:0;font-weight:600;min-height:62px;line-height:1.6}
+.cd a>i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#e5e9e4;color:var(--green);display:grid;place-items:center;font-weight:700;flex:none}
+.cd a>span{flex:1}.cd a span span{display:block;font-weight:400;font-size:12.500px;color:var(--soft);direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd a b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd .ib svg{width:18px;height:18px}
+.lift{opacity:.55;outline:2px dashed var(--sage);outline-offset:2px}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+[data-sort] a,[data-sort] button,.tool,.dw{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#toast{position:fixed;z-index:80;inset-inline:16px;bottom:calc(var(--hc-bar) + 16px);margin:auto;width:max-content;max-width:calc(100vw - 32px);background:#2f3a33;color:#fff;border-radius:14px;padding:6px 18px;min-height:48px;display:flex;align-items:center;gap:16px;box-shadow:0 14px 30px -12px #0008;border:0}
+#toast button{color:#e3d2a8;font-weight:700;min-height:40px}
+
+@media (min-width:1180px){.mat{width:min(100vw - 600px,900px);max-height:560px}}
+@media (max-width:1179px){.top{padding:0 24px}.surf{padding-inline:24px}.front{padding-inline:24px}}
+@media (max-width:699px){
+.top{height:58px;padding:0 16px;padding-inline-end:6px;gap:0}.top b{font-size:23px;margin-inline-end:auto}.date{font-size:14px;padding:0 6px}
+.surf{padding:14px 16px;gap:12px}
+.mat{padding:16px 16px 8px;gap:10px;max-height:none}.pg{padding:2px 18px 6px}.tool{width:75px;font-size:13px}.tools{gap:0}
+.front{height:84px;padding:10px 16px 12px;gap:10px}.dw{flex-basis:128px;font-size:14.500px}.dw small{display:none}.dw u{width:64px}.dw.new{flex-basis:48px}
+dialog.drawer{width:100vw;max-width:none;height:calc(100dvh - 60px);max-height:none;margin:60px 0 0;border-radius:16px 16px 0 0;border-bottom:0}
+}
+@media (max-height:620px){.lobby{gap:9px}.door{padding:13px 16px}.lobby .mat{padding:14px 16px 6px;gap:8px}.lobby>div{margin-bottom:0!important}}
+@media (max-height:700px){.front{height:78px}.mat{padding-top:18px;gap:10px}}
+@media (max-width:699px) and (max-height:590px){.low{height:88px}.low .cup{width:88px;height:88px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main class="surf" id="surf"></main>
+<nav class="front" id="front" aria-label="کشوهای لینک" data-sort="w"></nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="file" hidden>
+<script>
+{
+/* ---------- small helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const fa=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false});
+const IC={desk:'M3 8h18M5 8v12M19 8v12M12 8v6h7M9 8V4h6v4',plus:'M12 5v14M5 12h14',gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 3 9.500 3S12 7 12 7s0-4 2.500-4S15 7 12 7',down:'M6 9l6 6 6-6',x:'M6 6l12 12M18 6 6 18',dots:'M4.500 12h1M11.500 12h1M18.500 12h1',pen:'M4 20l1-4L16 5l3 3L8 19z',send:'M12 15V4M8 8l4-4 4 4M5 12v8h14v-8',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',next:'M14 6l-6 6 6 6',prev:'M10 6l6 6-6 6',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',save:'M12 4v11m-5-5 5 5 5-5M5 20h14',file:'M6 3h8l4 4v14H6zM14 3v4h4',home:'M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6',mark:'M7 3h10v18l-5-4-5 4z',undo:'M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4',tick:'M5 12l5 5 9-10',
+/* the hub's own tool icons */
+minutes:'M6 3h12v18H6zM9 7h6M9 11h6M9 15h3M15.500 14.500l1.200 1.200 2.300-2.400',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7',lens:'M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 1 0 0-13zM15.300 15.300 20 20M7.800 10.600l1.900 1.900 3.600-3.600',receipt:'M6 3h12v18l-2-1.400-2 1.400-2-1.400-2 1.400-2-1.400L6 21zM9 8.500l1 1 2-2M9 13.500l1 1 2-2M14 9h1.500M14 14h1.500',beaker:'M9 3h6M10 3v6l-5.200 9.200A2 2 0 0 0 6.500 21h11a2 2 0 0 0 1.700-2.800L14 9V3M7.600 14h8.800',wall:'M3 5h18v14H3zM3 9.700h18M3 14.300h18M9 5v4.700M15 5v4.700M6 9.700v4.600M12 9.700v4.600M18 9.700v4.600M9 14.300V19M15 14.300V19',vote:'M4 6h9M4 12h15M4 18h6M17 4l2 2 3-3',board:'M3 4h18v13H3zM8 21l4-4 4 4M7 13l3-4 3 3 4-5',film:'M4 5h16v14H4zM8 5v14M16 5v14M4 9.500h4M4 14.500h4M16 9.500h4M16 14.500h4',link:'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1',search:'M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4',shield:'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM12 8v5M12 16h.01',leaf:'M5 19C5 10 11 5 20 5c0 9-5 15-14 15zM5 19l7-7',drop:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',pulse:'M3 12h4l2-5 4 10 2-5h6',chart:'M5 20v-8M12 20V5M19 20v-5M3 20h18',cap:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',book:'M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z',spark:'M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z',clip:'M9 3h6v3H9zM7 4.500H5V21h14V4.500h-2M9 12h6M9 16h4',scale:'M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z',check:'M4 6l1.500 1.500L8 5M11 6h9M4 12l1.500 1.500L8 11M11 12h9M4 18l1.500 1.500L8 17M11 18h9',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.7.7 1 1.500 1 2.500h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z',palette:'M12 3a9 9 0 1 0 0 18c1.500 0 2-1 2-2s-1-1.500-1-2.500 1-1.500 2-1.500h2a4 4 0 0 0 4-4c0-4.500-4-8-9-8zM7.500 11h.01M10 7h.01M15 7.500h.01',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',heart:'M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',game:'M6 9h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v4M6 13h4M16 12h.01M18 14h.01'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]||IC.globe}"/></svg>`;
+// Only plain web addresses are ever stored or opened: a desk can arrive from someone else.
+const url=s=>{s=String(s??'').trim();if(!s)return'';try{const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);return /^https?:$/.test(u.protocol)&&!u.username&&u.hostname.includes('.')&&u.href.length<=2000?u.href:''}catch{return''}};
+const host=u=>new URL(u).hostname.replace(/^www\./,'');
+const fold=s=>String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,'');
+
+/* ---------- what is kept, on this device only ---------- */
+const KEY='deskino-v1',str=(v,n)=>typeof v==='string'?v.slice(0,n):'',arr=(v,n)=>Array.isArray(v)?v.slice(0,n):[];
+// n name, k tasks {t text, d done}, m note, l hub tool ids, w drawers {n name, l links {t title, u address}}
+const cleanDesk=o=>({n:str(o?.n,60).trim()||'میز من',k:arr(o?.k,300).map(k=>({t:str(k?.t,200).trim(),d:!!k?.d})).filter(k=>k.t),m:str(o?.m,10000),l:[...new Set(arr(o?.l,60).filter(i=>typeof i==='string'&&/^[\w.-]{1,60}$/.test(i)))],w:arr(o?.w,60).map(w=>({n:str(w?.n,60).trim()||'کشو',l:arr(w?.l,3000).map(l=>({u:url(l?.u),t:str(l?.t,120).trim()})).filter(l=>l.u)}))});
+const cleanAll=o=>{const desks=arr(o?.desks,40).map(cleanDesk),pos={};
+ for(const k of ['cal','evs','cup','plant','pen']){const p=o?.pos?.[k];if(Array.isArray(p)&&p.length===2&&p.every(n=>n>=0&&n<=1))pos[k]=p}
+ return {v:1,cur:Math.min(Math.max(o?.cur|0,0),Math.max(desks.length-1,0)),desks,ev:arr(o?.ev,1000).map(e=>({d:str(e?.d,10),t:str(e?.t,200).trim()})).filter(e=>e.t&&/^\d{4}-\d\d-\d\d$/.test(e.d)&&!isNaN(new Date(e.d))),pos}};
+const load=()=>{try{return cleanAll(JSON.parse(localStorage.getItem(KEY)))}catch{return cleanAll()}};
+let S=load(),view=null;
+const D=()=>S.desks[S.cur];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch{toast('این تغییر ذخیره نشد. حافظهٔ مرورگر پر یا بسته است؛ از «بیشتر» فایل پشتیبان بگیرید.');return false}};
+const TOAST=$('#toast');let tt;const toast=(t,undo)=>{const e=TOAST;e.textContent='';const s=document.createElement('span');s.textContent=t;e.append(s);
+ if(undo){const b=document.createElement('button');b.type='button';b.textContent='برگرداندن';b.onclick=()=>{undo();e.hidden=true};e.append(b)}
+ if(dlg.open)dlg.append(e);else document.body.append(e);e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?8000:5000)};
+const undoable=(t,fn,after)=>{const old=JSON.stringify(S);fn();save();draw();toast(t,()=>{S=cleanAll(JSON.parse(old));save();draw();after?.()})};
+
+/* ---------- the hub's tools ---------- */
+const HUB=window.DESKINO_HUB||new URL('../',location.href).href;
+let CAT={categories:[],products:[]};
+const setCat=c=>{CAT={categories:c.categories||[],products:(c.products||[]).filter(p=>!p.hidden&&p.kind!=='ext'&&p.id!=='deskino').map(p=>({...p,url:new URL(p.url,HUB).href})).filter(p=>!/github\.com/.test(p.url))}};
+const tool=id=>CAT.products.find(p=>p.id===id);
+
+/* ---------- Persian calendar ---------- */
+const P2=n=>String(n).padStart(2,'0'),iso=d=>d.toISOString().slice(0,10);
+const utc=s=>new Date(s+'T12:00:00Z'),add=(d,n)=>new Date(+d+n*864e5);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${P2(d.getMonth()+1)}-${P2(d.getDate())}`};
+const numF=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'UTC',day:'numeric'}),jday=d=>parseInt(numF.format(d));
+const jf=(d,o)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'UTC',...o}).format(d);
+const long=s=>{const d=utc(s);return `${jf(d,{weekday:'long'})} ${jf(d,{day:'numeric'})} ${jf(d,{month:'long'})}`};
+const jyear=d=>fa(parseInt(new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'UTC',year:'numeric'}).format(d)));
+const start=d=>add(d,1-jday(d));
+let month=start(utc(today())),drawnOn=today();
+const calHTML=()=>{const next=start(add(month,32)),len=Math.round((next-month)/864e5),t=today();
+ return `<div class="mon"><button type="button" data-do="mon" data-v="-1" aria-label="ماه پیش">${ic('prev')}</button><h2>${jf(month,{month:'long'})} ${jyear(month)}</h2><button type="button" data-do="mon" data-v="1" aria-label="ماه بعد">${ic('next')}</button></div>
+<div class="grid">${[...'شیدسچپج'].map(c=>`<span aria-hidden="true">${c}</span>`).join('')}${'<i></i>'.repeat((month.getUTCDay()+1)%7)}${Array.from({length:len},(_,i)=>{const d=add(month,i),s=iso(d);return `<button type="button" data-do="day" data-v="${s}" aria-label="${long(s)}" class="${s===t?'now':''} ${d.getUTCDay()===5?'fr':''} ${S.ev.some(e=>e.d===s)?'ev':''}">${fa(i+1)}</button>`}).join('')}</div>`};
+const soon=n=>S.ev.map((e,i)=>({...e,i})).filter(e=>e.d>=today()).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).slice(0,n);
+const evsHTML=n=>{const l=soon(n);return l.length?`<ul class="evs">${l.map(e=>`<li><button type="button" data-do="day" data-v="${e.d}">${esc(e.t)}<small>${e.d===today()?'امروز':long(e.d)}</small></button></li>`).join('')}</ul>`:'<p class="empty">روی یک روزِ تقویم بزنید و قرارتان را بنویسید.</p>'};
+
+/* ---------- pictures ---------- */
+const FX='<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="2" dy="7" stdDeviation="6" flood-color="#2b312c" flood-opacity=".32"/></filter>';
+const CUP=`<svg class="pic" viewBox="0 0 160 160" aria-hidden="true"><defs><radialGradient id="cf" cx=".4" cy=".35"><stop offset="0" stop-color="#a9825c"/><stop offset=".7" stop-color="#7d5a3c"/><stop offset="1" stop-color="#5f432c"/></radialGradient>${FX}</defs><circle cx="78" cy="78" r="66" fill="#fbfaf7" filter="url(#sh)"/><circle cx="78" cy="78" r="53" fill="none" stroke="#e3e2dc" stroke-width="2"/><rect x="104" y="98" width="40" height="13" rx="6.500" transform="rotate(40 112 104)" fill="#f4f3ef" filter="url(#sh)"/><circle cx="78" cy="78" r="40" fill="#fdfcfa" filter="url(#sh)"/><circle cx="78" cy="78" r="34" fill="url(#cf)"/><path d="M78 97c-12-8-17-14-17-21a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 7-5 13-17 21z" fill="#ead9c2" opacity=".9"/></svg>`;
+const PLANT=`<svg class="pic" viewBox="0 0 160 160" aria-hidden="true"><defs>${FX.replace('"sh"','"sh2"')}</defs><circle cx="80" cy="80" r="40" fill="#efede8" filter="url(#sh2)"/><g filter="url(#sh2)">${[0,90,180,270,45,135,225,315].map((r,i)=>`<path transform="rotate(${r+8} 80 80)" d="M80 80C62 60 62 32 80 ${i<4?10:20}C98 32 98 60 80 80z" fill="${i<4?'#647a68':'#7d917f'}"/><path transform="rotate(${r+8} 80 80)" d="M80 78V28" stroke="#ffffff40" stroke-width="1.500"/>`).join('')}</g></svg>`;
+
+/* ---------- ready-made desks ---------- */
+const L=(t,u)=>({t,u}),PAPERS={n:'کشوی مقاله‌ها',l:[L('PubMed','https://pubmed.ncbi.nlm.nih.gov/'),L('Google Scholar','https://scholar.google.com/'),L('SID','https://www.sid.ir/'),L('مگ‌ایران','https://www.magiran.com/')]};
+const READY=[
+ {i:'book',s:'نگارش، پرسشنامه و جست‌وجوی مقاله',n:'میز پایان‌نامه',k:[{t:'نوشتن پرسش پژوهش در یک جمله'},{t:'جست‌وجوی پنج مقالهٔ نزدیک به موضوع'},{t:'یادداشت‌کردن پرسش‌ها برای استاد راهنما'}],l:['defayaar','peymaneh','resid','azmoonyab','ethic','toolbox'],w:[PAPERS,{n:'کشوی دانشگاه',l:[L('ایرانداک','https://irandoc.ac.ir/'),L('گنج (پایان‌نامه‌ها)','https://ganj.irandoc.ac.ir/')]}]},
+ {i:'cap',s:'تخته، رأی‌گیری و صورت‌جلسه',n:'میز کلاس',k:[{t:'آماده‌کردن یک پرسش برای شروع کلاس'},{t:'مرور اسلایدهای جلسهٔ بعد'}],l:['drzarei','board','vote','wall','neshast','teleprompter'],w:[PAPERS,{n:'کشوی ویدیو',l:[L('آپارات','https://www.aparat.com/'),L('YouTube','https://www.youtube.com/')]}]},
+ {i:'heart',s:'خودمراقبتی و منبع‌های معتبر سلامت',n:'میز سلامت',k:[{t:'یک لیوان آب'},{t:'ده دقیقه پیاده‌روی'}],l:['dashboard-salamat','paptest','hestia','masanehyar','eco-friend','salt-hunt'],w:[{n:'کشوی منبع‌های معتبر',l:[L('سازمان جهانی بهداشت','https://www.who.int/'),L('وزارت بهداشت','https://behdasht.gov.ir/'),L('MedlinePlus','https://medlineplus.gov/')]}]}];
+
+/* ---------- drawing ---------- */
+const dlg=$('#dlg'),mqWide=matchMedia('(min-width:1180px)'),mqPhone=matchMedia('(max-width:699px)');
+const taskHTML=(k,i)=>`<li class="t ${k.d?'d':''}" data-i="${i}"><button type="button" class="ck" role="checkbox" aria-checked="${k.d}" aria-label="${esc(k.t)}" data-do="tick"><i>${k.d?ic('tick'):''}</i></button><button type="button" class="tx" data-do="task">${esc(k.t)}</button></li>`;
+const toolHTML=(p,i)=>`<a class="tool" ${i==null?'':`data-i="${i}"`} href="${esc(p.url)}" target="_blank" rel="noopener" draggable="false" title="${esc(p.title)}"><div>${ic(p.icon)}</div><span>${esc(p.title.split(':')[0])}</span></a>`;
+const tasksPage=d=>`<section class="pg"><header><h2>کارهای امروز</h2>${d.k.some(k=>k.d)?`<button type="button" class="ib" data-do="sweep" title="برداشتن انجام‌شده‌ها" aria-label="برداشتن انجام‌شده‌ها">${ic('trash')}</button>`:''}</header><div class="lined"><ul id="tasks" data-sort="k">${d.k.map(taskHTML).join('')}</ul><form class="addt" id="addt">${ic('plus')}<input id="newt" maxlength="200" placeholder="کار تازه" aria-label="کار تازه" autocomplete="off" enterkeyhint="done"></form></div></section>`;
+const notePage=(d,c)=>`<textarea id="note" class="${c}" maxlength="10000" placeholder="هر چه نباید یادتان برود" aria-label="یادداشت">${esc(d.m)}</textarea>`;
+const obj=(k,c,h,lab)=>`<div class="obj ${c}" data-obj="${k}" ${lab?`tabindex="0" role="group" aria-label="${lab}، با کلیدهای جهت جابه‌جا می‌شود"`:'aria-hidden="true"'}>${h}</div>`;
+function draw(){
+ const phone=mqPhone.matches,wide=mqWide.matches,d=D(),desk=!view&&d,keep=['newt','note'].includes(document.activeElement?.id)&&document.activeElement.id,sc=$('.pg .lined')?.scrollTop,tsc=$('.tools')?.scrollLeft,fsc=$('#front').scrollLeft,typed=$('#newt')?.value||'';
+ drawnOn=today();
+ const now=long(drawnOn);
+ $('#top').innerHTML=!desk?`<b>دسکینو</b>`:phone?`<button type="button" class="name" data-do="desks" aria-label="میزها: ${esc(d.n)}"><span>${esc(d.n)}</span>${ic('down')}</button><button type="button" class="date" data-do="cal">${now}</button><button type="button" class="ib" data-do="find" aria-label="جست‌وجو">${ic('search')}</button><button type="button" class="ib" data-do="more" aria-label="بیشتر">${ic('dots')}</button>`
+ :`<b>دسکینو</b><nav class="tabs" aria-label="میزها" data-sort="desks">${S.desks.map((x,i)=>`<button type="button" data-do="desk" data-i="${i}" class="${i===S.cur?'on':''}" ${i===S.cur?'aria-current="true"':''}>${esc(x.n)}</button>`).join('')}<button type="button" class="new" data-do="new">${ic('plus')}میز تازه</button></nav><button type="button" class="date" data-do="cal">${now}</button><button type="button" class="ib" data-do="share" aria-label="فرستادن این میز" title="فرستادن این میز">${ic('send')}</button><button type="button" class="ib" data-do="more" aria-label="بیشتر" title="بیشتر">${ic('dots')}</button>`;
+ $('#front').hidden=!desk;
+ if(!desk){$('#surf').innerHTML=(view||lobby)();return}
+ $('#front').innerHTML=d.w.map((w,i)=>`<button type="button" class="dw" data-do="drawer" data-i="${i}"><span><bdi>${esc(w.n)}</bdi><small>${w.l.length?fa(w.l.length)+' لینک':'خالی'}</small></span><u></u></button>`).join('')+`<button type="button" class="dw new" data-do="newdw" aria-label="کشوی تازه" title="کشوی تازه">${ic('plus')}</button>`;
+ const tools=`<div class="tools" data-sort="l">${d.l.map((id,i)=>tool(id)?toolHTML(tool(id),i):'').join('')}<button type="button" class="tool add" data-do="tools"><div>${ic('plus')}</div><span>افزودن</span></button></div>`;
+ $('#surf').innerHTML=(phone?'':searchHTML())+`<div class="mat"><div class="nb ${phone?'':'two'}">${tasksPage(d)}${phone?'':`<section class="pg"><header><h2>یادداشت</h2></header>${notePage(d,'lined')}</section>`}</div>${tools}</div>`
+ +(phone?`<div class="low"><section class="paper"><h2>یادداشت</h2>${notePage(d,'')}</section><div class="cup">${CUP}</div></div>`:'')
+ +(wide?obj('cal','paper cal',calHTML(),'تقویم')+obj('evs','paper',`<header><h2>قرارهای نزدیک</h2></header>${evsHTML(3)}`,'قرارهای نزدیک')+obj('cup','',CUP)+obj('plant','',PLANT)+obj('pen','pen',''):'');
+ if(wide)place();
+ const li=$('.pg .lined');if(li&&sc)li.scrollTop=sc;if(tsc)$('.tools').scrollLeft=tsc;if(fsc)$('#front').scrollLeft=fsc;
+ $('#newt').value=typed;if(keep&&!dlg.open)$('#'+keep).focus({preventScroll:true});
+}
+// Loose things keep their place as a share of the free room, so they stay on the desk at any size.
+const HOME={cal:[1,.02],evs:[0,.02],cup:[.98,1],plant:[.02,1],pen:[0,0]};
+function place(){
+ const s=$('#surf'),W=s.clientWidth-60,H=s.clientHeight-30,M=$('.mat'),side=Math.max((W-1440)/2,0),low=Math.min(H,640),hs={cup:$('[data-obj=cal]').offsetHeight,plant:$('[data-obj=evs]').offsetHeight};
+ for(const e of $$('.obj')){const k=e.dataset.obj,p=S.pos[k]||HOME[k];
+  if(k in hs){const z=Math.min(170,H-hs[k]-22);e.hidden=!S.pos[k]&&z<84;e.style.width=e.style.height=(S.pos[k]?140:z)+'px'}
+  if(!S.pos[k]){ // at home: near the mat, however large the screen is
+   const pen=k==='pen';e.hidden=pen?M.offsetLeft<295:e.hidden;
+   e.style.left=(pen?M.offsetLeft-24:30+side+p[0]*(W-2*side-e.offsetWidth))+'px';e.style.top=(pen?M.offsetTop+M.offsetHeight*.25:14+p[1]*Math.max(low-e.offsetHeight,0))+'px';continue}
+  e.hidden=false;
+  e.style.left=30+p[0]*Math.max(W-e.offsetWidth,0)+'px';e.style.top=14+p[1]*Math.max(H-e.offsetHeight,0)+'px'}
+}
+const moveObj=(e,x,y)=>{const s=$('#surf'),W=s.clientWidth-60-e.offsetWidth,H=s.clientHeight-30-e.offsetHeight,c=(v,m)=>m>0?Math.min(Math.max(v/m,0),1):0;S.pos[e.dataset.obj]=[c(x-30,W),c(y-14,H)];place()};
+
+/* ---------- search ---------- */
+const searchHTML=()=>`<form class="srch" id="srch" role="search"><label>${ic('search')}<input id="q" type="search" placeholder="جست‌وجو در وب یا روی میز من" aria-label="جست‌وجو در وب یا روی میز من" autocomplete="off" enterkeyhint="search"></label><div class="res" id="res" hidden></div></form>`;
+const WEB=[['جست‌وجو در گوگل','https://www.google.com/search?q='],['در Google Scholar','https://scholar.google.com/scholar?q='],['در PubMed','https://pubmed.ncbi.nlm.nih.gov/?term=']];
+const looksUrl=q=>!/\s/.test(q)&&/^(https?:\/\/|[\w-]+(\.[\w-]+)*\.[a-z]{2,}([/:?#]|$))/i.test(q)&&url(q);
+function results(q){
+ const r=$('#res');q=q.trim();if(!r)return;if(!q){r.hidden=true;return}
+ const f=fold(q),hit=[],u=looksUrl(q),row=(u,i,t,s='')=>`<a href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}<span>${esc(t)}</span>${s?`<small>${esc(s)}</small>`:''}</a>`;
+ for(const d of S.desks)for(const w of d.w)for(const l of w.l)if(fold(l.t+host(l.u)).includes(f))hit.push(row(l.u,'link',l.t||host(l.u),w.n));
+ for(const p of CAT.products)if(fold(p.title+(p.desc||'')).includes(f))hit.push(row(p.url,p.icon,p.title,'ابزار هلکانو'));
+ r.innerHTML=(u?row(u,'globe','باز کردن '+host(u)):'')+WEB.map(([t,b],i)=>row(b+encodeURIComponent(q),'search',i?t:`${t}: ${q}`)).join('')+(hit.length?'<hr>'+hit.slice(0,8).join(''):'');r.hidden=false;
+}
+
+/* ---------- sheets ---------- */
+function sheet(title,body,cls='',back){
+ dlg.className=cls;const again=dlg.open,said=dlg.contains(TOAST);
+ dlg.innerHTML=`<header><h2 id="dt">${esc(title)}</h2>${cls==='drawer'?`<button type="button" class="ib" data-do="editdw" aria-label="نام کشو و پاک کردن" title="نام کشو و پاک کردن">${ic('pen')}</button>`:''}<button type="button" class="ib" data-close aria-label="بستن">${ic('x')}</button></header>${body}`;
+ if(said)dlg.append(TOAST);dlg.back=back||null;if(!again)dlg.showModal();
+ return dlg;
+}
+const shut=()=>{const b=dlg.back;dlg.back=null;if(b)b();else dlg.close()};
+const field=(n,l,v='',a='')=>`<label class="f">${l}<input name="${n}" value="${esc(v)}" ${a}></label>`;
+// A small form: ask('title', fields, label, onSave(values) -> message if something is wrong, {del, back})
+function ask(title,fields,label,ok,{del,delLabel='پاک کردن',back}={}){
+ sheet(title,`<form class="bd" id="ask">${fields}<p class="err" role="alert" hidden></p><div class="acts"><button class="btn">${label}</button>${del?`<button type="button" class="btn x" id="del">${delLabel}</button>`:''}</div></form>`,'',back);
+ $('#ask').onsubmit=e=>{e.preventDefault();const m=ok(Object.fromEntries(new FormData(e.target)));if(m){const p=$('.err',dlg);p.textContent=m;p.hidden=false}else shut()};
+ if(del)$('#del').onclick=()=>{del();shut()};
+ $('input',dlg)?.focus();
+}
+function drawer(i){
+ const w=D()?.w[i];if(!w){dlg.back=null;dlg.close();return}
+ sheet(w.n,`<div class="bd">${w.l.length?`<div class="cards" data-sort="w.${i}.l">${w.l.map((l,j)=>`<div class="cd" data-i="${j}"><a href="${esc(l.u)}" target="_blank" rel="noopener" draggable="false"><i>${esc([...(l.t||host(l.u))][0].toUpperCase())}</i><span><b>${esc(l.t||host(l.u))}</b><span>${esc(host(l.u))}</span></span></a><button type="button" class="ib" data-do="editlink" data-v="${j}" aria-label="ویرایش ${esc(l.t||host(l.u))}">${ic('pen')}</button></div>`).join('')}</div>`:'<p style="text-align:center;color:#3f453f">این کشو هنوز خالی است.</p>'}<button type="button" class="btn o" data-do="addlink">${ic('plus')}افزودن لینک</button></div>`,'drawer');
+ dlg.dw=i;
+}
+function linkForm(i,j){
+ const d=D(),l=d.w[i].l[j]||{t:'',u:''},back=()=>drawer(i);
+ ask(j==null?'لینک تازه':'ویرایش لینک',field('u','نشانی سایت',l.u,'type="text" inputmode="url" dir="ltr" placeholder="example.com" maxlength="2000" autocomplete="off"')+field('t','نام (اختیاری)',l.t,'maxlength="120" autocomplete="off"')+(d.w.length>1&&j!=null?`<label class="f">کشو<select name="w">${d.w.map((w,k)=>`<option value="${k}" ${k===i?'selected':''}>${esc(w.n)}</option>`).join('')}</select></label>`:''),'ذخیره',v=>{
+  const u=url(v.u);if(!u)return 'این نشانی درست نیست. نمونه: pubmed.ncbi.nlm.nih.gov';
+  const n={u,t:v.t.trim()};if(j==null)d.w[i].l.push(n);else if(v.w!=null&&+v.w!==i){d.w[i].l.splice(j,1);d.w[+v.w].l.push(n)}else d.w[i].l[j]=n;save();draw()},
+  {back,del:j==null?null:()=>undoable('لینک پاک شد.',()=>d.w[i].l.splice(j,1),()=>dlg.open&&dlg.className==='drawer'&&drawer(i))});
+}
+function dayForm(s){
+ const l=S.ev.map((e,i)=>({...e,i})).filter(e=>e.d===s),back=dlg.open&&dlg.kind==='cal'?calSheet:null;
+ ask(long(s),l.map(e=>`<div class="mn"><span style="flex:1">${esc(e.t)}</span><button type="button" class="ib" data-do="delev" data-v="${e.i}" aria-label="پاک کردن ${esc(e.t)}">${ic('trash')}</button></div>`).join('')+field('t','قرار تازه','','maxlength="200" autocomplete="off" placeholder="نمونه: جلسه با استاد راهنما، ساعت ۱۰"'),'افزودن',v=>{if(!v.t.trim())return 'اول قرارتان را بنویسید.';S.ev.push({d:s,t:v.t.trim()});save();draw()},{back});
+ dlg.day=s;
+}
+function calSheet(){sheet('تقویم',`<div class="bd"><div class="paper cal" id="calbox">${calHTML()}</div><h2>قرارهای نزدیک</h2><div class="paper">${evsHTML(6)}</div></div>`);dlg.kind='cal'}
+function toolSheet(){
+ const on=new Set(D().l);
+ sheet('ابزارهای هلکانو',`<div class="bd">${CAT.products.length?'<p>هر کدام را بزنید، روی میزتان می‌نشیند. دوباره بزنید، برداشته می‌شود.</p>'+CAT.categories.map(c=>{const l=CAT.products.filter(p=>p.cat===c.id);return l.length?`<h2>${esc(c.title)}</h2><div class="pick">${l.map(p=>`<button type="button" data-do="pick" data-v="${esc(p.id)}" aria-pressed="${on.has(p.id)}">${ic(p.icon)}<span>${esc(p.title)}</span></button>`).join('')}</div>`:''}).join(''):'<p>فهرست ابزارها بارگذاری نشد. اینترنت را بررسی کنید و صفحه را دوباره باز کنید.</p>'}</div>`);
+}
+const mn=(a,i,t,s='',x='')=>`<button type="button" class="mn ${x}" data-do="${a}">${ic(i)}<span>${t}${s?`<small>${s}</small>`:''}</span></button>`;
+const more=()=>sheet('بیشتر',`<div class="bd menu">${mn('share','send','فرستادن این میز','با لینک یا فایل، برای دانشجو یا همکار')}${mn('rename','pen','نام میز و پاک کردن آن')}${mn('marks','mark','آوردن بوکمارک‌های مرورگر')}${mn('starthelp','home','صفحهٔ شروع مرورگر','دسکینو با باز شدن مرورگر بیاید')}${mn('backup','save','گرفتن فایل پشتیبان','همهٔ میزها، برای نگه‌داری یا بردن به دستگاه دیگر')}${mn('restore','file','باز کردن فایل پشتیبان یا فایل میز')}${mqWide.matches&&Object.keys(S.pos).length?mn('tidy','undo','چیدمان اول میز','تقویم و کاغذها به جای خودشان برگردند'):''}<p style="padding:6px 6px 0">همه‌چیز فقط در همین مرورگر می‌ماند. با پاک کردن داده‌های مرورگر، میز هم پاک می‌شود؛ گاهی فایل پشتیبان بگیرید.</p></div>`);
+const deskSheet=()=>sheet('میزهای من',`<div class="bd menu">${S.desks.map((d,i)=>`<button type="button" class="mn ${i===S.cur?'on':''}" data-do="desk" data-i="${i}">${ic('desk')}<span>${esc(d.n)}</span></button>`).join('')}<button type="button" class="btn o" data-do="new">${ic('plus')}میز تازه</button></div>`);
+const startHelp=()=>sheet('صفحهٔ شروع مرورگر',`<div class="bd"><p>این نشانی را در تنظیمات مرورگرتان بگذارید:</p><div class="addr" id="addr">${esc(BASE)}</div><button type="button" class="btn o" data-do="copyaddr">کپی نشانی</button><h2>کروم روی رایانه</h2><ol><li>Settings را باز کنید و به On startup بروید.</li><li>Open a specific page را انتخاب کنید و نشانی را بگذارید.</li></ol><h2>اج</h2><ol><li>در Settings به Start, home, and new tabs بروید.</li><li>Open these pages را انتخاب کنید و نشانی را اضافه کنید.</li></ol><h2>فایرفاکس</h2><ol><li>در Settings به Home بروید.</li><li>برای Homepage گزینهٔ Custom URLs را بگذارید.</li></ol><h2>گوشی</h2><p>از منوی مرورگر، Add to Home Screen را بزنید تا دسکینو کنار برنامه‌هایتان بنشیند.</p></div>`);
+
+/* ---------- sending and receiving a desk ---------- */
+const BASE=window.DESKINO_BASE||location.origin+location.pathname;
+const b64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());
+const pack=async o=>{const raw=new TextEncoder().encode(JSON.stringify(o));if(!window.CompressionStream)return '0.'+b64(raw);return '1.'+b64(new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))};
+const unpack=async s=>{const b=un64(s.slice(2));if(s[0]==='0')return JSON.parse(new TextDecoder().decode(b));
+ if(s[0]!=='1')throw 0;const r=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),c=[];let n=0;
+ for(;;){const {done,value}=await r.read();if(done)break;n+=value.length;if(n>2e6){r.cancel();throw 0}c.push(value)}
+ return JSON.parse(await new Blob(c).text())};
+const outgoing=()=>{const d=D(),f=$('#sf'),on=n=>f.elements[n].checked;return cleanDesk({n:f.elements.n.value,k:on('k')?d.k.map(k=>({t:k.t})):[],m:on('m')?d.m:'',l:d.l,w:d.w.filter((w,i)=>on('w'+i))})};
+function share(){
+ const d=D(),ck=(n,t,on,s='')=>`<label class="ck2"><input type="checkbox" name="${n}" ${on?'checked':''}>${esc(t)}<small>${s}</small></label>`;
+ sheet('فرستادن این میز',`<div class="bd"><form id="sf" style="display:grid;gap:4px">${field('n','نام میز برای گیرنده',d.n,'maxlength="60" autocomplete="off"')}<h2 style="margin-top:10px">چه چیزهایی برود؟</h2><label class="ck2"><input type="checkbox" checked disabled>ابزارهای روی میز</label>${d.w.map((w,i)=>ck('w'+i,w.n,true,w.l.length?fa(w.l.length)+' لینک':'خالی')).join('')}${ck('k','کارها',false,'اگر برای گیرنده نوشته‌اید')}${ck('m','یادداشت',false,'اگر خصوصی نیست')}</form><label class="f">لینک میز<textarea id="slink" readonly></textarea></label><p id="shint"></p><div class="acts"><button type="button" class="btn" data-do="copylink">کپی لینک</button><button type="button" class="btn o" data-do="deskfile">فایل میز</button><button type="button" class="btn o" data-do="peek">گیرنده چه می‌بیند؟</button></div><p>هر کس این لینک را داشته باشد، میز را می‌بیند. اگر بعداً میزتان را عوض کنید، باید لینک تازه بفرستید.</p></div>`);
+ const f=$('#sf');let n=0;const up=async()=>{const me=++n,s=await pack(outgoing());if(me!==n||!$('#slink'))return;$('#slink').value=BASE+'#d='+s;$('#shint').textContent=$('#slink').value.length>3500?'این میز لینک‌های زیادی دارد و نشانی‌اش بلند شده؛ بعضی پیام‌رسان‌ها آن را می‌بُرند. «فایل میز» مطمئن‌تر است.':''};
+ f.oninput=up;f.onsubmit=e=>e.preventDefault();up();
+}
+const lobby=()=>`<div class="lobby"><div style="margin-bottom:10px"><h1>میزتان را چطور بچینیم؟</h1><p>هر چه هر روز لازم دارید، یک جا و مرتب.</p></div>
+<button type="button" class="door" data-do="ready"><span class="sq">${ic('gift')}</span><span><b>یک میز آماده</b><span>چیده‌شده برای پایان‌نامه، کلاس یا سلامت</span></span></button>
+<button type="button" class="door" data-do="blank"><span class="sq l">${ic('desk')}</span><span><b>میز خالی</b><span>خودم یکی‌یکی می‌چینم</span></span></button>
+${S.desks.length?`<button type="button" class="txt" data-do="home">بازگشت به میزم</button>`:`<button type="button" class="txt" data-do="restore">فایل پشتیبان دارم</button><p>بدون ثبت‌نام. همه‌چیز روی دستگاه خودتان می‌ماند.</p>`}</div>`;
+const readyView=()=>`<div class="lobby"><h1>کدام میز به کارتان می‌آید؟</h1>${READY.map((r,i)=>`<button type="button" class="door" data-do="see" data-v="${i}"><span class="sq ${i?'l':''}">${ic(r.i)}</span><span><b>${r.n}</b><span>${r.s}</span></span></button>`).join('')}<button type="button" class="txt" data-do="new">بازگشت</button></div>`;
+const giftView=(d,sent,back)=>()=>{const t=d.l.map(tool).filter(Boolean),w=d.w.map(x=>x.n+(x.l.length?` (${fa(x.l.length)} لینک)`:''));
+ return `<div class="lobby"><div>${sent?'<p>یک میز آماده برای شما</p>':''}<h1>${esc(d.n)}</h1></div>${t.length||d.k.length||d.m?`<div class="mat">${d.k.length||d.m?`<div class="slip">${d.k.length?`<h2>کارها</h2><ul>${d.k.slice(0,3).map(k=>`<li>${esc(k.t)}</li>`).join('')}</ul>${d.k.length>3?`<p>و ${fa(d.k.length-3)} کار دیگر</p>`:''}`:''}${d.m?`<p>${d.k.length?'به‌همراه یک یادداشت':'یک یادداشت برای شما'}</p>`:''}</div>`:''}${t.length?`<div class="tools">${t.map(p=>toolHTML(p)).join('')}</div>`:''}</div>`:''}${w.length?`<p>${w.map(esc).join('، ')}</p>`:''}
+<button type="button" class="btn" data-do="take" style="flex:none">این میز را برمی‌دارم</button><button type="button" class="txt" data-do="${back}">${back==='ready'?'بازگشت':S.desks.length?'نه، بازگشت به میزم':'نه، میز خودم را می‌چینم'}</button></div>`};
+let gift=null;
+const showGift=(d,sent,back)=>{gift=d;view=giftView(d,sent,back);dlg.back=null;if(dlg.open)dlg.close();draw()};
+const incoming=async()=>{const m=location.hash.match(/^#d=([01]\.[\w-]+)$/);if(!m)return;
+ try{const o=await unpack(m[1]);if(!o||typeof o!=='object'||!Array.isArray(o.w))throw 0;showGift(cleanDesk(o),true,'home')}catch{toast('این لینک کامل نیست. از فرستنده بخواهید دوباره بفرستد.')}
+ history.replaceState(null,'',location.pathname+location.search)};
+const putDesk=d=>{S.desks.push(cleanDesk(d));S.cur=S.desks.length-1;view=gift=null;if(save())navigator.storage?.persist?.().catch(()=>{});draw()};
+
+/* ---------- files ---------- */
+const download=(name,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
+const stamp=()=>new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>({...o,[p.type]:p.value}),{});
+const readFile=(accept,fn)=>{const f=$('#file');f.value='';f.accept=accept;f.onchange=async()=>{const x=f.files[0];if(!x)return;if(x.size>2e7)return toast('این فایل خیلی بزرگ است.');fn(await x.text())};f.click()};
+const restore=()=>readFile('.json,application/json',t=>{let o;try{o=JSON.parse(t)}catch{}
+ if(o?.app==='deskino'&&o.desk)return showGift(cleanDesk(o.desk),true,'home');
+ const n=o?.app==='deskino'&&o.all&&cleanAll(o.all);if(!n||!n.desks.length)return toast('این فایل، فایل دسکینو نیست.');
+ const put=()=>{S=n;view=null;save();draw()};
+ if(!S.desks.length){put();return toast('میزهایتان برگشت.')}
+ sheet('باز کردن فایل پشتیبان',`<div class="bd"><p>در این فایل ${fa(n.desks.length)} میز هست: ${n.desks.map(d=>esc(d.n)).join('، ')}.</p><div class="acts"><button type="button" class="btn" id="r1">کنار میزهای فعلی بگذار</button><button type="button" class="btn o" id="r2">جایگزین همه کن</button></div></div>`);
+ $('#r1').onclick=()=>{dlg.close();undoable('میزها اضافه شد.',()=>{S.cur=S.desks.length;S.desks.push(...n.desks);const has=new Set(S.ev.map(e=>e.d+e.t));S.ev.push(...n.ev.filter(e=>!has.has(e.d+e.t)));view=null})};
+ $('#r2').onclick=()=>{dlg.close();undoable('میزها جایگزین شد.',()=>{S=n;view=null})}});
+const marks=()=>{sheet('آوردن بوکمارک‌ها',`<div class="bd"><p>اول از مرورگرتان یک فایل بگیرید:</p><ol><li>در کروم یا اج روی رایانه، Ctrl+Shift+O را بزنید. در فایرفاکس هم همین کلید، پنجرهٔ بوکمارک‌ها را باز می‌کند.</li><li>از منوی همان صفحه، Export bookmarks را بزنید (در فایرفاکس: Export Bookmarks to HTML).</li><li>فایل را این‌جا باز کنید.</li></ol><button type="button" class="btn" id="mf">${ic('file')}باز کردن فایل</button><p>فایل جایی فرستاده نمی‌شود و همین‌جا خوانده می‌شود.</p></div>`);$('#mf').onclick=()=>readFile('.html,.htm,text/html',pickFolders)};
+function pickFolders(t){
+ const doc=new DOMParser().parseFromString(t,'text/html'),map=new Map();
+ for(const a of doc.querySelectorAll('a[href]')){const u=url(/^https?:/i.test(a.getAttribute('href'))?a.getAttribute('href'):'');if(!u)continue;
+  const dl=a.closest('dl'),h=dl?.previousElementSibling?.matches?.('h3')?dl.previousElementSibling:dl?.parentElement?.querySelector(':scope>h3'),key=h||doc;
+  if(!map.has(key))map.set(key,{n:(h?.textContent.trim()||'بوکمارک‌ها').slice(0,60),l:[]});map.get(key).l.push({u,t:a.textContent.trim().slice(0,120)})}
+ const all=[...map.values()].slice(0,300);if(!all.length)return toast('در این فایل بوکمارکی پیدا نشد.');
+ sheet('کدام پوشه‌ها بیایند؟',`<form class="bd" id="pf"><p>هر پوشه یک کشو می‌شود.</p>${all.map((f,i)=>`<label class="ck2"><input type="checkbox" name="f" value="${i}" ${all.length<5?'checked':''}>${esc(f.n)}<small>${fa(f.l.length)} لینک</small></label>`).join('')}<div class="acts" style="position:sticky;bottom:0"><button class="btn">بیاور روی میز</button></div></form>`);
+ $('#pf').onsubmit=e=>{e.preventDefault();const ids=new FormData(e.target).getAll('f');if(!ids.length)return toast('دست‌کم یک پوشه را انتخاب کنید.');dlg.close();
+  undoable('بوکمارک‌ها در کشوها نشستند.',()=>{const d=D();for(const i of ids){const f=all[i],w=d.w.find(w=>w.n===f.n),has=new Set(w?.l.map(l=>l.u));if(w)w.l.push(...f.l.filter(l=>!has.has(l.u)));else d.w.push(f)}S=cleanAll(S)})};
+}
+const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);toast('کپی شد.')}catch{if(el?.select){el.focus();el.select()}else getSelection().selectAllChildren(el);toast('خودکار کپی نشد. متن انتخاب شده است؛ آن را دستی کپی کنید.')}};
+
+/* ---------- what each button does ---------- */
+const renameDrawer=i=>{const d=D(),w=d.w[i];ask('ویرایش کشو',field('n','نام کشو',w.n,'maxlength="60" autocomplete="off"'),'ذخیره',v=>{if(!v.n.trim())return 'برای کشو نامی بنویسید.';w.n=v.n.trim();save();draw()},{back:()=>drawer(d.w.indexOf(w)),delLabel:'پاک کردن کشو',del:()=>undoable(`«${w.n}» پاک شد.`,()=>d.w.splice(i,1))})};
+const DO={
+ desk:b=>{S.cur=+b.dataset.i;view=null;save();if(dlg.open)dlg.close();draw()},
+ desks:deskSheet,new:()=>{view=S.desks.length?lobby:null;if(dlg.open){dlg.back=null;dlg.close()}draw()},home:()=>{view=gift=null;draw()},
+ ready:()=>{view=readyView;draw()},see:b=>showGift(cleanDesk(READY[b.dataset.v]),false,'ready'),
+ blank:()=>putDesk({n:S.desks.length?'میز '+fa(S.desks.length+1):'میز من',w:[{n:'کشوی لینک‌ها',l:[]}]}),take:()=>gift&&putDesk(gift),
+ tick:b=>{const k=D().k[b.parentNode.dataset.i];k.d=!k.d;save();const i=b.parentNode.dataset.i;draw();$(`#tasks [data-i="${i}"] .ck`)?.focus({preventScroll:true})},
+ task:b=>{const d=D(),i=+b.parentNode.dataset.i;ask('ویرایش کار',field('t','کار',d.k[i].t,'maxlength="200" autocomplete="off"'),'ذخیره',v=>{if(!v.t.trim())return 'متن کار خالی است.';d.k[i].t=v.t.trim();save();draw()},{del:()=>undoable('کار پاک شد.',()=>d.k.splice(i,1))})},
+ sweep:()=>undoable('انجام‌شده‌ها برداشته شد.',()=>{D().k=D().k.filter(k=>!k.d)}),
+ mon:b=>{month=b.dataset.v>0?start(add(month,32)):start(add(month,-3));const f=b.dataset.v;for(const h of $$('.obj.cal,#calbox'))h.innerHTML=calHTML();$(`${dlg.open?'#calbox':'.obj.cal'} [data-do=mon][data-v="${f}"]`)?.focus();if(!dlg.open)place()},
+ day:b=>dayForm(b.dataset.v),delev:b=>{const s=dlg.day,k=dlg.back;undoable('قرار پاک شد.',()=>S.ev.splice(+b.dataset.v,1));dayForm(s);dlg.back=k},cal:calSheet,
+ tools:toolSheet,pick:b=>{const d=D(),id=b.dataset.v,on=!d.l.includes(id);d.l=on?[...d.l,id]:d.l.filter(x=>x!==id);b.setAttribute('aria-pressed',on);save();draw()},
+ drawer:b=>drawer(+b.dataset.i),newdw:()=>ask('کشوی تازه',field('n','نام کشو','','maxlength="60" autocomplete="off" placeholder="نمونه: کشوی دانشگاه"'),'بساز',v=>{if(!v.n.trim())return 'برای کشو نامی بنویسید.';D().w.push({n:v.n.trim(),l:[]});save();draw();$('#front').scrollLeft=-1e5;dlg.back=()=>drawer(D().w.length-1)}),
+ editdw:()=>renameDrawer(dlg.dw),addlink:()=>linkForm(dlg.dw),editlink:b=>linkForm(dlg.dw,+b.dataset.v),
+ more,share,marks,starthelp:startHelp,restore,
+ rename:()=>{const d=D(),i=S.cur;ask('نام میز',field('n','نام',d.n,'maxlength="60" autocomplete="off"'),'ذخیره',v=>{if(!v.n.trim())return 'برای میز نامی بنویسید.';d.n=v.n.trim();save();draw()},{delLabel:'پاک کردن این میز',del:()=>undoable(`«${d.n}» پاک شد.`,()=>{S.desks.splice(i,1);S.cur=Math.max(0,i-1)})})},
+ backup:()=>{const p=stamp();download(`deskino-${p.year}-${p.month}-${p.day}.json`,{app:'deskino',all:S});toast('فایل پشتیبان ساخته شد.')},
+ deskfile:()=>{const d=outgoing();download(`${d.n.replace(/[\\/:*?"<>|]/g,' ')}.json`,{app:'deskino',desk:d});toast('فایل میز ساخته شد. گیرنده آن را از «باز کردن فایل پشتیبان یا فایل میز» باز می‌کند.')},
+ copylink:()=>copy($('#slink').value,$('#slink')),copyaddr:()=>copy(BASE,$('#addr')),peek:()=>showGift(outgoing(),true,'home'),
+ tidy:()=>{dlg.close();undoable('میز به چیدمان اول برگشت.',()=>{S.pos={}})},
+ find:()=>{sheet('جست‌وجو',`<div class="bd" style="min-height:min(460px,70dvh)">${searchHTML()}</div>`);$('.res',dlg).style.cssText='position:static;margin-top:10px;max-height:none;box-shadow:none';$('#q',dlg).focus()}
+};
+let mute=false;
+addEventListener('click',e=>{
+ if(mute){mute=false;e.preventDefault();e.stopPropagation();return}
+ if(e.target===dlg||e.target.closest('[data-close]'))return shut();
+ const b=e.target.closest('[data-do]');if(b)DO[b.dataset.do](b);
+ if(!e.target.closest('.srch')&&!dlg.open&&$('#res'))$('#res').hidden=true;
+},true);
+dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
+dlg.addEventListener('close',()=>{dlg.kind=dlg.day=null;dlg.back=null;if(dlg.contains(TOAST))document.body.append(TOAST);dlg.innerHTML=''});
+addEventListener('submit',e=>{
+ if(e.target.id==='addt'){e.preventDefault();const i=$('#newt'),t=i.value.trim();if(!t)return;D().k.push({t,d:false});i.value='';save();draw();$('#newt').focus();const l=$('.pg .lined');l.scrollTop=l.scrollHeight}
+ if(e.target.id==='srch'){e.preventDefault();$('#res a')?.click()}
+});
+addEventListener('input',e=>{if(e.target.id==='note'){D().m=e.target.value;save()}if(e.target.id==='q')results(e.target.value)});
+addEventListener('focusin',e=>{if(e.target.id==='q')results(e.target.value)});
+addEventListener('keydown',e=>{
+ if(e.target.id==='q'&&e.key==='Escape'&&!dlg.open){$('#res').hidden=true;return}
+ const o=e.target.dataset?.obj,mv={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(!mv)return;
+ if(o){e.preventDefault();moveObj(e.target,e.target.offsetLeft+mv[0],e.target.offsetTop+mv[1]);save();return}
+ const it=e.altKey&&e.target.closest('[data-sort] [data-i]');if(!it)return;e.preventDefault();
+ const box=it.closest('[data-sort]'),k=box.dataset.sort,i=+it.dataset.i,ids=$$('[data-i]',box).map(x=>+x.dataset.i),to=ids[ids.indexOf(i)+(e.key==='ArrowDown'||e.key==='ArrowLeft'?1:-1)];
+ if(to==null)return;reorder(k,i,to);$(`[data-sort="${k}"] [data-i="${to}"]`)?.focus();
+});
+
+/* ---------- arranging by dragging ---------- */
+function reorder(k,from,to){
+ const cur=S.desks[S.cur],l=k==='desks'?S.desks:k.split('.').reduce((o,p)=>o[p],D());l.splice(to,0,l.splice(from,1)[0]);
+ if(k==='desks')S.cur=S.desks.indexOf(cur);save();draw();if(k.startsWith('w.'))drawer(+k.split('.')[1]);
+}
+let g=null;
+const lift=()=>{g.on=true;g.el.classList.add(g.free?'mv':'lift');document.documentElement.classList.add('dragging');navigator.vibrate?.(12)};
+addEventListener('pointerdown',e=>{
+ mute=false;if(e.button||!e.isPrimary)return;
+ const free=e.target.closest('.obj'),it=!free&&e.target.closest('[data-sort] [data-i]');if(!free&&!it)return;
+ const el=free||it;g={el,free,id:e.pointerId,x:e.clientX,y:e.clientY,ox:el.offsetLeft,oy:el.offsetTop,box:el.closest('[data-sort]'),touch:e.pointerType!=='mouse'};
+ if(g.touch&&!free){const me=g;g.t=setTimeout(()=>g===me&&lift(),350)}
+});
+addEventListener('pointermove',e=>{
+ if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+ if(!g.on){if(Math.hypot(dx,dy)<7)return;if(g.touch&&!g.free){clearTimeout(g.t);g=null;return}lift()}
+ if(g.free){moveObj(g.el,g.ox+dx,g.oy+dy);return}
+ const over=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest?.('[data-i]')).find(x=>x&&x!==g.el&&x.closest('[data-sort]')===g.box);
+ if(!over){g.last=null;return}if(over===g.last)return;g.last=over;
+ g.el.compareDocumentPosition(over)&4?over.after(g.el):over.before(g.el);
+});
+const drop=ok=>{
+ if(!g)return;const m=g;g=null;clearTimeout(m.t);if(!m.on)return;
+ m.el.classList.remove('lift','mv');document.documentElement.classList.remove('dragging');
+ if(ok){mute=true;setTimeout(()=>mute=false,60)}
+ if(m.free){save();return}
+ const ids=$$('[data-i]',m.box).map(x=>+x.dataset.i),from=+m.el.dataset.i,at=ids.indexOf(from),rest=ids.filter(x=>x!==from).sort((a,b)=>a-b);
+ // Tools missing from the hub's list are not drawn but keep their place, so land next to a drawn neighbour.
+ const all=[...ids].sort((a,b)=>a-b),to=all[at];
+ if(ok&&rest.length&&to!==from)reorder(m.box.dataset.sort,from,to);else draw();
+};
+addEventListener('pointerup',()=>drop(true));addEventListener('pointercancel',()=>drop(false));
+addEventListener('touchmove',e=>{if(g?.on)e.preventDefault()},{passive:false});
+addEventListener('contextmenu',e=>{if(g?.touch)e.preventDefault()});
+addEventListener('dragstart',e=>{if(e.target.closest?.('[data-sort],.obj'))e.preventDefault()});
+
+/* ---------- start ---------- */
+for(const m of [mqWide,mqPhone])m.addEventListener('change',draw);
+new ResizeObserver(()=>{if($('.obj'))place()}).observe($('#surf'));
+addEventListener('storage',e=>{if(e.key===KEY){S=load();if(dlg.open){dlg.back=null;dlg.close()}draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&drawnOn!==today()){month=start(utc(today()));draw()}});
+addEventListener('hashchange',incoming);
+try{const c=JSON.parse(localStorage.getItem('deskino-tools'));if(c)setCat(c)}catch{}
+draw();incoming();
+const got=c=>{setCat(c);try{localStorage.setItem('deskino-tools',JSON.stringify({categories:c.categories,products:c.products}))}catch{}if(!g?.on)draw()};
+if(window.DESKINO_CATALOG)got(window.DESKINO_CATALOG);else fetch('../products.json').then(r=>r.json()).then(got).catch(()=>{});
+document.fonts?.ready.then(()=>{if($('.obj'))place()});
+}
+</script>
+<script src="../bar.js" data-pad="none"></script>
+</body>
+</html>

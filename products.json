@@ -361,6 +361,20 @@
    "group": "درس و کلاس"
   },
   {
+   "id": "deskino",
+   "title": "دسکینو",
+   "desc": "میز کار شخصی: کارهای امروز، یادداشت، تقویم و لینک‌های هر روز.",
+   "cat": "teaching",
+   "url": "deskino/",
+   "repo": "deskino/",
+   "kind": "web",
+   "guess": false,
+   "hidden": false,
+   "added": "2026-12-24",
+   "icon": "desk",
+   "group": "درس و کلاس"
+  },
+  {
    "id": "board",
    "title": "تخته‌سیاه",
    "desc": "تختهٔ گچی دیجیتال برای کلاس و جلسه، با خروجی PDF.",
