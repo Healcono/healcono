@@ -139,7 +139,7 @@ const door = (attrs, icon, t, d) => `<button class="door" ${attrs}><span class="
 function home() {
  const ni = nextStage(), i = Math.max(0, ni), passed = STAGES.filter(s => S.stars[s.id] > 0).length, nd = due().length;
  return `<main class="lobby"><div class="wrap">
-  <h1>هر روز ده دقیقه، تا جلسهٔ دفاع</h1>
+  <h1>هر روز ده دقیقه، تا تسلط</h1>
   <p class="sub">ساخت پرسشنامه را مرحله به مرحله تمرین کنید.</p>
   <button class="go-on" data-act="lesson" data-v="${STAGES[i].id}"><span class="t"><b>${ni < 0 ? 'تمرین آزاد' : S.xp ? 'ادامهٔ مسیر' : 'شروع مسیر'}</b><span class="dd">مرحلهٔ ${fa(i + 1)}: ${esc(STAGES[i].n)}</span>
    <span class="dots" role="img" aria-label="${fa(passed)} مرحله از ${fa(STAGES.length)} گذرانده شده">${STAGES.map(s => `<i class="${S.stars[s.id] > 0 ? 'on' : ''}"></i>`).join('')}</span></span><span class="pl">${ic('play')}</span></button>
