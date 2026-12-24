@@ -1,5 +1,6 @@
 // The shared bottom bar of the Healcono hub and its built-in tools.
-// Use: <script src="../bar.js" defer></script> before </body>; add data-theme="dark" on dark pages.
+// Use: <script src="../bar.js" defer></script> before </body>; add data-theme="dark" on dark pages
+// and data-pad="none" on pages that lay themselves out around var(--hc-bar).
 // A page can set two optional functions:
 //   window.hcBarHidden = () => true   while the tool needs the whole screen (then call window.hcBar.refresh())
 //   window.hcLeaving   = () => 'text' to ask before leaving when work would be lost
@@ -17,7 +18,7 @@ const css=document.createElement('style');
 css.textContent=`
 :root{--hc-safe:env(safe-area-inset-bottom,0px);--hc-bar:calc(64px + var(--hc-safe))}
 :root.hc-bar-off{--hc-bar:0px}
-body{padding-bottom:var(--hc-bar)}
+${me.dataset.pad==='none'?'':'body{padding-bottom:var(--hc-bar)!important}'}
 .hc-bar{position:fixed;inset:auto 0 0;z-index:60;display:flex;justify-content:center;direction:rtl;height:var(--hc-bar);padding-bottom:var(--hc-safe);box-sizing:border-box;background:#fff;border-top:1px solid #d9dbd6;font-family:Vazirmatn,Tahoma,sans-serif}
 .hc-bar a{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;line-height:1.5;color:#626762;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .hc-bar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -31,7 +32,7 @@ body{padding-bottom:var(--hc-bar)}
 .hc-ask div{display:flex;gap:10px}
 .hc-ask button{flex:1;min-height:46px;border-radius:12px;border:1px solid #d9dbd6;background:#fff;color:#4a5d4f;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .hc-ask button:first-child{background:#56675a;border-color:#56675a;color:#fff}
-@media print{.hc-bar,.hc-ask{display:none!important}body{padding-bottom:0}}
+@media print{.hc-bar,.hc-ask{display:none!important}body{padding-bottom:0!important}}
 `;
 document.head.append(css);
 const nav=document.createElement('nav');nav.className='hc-bar'+(me.dataset.theme==='dark'?' dark':'');nav.setAttribute('aria-label','بخش‌های اصلی هلکانو');

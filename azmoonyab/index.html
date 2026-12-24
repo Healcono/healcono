@@ -1064,6 +1064,7 @@ const KEY='azmoonyab-v1';
 let S={A:{},chk:{},pick:0,open:null,rp:{title:'',who:'',y:'',x:''},tab:'wiz'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.A)S=Object.assign(S,s)}catch(e){}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
+addEventListener('pagehide',()=>{if(saveT)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}});
 const qText=(q,A)=>typeof q.t==='function'?q.t(A):q.t;
 const qWhy=(q,A)=>typeof q.why==='function'?q.why(A):q.why;
 const famPill=id=>{const f=FAM[T[id].fam];return`<span class="pill ${f[1]}">${f[0]}</span>`};
