@@ -245,6 +245,15 @@ body{min-height:100vh;min-height:100dvh}
 .contact .msg{margin-top:4px;font-size:14px}
 .foot{padding:4px 16px 8px}.credit{margin-bottom:10px;font-size:11px}
 }
+/* The cups (cups.js): one per page, beside its title */
+.door .di{width:84px;height:84px;background:none;border-radius:0}.door .di svg{width:100%;height:100%}
+.door:hover .st{animation:c-steam 2s ease-in-out infinite}
+@keyframes c-steam{50%{transform:translateY(-3px);opacity:.55}}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:16px}.rh .hc-cup{flex:none;width:clamp(76px,9vw,108px);height:auto}
+.empty .hc-cup{width:112px;margin:0 auto 14px}
+#ccup{position:absolute;inset-inline-end:22px;bottom:18px;width:84px}
+@media(max-width:700px){.door .di{width:clamp(48px,10.5vh,84px);height:clamp(48px,10.5vh,84px)}#ccup{width:72px;inset-inline-end:16px;bottom:14px}.contact .msg{padding-inline-end:84px}.empty{padding:28px 0}}
+@media(prefers-reduced-motion:reduce){.door:hover .st{animation:none}}
 /* The café menu: one printed card. Phones turn its four pages with the tabs; wide screens open it as a spread. */
 .at-menu header.hero{display:none}
 .at-menu main.band{padding:clamp(10px,2vh,24px) max(3vw,10px) 20px}
@@ -375,7 +384,7 @@ if(r.classList.contains('show-splash')){
 
 <main class="band"><div class="wrap"><label class="find" id="find" for="q" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="جست‌وجوی ابزار" autocomplete="off" aria-label="جست‌وجوی ابزار"></label><div id="menu" aria-live="polite"></div></div></main>
 <section class="contact" id="contact" hidden><div class="box">
- <h2><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>تماس با ما</h2>
+ <h2>تماس با ما</h2>
  <p class="sub">پیشنهاد ابزار تازه، گزارش مشکل یا هر پیامی دارید، همین‌جا بنویسید. یا مستقیم ایمیل بزنید: <a href="mailto:healcono@gmail.com">healcono@gmail.com</a></p>
  <form id="cform" action="https://formspree.io/f/mzegjaey" method="POST" novalidate>
   <input type="hidden" name="_subject" value="پیام از هاب هلکانو">
@@ -385,7 +394,7 @@ if(r.classList.contains('show-splash')){
    <div><label for="c-email">ایمیل (اختیاری، برای پاسخ)</label><input id="c-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
   </div>
   <label for="c-msg">پیام شما</label><textarea id="c-msg" name="message" required></textarea>
-  <button class="btn" type="submit" id="c-send">ارسال پیام</button>
+  <button class="btn" type="submit" id="c-send">ارسال پیام</button><span id="ccup"></span>
   <div class="msg" id="c-out" role="status" aria-live="polite"></div>
  </form>
 </div></section>
@@ -396,8 +405,10 @@ if(r.classList.contains('show-splash')){
  <a class="soc" href="mailto:healcono@gmail.com" aria-label="ایمیل" title="healcono@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></a>
 </footer>
 <p class="credit">موسیقی کافه: «The Mountain» از <a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay</a>، با <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">مجوز Pixabay</a> (استفادهٔ رایگان)</p>
+<script src="cups.js"></script>
 <script>
 {
+document.getElementById('ccup').innerHTML=hcCup('contact');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ');
 const $=id=>document.getElementById(id);
@@ -425,7 +436,7 @@ const cafeMenu=vis=>`<section class="card-menu"><div class="mhead"><svg viewBox=
 <div class="mtabs" role="tablist" aria-label="صفحه‌های منو">${data.categories.map(c=>`<button type="button" role="tab" data-m="${esc(c.id)}" aria-selected="${c.id===page}">${esc(MT[c.id]||c.title)}</button>`).join('')}</div>
 <div class="mpages">${data.categories.map(c=>{const l=vis.filter(p=>p.cat===c.id&&!p.fromFeed),k=c.groups||[];return `<div class="mpage${c.id===page?' on':''}" data-m="${esc(c.id)}"><h3>${esc(c.title)}</h3>${k.map(g=>[g,l.filter(p=>p.group===g)]).concat([['موارد دیگر',l.filter(p=>!k.includes(p.group))]]).filter(x=>x[1].length).map(([g,x])=>`<h4>${esc(g)}</h4>${x.map(dish).join('')}`).join('')}</div>`}).join('')}</div></section>`;
 const grid=items=>`<div class="grid">${items.map(card).join('')}</div>`;
-const room=(title,desc,body)=>`<section class="room"><h2>${esc(title)}</h2><p class="rd">${esc(desc)}</p>${body}</section>`;
+const room=(title,desc,body,cup)=>`<section class="room"><div class="rh"><div><h2>${esc(title)}</h2>${desc?`<p class="rd">${esc(desc)}</p>`:''}</div>${hcCup(cup)}</div>${body}</section>`;
 const render=()=>{
  const vis=data.products.filter(p=>!p.hidden),words=norm(q).split(/\s+/).filter(Boolean);
  const fav=favs.map(id=>vis.find(p=>p.id===id)).filter(Boolean);
@@ -434,17 +445,17 @@ const render=()=>{
  $('find').hidden=at!=='search';$('contact').hidden=at!=='contact';
  let html;
  if(at==='contact')html='';
- else if(at==='favorites')html=room('محبوب‌های من','فقط در همین مرورگر ذخیره می‌شود',fav.length?`<div style="height:20px"></div>${grid(fav)}`:'<div class="empty">هنوز ابزاری را ستاره نزده‌اید.</div>');
+ else if(at==='favorites')html=room('محبوب‌های من','فقط در همین مرورگر ذخیره می‌شود',fav.length?`<div style="height:20px"></div>${grid(fav)}`:'<div class="empty">هنوز ابزاری را ستاره نزده‌اید.</div>','favorites');
  else if(at==='menu')html=cafeMenu(vis);
- else if(at==='tools')html=`<section class="room"><h2>همهٔ ابزارها</h2>${(fav.length?[{id:'favorites',title:'محبوب‌های من',l:fav}]:[]).concat(data.categories.map(c=>({...c,l:vis.filter(p=>p.cat===c.id&&!p.fromFeed)}))).map(c=>`<h3 class="gt"><a href="#${esc(c.id)}">${esc(c.title)}</a></h3><div class="all">${c.l.map(mini).join('')}</div>`).join('')}</section>`;
+ else if(at==='tools')html=`${room('همهٔ ابزارها','',(fav.length?[{id:'favorites',title:'محبوب‌های من',l:fav}]:[]).concat(data.categories.map(c=>({...c,l:vis.filter(p=>p.cat===c.id&&!p.fromFeed)}))).map(c=>`<h3 class="gt"><a href="#${esc(c.id)}">${esc(c.title)}</a></h3><div class="all">${c.l.map(mini).join('')}</div>`).join(''),'tools')}`;
  else if(at==='search'){
   const found=vis.filter(p=>words.every(w=>norm(p.title+' '+p.desc+' '+p.id).includes(w)));
-  html=!words.length?'<div class="empty">نام ابزار یا کارتان را بنویسید؛ مثلاً «پرسشنامه» یا «تخته».</div>':found.length?grid(found):'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>';
+  html=!words.length?`<div class="empty">${hcCup('search')}نام ابزار یا کارتان را بنویسید؛ مثلاً «پرسشنامه» یا «تخته».</div>`:found.length?grid(found):`<div class="empty">${hcCup('empty')}چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>`;
  }else if(c){
   const items=vis.filter(p=>p.cat===c.id&&!p.fromFeed),known=c.groups||[];
   const rest=items.filter(p=>!known.includes(p.group));
-  html=room(c.title,c.desc,known.map(g=>[g,items.filter(p=>p.group===g)]).concat([['ابزارهای دیگر',rest]]).filter(([,l])=>l.length).map(([g,l])=>`<h3 class="gt">${esc(g)}</h3>${grid(l)}`).join(''));
- }else html=`<div class="lobby"><h2>برای چه کاری آمده‌اید؟</h2><nav class="doors" aria-label="بخش‌ها">${data.categories.map(c=>`<a class="door" href="#${esc(c.id)}"><span class="di">${svg(c.icon)}</span><span><b>${esc(c.title)}</b><span class="dd">${esc(c.desc)}</span></span></a>`).join('')}</nav></div>`;
+  html=room(c.title,c.desc,known.map(g=>[g,items.filter(p=>p.group===g)]).concat([['ابزارهای دیگر',rest]]).filter(([,l])=>l.length).map(([g,l])=>`<h3 class="gt">${esc(g)}</h3>${grid(l)}`).join(''),c.id);
+ }else html=`<div class="lobby"><h2>برای چه کاری آمده‌اید؟</h2><nav class="doors" aria-label="بخش‌ها">${data.categories.map(c=>`<a class="door" href="#${esc(c.id)}"><span class="di">${hcCup(c.id)}</span><span><b>${esc(c.title)}</b><span class="dd">${esc(c.desc)}</span></span></a>`).join('')}</nav></div>`;
  $('menu').innerHTML=html;
 };
 addEventListener('hashchange',()=>{q='';$('q').value='';render();animate();scrollTo(0,0);if(place()==='search')$('q').focus()});
