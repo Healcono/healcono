@@ -254,41 +254,6 @@ body{min-height:100vh;min-height:100dvh}
 #ccup{position:absolute;inset-inline-end:22px;bottom:18px;width:84px}
 @media(max-width:700px){.door .di{width:clamp(48px,10.5vh,84px);height:clamp(48px,10.5vh,84px)}#ccup{width:72px;inset-inline-end:16px;bottom:14px}.contact .msg{padding-inline-end:84px}.empty{padding:28px 0}}
 @media(prefers-reduced-motion:reduce){.door:hover .st{animation:none}}
-/* The café menu: one printed card. Phones turn its four pages with the tabs; wide screens open it as a spread. */
-.at-menu header.hero{display:none}
-.at-menu main.band{padding:clamp(10px,2vh,24px) max(3vw,10px) 20px}
-.at-menu .foot,.at-menu .credit{display:none}
-.card-menu{position:relative;max-width:560px;margin:0 auto;background:#fdfdfb;border:1px solid var(--line);border-radius:6px;padding:clamp(24px,3vw,40px) clamp(25px,3vw,44px);box-shadow:0 24px 50px -34px #30342f99}
-.card-menu::before{content:"";position:absolute;inset:8px;border:1px solid #a9b5a8;outline:1px solid #a9b5a8;outline-offset:-4px;border-radius:2px;pointer-events:none}
-.mhead{text-align:center;color:var(--brown)}
-.mhead svg{display:block;width:44px;height:40px;margin:0 auto}
-.mhead h2{margin:0;font-size:clamp(30px,4vw,42px);font-weight:300;line-height:1.35}
-.mhead p{margin:0;color:var(--soft);font-size:14px}
-.mtabs{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 4px;border-block:1px solid var(--line)}
-.mtabs button{position:relative;border:0;background:none;padding:6px 2px;min-height:48px;font-size:13px;line-height:1.5;color:var(--soft);cursor:pointer}
-.mtabs button[aria-selected=true]{color:var(--brown);font-weight:700}
-.mtabs button[aria-selected=true]::after{content:"";position:absolute;inset:auto 18% -1px;height:2px;background:var(--brown)}
-.mtabs button:focus-visible,.dish:focus-visible{outline:3px solid var(--car);outline-offset:2px;border-radius:6px}
-.mpage{display:none}.mpage.on{display:block}
-.mpage>h3{display:none}
-.mpage h4{margin:20px 0 4px;text-align:center;font-size:15px;font-weight:600;color:var(--car)}
-.dish{display:block;padding:7px 0;text-decoration:none}
-.dish .ln{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;line-height:1.6}
-.dish .ln i{flex:1;min-width:16px;border-bottom:2px dotted #b9c0b8;transform:translateY(4px)}
-.dish .ln svg{flex:none;width:21px;height:21px;color:var(--brown)}
-.dish small{display:block;text-wrap:pretty;font-size:13px;line-height:1.7;color:var(--soft)}
-.dish:hover .ln{color:var(--brown)}.dish:hover .ln i{border-color:var(--brown)}
-@media(min-width:900px){
-.card-menu{max-width:1120px;padding:36px 48px 40px}
-.mtabs{display:none}
-.mpages{columns:2;column-gap:88px;column-rule:1px solid var(--line);margin-top:20px}
-.mpage,.mpage.on{display:block}.mpage+.mpage{margin-top:34px}.mpage[data-m=teaching]{break-before:column;margin-top:0}
-.mpage>h3{display:block;margin:0;text-align:center;font-size:23px;line-height:1.5;color:var(--brown)}
-.mpage h4{margin-top:12px;break-after:avoid}.dish{break-inside:avoid}
-}
-.opening .card-menu{animation:m-open .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:100% 50%}
-@keyframes m-open{from{opacity:0;transform:perspective(1400px) rotateY(48deg)}to{opacity:1;transform:perspective(1400px)}}
-@media(prefers-reduced-motion:reduce){.opening .card-menu{animation:none}}
 </style>
 <script>
 // Decided before first paint, so the lobby never flashes under the splash. Skipped on links to a room.
@@ -406,6 +371,7 @@ if(r.classList.contains('show-splash')){
 </footer>
 <p class="credit">موسیقی کافه: «The Mountain» از <a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay</a>، با <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">مجوز Pixabay</a> (استفادهٔ رایگان)</p>
 <script src="cups.js"></script>
+<script src="menu.js"></script>
 <script>
 {
 document.getElementById('ccup').innerHTML=hcCup('contact');
@@ -424,17 +390,10 @@ const card=(p,i)=>{
  const href=ext?(p.download||p.repo):hasPage?p.url:p.repo,lab=ext?'دریافت و نصب':'باز کردن';
  const dl=ext&&p.download&&!/^https?:/.test(p.download);
  return `<div class="cell"><a style="--i:${i}" class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${icon(p)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a><button class="fav" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}" title="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}">${svg('star')}</button></div>`};
-const animate=()=>{const m=$('menu');m.classList.toggle('opening',place()==='menu');setTimeout(()=>m.classList.remove('opening'),750);m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')};
+const animate=()=>{const m=$('menu');m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')};
 // The address after # picks the page: nothing = lobby, a category id = its room, plus tools, menu, search, favorites and contact.
 const place=()=>location.hash.slice(1);
 const mini=p=>{const ext=p.kind==='ext',dl=ext&&p.download&&!/^https?:/.test(p.download),out=!dl&&/^https?:/.test(ext?(p.download||p.repo):p.url);return `<a class="mini" href="${esc(ext?(p.download||p.repo):p.url)}" ${dl?`download="${esc(p.id)}.zip"`:out?'target="_blank" rel="noopener"':''}><span class="ico">${icon(p)}</span><span>${esc(p.title)}</span></a>`};
-// One line of the café menu: name, dotted leader, icon, and what it is underneath.
-const dish=p=>{const ext=p.kind==='ext',dl=ext&&p.download&&!/^https?:/.test(p.download),u=ext?(p.download||p.repo):p.url;return `<a class="dish" href="${esc(u)}" ${dl?`download="${esc(p.id)}.zip"`:/^https?:/.test(u)?'target="_blank" rel="noopener"':''}><span class="ln">${esc(p.title)}<i></i>${svg(p.icon||(ext?'puzzle':'globe'))}</span><small>${esc(p.desc)}</small></a>`};
-const MT={health:'سلامت',research:'پژوهش',teaching:'کلاس و جلسه',extensions:'افزونه‌ها'};
-let page='health';
-const cafeMenu=vis=>`<section class="card-menu"><div class="mhead"><svg viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h21v7a9 9 0 0 1-9 9h-3a9 9 0 0 1-9-9zM31 19h2.500a4 4 0 0 1 0 8H30M7 37h27M16 12c-2-2.500 2-4 0-7M21 12c-2-2.500 2-4 0-7M26 12c-2-2.500 2-4 0-7"/></svg><h2>منو</h2><p>کافه هلکانو</p></div>
-<div class="mtabs" role="tablist" aria-label="صفحه‌های منو">${data.categories.map(c=>`<button type="button" role="tab" data-m="${esc(c.id)}" aria-selected="${c.id===page}">${esc(MT[c.id]||c.title)}</button>`).join('')}</div>
-<div class="mpages">${data.categories.map(c=>{const l=vis.filter(p=>p.cat===c.id&&!p.fromFeed),k=c.groups||[];return `<div class="mpage${c.id===page?' on':''}" data-m="${esc(c.id)}"><h3>${esc(c.title)}</h3>${k.map(g=>[g,l.filter(p=>p.group===g)]).concat([['موارد دیگر',l.filter(p=>!k.includes(p.group))]]).filter(x=>x[1].length).map(([g,x])=>`<h4>${esc(g)}</h4>${x.map(dish).join('')}`).join('')}</div>`}).join('')}</div></section>`;
 const grid=items=>`<div class="grid">${items.map(card).join('')}</div>`;
 const room=(title,desc,body,cup)=>`<section class="room"><div class="rh"><div><h2>${esc(title)}</h2>${desc?`<p class="rd">${esc(desc)}</p>`:''}</div>${hcCup(cup)}</div>${body}</section>`;
 const render=()=>{
@@ -446,7 +405,7 @@ const render=()=>{
  let html;
  if(at==='contact')html='';
  else if(at==='favorites')html=room('محبوب‌های من','فقط در همین مرورگر ذخیره می‌شود',fav.length?`<div style="height:20px"></div>${grid(fav)}`:'<div class="empty">هنوز ابزاری را ستاره نزده‌اید.</div>','favorites');
- else if(at==='menu')html=cafeMenu(vis);
+ else if(at==='menu'){window.hcBook($('menu'),{categories:data.categories,products:vis.filter(p=>!p.fromFeed),icon:svg});return}
  else if(at==='tools')html=`${room('همهٔ ابزارها','',(fav.length?[{id:'favorites',title:'محبوب‌های من',l:fav}]:[]).concat(data.categories.map(c=>({...c,l:vis.filter(p=>p.cat===c.id&&!p.fromFeed)}))).map(c=>`<h3 class="gt"><a href="#${esc(c.id)}">${esc(c.title)}</a></h3><div class="all">${c.l.map(mini).join('')}</div>`).join(''),'tools')}`;
  else if(at==='search'){
   const found=vis.filter(p=>words.every(w=>norm(p.title+' '+p.desc+' '+p.id).includes(w)));
@@ -459,7 +418,6 @@ const render=()=>{
  $('menu').innerHTML=html;
 };
 addEventListener('hashchange',()=>{q='';$('q').value='';render();animate();scrollTo(0,0);if(place()==='search')$('q').focus()});
-$('menu').addEventListener('click',e=>{const t=e.target.closest('.mtabs button');if(!t)return;page=t.dataset.m;for(const x of $('menu').querySelectorAll('.mtabs button'))x.setAttribute('aria-selected',x===t);for(const x of $('menu').querySelectorAll('.mpage'))x.classList.toggle('on',x.dataset.m===page)});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;e.preventDefault();const id=b.dataset.id,y=b.getBoundingClientRect().top;
  favs=favs.includes(id)?favs.filter(x=>x!==id):[id,...favs];saveFavs();render();
  const nb=[...$('menu').querySelectorAll('.fav')].find(x=>x.dataset.id===id)||$('menu').querySelector(`.fav[data-id="${CSS.escape(id)}"]`);
