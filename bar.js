@@ -11,7 +11,7 @@ const hub=new URL('.',me.src),inHub=location.pathname.replace(/index\.html$/,'')
 const items=[
  ['','خانه','M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6'],
  ['tools','ابزارها','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
- ['search','جست‌وجو','M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM20 20l-4-4'],
+ ['menu','منو','M12 6.500C10 5 7 4.500 3.500 4.500v14C7 18.500 10 19 12 20.500c2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14M6.500 9l2.500.5M6.500 13l2.500.5M17.500 9l-2.500.5M17.500 13l-2.500.5'],
  ['contact','تماس با ما','M3 6h18v12H3zM3 7l9 6 9-6'],
 ];
 const css=document.createElement('style');
