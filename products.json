@@ -533,7 +533,8 @@
   },
   {
    "id": "sanjeh-extension",
-   "title": "سنجه",
+   "title": "سیب سبز",
+   "aka": "سنجه",
    "desc": "با یک کلیک ببینید یک صفحهٔ سلامت چقدر قابل اعتماد است.",
    "cat": "extensions",
    "url": "https://github.com/Healcono/sanjeh-extension",

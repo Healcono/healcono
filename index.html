@@ -411,7 +411,7 @@ const render=()=>{
  else if(at==='menu'){window.hcBook($('menu'),{categories:data.categories,products:vis.filter(p=>!p.fromFeed),icon:svg});return}
  else if(at==='tools')html=`${room('همهٔ ابزارها','',(fav.length?[{id:'favorites',title:'محبوب‌های من',l:fav}]:[]).concat(data.categories.map(c=>({...c,l:vis.filter(p=>p.cat===c.id&&!p.fromFeed)}))).map(c=>`<h3 class="gt"><a href="#${esc(c.id)}">${esc(c.title)}</a></h3><div class="all">${c.l.map(mini).join('')}</div>`).join(''),'tools')}`;
  else if(at==='search'){
-  const found=vis.filter(p=>words.every(w=>norm(p.title+' '+p.desc+' '+p.id).includes(w)));
+  const found=vis.filter(p=>words.every(w=>norm(p.title+' '+p.desc+' '+p.id+' '+(p.aka||'')).includes(w)));
   html=!words.length?`<div class="empty">${hcCup('search')}نام ابزار یا کارتان را بنویسید؛ مثلاً «پرسشنامه» یا «تخته».</div>`:found.length?grid(found):`<div class="empty">${hcCup('empty')}چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>`;
  }else if(c){
   const items=vis.filter(p=>p.cat===c.id&&!p.fromFeed),known=c.groups||[];

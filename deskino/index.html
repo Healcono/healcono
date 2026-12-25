@@ -297,7 +297,7 @@ function results(q){
  const r=$('#res');q=q.trim();if(!r)return;if(!q){r.hidden=true;return}
  const f=fold(q),hit=[],u=looksUrl(q),row=(u,i,t,s='')=>`<a href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}<span>${esc(t)}</span>${s?`<small>${esc(s)}</small>`:''}</a>`;
  for(const d of S.desks)for(const w of d.w)for(const l of w.l)if(fold(l.t+host(l.u)).includes(f))hit.push(row(l.u,'link',l.t||host(l.u),w.n));
- for(const p of CAT.products)if(fold(p.title+(p.desc||'')).includes(f))hit.push(row(p.url,p.icon,p.title,'ابزار هلکانو'));
+ for(const p of CAT.products)if(fold(p.title+(p.desc||'')+(p.aka||'')).includes(f))hit.push(row(p.url,p.icon,p.title,'ابزار هلکانو'));
  r.innerHTML=(u?row(u,'globe','باز کردن '+host(u)):'')+WEB.map(([t,b],i)=>row(b+encodeURIComponent(q),'search',i?t:`${t}: ${q}`)).join('')+(hit.length?'<hr>'+hit.slice(0,8).join(''):'');r.hidden=false;
 }
 
