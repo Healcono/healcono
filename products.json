@@ -309,7 +309,7 @@
    "title": "آزمایشگاه ارزیابی شواهد",
    "desc": "تمرین ارزیابی منابع و شواهد پژوهشی به فارسی.",
    "cat": "research",
-   "url": "https://healcono.github.io/Reference-Check-Learning/",
+   "url": "https://reference-check-learning.vercel.app/",
    "repo": "https://github.com/Healcono/Reference-Check-Learning",
    "kind": "web",
    "guess": false,
