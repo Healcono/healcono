@@ -221,7 +221,7 @@
   },
   {
    "id": "resid",
-   "title": "رسید",
+   "title": "چک‌لیست",
    "desc": "چک‌لیست‌های CONSORT، STROBE و PRISMA به فارسی.",
    "cat": "research",
    "url": "resid/",
@@ -250,7 +250,7 @@
   },
   {
    "id": "measuretools",
-   "title": "سازندهٔ پرسشنامه COSMIN",
+   "title": "روان‌سنجی ابزار",
    "desc": "ساخت گام‌به‌گام پرسشنامه طبق راهنمای COSMIN.",
    "cat": "research",
    "url": "https://measuretools.vercel.app/",
@@ -264,7 +264,7 @@
   },
   {
    "id": "abzarsaz",
-   "title": "ابزارساز: تمرین ساخت پرسشنامه",
+   "title": "ابزارساز",
    "desc": "بازی تمرینی ساخت و روان‌سنجی پرسشنامه در ۱۲ مرحله.",
    "cat": "research",
    "url": "abzarsaz/",
@@ -306,7 +306,7 @@
   },
   {
    "id": "reference-check-learning",
-   "title": "آزمایشگاه ارزیابی شواهد",
+   "title": "ارزیابی منابع",
    "desc": "تمرین ارزیابی منابع و شواهد پژوهشی به فارسی.",
    "cat": "research",
    "url": "https://reference-check-learning.vercel.app/",
@@ -320,7 +320,7 @@
   },
   {
    "id": "research-gap",
-   "title": "چالش داوری شکاف پژوهشی",
+   "title": "داوری",
    "desc": "بازی داوری: شکاف پژوهشی را در ۱۲ سناریو تشخیص دهید.",
    "cat": "research",
    "url": "research-gap/",
