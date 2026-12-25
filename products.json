@@ -914,18 +914,6 @@
    "added": "2026-12-11"
   },
   {
-   "id": "ai-compssing",
-   "title": "قطب‌نمای هوش مصنوعی",
-   "desc": "راهنمای پرامپت‌نویسی و استفاده از هوش مصنوعی در پژوهش.",
-   "cat": "research",
-   "url": "https://aicompassingapp.netlify.app/",
-   "repo": "https://github.com/Healcono/Ai-compssing",
-   "kind": "web",
-   "guess": false,
-   "hidden": true,
-   "added": "2026-12-11"
-  },
-  {
    "id": "gamer",
    "title": "بیانیهٔ GAMER",
    "desc": "راهنمای گزارش استفاده از هوش مصنوعی مولد در پژوهش.",
