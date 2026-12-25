@@ -199,7 +199,7 @@ const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]||IC.gl
 // Only plain web addresses are ever stored or opened: a desk can arrive from someone else.
 const url=s=>{s=String(s??'').trim();if(!s)return'';try{const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);return /^https?:$/.test(u.protocol)&&!u.username&&u.hostname.includes('.')&&u.href.length<=2000?u.href:''}catch{return''}};
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
-const fold=s=>String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,'');
+const fold=s=>String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u064b-\u0652\s]+/g,'');
 
 /* ---------- what is kept, on this device only ---------- */
 const KEY='deskino-v1',str=(v,n)=>typeof v==='string'?v.slice(0,n):'',arr=(v,n)=>Array.isArray(v)?v.slice(0,n):[];

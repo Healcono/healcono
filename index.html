@@ -379,7 +379,7 @@ if(r.classList.contains('show-splash')){
 {
 document.getElementById('ccup').innerHTML=hcCup('contact');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ');
+const norm=s=>String(s||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u0652]/g,'').replace(/‌/g,' ');
 const $=id=>document.getElementById(id);
 let data={categories:[],products:[]},q='';
 let favs=[];try{favs=JSON.parse(localStorage.getItem('hc-favs')||'[]')}catch(e){}

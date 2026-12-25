@@ -247,7 +247,7 @@ body.drawing .dtbar{opacity:.12}
   <button data-tool="shape" id="shapeBtn" title="شکل‌ها (S)" aria-label="شکل"><svg class="i" viewBox="0 0 24 24"><path id="shapeIco" d="M4 6h16v12H4z"/></svg></button>
   <button data-tool="text" title="متن (T)" aria-label="متن"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></svg></button>
   <button data-tool="note" title="یادداشت چسبان (N)" aria-label="یادداشت چسبان"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h14v10l-6 6H5zM13 20v-6h6M8.5 9h7M8.5 12.5h3"/></svg></button>
-  <button id="addBtn2" title="افزودن: فیلم و عکس، نتیجهٔ پرسه، ساعت شنی" aria-label="افزودن"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg></button>
+  <button id="addBtn2" title="افزودن: فیلم و عکس، نتیجهٔ پُرسه، ساعت شنی" aria-label="افزودن"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg></button>
   <button data-tool="laser" title="لیزر اشاره‌گر (K)" aria-label="لیزر"><svg class="i" viewBox="0 0 24 24"><path d="M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></button>
   <hr>
   <button id="colorBtn" title="رنگ (کلیدهای ۱ تا ۶)" aria-label="رنگ"><i class="sw" id="swatch"></i></button>
@@ -361,7 +361,7 @@ body.drawing .dtbar{opacity:.12}
       <dt><kbd>L</kbd> <kbd>A</kbd> <kbd>R</kbd> <kbd>O</kbd></dt><dd>خط، فلش، مستطیل، دایره (با Shift صاف و منظم)</dd>
       <dt><kbd>T</kbd></dt><dd>متن: روی متن قبلی بزنید تا ویرایش شود، بکشید تا جابه‌جا شود. هنگام نوشتن، رنگ و اندازه را از نوار ابزار عوض کنید</dd>
       <dt><kbd>N</kbd></dt><dd>یادداشت چسبان؛ از لبهٔ بالایش بکشید و از گوشه بزرگ کنید. با دکمهٔ سنجاق ثابت می‌شود و دیگر جابه‌جا نمی‌شود</dd>
-      <dt>＋</dt><dd>اسلاید PDF پشت تخته، یادداشت از گوشی حاضران با QR، افزودن فیلم و عکس (یا Ctrl+V لینک و عکس روی تخته)، نتیجهٔ زندهٔ پرسه، ساعت شنی، ساعت دیواری و تقویم شمسی، ساعت دیواری و تقویم شمسی</dd>
+      <dt>＋</dt><dd>اسلاید PDF پشت تخته، یادداشت از گوشی حاضران با QR، افزودن فیلم و عکس (یا Ctrl+V لینک و عکس روی تخته)، نتیجهٔ زندهٔ پُرسه، ساعت شنی، ساعت دیواری و تقویم شمسی، ساعت دیواری و تقویم شمسی</dd>
       <dt><kbd>K</kbd></dt><dd>لیزر اشاره‌گر برای نشان دادن، بدون نوشتن</dd>
       <dt><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> / <kbd>D</kbd></dt><dd>کپی، چسباندن و تکثیر چیزهای انتخاب‌شده (Ctrl+A همه را انتخاب می‌کند)</dd>
       <dt><kbd>V</kbd></dt><dd>انتخاب و جابه‌جایی: دور نوشته‌ها کمند بکشید، بعد بکشید و بالا و پایین ببرید. کلیدهای جهت هم جابه‌جا می‌کنند، Delete حذف می‌کند و دوبار زدن روی متن ویرایشش می‌کند</dd>
@@ -588,7 +588,7 @@ function renderNotes(){notesEl.textContent='';for(const n of page().notes)notesE
 const NB=(c,t,p)=>`<button class="${c}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></button>`;
 function noteEl(n){const k=n.k||'note',d=document.createElement('div');d.className='note k-'+k;
   const WG=k==='clock'||k==='cal';
-  const body=k==='search'?SEARCH_HTML:WG?'<canvas class="wcv"></canvas>':k==='media'?'<div class="mbox"></div><input class="cap" dir="auto" maxlength="90" placeholder="عنوان…">':k==='vote'?'<canvas class="vcv"></canvas><i class="vlive" title="زنده از پرسه"></i>':'<textarea dir="auto" placeholder="یادداشت…"></textarea>'+(n.from?`<span class="from">— ${esc(n.from)}</span>`:'');
+  const body=k==='search'?SEARCH_HTML:WG?'<canvas class="wcv"></canvas>':k==='media'?'<div class="mbox"></div><input class="cap" dir="auto" maxlength="90" placeholder="عنوان…">':k==='vote'?'<canvas class="vcv"></canvas><i class="vlive" title="زنده از پُرسه"></i>':'<textarea dir="auto" placeholder="یادداشت…"></textarea>'+(n.from?`<span class="from">— ${esc(n.from)}</span>`:'');
   const extra=k==='search'?'':k==='cal'?NB('nnext','ماه بعد','M15 6l-6 6 6 6')+NB('nprev','ماه قبل','M9 6l6 6-6 6')+NB('ntoday','این ماه','M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'):k==='clock'?'':k==='media'?NB('nzoom','نمایش بزرگ','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')+(/^https?:/.test(n.url)?NB('nopen','باز کردن در زبانهٔ تازه','M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'):''):k==='vote'?NB('nzoom','نمایش بزرگ','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'):'<button class="nc" title="تغییر رنگ کاغذ" aria-label="تغییر رنگ کاغذ"></button>';
   d.innerHTML=`<div class="paper"></div><i class="tape"></i><i class="pin"></i>${body}<div class="nh">${NB('np','سنجاق','M9 3h6l-1 6 4 4H6l4-4zM12 13v8')}${extra}<i></i><button class="nx" title="حذف" aria-label="حذف">×</button></div><b class="nr" title="تغییر اندازه"></b>`;
   placeN(d,n);
@@ -662,14 +662,14 @@ async function addImageFile(f,x,y){try{addMedia(await fileToData(f),f.name.repla
 function cinema(n){const c=$('#cinema'),b=c.querySelector('.cbox');c.hidden=false;
   if(n.k==='vote'){b.innerHTML='<canvas></canvas>';const cvv=b.firstChild,r=b.getBoundingClientRect(),w=r.width,h=r.height;cvv.width=w*DPR;cvv.height=h*DPR;cvv.style.width=w+'px';cvv.style.height=h+'px';const x=cvv.getContext('2d');x.scale(DPR,DPR);drawVote(x,n.snap,w,h,Math.min(2.6,Math.max(1.2,h/250)));c._vote=n;}
   else{b.innerHTML=mediaHTML(n,true);c._vote=null;}
-  c.querySelector('.ccap').textContent=n.k==='vote'?'پرسه':(n.cap||'');}
+  c.querySelector('.ccap').textContent=n.k==='vote'?'پُرسه':(n.cap||'');}
 function closeCinema(){const c=$('#cinema');c.hidden=true;c.querySelector('.cbox').innerHTML='';c._vote=null;}
 
 /* ---------- پرسه results ---------- */
 const VKEY='healcono-vote-v1',VT={poll:'نظرسنجی',cloud:'ابر کلمات',scale:'مقیاس ۱ تا ۵',quiz:'کوییز',qa:'پرسش و پاسخ'},VSL=['عالی','خوب','معمولی','ناراضی','عصبانی'];
 const VC=['#b5523b','#3f6e8c','#7a8f3f','#c08a24','#6d4c7d','#3f8a7a','#a0567a','#5b6b7a'],VSC=['#6f9a4a','#3f8a7a','#c08a24','#c46a2c','#b5423b'];
 function voteData(){try{return JSON.parse(localStorage.getItem(VKEY));}catch(_){return null;}}
-function voteSnap(q){const s={type:q.type,title:q.title||VT[q.type]||'پرسه',n:0,open:q.open!==false};const CH=['poll','scale','quiz'].includes(q.type);
+function voteSnap(q){const s={type:q.type,title:q.title||VT[q.type]||'پُرسه',n:0,open:q.open!==false};const CH=['poll','scale','quiz'].includes(q.type);
   if(CH){const cnt=(q.options||[]).map(()=>0);for(const v of Object.values(q.votes||{}))if(cnt[v.i]!=null)cnt[v.i]++;s.n=cnt.reduce((a,b)=>a+b,0);
     s.rows=(q.options||[]).map((o,i)=>({l:q.type==='scale'?`${fa(5-i)} · ${o||VSL[i]}`:(o||'گزینهٔ '+fa(i+1)),v:cnt[i],c:q.type==='scale'?VSC[i]:VC[i%VC.length]}));
     if(q.type==='quiz'&&q.rev)s.correct=q.correct;if(q.type==='scale'&&s.n)s.avg=cnt.reduce((a,n,i)=>a+n*(5-i),0)/s.n;}
@@ -689,12 +689,12 @@ setInterval(()=>{if(!document.hidden&&notesEl.querySelector('.k-vote.islive'))re
 function vwrap(x,t,mw,max){const out=[];let line='';for(const w of String(t).split(/\s+/)){const tt=line?line+' '+w:w;if(x.measureText(tt).width>mw&&line){out.push(line);line=w;if(out.length>=max)break;}else line=tt;}if(out.length<max&&line)out.push(line);return out;}
 function vtext(x,t,X,Y,al){x.direction=isRtl(t)?'rtl':'ltr';x.textAlign=al;x.fillText(t,X,Y);}
 function drawVote(x,s,w,h,k){k=k||1;const ink='#3b2a1a';x.save();x.textBaseline='middle';
-  if(!s){x.fillStyle=ink;x.font=`500 ${14*k}px Vazirmatn, Tahoma, sans-serif`;vtext(x,'نتیجه‌ای از پرسه پیدا نشد',w/2,h/2,'center');x.restore();return;}
+  if(!s){x.fillStyle=ink;x.font=`500 ${14*k}px Vazirmatn, Tahoma, sans-serif`;vtext(x,'نتیجه‌ای از پُرسه پیدا نشد',w/2,h/2,'center');x.restore();return;}
   x.fillStyle=ink;x.font=`700 ${16*k}px Vazirmatn, Tahoma, sans-serif`;const tl=vwrap(x,s.title,w-8,2);tl.forEach((l,i)=>vtext(x,l,w-4,12*k+i*24*k,'right'));
   let top=tl.length*24*k+8*k;const foot=22*k,ah=h-top-foot;
   x.font=`${12*k}px Vazirmatn, Tahoma, sans-serif`;x.fillStyle='rgba(59,42,26,.7)';
   const unit=['poll','scale','quiz'].includes(s.type)?'رأی':s.type==='qa'?'سؤال':'پاسخ';
-  let fl=`پرسه · ${VT[s.type]||''} · ${fa(s.n)} ${unit}`;if(s.avg)fl+=` · میانگین ${Number(s.avg.toFixed(1)).toLocaleString('fa-IR')} از ۵`;if(!s.open)fl+=' · بسته شد';vtext(x,fl,w-4,h-foot/2,'right');
+  let fl=`پُرسه · ${VT[s.type]||''} · ${fa(s.n)} ${unit}`;if(s.avg)fl+=` · میانگین ${Number(s.avg.toFixed(1)).toLocaleString('fa-IR')} از ۵`;if(!s.open)fl+=' · بسته شد';vtext(x,fl,w-4,h-foot/2,'right');
   x.strokeStyle='rgba(59,42,26,.25)';x.setLineDash([4,4]);x.beginPath();x.moveTo(4,h-foot);x.lineTo(w-4,h-foot);x.stroke();x.setLineDash([]);
   if(s.hide){x.fillStyle=ink;x.font=`500 ${14*k}px Vazirmatn, Tahoma, sans-serif`;vtext(x,'نتایج فعلاً پنهان است',w/2,top+ah/2,'center');x.restore();return;}
   if(!s.n){x.fillStyle='rgba(59,42,26,.6)';x.font=`500 ${14*k}px Vazirmatn, Tahoma, sans-serif`;vtext(x,'منتظر پاسخ حاضران…',w/2,top+ah/2,'center');x.restore();return;}
@@ -815,7 +815,7 @@ $('#tmClose').onclick=()=>{TM.run=false;$('#timer').hidden=true;};
 /* ---------- add menu ---------- */
 function addMenu(view){const f=$('#flyAdd');
   if(view==='vote'){const V=voteData(),qs=V&&Array.isArray(V.qs)?V.qs:[];
-    f.innerHTML=`<div class="lbl">کدام سؤال پرسه روی تخته بیاید؟</div>`+(qs.length?qs.map(q=>`<button class="mi" data-q="${esc(q.id)}">${V.active===q.id?'<i class="ldot"></i>':''}<span class="qt">${esc(q.title||VT[q.type])}</span><kbd>${VT[q.type]||''}</kbd></button>`).join(''):'<p class="muted">هنوز در پرسه سؤالی نساخته‌اید. پرسه را در زبانهٔ کناری باز کنید، سؤال بسازید و دوباره اینجا بیایید. نتیجه‌ها زنده روی تخته به‌روز می‌شوند.</p>')+`<hr><a class="mi" href="../vote/" target="_blank" rel="noopener">باز کردن پرسه در زبانهٔ تازه</a><button class="mi" data-back>بازگشت</button>`;
+    f.innerHTML=`<div class="lbl">کدام سؤال پُرسه روی تخته بیاید؟</div>`+(qs.length?qs.map(q=>`<button class="mi" data-q="${esc(q.id)}">${V.active===q.id?'<i class="ldot"></i>':''}<span class="qt">${esc(q.title||VT[q.type])}</span><kbd>${VT[q.type]||''}</kbd></button>`).join(''):'<p class="muted">هنوز در پُرسه سؤالی نساخته‌اید. پُرسه را در زبانهٔ کناری باز کنید، سؤال بسازید و دوباره اینجا بیایید. نتیجه‌ها زنده روی تخته به‌روز می‌شوند.</p>')+`<hr><a class="mi" href="../vote/" target="_blank" rel="noopener">باز کردن پُرسه در زبانهٔ تازه</a><button class="mi" data-back>بازگشت</button>`;
     f.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{addVote(b.dataset.q);closeFly();});}
   else if(view==='timer'){f.innerHTML=`<div class="lbl">ساعت شنی چند دقیقه‌ای؟</div><div class="tgrid">${[1,2,3,5,10,15,20,30].map(m=>`<button data-m="${m}">${fa(m)}</button>`).join('')}</div><div class="trow"><input id="tmMin" type="number" min="0.5" max="180" step="0.5" placeholder="دلخواه" aria-label="دقیقهٔ دلخواه"><button class="btn sm" id="tmGo">شروع</button></div><button class="mi" data-back>بازگشت</button>`;
     f.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>startTimer(+b.dataset.m));
@@ -824,7 +824,7 @@ function addMenu(view){const f=$('#flyAdd');
   f.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>addMenu());
   if(!f.hidden){const r=$('#addBtn2').getBoundingClientRect();f.style.top=Math.max(8,Math.min(innerHeight-f.offsetHeight-8,r.top+r.height/2-f.offsetHeight/2))+'px';}}
 const ADD_ITEMS=`<button class="mi" data-add="media"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg>فیلم یا عکس<kbd>آپارات، یوتیوب، عکس</kbd></button>
-<button class="mi" data-add="vote"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4M3 20h18"/></svg>نتیجهٔ زندهٔ پرسه</button>
+<button class="mi" data-add="vote"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4M3 20h18"/></svg>نتیجهٔ زندهٔ پُرسه</button>
 <button class="mi" data-add="collab"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>یادداشت از گوشی حاضران<kbd>QR</kbd></button>
 <button class="mi" data-add="slides"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4M7 8h6M7 11h9"/></svg>اسلاید PDF پشت تخته<kbd>هر صفحه یک اسلاید</kbd></button>
 <button class="mi" data-add="search"><svg class="i" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>جستجوی گوگل<kbd>G</kbd></button>
@@ -926,9 +926,9 @@ function summaryCanvases(sc){const out=[],mk=()=>{const c=document.createElement
   const notes=[],votes=[],media=[];S.pages.forEach((p,i)=>p.notes.forEach(n=>{if(!n.k||n.k==='note'){if((n.s||'').trim())notes.push({...n,pg:i+1});}else if(n.k==='vote'&&n.snap)votes.push(n.snap);else if(n.k==='media')media.push(n);}));
   const slides=S.pages.filter(p=>p.slide).length;
   {const[c,x]=mk(),P=paperSheet(x,W,H,'خلاصهٔ جلسه',date);x.save();const m=Math.min(60,W*.06);x.translate(m,m);
-    const rows=[['صفحه‌های تخته',fa(S.pages.length)],slides?['اسلاید',fa(slides)]:null,['یادداشت‌ها',fa(notes.length)+(notes.some(n=>n.from)?`، ${fa(notes.filter(n=>n.from).length)} تا از حاضران`:'')],votes.length?['نتیجه‌های پرسه',fa(votes.length)]:null,media.length?['فیلم و عکس',fa(media.length)]:null].filter(Boolean);
+    const rows=[['صفحه‌های تخته',fa(S.pages.length)],slides?['اسلاید',fa(slides)]:null,['یادداشت‌ها',fa(notes.length)+(notes.some(n=>n.from)?`، ${fa(notes.filter(n=>n.from).length)} تا از حاضران`:'')],votes.length?['نتیجه‌های پُرسه',fa(votes.length)]:null,media.length?['فیلم و عکس',fa(media.length)]:null].filter(Boolean);
     let y=P.top+10;x.font='500 19px Vazirmatn, Tahoma, sans-serif';for(const[a,b]of rows){x.fillStyle='rgba(59,42,26,.65)';x.textAlign='right';x.direction='rtl';x.fillText(a,P.pw-40,y);x.fillStyle='#3b2a1a';x.font='700 19px Vazirmatn, Tahoma, sans-serif';x.fillText(b,P.pw-260,y);x.font='500 19px Vazirmatn, Tahoma, sans-serif';y+=38;}
-    if(votes.length){y+=14;x.font='700 20px Vazirmatn, Tahoma, sans-serif';x.fillStyle='#3b2a1a';x.fillText('پرسه در یک نگاه',P.pw-40,y);y+=34;x.font='16px Vazirmatn, Tahoma, sans-serif';
+    if(votes.length){y+=14;x.font='700 20px Vazirmatn, Tahoma, sans-serif';x.fillStyle='#3b2a1a';x.fillText('پُرسه در یک نگاه',P.pw-40,y);y+=34;x.font='16px Vazirmatn, Tahoma, sans-serif';
       for(const v of votes){if(y>P.ph-40)break;let best='';if(v.rows&&v.n){const b=v.rows.reduce((a,r)=>r.v>a.v?r:a,v.rows[0]);best=`${b.l} (${fa(Math.round(b.v/v.n*100))}٪)`;}else if(v.words&&v.words.length)best=v.words.slice(0,4).map(w=>w.x).join('، ');else if(v.items&&v.items.length)best=v.items[0].x;
         const line=`• ${v.title}${best?' ← '+best:''} · ${fa(v.n)} پاسخ`;x.fillStyle='#3b2a1a';x.fillText(vwrap(x,line,P.pw-80,1)[0],P.pw-40,y);y+=30;}}
     if(media.length){y+=14;x.font='700 20px Vazirmatn, Tahoma, sans-serif';x.fillStyle='#3b2a1a';if(y<P.ph-60){x.fillText('فیلم‌ها و لینک‌ها',P.pw-40,y);y+=32;}x.font='14px Vazirmatn, Tahoma, sans-serif';
