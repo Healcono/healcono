@@ -8,207 +8,256 @@
 <style>@font-face { font-family: 'Vazirmatn'; src: url('../fonts/vazirmatn.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
 :where(button, input, textarea, select, kbd, code, pre) { font-family: inherit; }</style>
 <style>
-:root{--brown:#46564b;--car:#64776a;--paper:#f3f3f0;--soft:#6a816d;--line:#d7dad4;--salt:#c2453a;--mid:#c98a1b;--ok:#3f8a5a}
+:root{--g:#46564b;--sage:#7b907d;--ink:#2c332d;--soft:#646d64;--line:#d9d8d1;--bg:#eceae5;--card:#fbfaf7;--hi:#a95843;--mid:#8a6625;--lo:#4f7055;--vh:calc(100dvh - var(--hc-bar,0px))}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--paper);color:#202721;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 85% 15%,#c5cfc655,transparent 70%),radial-gradient(45vw 45vw at 10% 80%,#aebcb040,transparent 70%)}
-.app{max-width:600px;margin:0 auto;min-height:calc(100dvh - var(--hc-bar,0px));display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.back{color:var(--brown);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px}
-.hud{display:flex;gap:8px;align-items:center}
-.pill{background:rgba(255,255,255,.65);border:1px solid #fff;border-radius:999px;padding:6px 14px;font-weight:700;color:var(--brown);box-shadow:0 4px 14px -10px #56675a66;min-width:64px;text-align:center}
-.pill small{font-weight:400;color:var(--soft);margin-inline-start:4px}
-.snd{width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.65);font-size:20px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px -10px #56675a66}
-.bar{height:6px;border-radius:6px;background:#e0e2de;margin:12px 0 0;overflow:hidden}
-.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--salt),var(--car));transform-origin:right;transition:transform .25s linear}
-.screen{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:16px 0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hi{--c:var(--hi)}.mid{--c:var(--mid)}.lo{--c:var(--lo)}
+.screen{display:none;flex-direction:column;max-width:460px;margin:0 auto;min-height:var(--vh);padding:12px 20px calc(18px + env(safe-area-inset-bottom))}
 .screen.on{display:flex}
-h1{font-size:clamp(30px,8vw,42px);margin:0;color:var(--brown)}
-.lead{color:var(--soft);line-height:1.9;margin:0;max-width:460px}
-.shaker{font-size:72px;line-height:1;animation:shake 2.4s ease-in-out infinite;transform-origin:50% 20%}
-@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-18deg)}80%{transform:rotate(14deg)}85%{transform:rotate(-10deg)}90%{transform:rotate(6deg)}}
-.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:16px;min-height:50px;padding:0 22px;background:var(--brown);color:#fff;cursor:pointer;box-shadow:0 10px 24px -14px #3b483d;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.btn:hover{background:#3b483d}.btn:focus-visible,.pick:focus-visible,.snd:focus-visible{outline:3px solid var(--car);outline-offset:3px}
-.btn.ghost{background:rgba(255,255,255,.6);color:var(--brown);border:1px solid var(--line);box-shadow:none}
-.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:13px}
-.legend span{border-radius:12px;padding:6px 12px;color:#fff}
-.lg-hi{background:var(--salt)}.lg-mid{background:var(--mid)}.lg-lo{background:var(--ok)}
-.how{color:var(--soft);font-size:13px}
-.stage{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center;min-height:270px}
-.food{width:min(76vw,300px);aspect-ratio:1/1.05;border-radius:28px;background:rgba(255,255,255,.78);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 24px 48px -28px #56675aaa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;touch-action:none;user-select:none;cursor:grab;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s}
-.food .em{font-size:clamp(76px,22vw,100px);line-height:1;height:1.05em;display:grid;place-items:center}
-.food .em svg{width:1em;height:1em}
-.food .nm{font-size:21px;font-weight:800;color:var(--brown);line-height:1.5}
-.food.in{animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
-@keyframes pop{from{transform:scale(.7);opacity:0}}
-.food.goL{transform:translateX(-120%) rotate(-14deg);opacity:0}
-.food.goR{transform:translateX(120%) rotate(14deg);opacity:0}
-.food.goD{transform:translateY(60%) scale(.8);opacity:0}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:52px;color:var(--g);flex:none}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--g);cursor:pointer;padding:0;text-decoration:none}
+.ib:hover{background:#fff}
+.snd .x,.snd.off .w{display:none}.snd.off .x{display:inline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.plate{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 20px #5a544833)}
+.fd{filter:drop-shadow(0 5px 5px #5a52443d)}
+h1{margin:0;font-size:40px;font-weight:800;color:var(--g);line-height:1.4}
+.btn{border:0;border-radius:16px;background:var(--g);color:#fff;font-weight:700;font-size:17px;min-height:54px;width:100%;cursor:pointer}
+.btn:hover{background:#3b483d}
+.btn.o{background:none;border:1px solid #bfc4ba;color:var(--g);font-size:15px;min-height:50px}.btn.o:hover{background:var(--card)}
+/* entrance */
+#intro{align-items:stretch;text-align:center}
+.lobby{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px}
+.hero{position:relative;width:min(270px,68vw,calc(var(--vh)*.4))}
+.hero .shk{position:absolute;width:32%;left:-5%;bottom:-1%;transform:rotate(-9deg);transform-origin:50% 90%;filter:drop-shadow(0 10px 10px #5a544840);animation:shake 5s ease-in-out 1s infinite}
+@keyframes shake{0%,82%,100%{transform:rotate(-9deg)}86%{transform:rotate(4deg)}90%{transform:rotate(-16deg)}94%{transform:rotate(-4deg)}}
+.lobby p{margin:4px auto 0;color:var(--soft);font-size:16px;line-height:1.9}
+.go{width:100%}
+.lk{display:flex;justify-content:center;margin-top:6px}
+.lk button{border:0;background:none;color:var(--g);font-size:14px;min-height:44px;padding:0 14px;cursor:pointer}
+.lk button+button{border-inline-start:1px solid #c9ccc4;min-height:20px;margin:12px 0;height:20px;line-height:20px}
+.best{font-size:13px;color:var(--soft);min-height:20px}
+/* game */
+#game{height:var(--vh);min-height:480px;overflow:hidden}
+.hud{display:flex;align-items:center;gap:12px}
+.ring{position:relative;width:52px;height:52px}
+.ring svg{width:52px;height:52px;transform:rotate(-90deg) scaleY(-1);display:block}
+.ring circle{fill:var(--card);stroke:#d7d6cf;stroke-width:3.5}.ring circle+circle{fill:none;stroke:var(--sage);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px}
+.ring.low circle+circle{stroke:var(--hi)}.ring.low b{color:var(--hi)}
+.sc{line-height:1.25;text-align:center;min-width:44px}.sc b{display:block;font-size:20px}.sc small{font-size:12px;color:var(--soft)}
+.play{flex:1;display:flex;flex-direction:column;min-height:0;gap:12px}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size;position:relative}
+.food{position:relative;width:min(300px,100cqw,96cqh);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.food.in{animation:serve .4s cubic-bezier(.2,.9,.3,1)}
+@keyframes serve{from{transform:translateY(-26px) scale(.92);opacity:0}}
 .food.bad{animation:no .4s}
-@keyframes no{20%{transform:translateX(10px)}40%{transform:translateX(-10px)}60%{transform:translateX(6px)}80%{transform:translateX(-4px)}}
-.tip{min-height:84px;max-width:460px;font-size:15px;line-height:1.8;color:var(--soft);padding:0 8px}
-.tip b{color:var(--ok)}.tip b.x{color:var(--salt)}
-.tip .na{display:block;font-size:13px;color:var(--brown)}
-.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-.pick{font:inherit;border:0;border-radius:18px;min-height:76px;font-size:17px;font-weight:800;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 12px 26px -16px #000a;transition:transform .12s}
-.pick:active{transform:scale(.96)}
-.pick.hi{background:linear-gradient(160deg,#d0584c,var(--salt))}
-.pick.mid{background:linear-gradient(160deg,#dca13a,var(--mid))}
-.pick.lo{background:linear-gradient(160deg,#55a372,var(--ok))}
-.pick small{font-weight:400;font-size:11px;opacity:.9}
-/* آفرین */
-.bravo{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;z-index:3}
-.bravo .w{font-size:clamp(40px,12vw,60px);font-weight:800;color:var(--ok);text-shadow:0 3px 0 #fff,0 10px 24px #3f8a5a55;opacity:0}
-.bravo.on .w{animation:bravo .9s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes bravo{0%{opacity:0;transform:scale(.3) rotate(-8deg)}35%{opacity:1;transform:scale(1.12) rotate(3deg)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1) translateY(-30px)}}
-.conf{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:3px;opacity:0;animation:conf .9s ease-out both}
-@keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}}
-.big{font-size:56px;font-weight:800;color:var(--brown);line-height:1}
-.card{text-align:right;background:rgba(255,255,255,.7);border:1px solid #fff;border-radius:20px;padding:16px 20px;width:100%;line-height:1.9;font-size:15px}
-.card h2{font-size:17px;margin:0 0 6px;color:var(--brown)}
-.card ul{margin:0;padding-inline-start:20px}
-.miss{list-style:none;padding:0!important}
-.miss li{padding:6px 0;border-bottom:1px dotted var(--line)}.miss li:last-child{border:0}
+@keyframes no{20%{transform:translateX(9px)}40%{transform:translateX(-9px)}60%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.grain{position:absolute;top:0;width:6px;height:6px;border-radius:1.5px;background:#fff;box-shadow:0 1px 2px #5a544877;opacity:0;pointer-events:none;animation:grain .8s cubic-bezier(.5,0,.9,.6) both}
+@keyframes grain{0%{opacity:0;transform:translateY(-10px)}20%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(var(--y)) rotate(var(--r))}}
+.ask{text-align:center;flex:none}
+.nm{font-size:26px;font-weight:800;line-height:1.5}
+.q{color:var(--soft);font-size:15px}
+.reveal .q{display:none}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:none}
+.pick{border:1px solid var(--line);border-bottom:4px solid var(--c);background:var(--card);border-radius:20px;min-height:96px;font-size:16px;font-weight:700;color:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:transform .12s,background .12s}
+.pick:hover{background:#fff}.pick:active{transform:scale(.96)}
+.pick svg{width:46px;height:30px;fill:var(--c)}
+.pick kbd{display:none;font-size:12px;font-weight:500;color:var(--soft)}
+.rv{background:var(--card);border-radius:24px;padding:16px 18px 18px;border:1px solid #fff;box-shadow:0 -10px 34px -20px #5a5448;flex:none;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.rh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--v)}
+.rv.ok{--v:var(--lo)}.rv.no{--v:var(--hi)}
+.rh i{width:28px;height:28px;border-radius:50%;background:var(--v);display:grid;place-items:center;color:#fff;flex:none}.rh i .i{width:17px;height:17px}
+.rh em{margin-inline-start:auto;font-style:normal;font-size:13px;color:var(--soft);font-weight:500;text-align:left}
+.gr{display:flex;align-items:baseline;gap:8px;margin-top:6px}.gr b{font-size:30px;line-height:1.4;color:var(--c);white-space:nowrap}.gr span{color:var(--soft);font-size:14px}
+.sl{position:relative;margin:10px 0 28px;height:10px;display:grid;grid-template-columns:20fr 35fr 45fr;gap:3px}
+.sl i{border-radius:5px;background:#b9c9b9}.sl i+i{background:#e0cb9f}.sl i+i+i{background:#dcb0a3}
+.sl u{position:absolute;top:-5px;right:calc(var(--p)*1% - 10px);width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 2px 6px #0003;animation:slide .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{right:-10px}}
+.sl s{position:absolute;top:14px;font-size:12px;color:var(--soft);text-decoration:none;transform:translateX(50%);white-space:nowrap}
+.rv p{margin:0 0 4px;font-size:15px;line-height:1.8}
+.rv .na{font-size:12px;color:var(--soft);margin-bottom:12px}
+/* result */
+#end{gap:14px;text-align:center}
+.score{position:relative;width:180px;margin:0 auto}
+.score div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score b{font-size:48px;line-height:1.15;color:var(--g)}.score small{font-size:14px;color:var(--soft)}
+#fMsg{margin:0;line-height:1.9;font-size:15px;color:var(--soft)}#fMsg b{color:var(--ink);font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:14px 16px;text-align:right;line-height:1.9;font-size:15px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--g)}
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;list-style:none;margin:0;padding:0;text-align:center;font-size:13px;font-weight:700;line-height:1.6}
+.ms .plate{width:80px;margin:0 auto 6px;filter:drop-shadow(0 5px 6px #5a544830)}
+#more{margin:10px 0 0;text-align:center}#more:empty{display:none}
+.ms small{display:block;font-size:12px;font-weight:500;color:var(--c)}
+details.card{padding:0}
+details summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;cursor:pointer;font-weight:600;color:var(--g);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .i{transition:transform .2s}details[open] summary .i{transform:rotate(45deg)}
+.in2{padding:0 16px 14px}
+.in2 ul{margin:0;padding-inline-start:20px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .src{font-size:12px;color:var(--soft);line-height:1.8}
-.src a,.card a{color:var(--brown)}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.combo{position:absolute;top:4px;left:50%;translate:-50% 0;font-weight:800;color:var(--car);opacity:0;transition:opacity .2s;white-space:nowrap}
-.combo.on{opacity:1}
-details.card summary{cursor:pointer;font-weight:700;color:var(--brown)}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-th{color:var(--brown)}
-td.n{direction:ltr;text-align:left;white-space:nowrap}
-.tag{display:inline-block;border-radius:8px;padding:0 8px;color:#fff;font-size:12px;white-space:nowrap}
-.tag.hi{background:var(--salt)}.tag.mid{background:var(--mid)}.tag.lo{background:var(--ok)}
-.toast{position:fixed;bottom:calc(20px + var(--hc-bar,0px));left:50%;translate:-50% 0;background:var(--brown);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+a{color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--g)}
+td.n{direction:ltr;text-align:left}td .src{display:block;direction:ltr;text-align:right;line-height:1.5}
+.tag{color:var(--c);font-weight:700;white-space:nowrap}
+/* sheets opened from the entrance */
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:none;max-height:86dvh;border-radius:26px 26px 0 0;background:var(--card);color:var(--ink);text-align:right;line-height:1.9;font-size:15px}
+dialog::backdrop{background:#2c332d66}
+dialog[open]{animation:up .25s}
+.dh{position:sticky;top:0;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:14px 20px 8px;z-index:1}
+.dh h2{margin:0;font-size:18px;color:var(--g)}
+.db{padding:4px 20px calc(24px + env(safe-area-inset-bottom))}.db p{margin:0 0 10px}
+.lv{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.lv li{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:14px;padding:8px 14px}.lv svg{width:40px;height:26px;fill:var(--c)}.lv b{color:var(--c)}.lv span{margin-inline-start:auto;font-size:14px;color:var(--soft)}
+.toast{position:fixed;bottom:calc(20px + var(--hc-bar,0px));left:50%;translate:-50% 0;background:var(--g);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:90vw}
 .toast.on{opacity:1}
 .print-only{display:none}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+@media(max-height:640px){.rv p{line-height:1.6}.pick{min-height:80px}.sl{margin:8px 0 24px}h1{font-size:32px}.hero{width:min(200px,calc(var(--vh)*.38))}.lobby{gap:4px}.lobby p{margin:0}.best{min-height:0}.gr{margin-top:2px}.gr b{font-size:26px}.rv .na{margin-bottom:8px}.rv .btn{min-height:46px}}
+@media(min-width:900px){
+ .screen{max-width:1040px;padding-top:20px}
+ .lobby{display:grid;grid-template-columns:1.1fr 1fr;column-gap:72px;grid-template-rows:1fr auto 1fr;row-gap:0;justify-items:start;text-align:right}
+ .hero{width:min(420px,calc(var(--vh)*.62));grid-row:1/4;align-self:center;justify-self:center}.lobby>div:nth-child(2){grid-row:2}.go{grid-row:3;margin-top:26px}
+ .lobby p{font-size:19px}h1{font-size:60px}.go{max-width:360px}.lk{justify-content:flex-start}.lk button:first-child{padding-inline-start:0}
+ .play{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:64px;row-gap:0}
+ .stage{grid-row:1/5}.food{width:min(440px,96cqw,90cqh)}
+ .ask{grid-column:2;grid-row:2;text-align:right;margin-bottom:26px}.reveal .ask{margin-bottom:14px}
+ .nm{font-size:40px}.q{font-size:18px}
+ .picks,.rv{grid-column:2;grid-row:3}.rv{padding:22px 24px}
+ .pick{min-height:140px;font-size:19px}.pick svg{width:60px;height:38px}
+ #end{max-width:620px}
+ dialog{margin:auto;border-radius:26px}
+}
+@media(min-width:900px) and (hover:hover){.pick kbd{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 @media print{
- body{background:#fff}body::before{display:none}
- .top,.row,.bar,.toast,.no-print{display:none!important}
- .app{max-width:none;padding:0}
- .screen{display:none!important}#end{display:flex!important;padding:0;gap:10px}
- .card{border:1px solid #ccc;box-shadow:none;background:#fff;break-inside:avoid}
- details.card>*{display:block}details.card summary{list-style:none}
+ body{background:#fff}
+ .top,.r2,#again,.toast,summary .i{display:none!important}
+ .screen{display:none!important;max-width:none;padding:0}#end{display:flex!important;gap:10px}
+ .card{border:1px solid #ccc;background:#fff}#missBox,.score{break-inside:avoid}
  .print-only{display:block}
- .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .plate,.fd{filter:none}
  a{text-decoration:none}
 }
 </style>
 </head>
 <body>
-<div class="app">
- <div class="top">
-  <a class="back" href="../">→ بازگشت به کافه</a>
-  <div class="hud"><span class="pill" id="time" hidden>۶۰<small>ثانیه</small></span><span class="pill" id="score" hidden>۰<small>امتیاز</small></span><button class="snd" id="snd" type="button" aria-label="قطع صدا" title="قطع صدا">🔊</button></div>
- </div>
- <div class="bar" id="barw" hidden><i id="bar"></i></div>
-
+<main>
  <section class="screen on" id="intro">
-  <div class="shaker" aria-hidden="true">🧂</div>
-  <h1>شکار نمک</h1>
-  <p class="lead">بیشتر نمکی که می‌خوریم از نمکدان نیست؛ در غذاهای آماده و فرآوری‌شده پنهان است. در ۶۰ ثانیه بگویید هر غذا در <b>هر ۱۰۰ گرم</b> چقدر نمک دارد.</p>
-  <div class="legend"><span class="lg-hi">پرنمک: بیش از ۱٫۵ گرم</span><span class="lg-mid">متوسط</span><span class="lg-lo">کم‌نمک: ۰٫۳ گرم یا کمتر</span></div>
-  <div class="how">معیار، همان معیار برچسب‌های رنگی تغذیه است. دکمه بزنید، کارت را بکشید یا از کلیدهای ← ↓ → استفاده کنید.</div>
-  <button class="btn" id="start">شروع بازی</button>
-  <div class="src" id="best"></div>
+  <div class="top"><a class="ib" href="../" aria-label="بازگشت به کافه" title="بازگشت به کافه"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><button class="ib snd" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 10l4 4M21 10l-4 4"/></svg></button></div>
+  <div class="lobby">
+   <div class="hero" id="hero" aria-hidden="true"></div>
+   <div><h1>شکار نمک</h1><p>نمک پنهان غذاها را در ۶۰ ثانیه پیدا کنید.</p></div>
+   <div class="go"><button class="btn" id="start" type="button">شروع بازی</button><div class="lk"><button type="button" data-open="dHelp">راهنمای بازی</button><button type="button" data-open="dSrc">جدول نمک و منابع</button></div><div class="best" id="best"></div></div>
+  </div>
  </section>
 
  <section class="screen" id="game">
-  <div class="stage"><div class="combo" id="combo"></div><div class="bravo" id="bravo"><span class="w" id="bw">آفرین!</span></div><div class="food" id="food" role="img"><div class="em" id="em"></div><div class="nm" id="nm"></div></div></div>
-  <div class="tip" id="tip" aria-live="polite"></div>
-  <div class="picks">
-   <button class="pick lo" id="pLo" type="button">🥗 کم‌نمک<small>کلید →</small></button>
-   <button class="pick mid" id="pMid" type="button">⚖️ متوسط<small>کلید ↓</small></button>
-   <button class="pick hi" id="pHi" type="button">🧂 پرنمک<small>کلید ←</small></button>
+  <div class="top"><button class="ib" id="quit" type="button" aria-label="پایان بازی" title="پایان بازی"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="hud"><div class="ring" id="ring" role="timer" aria-label="زمان مانده"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle id="arc" cx="26" cy="26" r="23" pathLength="100" stroke-dasharray="100"/></svg><b id="time">۶۰</b></div><div class="sc"><b id="score">۰</b><small>امتیاز</small></div></div><button class="ib snd" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 10l4 4M21 10l-4 4"/></svg></button></div>
+  <div class="play" id="play">
+   <div class="stage"><div class="food" id="food"></div></div>
+   <div class="ask"><div class="nm" id="nm"></div><div class="q">در هر ۱۰۰ گرم چقدر نمک دارد؟</div></div>
+   <div class="picks" id="picks">
+    <button class="pick lo" id="pLo" type="button"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="19.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 23 25)"/></svg>کم‌نمک<kbd>کلید →</kbd></button>
+    <button class="pick mid" id="pMid" type="button"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="13.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-12 17 25)"/><rect x="25.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 29 25)"/><rect x="19.6" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-1 23 18)"/></svg>متوسط<kbd>کلید ↓</kbd></button>
+    <button class="pick hi" id="pHi" type="button"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="1.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 5 25)"/><rect x="10.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-9 14 25)"/><rect x="19.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 23 25)"/><rect x="28.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-3 32 25)"/><rect x="37.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-12 41 25)"/><rect x="6.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 9.5 18)"/><rect x="15.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-9 18.5 18)"/><rect x="24.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 27.5 18)"/><rect x="33.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-3 36.5 18)"/><rect x="10.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(1 14 11)"/><rect x="19.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-8 23 11)"/><rect x="28.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(7 32 11)"/><rect x="19.6" y="0.6" width="6.8" height="6.8" rx="1.6" transform="rotate(9 23 4)"/></svg>پرنمک<kbd>کلید ←</kbd></button>
+   </div>
+   <div class="rv" id="rv" hidden><div id="rvBody" aria-live="polite"></div><button class="btn" id="next" type="button">بعدی</button></div>
   </div>
  </section>
 
  <section class="screen" id="end">
+  <div class="top"><a class="ib" href="../" aria-label="بازگشت به کافه" title="بازگشت به کافه"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><b>کارنامهٔ شما</b><button class="ib snd" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 10l4 4M21 10l-4 4"/></svg></button></div>
   <div class="print-only"><h1>شکار نمک · کارنامهٔ من</h1><p class="src" id="pDate"></p></div>
-  <div class="big" id="fScore">۰</div>
-  <p class="lead" id="fMsg"></p>
-  <div class="row">
-   <button class="btn" id="again">دوباره بازی کن</button>
-   <button class="btn ghost" id="share" type="button">📤 اشتراک نتیجه</button>
-   <button class="btn ghost" id="print" type="button">🖨️ چاپ</button>
-  </div>
-  <div class="card" id="missBox" hidden><h2>این‌ها را اشتباه زدید</h2><ul class="miss" id="miss"></ul></div>
-  <div class="card">
-   <h2>برای فشار خون سالم</h2>
-   <ul>
+  <div class="score"><span id="scorePlate"></span><div><b id="fScore">۰</b><small>امتیاز</small></div></div>
+  <p id="fMsg"></p>
+  <div class="card" id="missBox" hidden><h2>این‌ها غافلگیرتان کرد</h2><ul class="ms" id="miss"></ul><p class="src" id="more"></p></div>
+  <button class="btn" id="again" type="button">دوباره بازی کن</button>
+  <div class="r2"><button class="btn o" id="share" type="button">اشتراک نتیجه</button><button class="btn o" id="print" type="button">چاپ</button></div>
+  <details class="card" id="tips" hidden><summary>نکتهٔ غذاهایی که اشتباه شد<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="in2"><ul id="tipList"></ul></div></details>
+  <details class="card"><summary>برای فشار خون سالم<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="in2"><ul>
     <li>سازمان جهانی بهداشت برای بزرگسالان <b>کمتر از ۵ گرم نمک در روز</b> (کمتر از ۲۰۰۰ میلی‌گرم سدیم) توصیه می‌کند؛ یعنی کمی کمتر از یک قاشق چای‌خوری.<sup>۱</sup></li>
     <li>سدیم زیاد با بالا رفتن فشار خون همراه است و کم کردن نمک جلوی بسیاری از رویدادهای قلبی‌عروقی و مرگ‌ها را می‌گیرد.<sup>۱</sup></li>
     <li>بخش بزرگی از سدیم از غذاهای فرآوری‌شده می‌آید، مثل نان، گوشت فرآوری‌شده، تنقلات و سس‌هایی مثل سس سویا.<sup>۱</sup></li>
     <li>روی برچسب خوراکی‌ها، بیش از ۱٫۵ گرم نمک در ۱۰۰ گرم یعنی «زیاد» (قرمز) و ۰٫۳ گرم یا کمتر یعنی «کم» (سبز).<sup>۲</sup></li>
-   </ul>
-  </div>
-  <details class="card" id="tbl"><summary>جدول نمک همهٔ غذاهای بازی و منبع هر عدد</summary><div id="tblBody"></div></details>
-  <div class="card src">
-   <b>منابع</b><br>
+   </ul></div></details>
+  <details class="card"><summary>جدول نمک و منابع<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="in2" id="srcEnd"></div></details>
+ </section>
+</main>
+
+<dialog id="dHelp" aria-labelledby="hHelp"><div class="dh"><h2 id="hHelp">راهنمای بازی</h2><button class="ib" type="button" data-close aria-label="بستن"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="db">
+ <p>بیشتر نمکی که می‌خوریم از نمکدان نیست؛ در غذاهای آماده و فرآوری‌شده پنهان است. بگویید هر غذا در <b>هر ۱۰۰ گرم</b> چقدر نمک دارد:</p>
+ <ul class="lv"><li class="lo"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="19.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 23 25)"/></svg><b>کم‌نمک</b><span>۰٫۳ گرم یا کمتر</span></li><li class="mid"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="13.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-12 17 25)"/><rect x="25.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 29 25)"/><rect x="19.6" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-1 23 18)"/></svg><b>متوسط</b><span>بین این دو</span></li><li class="hi"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="1.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 5 25)"/><rect x="10.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-9 14 25)"/><rect x="19.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 23 25)"/><rect x="28.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-3 32 25)"/><rect x="37.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-12 41 25)"/><rect x="6.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 9.5 18)"/><rect x="15.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-9 18.5 18)"/><rect x="24.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 27.5 18)"/><rect x="33.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-3 36.5 18)"/><rect x="10.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(1 14 11)"/><rect x="19.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-8 23 11)"/><rect x="28.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(7 32 11)"/><rect x="19.6" y="0.6" width="6.8" height="6.8" rx="1.6" transform="rotate(9 23 4)"/></svg><b>پرنمک</b><span>بیش از ۱٫۵ گرم</span></li></ul>
+ <p>دکمه بزنید، بشقاب را به سمت پاسخ بکشید یا از کلیدهای ← ↓ → استفاده کنید. بعد از هر پاسخ زمان می‌ایستد تا نکتهٔ آن غذا را بخوانید؛ با «بعدی» ادامه دهید.</p>
+ <p>هر پاسخ درست ۱۰ امتیاز دارد و پاسخ‌های درستِ پشت سر هم امتیاز بیشتری می‌آورند. معیار، همان معیار برچسب‌های رنگی تغذیه است.</p>
+</div></dialog>
+<dialog id="dSrc" aria-labelledby="hSrc"><div class="dh"><h2 id="hSrc">جدول نمک و منابع</h2><button class="ib" type="button" data-close aria-label="بستن"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="db" id="srcBody"><div id="tblBody"></div><p></p><div class="src"><b>منابع</b><br>
    ۱. <a href="https://www.who.int/news-room/fact-sheets/detail/salt-reduction" target="_blank" rel="noopener">WHO. Sodium reduction, fact sheet (2026)</a><br>
    ۲. <a href="https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/" target="_blank" rel="noopener">NHS. How to read food labels</a> (مرز زیاد و کم نمک در هر ۱۰۰ گرم)<br>
    ۳. <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central, SR Legacy (نسخهٔ ۲۸)</a>: مقدار سدیم هر غذا؛ شمارهٔ NDB هر غذا در جدول آمده است. نمک = سدیم × ۲٫۵.<br>
    مقدارها میانگین نمونه‌های آمریکایی است و برای چند غذای ایرانی (پنیر سفید، نان لواش) نزدیک‌ترین غذای مشابه آمده؛ نمک محصولات ایرانی ممکن است فرق کند. این بازی آموزشی است و جای مشاوره با پزشک یا متخصص تغذیه را نمی‌گیرد.
-  </div>
- </section>
-</div>
-<div class="toast" id="toast"></div>
+ </div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="foods.js"></script>
 <script>
 {
-const LENTIL='<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="56" rx="42" ry="10" fill="#c9a27e"/><path d="M8 56c0 22 19 34 42 34s42-12 42-34z" fill="#e9d6c0"/><path d="M8 56c0 22 19 34 42 34s42-12 42-34" fill="none" stroke="#b08a66" stroke-width="2"/>'+
- [[24,50],[34,46],[44,49],[54,45],[64,48],[74,50],[29,55],[39,53],[49,55],[59,52],[69,55],[80,55],[20,57],[34,59],[46,60],[58,59],[70,60],[40,43],[52,40],[62,43],[47,46]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="5.2" ry="3.4" transform="rotate(${(i*37)%60-30} ${x} ${y})" fill="${['#d9822b','#c8701f','#e0913a'][i%3]}" stroke="#a85a17" stroke-width=".6"/>`).join('')+'</svg>';
-// [نماد، نام، شمارهٔ NDB در USDA SR28، سدیم میلی‌گرم در ۱۰۰ گرم، نام غذا در USDA، نکته]
+// [نقاشی در foods.js، نام، شمارهٔ NDB در USDA SR28، سدیم میلی‌گرم در ۱۰۰ گرم، نام غذا در USDA، نکته]
 const FOODS=[
- ['🌭','سوسیس',      '07022',992,'Frankfurter, beef, unheated','گوشت فرآوری‌شده از پرنمک‌ترین غذاهاست.'],
- ['🥪','کالباس',      '07007',1013,'Bologna, beef','کالباس از سوسیس هم کمی شورتر است.'],
- ['🥒','خیارشور',     '11937',809,'Pickles, cucumber, dill or kosher dill','خیار تازه تقریباً نمک ندارد؛ آب‌نمک آن را پرنمک می‌کند.'],
- ['🧀','پنیر سفید (فتا)','01019',917,'Cheese, feta','پنیر سفید آب‌نمکی پرنمک است؛ مقدارش را کم کنید.'],
- ['🍿','ذرت بوداده شور','19807',884,'Snacks, popcorn, oil-popped, white popcorn, salt added','همین ذرت بدون نمک فقط ۴ میلی‌گرم سدیم دارد.'],
- ['🌻','تخمه آفتابگردان شور','12537',655,'Seeds, sunflower seed kernels, dry roasted, with salt added','تخمه و آجیل خام و بی‌نمک بخرید.'],
- ['🍶','سس سویا',     '16123',5493,'Soy sauce made from soy and wheat (shoyu)','حتی یک قاشق از آن نمک زیادی دارد.'],
- ['🧴','سس کچاپ',     '11935',907,'Catsup','سس‌های آماده نمک پنهان زیادی دارند.'],
- ['🫙','سس مایونز',   '04025',635,'Salad dressing, mayonnaise, regular','مایونز علاوه بر چربی، نمک هم دارد.'],
- ['🍲','قرص عصارهٔ مرغ','06081',24000,'Soup, chicken broth cubes, dry','شورترین غذای بازی: هر ۱۰۰ گرم آن ۶۰ گرم نمک دارد.'],
- ['🍟','چیپس',        '19411',527,'Snacks, potato chips, plain, salted','در ۱۰۰ گرم «متوسط» است، ولی یک بسته را معمولاً یک‌جا می‌خوریم.'],
- ['🥜','پسته شور',    '12652',428,'Nuts, pistachio nuts, dry roasted, with salt added','پستهٔ بی‌نمک انتخاب بهتری است.'],
- ['🍕','پیتزا پنیری', '21224',447,'Pizza, cheese topping, regular crust, frozen, cooked','یک پیتزای کامل چند صد گرم است و نمکش جمع می‌شود.'],
- ['🍔','همبرگر',      '21107',331,'Fast foods, hamburger; single, regular patty; plain','نان، گوشت آماده و سس، همه نمک دارند.'],
- ['🥫','لوبیا قرمز کنسروی','16034',256,'Beans, kidney, red, mature seeds, canned, solids and liquids','آبکشی، سدیم آن را به ۲۰۸ میلی‌گرم می‌رساند (USDA 16335).'],
- ['🐟','تن ماهی کنسروی','15121',247,'Fish, tuna, light, canned in water, drained solids','برای نگهداری به کنسرو نمک اضافه می‌شود.'],
- ['🫓','نان لواش',    '18041',536,'Bread, pita, white, enriched','نان را هر روز و زیاد می‌خوریم، پس نمکش جمع می‌شود.'],
- [LENTIL,'عدس پخته با نمک','16370',238,'Lentils, mature seeds, cooked, boiled, with salt','همین عدس بدون نمک فقط ۲ میلی‌گرم سدیم دارد.'],
- ['🍎','سیب',         '09003',1,'Apples, raw, with skin','میوهٔ تازه تقریباً نمک ندارد.'],
- ['🍌','موز',         '09040',1,'Bananas, raw','میان‌وعدهٔ بی‌نمک.'],
- ['🥒','خیار تازه',   '11205',2,'Cucumber, with peel, raw','فرقش با خیارشور فقط آب‌نمک است.'],
- ['🍅','گوجه‌فرنگی تازه','11529',5,'Tomatoes, red, ripe, raw','گوجهٔ تازه کم‌نمک است، ولی سس کچاپ نه.'],
- ['🌿','جعفری تازه',  '11297',56,'Parsley, fresh','سبزی معطر جای نمک را در طعم غذا پر می‌کند.'],
- ['🥕','هویج',        '11124',69,'Carrots, raw','میان‌وعدهٔ ترد و کم‌نمک.'],
- ['🍊','پرتقال',      '09200',0,'Oranges, raw, all commercial varieties','بدون سدیم.'],
- ['🌰','گردوی خام',   '12155',2,'Nuts, walnuts, english','آجیل خام بی‌نمک است؛ نمک را بعداً اضافه می‌کنند.'],
- ['🥛','شیر',         '01077',43,'Milk, whole, 3.25% milkfat','شیر کم‌نمک است.'],
- ['🥣','ماست ساده',   '01116',46,'Yogurt, plain, whole milk','ماست ساده کم‌نمک است، تا وقتی نمک به آن نزنیم.'],
- ['🍗','سینهٔ مرغ پخته','05064',74,'Chicken, broilers or fryers, breast, meat only, cooked, roasted','مرغ تازه کم‌نمک است؛ سوسیس و کالباس مرغ نه.'],
- ['🥔','سیب‌زمینی آب‌پز بی‌نمک','11367',5,'Potatoes, boiled, cooked without skin, flesh, without salt','همین سیب‌زمینی به شکل چیپس ۵۲۷ میلی‌گرم سدیم دارد.'],
- ['🍉','هندوانه',     '09326',1,'Watermelon, raw','پرآب و بی‌نمک.'],
- ['🍇','انگور',       '09132',2,'Grapes, red or green, raw','میوهٔ تازه همیشه انتخاب کم‌نمک است.'],
- [LENTIL,'عدس پخته بی‌نمک','16070',2,'Lentils, mature seeds, cooked, boiled, without salt','نمک را خودمان موقع پخت اضافه می‌کنیم.'],
- ['🍿','ذرت بوداده بی‌نمک','19806',4,'Snacks, popcorn, air-popped (Unsalted)','میان‌وعدهٔ خوب، تا وقتی نمک نزنید.'],
- ['🐟','ماهی قزل‌آلای تازه','15240',51,'Fish, trout, rainbow, farmed, raw','ماهی تازه کم‌نمک است، ماهی کنسرو نه.']
-].map(([em,name,ndb,na,en,tip])=>{const salt=na*2.5/1000;return{em,name,ndb,na,en,tip,salt,cls:salt>1.5?'hi':salt<=0.3?'lo':'mid'}});
+ ['sausage','سوسیس',      '07022',992,'Frankfurter, beef, unheated','گوشت فرآوری‌شده از پرنمک‌ترین غذاهاست.'],
+ ['bologna','کالباس',      '07007',1013,'Bologna, beef','کالباس از سوسیس هم کمی شورتر است.'],
+ ['pickle','خیارشور',     '11937',809,'Pickles, cucumber, dill or kosher dill','خیار تازه تقریباً نمک ندارد؛ آب‌نمک آن را پرنمک می‌کند.'],
+ ['feta','پنیر سفید (فتا)','01019',917,'Cheese, feta','پنیر سفید آب‌نمکی پرنمک است؛ مقدارش را کم کنید.'],
+ ['popcorn','ذرت بوداده شور','19807',884,'Snacks, popcorn, oil-popped, white popcorn, salt added','همین ذرت بدون نمک فقط ۴ میلی‌گرم سدیم دارد.'],
+ ['sunflower','تخمه آفتابگردان شور','12537',655,'Seeds, sunflower seed kernels, dry roasted, with salt added','تخمه و آجیل خام و بی‌نمک بخرید.'],
+ ['soy','سس سویا',     '16123',5493,'Soy sauce made from soy and wheat (shoyu)','حتی یک قاشق از آن نمک زیادی دارد.'],
+ ['ketchup','سس کچاپ',     '11935',907,'Catsup','سس‌های آماده نمک پنهان زیادی دارند.'],
+ ['mayo','سس مایونز',   '04025',635,'Salad dressing, mayonnaise, regular','مایونز علاوه بر چربی، نمک هم دارد.'],
+ ['bouillon','قرص عصارهٔ مرغ','06081',24000,'Soup, chicken broth cubes, dry','شورترین غذای بازی: هر ۱۰۰ گرم آن ۶۰ گرم نمک دارد.'],
+ ['chips','چیپس',        '19411',527,'Snacks, potato chips, plain, salted','در ۱۰۰ گرم «متوسط» است، ولی یک بسته را معمولاً یک‌جا می‌خوریم.'],
+ ['pistachio','پسته شور',    '12652',428,'Nuts, pistachio nuts, dry roasted, with salt added','پستهٔ بی‌نمک انتخاب بهتری است.'],
+ ['pizza','پیتزا پنیری', '21224',447,'Pizza, cheese topping, regular crust, frozen, cooked','یک پیتزای کامل چند صد گرم است و نمکش جمع می‌شود.'],
+ ['burger','همبرگر',      '21107',331,'Fast foods, hamburger; single, regular patty; plain','نان، گوشت آماده و سس، همه نمک دارند.'],
+ ['beans','لوبیا قرمز کنسروی','16034',256,'Beans, kidney, red, mature seeds, canned, solids and liquids','آبکشی، سدیم آن را به ۲۰۸ میلی‌گرم می‌رساند (USDA 16335).'],
+ ['tuna','تن ماهی کنسروی','15121',247,'Fish, tuna, light, canned in water, drained solids','برای نگهداری به کنسرو نمک اضافه می‌شود.'],
+ ['lavash','نان لواش',    '18041',536,'Bread, pita, white, enriched','نان را هر روز و زیاد می‌خوریم، پس نمکش جمع می‌شود.'],
+ ['lentil','عدس پخته با نمک','16370',238,'Lentils, mature seeds, cooked, boiled, with salt','همین عدس بدون نمک فقط ۲ میلی‌گرم سدیم دارد.'],
+ ['apple','سیب',         '09003',1,'Apples, raw, with skin','میوهٔ تازه تقریباً نمک ندارد.'],
+ ['banana','موز',         '09040',1,'Bananas, raw','میان‌وعدهٔ بی‌نمک.'],
+ ['cucumber','خیار تازه',   '11205',2,'Cucumber, with peel, raw','فرقش با خیارشور فقط آب‌نمک است.'],
+ ['tomato','گوجه‌فرنگی تازه','11529',5,'Tomatoes, red, ripe, raw','گوجهٔ تازه کم‌نمک است، ولی سس کچاپ نه.'],
+ ['parsley','جعفری تازه',  '11297',56,'Parsley, fresh','سبزی معطر جای نمک را در طعم غذا پر می‌کند.'],
+ ['carrot','هویج',        '11124',69,'Carrots, raw','میان‌وعدهٔ ترد و کم‌نمک.'],
+ ['orange','پرتقال',      '09200',0,'Oranges, raw, all commercial varieties','بدون سدیم.'],
+ ['walnut','گردوی خام',   '12155',2,'Nuts, walnuts, english','آجیل خام بی‌نمک است؛ نمک را بعداً اضافه می‌کنند.'],
+ ['milk','شیر',         '01077',43,'Milk, whole, 3.25% milkfat','شیر کم‌نمک است.'],
+ ['yogurt','ماست ساده',   '01116',46,'Yogurt, plain, whole milk','ماست ساده کم‌نمک است، تا وقتی نمک به آن نزنیم.'],
+ ['chicken','سینهٔ مرغ پخته','05064',74,'Chicken, broilers or fryers, breast, meat only, cooked, roasted','مرغ تازه کم‌نمک است؛ سوسیس و کالباس مرغ نه.'],
+ ['potato','سیب‌زمینی آب‌پز بی‌نمک','11367',5,'Potatoes, boiled, cooked without skin, flesh, without salt','همین سیب‌زمینی به شکل چیپس ۵۲۷ میلی‌گرم سدیم دارد.'],
+ ['watermelon','هندوانه',     '09326',1,'Watermelon, raw','پرآب و بی‌نمک.'],
+ ['grapes','انگور',       '09132',2,'Grapes, red or green, raw','میوهٔ تازه همیشه انتخاب کم‌نمک است.'],
+ ['lentil','عدس پخته بی‌نمک','16070',2,'Lentils, mature seeds, cooked, boiled, without salt','نمک را خودمان موقع پخت اضافه می‌کنیم.'],
+ ['popcorn','ذرت بوداده بی‌نمک','19806',4,'Snacks, popcorn, air-popped (Unsalted)','میان‌وعدهٔ خوب، تا وقتی نمک نزنید.'],
+ ['trout','ماهی قزل‌آلای تازه','15240',51,'Fish, trout, rainbow, farmed, raw','ماهی تازه کم‌نمک است، ماهی کنسرو نه.']
+].map(([pic,name,ndb,na,en,tip])=>{const salt=na*2.5/1000;return{pic,name,ndb,na,en,tip,salt,cls:salt>1.5?'hi':salt<=0.3?'lo':'mid'}});
 const LBL={hi:'پرنمک',mid:'متوسط',lo:'کم‌نمک'};
 const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.','٫');
-const fmtSalt=s=>fa(s>=10?Math.round(s):s.toFixed(s<0.1?2:1));
-const naLine=f=>`سدیم: ${fa(f.na.toLocaleString('en').replace(/,/g,'٬'))} میلی‌گرم، یعنی ${fmtSalt(f.salt)} گرم نمک در ۱۰۰ گرم · USDA ${fa(f.ndb)}`;
+const fmtSalt=s=>fa(s>=10?Math.round(s):s&&s<0.1?s.toFixed(2)==='0.00'?'0.01':s.toFixed(2):s?s.toFixed(1):0);
+const naLine=f=>`سدیم: ${fa(f.na.toLocaleString('en').replace(/,/g,'٬'))} میلی‌گرم در ۱۰۰ گرم · USDA ${fa(f.ndb)}`;
+const svgI=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,OK='M5 12.5l4.5 4.5L19 7.5',NO='M7 7l10 10M17 7 7 17';
+// Position on the gauge, in percent: low takes 0-20, medium 20-55, high 55-98 on a log scale up to 60 g.
+const gauge=s=>s<=.3?2+s/.3*17:s<=1.5?20+(s-.3)/1.2*35:Math.min(97,57+Math.log(s/1.5)/Math.log(40)*40);
+$('hero').innerHTML=plate('feta')+shaker;$('scorePlate').innerHTML=plate('');
 
 /* ---- sound ---- */
 let ac=null,muted=false;try{muted=localStorage.getItem('hc-salt-mute')==='1'}catch(e){}
-const paintSnd=()=>{$('snd').textContent=muted?'🔇':'🔊';const l=muted?'روشن کردن صدا':'قطع صدا';$('snd').setAttribute('aria-label',l);$('snd').title=l};paintSnd();
-$('snd').onclick=()=>{muted=!muted;try{localStorage.setItem('hc-salt-mute',muted?'1':'0')}catch(e){}paintSnd()};
+const paintSnd=()=>{const l=muted?'روشن کردن صدا':'قطع صدا';for(const b of document.querySelectorAll('.snd')){b.classList.toggle('off',muted);b.setAttribute('aria-label',l);b.title=l}};paintSnd();
+for(const b of document.querySelectorAll('.snd'))b.onclick=()=>{muted=!muted;try{localStorage.setItem('hc-salt-mute',muted?'1':'0')}catch(e){}paintSnd()};
 const tone=(f,t,d,type='sine',v=.18)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)};
 const sfx=k=>{if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime;
  if(k==='ok'){tone(659,t,.18);tone(988,t+.09,.3)}
@@ -219,55 +268,74 @@ const sfx=k=>{if(muted)return;try{ac=ac||new (window.AudioContext||window.webkit
  else if(k==='end'){[784,659,523,659,784,1047].forEach((f,i)=>tone(f,t+i*.11,.3,'triangle',.15))}}catch(e){}};
 
 /* ---- game ---- */
-const TOTAL=60,PRAISE=['آفرین!','آفرین!','عالی!','باریکلا!','درسته!'];
-let deck=[],cur=null,score=0,left=TOTAL,streak=0,right=0,done=0,misses=[],timer=null,busy=false;
-const show=id=>{for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);const g=id==='game';$('time').hidden=$('score').hidden=$('barw').hidden=!g;window.hcBar?.refresh()};
-// The round lasts 60 seconds; the shared bottom bar comes back when it ends.
+// The clock runs only while a question is on the table; it stops while the answer is being read.
+const TOTAL=60,PRAISE=['آفرین!','عالی!','باریکلا!','درست!'];
+let deck=[],cur=null,score=0,left=TOTAL,streak=0,right=0,done=0,misses=[],timer=null,since=0,busy=false,swapped=0;
+// Answers and «بعدی» sit in the same place, so a double tap must not count for both.
+const tooSoon=()=>performance.now()-swapped<300;
+const show=id=>{for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.hcBar?.refresh();scrollTo(0,0)};
 window.hcBarHidden=()=>$('game').classList.contains('on');
 const bestKey='hc-salt-best',getBest=()=>{try{return+localStorage.getItem(bestKey)||0}catch(e){return 0}};
 const paintBest=()=>{const b=getBest();$('best').textContent=b?`بهترین امتیاز شما: ${fa(b)}`:''};paintBest();
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const next=()=>{if(!deck.length)deck=shuffle(FOODS.slice());cur=deck.pop();const f=$('food');f.className='food';void f.offsetWidth;f.classList.add('in');f.style.transform='';$('em').innerHTML=cur.em;$('nm').textContent=cur.name;f.setAttribute('aria-label',cur.name);busy=false};
-const hud=()=>{$('score').innerHTML=`${fa(score)}<small>امتیاز</small>`;$('time').innerHTML=`${fa(left)}<small>ثانیه</small>`;$('bar').style.transform=`scaleX(${left/TOTAL})`};
-const bravo=()=>{const b=$('bravo');b.classList.remove('on');b.querySelectorAll('.conf').forEach(x=>x.remove());$('bw').textContent=PRAISE[Math.random()*PRAISE.length|0];void b.offsetWidth;b.classList.add('on');
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- for(let i=0;i<16;i++){const c=document.createElement('i');c.className='conf';const a=Math.random()*Math.PI*2,r=90+Math.random()*90;c.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${Math.random()*540-270}deg;background:${['#3f8a5a','#64776a','#c98a1b','#55a372','#e0913a'][i%5]};animation-delay:${Math.random()*.08}s`;b.appendChild(c)}};
-const answer=cls=>{if(busy||!cur)return;busy=true;done++;const ok=cls===cur.cls,f=$('food');
- if(ok){right++;streak++;const pts=10+Math.min(streak-1,5)*2;score+=pts;sfx(streak>=3&&streak%3===0?'combo':'ok');bravo();
-  $('tip').innerHTML=`<b>${LBL[cur.cls]}.</b> ${cur.tip}<span class="na">${naLine(cur)}</span>`;
-  const c=$('combo');if(streak>=3){c.textContent=`${fa(streak)} تا پشت سر هم! +${fa(pts)}`;c.classList.add('on')}else c.classList.remove('on');
-  f.classList.add(cls==='hi'?'goL':cls==='lo'?'goR':'goD');setTimeout(next,450)}
- else{streak=0;sfx('bad');$('combo').classList.remove('on');misses.push(cur);$('tip').innerHTML=`<b class="x">${LBL[cur.cls]} است.</b> ${cur.tip}<span class="na">${naLine(cur)}</span>`;f.classList.remove('in');f.classList.add('bad');setTimeout(next,1300)}
- hud()};
+const now=()=>since?left-(performance.now()-since)/1000:left;
+let shown=TOTAL;
+const paint=()=>{const n=Math.max(0,now()),t=Math.ceil(n);$('score').textContent=fa(score);$('time').textContent=fa(t);$('arc').style.strokeDashoffset=100-n/TOTAL*100;$('ring').classList.toggle('low',t<=10);
+ if(t<shown&&t>0&&t<=5)sfx('tick');shown=t};
+const stop=()=>{left=Math.max(0,now());since=0;clearInterval(timer);timer=null};
+const run=()=>{clearInterval(timer);since=performance.now();timer=setInterval(()=>{paint();if(now()<=0)end()},200)};
+document.addEventListener('visibilitychange',()=>{if(!$('game').classList.contains('on')||busy)return;if(document.hidden)stop();else if(!timer)run()});
+const next=()=>{if(left<=0)return end();if(!deck.length)deck=shuffle(FOODS.slice());cur=deck.pop();
+ const f=$('food');f.className='food';f.style.transform='';f.innerHTML=plate(cur.pic);void f.offsetWidth;f.classList.add('in');$('nm').textContent=cur.name;
+ $('rv').hidden=true;$('picks').hidden=false;$('play').classList.remove('reveal');busy=false;paint();run()};
+// As many grains as the food deserves: many for high, a few for medium, none for low.
+const sprinkle=cls=>{const n={hi:22,mid:7,lo:0}[cls];if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const f=$('food'),h=f.offsetHeight;
+ for(let i=0;i<n;i++){const g=document.createElement('i');g.className='grain';g.style.cssText=`left:${30+Math.random()*40}%;--y:${h*(.35+Math.random()*.35)}px;--r:${Math.random()*300}deg;animation-delay:${Math.random()*.35}s`;g.onanimationend=()=>g.remove();f.append(g)}};
+const answer=cls=>{if(busy||!cur||tooSoon())return;busy=true;swapped=performance.now();stop();done++;const ok=cls===cur.cls,f=$('food');let note='',head;
+ if(ok){right++;streak++;const pts=10+Math.min(streak-1,5)*2;score+=pts;sfx(streak>=3&&streak%3===0?'combo':'ok');
+  head=`${PRAISE[Math.random()*PRAISE.length|0]} ${LBL[cur.cls]} است`;note=`${streak>=3?`${fa(streak)} تا پشت سر هم · `:''}${fa(pts)} امتیاز`}
+ else{streak=0;sfx('bad');misses.push(cur);head=`نه، ${LBL[cur.cls]} است`;f.classList.remove('in');void f.offsetWidth;f.classList.add('bad')}
+ sprinkle(cur.cls);$('rv').className='rv '+(ok?'ok':'no');
+ $('rvBody').innerHTML=`<div class="rh"><i>${svgI(ok?OK:NO)}</i>${head}<em>${note}</em></div><div class="${cur.cls}"><div class="gr"><b>${fmtSalt(cur.salt)} گرم</b><span>نمک در هر ۱۰۰ گرم</span></div><div class="sl" style="--p:${gauge(cur.salt).toFixed(1)}" aria-hidden="true"><i></i><i></i><i></i><u></u><s style="right:20%">۰٫۳</s><s style="right:55%">۱٫۵ گرم</s></div></div><p>${cur.tip}</p><p class="na">${naLine(cur)}</p>`;
+ $('picks').hidden=true;$('rv').hidden=false;$('play').classList.add('reveal');$('next').textContent=left<=0?'دیدن کارنامه':'بعدی';$('next').focus({preventScroll:true});paint()};
 let result={};
-const end=()=>{clearInterval(timer);cur=null;sfx('end');const best=getBest();if(score>best)try{localStorage.setItem(bestKey,score)}catch(e){}
+const end=()=>{stop();cur=null;busy=true;sfx('end');const best=getBest();if(score>best)try{localStorage.setItem(bestKey,score)}catch(e){}
  const acc=done?Math.round(right/done*100):0;result={score,right,done,acc};
  $('fScore').textContent=fa(score);
- $('fMsg').innerHTML=`${fa(right)} از ${fa(done)} درست (${fa(acc)}٪).${score>best&&best?' <b>رکورد تازه!</b>':''} ${acc>=85?'شما نمک پنهان را خوب می‌شناسید.':acc>=60?'خوب بود! چند نمک پنهان هنوز غافلگیرتان می‌کند.':'نمک خیلی جاها پنهان است؛ نکته‌های زیر را ببینید و دوباره امتحان کنید.'}`;
+ $('fMsg').innerHTML=done?`<b>${fa(right)} از ${fa(done)} درست${score>best&&best?' · رکورد تازه!':''}</b><br>${acc>=85?'شما نمک پنهان را خوب می‌شناسید.':acc>=60?'خوب بود! چند نمک پنهان هنوز غافلگیرتان می‌کند.':'نمک خیلی جاها پنهان است؛ نکته‌ها را ببینید و دوباره امتحان کنید.'}`:'این بار به غذایی پاسخ ندادید؛ دوباره امتحان کنید.';
  const seen=new Set(),m=misses.filter(x=>!seen.has(x.name)&&seen.add(x.name));
- $('missBox').hidden=!m.length;$('miss').innerHTML=m.map(x=>`<li><span class="tag ${x.cls}">${LBL[x.cls]}</span> <b>${x.name}</b>: ${x.tip}<br><span class="src">${naLine(x)}</span></li>`).join('');
+ $('missBox').hidden=$('tips').hidden=!m.length;$('tips').open=false;
+ $('miss').innerHTML=m.slice(0,6).map(x=>`<li class="${x.cls}">${plate(x.pic)}${x.name}<small>${LBL[x.cls]}</small></li>`).join('');
+ $('more').textContent=m.length>6?`و ${fa(m.length-6)} غذای دیگر؛ همه در «نکتهٔ غذاهایی که اشتباه شد» آمده‌اند.`:'';
+ $('tipList').innerHTML=m.map(x=>`<li><b>${x.name}:</b> ${x.tip} <span class="src">(${fmtSalt(x.salt)} گرم نمک در ۱۰۰ گرم)</span></li>`).join('');
  $('pDate').textContent=new Date().toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'})+' · '+location.href.split('#')[0];
- paintBest();show('end');scrollTo(0,0);$('again').focus()};
-const start=()=>{score=0;left=TOTAL;streak=0;right=0;done=0;misses=[];deck=[];$('tip').textContent='';$('combo').classList.remove('on');show('game');hud();sfx('start');next();
- clearInterval(timer);timer=setInterval(()=>{left--;hud();if(left>0&&left<=5)sfx('tick');if(left<=0)end()},1000)};
-$('start').onclick=start;$('again').onclick=start;
+ paintBest();show('end');$('again').focus({preventScroll:true})};
+const start=()=>{stop();score=0;left=shown=TOTAL;streak=right=done=swapped=0;misses=[];deck=[];show('game');sfx('start');next()};
+$('start').onclick=start;$('again').onclick=start;$('next').onclick=()=>{if(!tooSoon()){swapped=performance.now();next()}};
+$('quit').onclick=()=>{if(done)end();else{stop();cur=null;show('intro')}};
 $('pHi').onclick=()=>answer('hi');$('pMid').onclick=()=>answer('mid');$('pLo').onclick=()=>answer('lo');
-addEventListener('keydown',e=>{if(!$('game').classList.contains('on'))return;const k={ArrowLeft:'hi',ArrowDown:'mid',ArrowRight:'lo'}[e.key];if(k){e.preventDefault();answer(k)}});
+addEventListener('keydown',e=>{if(!$('game').classList.contains('on'))return;const k={ArrowLeft:'hi',ArrowDown:'mid',ArrowRight:'lo'}[e.key];if(k){e.preventDefault();if(!e.repeat)answer(k)}});
 // drag: left = پرنمک, down = متوسط, right = کم‌نمک (same sides as the buttons)
 {const f=$('food');let p0=null,dx=0,dy=0;
- f.addEventListener('pointerdown',e=>{if(busy)return;p0=[e.clientX,e.clientY];dx=dy=0;f.setPointerCapture(e.pointerId);f.style.transition='none'});
+ f.addEventListener('pointerdown',e=>{if(busy)return;p0=[e.clientX,e.clientY];dx=dy=0;f.setPointerCapture(e.pointerId);f.classList.remove('in');f.style.transition='none'});
  f.addEventListener('pointermove',e=>{if(!p0)return;dx=e.clientX-p0[0];dy=e.clientY-p0[1];f.style.transform=`translate(${dx}px,${Math.max(0,dy)}px) rotate(${dx/18}deg)`});
- const up=()=>{if(!p0)return;p0=null;f.style.transition='';f.style.transform='';if(Math.abs(dx)>70&&Math.abs(dx)>dy)answer(dx<0?'hi':'lo');else if(dy>70)answer('mid')};
+ const up=e=>{if(!p0)return;p0=null;f.style.transition='';f.style.transform='';if(e.type==='pointercancel')return;if(Math.abs(dx)>70&&Math.abs(dx)>dy)answer(dx<0?'hi':'lo');else if(dy>70)answer('mid')};
  f.addEventListener('pointerup',up);f.addEventListener('pointercancel',up)}
 
-/* ---- table, share, print ---- */
-$('tblBody').innerHTML='<table><thead><tr><th>غذا</th><th>دسته</th><th>سدیم (mg/100g)</th><th>نمک (g/100g)</th><th>منبع USDA</th></tr></thead><tbody>'+
- FOODS.slice().sort((a,b)=>b.na-a.na).map(f=>`<tr><td>${f.name}</td><td><span class="tag ${f.cls}">${LBL[f.cls]}</span></td><td class="n">${f.na.toLocaleString('en')}</td><td class="n">${f.salt>=10?Math.round(f.salt):f.salt.toFixed(2)}</td><td class="n" title="${f.en}">NDB ${f.ndb}<br><span class="src">${f.en}</span></td></tr>`).join('')+'</tbody></table>';
+/* ---- table, sheets, share, print ---- */
+$('tblBody').innerHTML='<table><thead><tr><th>غذا و منبع USDA</th><th>دسته</th><th>سدیم (میلی‌گرم)</th><th>نمک (گرم)</th></tr></thead><tbody>'+
+ FOODS.slice().sort((a,b)=>b.na-a.na).map(f=>`<tr><td>${f.name}<span class="src">${f.en} (NDB ${f.ndb})</span></td><td class="${f.cls}"><span class="tag">${LBL[f.cls]}</span></td><td class="n">${fa(f.na.toLocaleString('en').replace(/,/g,'٬'))}</td><td class="n">${fa(f.salt>=10?Math.round(f.salt):f.salt.toFixed(2))}</td></tr>`).join('')+'</tbody></table><p class="src">همهٔ عددها در هر ۱۰۰ گرم غذاست.</p>';
+$('srcEnd').innerHTML=$('srcBody').innerHTML.replace(' id="tblBody"','');
+for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>$(b.dataset.open).showModal();
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
 $('share').onclick=async()=>{const url=location.href.split('#')[0],text=`در بازی «شکار نمک» ${fa(result.score)} امتیاز گرفتم؛ ${fa(result.right)} از ${fa(result.done)} غذا را درست تشخیص دادم (${fa(result.acc)}٪). شما چقدر نمک پنهان را می‌شناسید؟`;
  try{if(navigator.share){await navigator.share({title:'شکار نمک',text,url});return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text+'\n'+url);toast('متن نتیجه کپی شد؛ هرجا خواستید بفرستید.')}catch(e){prompt('این متن را کپی کنید:',text+'\n'+url)}};
-$('print').onclick=()=>{const d=$('tbl'),was=d.open;d.open=true;print();d.open=was};
+$('print').onclick=()=>print();
+let folded=[];
+addEventListener('beforeprint',()=>{folded=[...document.querySelectorAll('#end details:not([open])')];for(const d of folded)d.open=true});
+addEventListener('afterprint',()=>{for(const d of folded)d.open=false});
 }
 </script>
 <script src="../bar.js"></script>
