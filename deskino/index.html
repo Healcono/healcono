@@ -109,6 +109,7 @@ textarea::placeholder,.addt input::placeholder{color:#707670;opacity:1}
 
 /* entrance */
 .lobby{flex:1;width:min(520px,100%);display:flex;flex-direction:column;gap:14px;justify-content:center;text-align:center;overflow:auto;padding:4px}
+.lcup{width:clamp(76px,14vh,112px);margin:0 auto 14px}@media (max-height:560px){.lcup{display:none}}
 .lobby p{color:var(--soft)}
 .door{display:flex;gap:16px;align-items:center;text-align:start;background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 24px -20px #2f3a3199;width:100%;transition:transform .15s}
 .door:hover{transform:translateY(-2px)}
@@ -181,6 +182,7 @@ dialog.drawer{width:100vw;max-width:none;height:calc(100dvh - 60px);max-height:n
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="toast" role="status" hidden></div>
 <input type="file" id="file" hidden>
+<script src="../cups.js"></script>
 <script>
 {
 /* ---------- small helpers ---------- */
@@ -355,7 +357,7 @@ function share(){
  const f=$('#sf');let n=0;const up=async()=>{const me=++n,s=await pack(outgoing());if(me!==n||!$('#slink'))return;$('#slink').value=BASE+'#d='+s;$('#shint').textContent=$('#slink').value.length>3500?'این میز لینک‌های زیادی دارد و نشانی‌اش بلند شده؛ بعضی پیام‌رسان‌ها آن را می‌بُرند. «فایل میز» مطمئن‌تر است.':''};
  f.oninput=up;f.onsubmit=e=>e.preventDefault();up();
 }
-const lobby=()=>`<div class="lobby"><div style="margin-bottom:10px"><h1>میزتان را چطور بچینیم؟</h1><p>هر چه هر روز لازم دارید، یک جا و مرتب.</p></div>
+const lobby=()=>`<div class="lobby"><div style="margin-bottom:10px"><div class="lcup">${hcCup('deskino')}</div><h1>میزتان را چطور بچینیم؟</h1><p>هر چه هر روز لازم دارید، یک جا و مرتب.</p></div>
 <button type="button" class="door" data-do="ready"><span class="sq">${ic('gift')}</span><span><b>یک میز آماده</b><span>چیده‌شده برای پایان‌نامه، کلاس یا سلامت</span></span></button>
 <button type="button" class="door" data-do="blank"><span class="sq l">${ic('desk')}</span><span><b>میز خالی</b><span>خودم یکی‌یکی می‌چینم</span></span></button>
 ${S.desks.length?`<button type="button" class="txt" data-do="home">بازگشت به میزم</button>`:`<button type="button" class="txt" data-do="restore">فایل پشتیبان دارم</button><p>بدون ثبت‌نام. همه‌چیز روی دستگاه خودتان می‌ماند.</p>`}</div>`;

@@ -65,6 +65,7 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:8px 14px
 #editor{position:absolute;inset:0;z-index:10;background:var(--bg);display:none;flex-direction:column;gap:10px;padding:16px clamp(16px,5vw,60px)}
 #editor.open{display:flex}
 #editor h2{margin:0;font-size:22px}
+#editor .eh{display:flex;align-items:center;justify-content:space-between;gap:14px}#cup{flex:none;width:80px}@media(max-height:640px){#cup{display:none}}
 #editor p{margin:0;color:#9aa1a9;font-size:14px}
 #script{flex:1;width:100%;resize:none;border-radius:12px;border:1px solid var(--line);background:#11151a;padding:16px;font-size:18px;line-height:1.8;unicode-bidi:plaintext}
 #editor .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -106,7 +107,7 @@ body:not(.auto) .auto-only,body.auto .voice-only{display:none!important}
   <div id="cd" aria-live="assertive"></div>
   <button id="resume" class="btn">میکروفون قطع شد — برای ادامه بزنید</button>
   <section id="editor">
-    <h2>متن خود را اینجا بنویسید یا بچسبانید</h2>
+    <div class="eh"><h2>متن خود را اینجا بنویسید یا بچسبانید</h2><span id="cup"></span></div>
     <p>هر خط یک پاراگراف است. با Ctrl+Enter نمایش می‌دهید و با Esc بیرون می‌آیید. با دوبار کلیک روی متن پرامپتر هم به این صفحه می‌آیید.</p>
     <textarea id="script" spellcheck="false"></textarea>
     <div class="row">
@@ -124,7 +125,9 @@ body:not(.auto) .auto-only,body.auto .voice-only{display:none!important}
   <div id="bar"><i></i></div>
 </footer>
 
+<script src="../cups.js"></script>
 <script>
+document.getElementById('cup').innerHTML=hcCup('teleprompter');
 {
 const $=id=>document.getElementById(id);
 const SAMPLE=`سلام و وقت بخیر خدمت همه‌ی شما بینندگان عزیز.

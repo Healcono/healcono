@@ -139,6 +139,7 @@ const door = (attrs, icon, t, d) => `<button class="door" ${attrs}><span class="
 function home() {
  const ni = nextStage(), i = Math.max(0, ni), passed = STAGES.filter(s => S.stars[s.id] > 0).length, nd = due().length;
  return `<main class="lobby"><div class="wrap">
+  <div class="cup">${hcCup('abzarsaz', passed / STAGES.length)}</div>
   <h1>هر روز ده دقیقه، تا تسلط</h1>
   <p class="sub">ساخت پرسشنامه را مرحله به مرحله تمرین کنید.</p>
   <button class="go-on" data-act="lesson" data-v="${STAGES[i].id}"><span class="t"><b>${ni < 0 ? 'تمرین آزاد' : S.xp ? 'ادامهٔ مسیر' : 'شروع مسیر'}</b><span class="dd">مرحلهٔ ${fa(i + 1)}: ${esc(STAGES[i].n)}</span>

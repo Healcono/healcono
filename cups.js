@@ -36,7 +36,7 @@ const K={
  deskino:'<circle class="sh" cx="50" cy="52" r="38"/><circle class="cu" cx="48" cy="48" r="38"/><circle class="ri" cx="48" cy="48" r="30"/><path class="ha w" d="M66 66 80 80"/><circle class="cu" cx="48" cy="48" r="24"/><circle class="co" cx="48" cy="48" r="20"/><path class="lt" d="M48 62c-13-9-12-18-6-19 4-.6 6 3 6 3s2-3.6 6-3c6 1 7 10-6 19zM48 41c-5-3-5-7-2.5-7.5 1.7-.3 2.5 1.5 2.5 1.5s.8-1.8 2.5-1.5C53 34 53 38 48 41z"/>',
 };
 const css=document.createElement('style');
-css.textContent=`.hc-cup{display:block;overflow:visible;stroke-linecap:round;stroke-linejoin:round;fill:none}
+css.textContent=`.hc-cup{display:block;width:100%;height:auto;overflow:visible;stroke:none;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .hc-cup .cu{fill:#fdfdfb;stroke:#a3ada3;stroke-width:1.5}.hc-cup .sd{fill:#e3e7e1}.hc-cup .ha{stroke:#a3ada3;stroke-width:5.5}
 .hc-cup .co{fill:#7a5c48}.hc-cup .em{fill:#dfe3dd}.hc-cup .cf{fill:#a58468}.hc-cup .sh{fill:#30342f1f}
 .hc-cup .st{stroke:#a3ada3;stroke-width:2.6}.hc-cup .gl{stroke:#6f8271;stroke-width:2.6}

@@ -84,6 +84,7 @@ h1{margin:0;font-size:40px;font-weight:800;color:var(--g);line-height:1.4}
 /* result */
 #end{gap:14px;text-align:center}
 .score{position:relative;width:180px;margin:0 auto}
+.score .cup{position:absolute;width:88px;left:-36px;bottom:-14px}
 .score div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .score b{font-size:48px;line-height:1.15;color:var(--g)}.score small{font-size:14px;color:var(--soft)}
 #fMsg{margin:0;line-height:1.9;font-size:15px;color:var(--soft)}#fMsg b{color:var(--ink);font-size:17px}
@@ -175,7 +176,7 @@ dialog[open]{animation:up .25s}
  <section class="screen" id="end">
   <div class="top"><a class="ib" href="../" aria-label="بازگشت به کافه" title="بازگشت به کافه"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><b>کارنامهٔ شما</b><button class="ib snd" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 10l4 4M21 10l-4 4"/></svg></button></div>
   <div class="print-only"><h1>شکار نمک · کارنامهٔ من</h1><p class="src" id="pDate"></p></div>
-  <div class="score"><span id="scorePlate"></span><div><b id="fScore">۰</b><small>امتیاز</small></div></div>
+  <div class="score"><span id="scorePlate"></span><div><b id="fScore">۰</b><small>امتیاز</small></div><span class="cup" id="cup"></span></div>
   <p id="fMsg"></p>
   <div class="card" id="missBox" hidden><h2>این‌ها غافلگیرتان کرد</h2><ul class="ms" id="miss"></ul><p class="src" id="more"></p></div>
   <button class="btn" id="again" type="button">دوباره بازی کن</button>
@@ -204,6 +205,7 @@ dialog[open]{animation:up .25s}
    مقدارها میانگین نمونه‌های آمریکایی است و برای چند غذای ایرانی (پنیر سفید، نان لواش) نزدیک‌ترین غذای مشابه آمده؛ نمک محصولات ایرانی ممکن است فرق کند. این بازی آموزشی است و جای مشاوره با پزشک یا متخصص تغذیه را نمی‌گیرد.
  </div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
+<script src="../cups.js"></script>
 <script src="foods.js"></script>
 <script>
 {
@@ -252,7 +254,7 @@ const naLine=f=>`سدیم: ${fa(f.na.toLocaleString('en').replace(/,/g,'٬'))} �
 const svgI=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,OK='M5 12.5l4.5 4.5L19 7.5',NO='M7 7l10 10M17 7 7 17';
 // Position on the gauge, in percent: low takes 0-20, medium 20-55, high 55-98 on a log scale up to 60 g.
 const gauge=s=>s<=.3?2+s/.3*17:s<=1.5?20+(s-.3)/1.2*35:Math.min(97,57+Math.log(s/1.5)/Math.log(40)*40);
-$('hero').innerHTML=plate('feta')+shaker;$('scorePlate').innerHTML=plate('');
+$('hero').innerHTML=plate('feta')+shaker;$('scorePlate').innerHTML=plate('');$('cup').innerHTML=hcCup('plain');
 
 /* ---- sound ---- */
 let ac=null,muted=false;try{muted=localStorage.getItem('hc-salt-mute')==='1'}catch(e){}

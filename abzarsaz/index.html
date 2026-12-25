@@ -37,6 +37,7 @@ body.focus .bar-top{display:none}
 /* lobby */
 .lobby{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-block:8px 20px}
 .lobby h1{font-size:clamp(25px,4.4vw,38px);line-height:1.45;font-weight:700;margin:0;color:var(--green)}
+.lobby .cup{width:clamp(72px,13vh,104px);margin:0 auto 4px}
 .lobby .sub{margin:4px 0 clamp(16px,3.4vh,32px);color:var(--soft)}
 .go-on{display:flex;align-items:center;gap:16px;width:100%;text-align:start;background:var(--green);color:#fff;border-radius:24px;padding:clamp(16px,2.8vh,26px) clamp(18px,3vw,28px);transition:background .25s}
 .go-on:hover{background:#4a5a4e}
@@ -153,6 +154,8 @@ details.card summary{cursor:pointer;font-weight:600;min-height:32px}
 .phases{grid-template-columns:1fr}
 .th{grid-template-columns:1fr;gap:0}
 .weak div.r{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.6em}}
+@media(max-width:640px) and (max-height:780px){.lobby{padding-block:0 8px}.lobby .cup{width:60px;margin-bottom:0}.lobby .sub{margin-bottom:12px}}
+@media(max-height:680px){.lobby .cup{display:none}}
 @media(max-width:640px) and (max-height:580px){.lobby .sub{margin-bottom:10px}.go-on{padding-block:12px}.dots{margin-top:6px}.quiet{margin-top:2px}.lobby{padding-bottom:4px}}
 </style>
 </head>
@@ -180,6 +183,7 @@ details.card summary{cursor:pointer;font-weight:600;min-height:32px}
 
 <div id="app"><div class="wrap" style="padding:40px 16px">در حال بارگذاری…</div></div>
 
+<script src="../cups.js"></script>
 <script src="stages.js"></script>
 <script src="questions.js"></script>
 <script src="gen.js"></script>
