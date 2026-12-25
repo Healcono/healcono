@@ -414,8 +414,8 @@ const card=(p,i)=>{
  const dl=ext&&p.download&&!/^https?:/.test(p.download);
  return `<div class="cell"><a style="--i:${i}" class="item" href="${esc(href)}" ${dl?`download="${esc(p.id)}.zip"`:'target="_blank" rel="noopener"'} title="${lab}"><span class="ico">${icon(p)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><span class="go" aria-label="${lab}">${svg(ext?'download':'open')}</span></a><button class="fav" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}" title="${on?'برداشتن از محبوب‌ها':'افزودن به محبوب‌ها'}">${svg('star')}</button></div>`};
 const animate=()=>{const m=$('menu');m.classList.toggle('opening',place()==='menu');setTimeout(()=>m.classList.remove('opening'),750);m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')};
-// The address after # picks the page: nothing = lobby, a category id = its room, plus tools (with the search box), menu, favorites and contact. Old #search links open tools.
-const place=()=>{const h=location.hash.slice(1);return h==='search'?'tools':h};
+// The address after # picks the page: nothing = lobby, a category id = its room, plus tools, menu, search, favorites and contact.
+const place=()=>location.hash.slice(1);
 const mini=p=>{const ext=p.kind==='ext',dl=ext&&p.download&&!/^https?:/.test(p.download),out=!dl&&/^https?:/.test(ext?(p.download||p.repo):p.url);return `<a class="mini" href="${esc(ext?(p.download||p.repo):p.url)}" ${dl?`download="${esc(p.id)}.zip"`:out?'target="_blank" rel="noopener"':''}><span class="ico">${icon(p)}</span><span>${esc(p.title)}</span></a>`};
 // One line of the café menu: name, dotted leader, icon, and what it is underneath.
 const dish=p=>{const ext=p.kind==='ext',dl=ext&&p.download&&!/^https?:/.test(p.download),u=ext?(p.download||p.repo):p.url;return `<a class="dish" href="${esc(u)}" ${dl?`download="${esc(p.id)}.zip"`:/^https?:/.test(u)?'target="_blank" rel="noopener"':''}><span class="ln">${esc(p.title)}<i></i>${svg(p.icon||(ext?'puzzle':'globe'))}</span><small>${esc(p.desc)}</small></a>`};
@@ -429,17 +429,17 @@ const room=(title,desc,body)=>`<section class="room"><h2>${esc(title)}</h2><p cl
 const render=()=>{
  const vis=data.products.filter(p=>!p.hidden),words=norm(q).split(/\s+/).filter(Boolean);
  const fav=favs.map(id=>vis.find(p=>p.id===id)).filter(Boolean);
- const at=place(),c=data.categories.find(c=>c.id===at),inside=!!c||['tools','menu','favorites','contact'].includes(at);
+ const at=place(),c=data.categories.find(c=>c.id===at),inside=!!c||['tools','menu','search','favorites','contact'].includes(at);
  document.body.classList.toggle('in-room',inside);document.body.classList.toggle('at-contact',at==='contact');document.body.classList.toggle('at-menu',at==='menu');
- $('find').hidden=at!=='tools';$('contact').hidden=at!=='contact';
+ $('find').hidden=at!=='search';$('contact').hidden=at!=='contact';
  let html;
  if(at==='contact')html='';
  else if(at==='favorites')html=room('محبوب‌های من','فقط در همین مرورگر ذخیره می‌شود',fav.length?`<div style="height:20px"></div>${grid(fav)}`:'<div class="empty">هنوز ابزاری را ستاره نزده‌اید.</div>');
  else if(at==='menu')html=cafeMenu(vis);
- else if(at==='tools'&&!words.length)html=`<section class="room"><h2>همهٔ ابزارها</h2>${(fav.length?[{id:'favorites',title:'محبوب‌های من',l:fav}]:[]).concat(data.categories.map(c=>({...c,l:vis.filter(p=>p.cat===c.id&&!p.fromFeed)}))).map(c=>`<h3 class="gt"><a href="#${esc(c.id)}">${esc(c.title)}</a></h3><div class="all">${c.l.map(mini).join('')}</div>`).join('')}</section>`;
- else if(at==='tools'){
+ else if(at==='tools')html=`<section class="room"><h2>همهٔ ابزارها</h2>${(fav.length?[{id:'favorites',title:'محبوب‌های من',l:fav}]:[]).concat(data.categories.map(c=>({...c,l:vis.filter(p=>p.cat===c.id&&!p.fromFeed)}))).map(c=>`<h3 class="gt"><a href="#${esc(c.id)}">${esc(c.title)}</a></h3><div class="all">${c.l.map(mini).join('')}</div>`).join('')}</section>`;
+ else if(at==='search'){
   const found=vis.filter(p=>words.every(w=>norm(p.title+' '+p.desc+' '+p.id).includes(w)));
-  html=found.length?grid(found):'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>';
+  html=!words.length?'<div class="empty">نام ابزار یا کارتان را بنویسید؛ مثلاً «پرسشنامه» یا «تخته».</div>':found.length?grid(found):'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.</div>';
  }else if(c){
   const items=vis.filter(p=>p.cat===c.id&&!p.fromFeed),known=c.groups||[];
   const rest=items.filter(p=>!known.includes(p.group));
@@ -447,7 +447,7 @@ const render=()=>{
  }else html=`<div class="lobby"><h2>برای چه کاری آمده‌اید؟</h2><nav class="doors" aria-label="بخش‌ها">${data.categories.map(c=>`<a class="door" href="#${esc(c.id)}"><span class="di">${svg(c.icon)}</span><span><b>${esc(c.title)}</b><span class="dd">${esc(c.desc)}</span></span></a>`).join('')}</nav></div>`;
  $('menu').innerHTML=html;
 };
-addEventListener('hashchange',()=>{q='';$('q').value='';render();animate();scrollTo(0,0)});
+addEventListener('hashchange',()=>{q='';$('q').value='';render();animate();scrollTo(0,0);if(place()==='search')$('q').focus()});
 $('menu').addEventListener('click',e=>{const t=e.target.closest('.mtabs button');if(!t)return;page=t.dataset.m;for(const x of $('menu').querySelectorAll('.mtabs button'))x.setAttribute('aria-selected',x===t);for(const x of $('menu').querySelectorAll('.mpage'))x.classList.toggle('on',x.dataset.m===page)});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;e.preventDefault();const id=b.dataset.id,y=b.getBoundingClientRect().top;
  favs=favs.includes(id)?favs.filter(x=>x!==id):[id,...favs];saveFavs();render();
