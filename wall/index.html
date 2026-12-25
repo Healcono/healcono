@@ -21,7 +21,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bricks{background-color:#6b3322;background-image:var(--brick);background-size:var(--bs)}
 .light{position:fixed;inset:0;pointer-events:none;z-index:15;background:linear-gradient(rgba(45,22,10,.16),rgba(45,22,10,.16)),radial-gradient(ellipse 60% 45% at 50% -8%,rgba(255,190,110,.26),transparent 70%),radial-gradient(ellipse 35% 30% at 12% 0,rgba(255,200,130,.14),transparent 70%),radial-gradient(ellipse 35% 30% at 88% 0,rgba(255,200,130,.14),transparent 70%),radial-gradient(ellipse at 50% 55%,transparent 52%,rgba(20,9,4,.5))}
-.credit{position:fixed;right:14px;bottom:calc(8px + var(--hc-bar,0px));z-index:40;font-size:11px;color:var(--chalk);opacity:.38;text-decoration:none;transition:opacity .2s;text-shadow:0 1px 2px #000}
+.credit{position:fixed;right:14px;bottom:calc(8px + var(--hc-bar,0px));z-index:40;font-size:11px;color:var(--chalk);opacity:.55;text-decoration:none;transition:opacity .2s;text-shadow:0 1px 2px #000}
 .credit b{font-weight:700}.credit:hover{opacity:.85}
 .toast{position:fixed;bottom:calc(28px + var(--hc-bar,0px));left:50%;translate:-50% 0;z-index:200;background:#2a1b10;color:var(--chalk);border:1px solid rgba(232,184,106,.35);padding:10px 16px;border-radius:12px;box-shadow:0 14px 30px -10px #000;font-size:14px;display:flex;align-items:center;gap:12px;animation:tin .35s cubic-bezier(.2,1.2,.4,1)}
 .toast button{background:var(--acc);color:var(--accfg);border:0;border-radius:8px;padding:4px 12px;font-weight:700}
@@ -328,10 +328,10 @@ body.present.idle{cursor:none}
  <div class="pw">
   <div class="ptop"><span class="dot" id="pDot"></span><span id="pNet">در حال اتصال…</span><span class="sp"></span><span id="pCodeL" hidden>کد <b id="pCode"></b></span></div>
   <div id="pBody"></div>
-  <a class="pcredit" href="../">حمایت‌شده توسط <b>Healcono</b></a>
+  <a class="pcredit" href="https://www.healcono.com/">© کافه هلکانو · <bdi dir="ltr">www.healcono.com</bdi></a>
  </div>
 </div>
-<a class="credit" id="hostCredit" href="../" title="هاب هلکانو" hidden>حمایت‌شده توسط <b>Healcono</b></a>
+<a class="credit" id="hostCredit" href="https://www.healcono.com/" title="هاب هلکانو" hidden>© کافه هلکانو · <bdi dir="ltr">www.healcono.com</bdi></a>
 
 <script src="../board/mqtt.js"></script>
 <script src="../vote/qrcode.js"></script>

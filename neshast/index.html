@@ -43,6 +43,7 @@ textarea{resize:vertical;line-height:1.9}
 #partial{color:var(--soft);font-style:italic;min-height:28px;padding:4px 6px}
 .sheet{position:relative}#cup{position:absolute;top:14px;left:16px;width:84px}@media(max-width:600px){#cup{width:66px;top:12px;left:12px}}@media print{#cup{display:none}}
 .hint{color:var(--soft);font-size:13px;margin:4px 0 0}
+.sheet{margin-bottom:0}.rights{max-width:760px;margin:0 auto;padding:16px 18px 26px;text-align:center;font-size:12.5px;line-height:2;color:var(--soft)}.rights a{color:inherit;font-weight:700;text-decoration:none}
 #toast{position:fixed;bottom:calc(20px + var(--hc-bar,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:50;display:none;max-width:90vw;text-align:center}
 #modal{position:fixed;inset:0;background:#0006;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
 #modal .box{background:var(--paper);border-radius:14px;padding:18px;max-width:520px;width:100%}
@@ -57,7 +58,7 @@ textarea{resize:vertical;line-height:1.9}
 @media print{
  @page{size:A4;margin:16mm 14mm}
  body{background:#fff;font-size:12.5px}
- .tools,.sheet,#toast,#modal{display:none!important}
+ .tools,.sheet,.rights,#toast,#modal{display:none!important}
  #report{display:block}
  #report .c{text-align:center}
  #report h1{text-align:center;font-size:19px;margin:2px 0 12px}
@@ -109,6 +110,7 @@ textarea{resize:vertical;line-height:1.9}
   <div id="partial" aria-live="polite"></div>
   <p class="hint">همه‌چیز خودکار در همین مرورگر ذخیره می‌شود. تشخیص گفتار در Chrome و Edge کار می‌کند.</p>
 </main>
+<p class="rights">© ۱۴۰۵ کافه هلکانو (<a href="https://www.healcono.com/" dir="ltr">www.healcono.com</a>). همهٔ حقوق محفوظ است. استفادهٔ شخصی و آموزشی با ذکر منبع آزاد است؛ کپی، بازنشر یا استفادهٔ تجاری فقط با اجازهٔ کتبی.</p>
 
 <div id="report"></div>
 <div id="toast" role="status"></div>

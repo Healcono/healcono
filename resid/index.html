@@ -191,8 +191,8 @@ body.hide-en .it .en-x{display:none}
 }
 @media(max-width:420px){.ring{inset-inline-end:-8px}}
 .toast{position:fixed;bottom:calc(22px + var(--hc-bar,0px));left:50%;translate:-50% 0;background:#30342f;color:#fff;border-radius:12px;padding:9px 18px;z-index:99;font-size:14px;box-shadow:0 12px 30px -12px #000;animation:fadein .25s}
-.credit{display:block;text-align:center;font-size:12.5px;color:var(--soft);padding:10px 0 26px;text-decoration:none}
-.credit b{color:var(--main)}
+.credit{max-width:760px;margin:0 auto;text-align:center;font-size:12.5px;line-height:2;color:var(--soft);padding:10px 18px 26px}
+.credit a{color:inherit;font-weight:700;text-decoration:none}
 /* tour */
 #tour .shade{position:fixed;inset:0;z-index:90}
 #tour.nobox .shade{background:rgba(38,39,36,.5)}
@@ -342,7 +342,7 @@ body.hide-en .it .en-x{display:none}
 </section>
 
 </div></main>
-<a class="credit" href="../" title="هاب هلکانو">از کافهٔ <b>Healcono</b></a>
+<p class="credit">© ۱۴۰۵ کافه هلکانو (<a href="https://www.healcono.com/" dir="ltr">www.healcono.com</a>). همهٔ حقوق محفوظ است. استفادهٔ شخصی و آموزشی با ذکر منبع آزاد است؛ کپی، بازنشر یا استفادهٔ تجاری فقط با اجازهٔ کتبی.</p>
 <div id="tour" hidden><div class="shade"></div><div id="tourHi"></div><div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="th"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#a9b1aa" stroke-width="2" stroke-linecap="round"><path d="M18 9c-3-3 3-5 0-8"/><path d="M26 9c-3-3 3-5 0-8"/></g><path d="M36 20c7-1 8 11 1 13" fill="none" stroke="#c9c9c4" stroke-width="3.5"/><path d="M8 14h30l-3 24c-.5 4-3 6-7 6H18c-4 0-6.5-2-7-6z" fill="#f4f5f2" stroke="#56675a" stroke-width="2"/><circle cx="18" cy="26" r="2" fill="#30342f"/><circle cx="28" cy="26" r="2" fill="#30342f"/><path d="M19 32c2.5 2.5 6.5 2.5 9 0" fill="none" stroke="#30342f" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="30" r="1.8" fill="#cdd8cb"/><circle cx="31" cy="30" r="1.8" fill="#cdd8cb"/></svg><div style="flex:1"><small>باریستای راهنما <span id="tourN" class="tn"></span></small><b id="tourT"></b></div><button id="tourClose" type="button" aria-label="بستن راهنما">✕</button></div><p id="tourX"></p><div class="tf"><button id="tourPrev" class="btn sm ghost" type="button">قبلی</button><button id="tourNext" class="btn sm" type="button">بعدی</button></div></div></div>
 <script>
 /* ================= CHECKLIST DATA =================

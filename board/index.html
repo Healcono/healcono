@@ -100,9 +100,10 @@ body.light .mi.danger{color:#c2453a}
 .help dd{margin:0;opacity:.85}
 .btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 22px;background:var(--acc);color:#1d1a16;cursor:pointer}
 @media (max-width:520px){.dock button{width:36px;height:36px}.dock{right:6px;padding:4px}}
-.credit{position:fixed;right:14px;bottom:10px;z-index:19;font-size:11px;letter-spacing:.2px;color:var(--uifg);opacity:.32;text-decoration:none;transition:opacity .2s}
+.credit{position:fixed;right:78px;bottom:10px;z-index:19;font-size:11px;letter-spacing:.2px;color:var(--uifg);opacity:.5;text-decoration:none;transition:opacity .2s}
 .credit b{font-weight:700;font-family:Vazirmatn,sans-serif}
 .credit:hover{opacity:.8}
+@media (max-width:560px){.credit{right:62px;bottom:64px}}
 body.drawing .credit{opacity:.12;pointer-events:none}
 .note.drop{animation:drop .6s cubic-bezier(.2,1.2,.4,1)}
 @keyframes drop{from{opacity:0;transform:rotate(calc(var(--rot) - 8deg)) translateY(-40px) scale(1.08)}}
@@ -280,7 +281,7 @@ body.drawing .dtbar{opacity:.12}
   <button id="sbDel" title="حذف (Delete)" aria-label="حذف"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
 </div>
 <div class="dtbar" id="dtbar" title="ساعت و تاریخ"><svg viewBox="0 0 24 24"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 4c-1 1.5 1 2 0 3.5M11.5 4c-1 1.5 1 2 0 3.5"/></svg><b id="dtT"></b><i>·</i><span id="dtF"></span><i>·</i><span id="dtE" dir="ltr"></span></div>
-<a class="credit" href="../" title="هاب هلکانو">حمایت‌شده توسط <b>Healcono</b></a>
+<a class="credit" href="https://www.healcono.com/" title="هاب هلکانو">© کافه هلکانو · <bdi dir="ltr">www.healcono.com</bdi></a>
 <div class="fly menu" id="flyAdd" hidden></div>
 <input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden>
 <div class="joinp" id="joinP" hidden>

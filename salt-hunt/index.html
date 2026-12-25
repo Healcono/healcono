@@ -39,6 +39,8 @@ h1{margin:0;font-size:40px;font-weight:800;color:var(--g);line-height:1.4}
 .lk{display:flex;justify-content:center;margin-top:6px}
 .lk button{border:0;background:none;color:var(--g);font-size:14px;min-height:44px;padding:0 14px;cursor:pointer}
 .lk button+button{border-inline-start:1px solid #c9ccc4;min-height:20px;margin:12px 0;height:20px;line-height:20px}
+.rights{margin:12px 0 0;font-size:13px;line-height:2;color:var(--soft)}.rights a{color:inherit;font-weight:700;text-decoration:none}.rshort{font-size:11.5px;color:var(--soft);text-align:center}.rshort a{color:inherit;text-decoration:none}
+.lobby .rshort{margin:2px 0 0;font-size:11.5px;line-height:1.7}
 .best{font-size:13px;color:var(--soft);min-height:20px}
 /* game */
 #game{height:var(--vh);min-height:480px;overflow:hidden}
@@ -155,7 +157,7 @@ dialog[open]{animation:up .25s}
   <div class="lobby">
    <div class="hero" id="hero" aria-hidden="true"></div>
    <div><h1>شکار نمک</h1><p>نمک پنهان غذاها را در ۶۰ ثانیه پیدا کنید.</p></div>
-   <div class="go"><button class="btn" id="start" type="button">شروع بازی</button><div class="lk"><button type="button" data-open="dHelp">راهنمای بازی</button><button type="button" data-open="dSrc">جدول نمک و منابع</button></div><div class="best" id="best"></div></div>
+   <div class="go"><button class="btn" id="start" type="button">شروع بازی</button><div class="lk"><button type="button" data-open="dHelp">راهنمای بازی</button><button type="button" data-open="dSrc">جدول نمک و منابع</button></div><div class="best" id="best"></div><p class="rshort"><a href="https://www.healcono.com/">© کافه هلکانو · <bdi dir="ltr">www.healcono.com</bdi></a></p></div>
   </div>
  </section>
 
@@ -197,6 +199,7 @@ dialog[open]{animation:up .25s}
  <ul class="lv"><li class="lo"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="19.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 23 25)"/></svg><b>کم‌نمک</b><span>۰٫۳ گرم یا کمتر</span></li><li class="mid"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="13.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-12 17 25)"/><rect x="25.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 29 25)"/><rect x="19.6" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-1 23 18)"/></svg><b>متوسط</b><span>بین این دو</span></li><li class="hi"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="1.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 5 25)"/><rect x="10.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-9 14 25)"/><rect x="19.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 23 25)"/><rect x="28.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-3 32 25)"/><rect x="37.6" y="21.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-12 41 25)"/><rect x="6.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(0 9.5 18)"/><rect x="15.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-9 18.5 18)"/><rect x="24.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(6 27.5 18)"/><rect x="33.1" y="14.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-3 36.5 18)"/><rect x="10.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(1 14 11)"/><rect x="19.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(-8 23 11)"/><rect x="28.6" y="7.6" width="6.8" height="6.8" rx="1.6" transform="rotate(7 32 11)"/><rect x="19.6" y="0.6" width="6.8" height="6.8" rx="1.6" transform="rotate(9 23 4)"/></svg><b>پرنمک</b><span>بیش از ۱٫۵ گرم</span></li></ul>
  <p>دکمه بزنید، بشقاب را به سمت پاسخ بکشید یا از کلیدهای ← ↓ → استفاده کنید. بعد از هر پاسخ زمان می‌ایستد تا نکتهٔ آن غذا را بخوانید؛ با «بعدی» ادامه دهید.</p>
  <p>هر پاسخ درست ۱۰ امتیاز دارد و پاسخ‌های درستِ پشت سر هم امتیاز بیشتری می‌آورند. معیار، همان معیار برچسب‌های رنگی تغذیه است.</p>
+ <p class="rights">© ۱۴۰۵ کافه هلکانو (<a href="https://www.healcono.com/" dir="ltr">www.healcono.com</a>). همهٔ حقوق محفوظ است. استفادهٔ شخصی و آموزشی با ذکر منبع آزاد است؛ کپی، بازنشر یا استفادهٔ تجاری فقط با اجازهٔ کتبی.</p>
 </div></dialog>
 <dialog id="dSrc" aria-labelledby="hSrc"><div class="dh"><h2 id="hSrc">جدول نمک و منابع</h2><button class="ib" type="button" data-close aria-label="بستن"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="db" id="srcBody"><div id="tblBody"></div><p></p><div class="src"><b>منابع</b><br>
    ۱. <a href="https://www.who.int/news-room/fact-sheets/detail/salt-reduction" target="_blank" rel="noopener">WHO. Sodium reduction, fact sheet (2026)</a><br>

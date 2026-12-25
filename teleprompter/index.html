@@ -49,6 +49,7 @@ body.auto #text span.c{background:none;box-shadow:none}
 #fadeT,#fadeB{position:absolute;inset-inline:0;pointer-events:none}
 #fadeT{top:0;height:14%;background:linear-gradient(var(--bg),transparent)}
 #fadeB{bottom:0;height:22%;background:linear-gradient(transparent,var(--bg))}
+.rights{grid-column:1/-1;justify-self:center;font-size:11px;color:inherit;opacity:.6;text-decoration:none}
 footer{background:var(--panel);border-top:1px solid var(--line);padding:8px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:14px}
 #heard{color:#b9bec5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;unicode-bidi:plaintext}
 #heard b{color:var(--acc);font-weight:600}
@@ -123,6 +124,7 @@ body:not(.auto) .auto-only,body.auto .voice-only{display:none!important}
   <span id="heard">آنچه شنیده می‌شود اینجا نمایش داده می‌شود</span>
   <span id="clock">00:00</span>
   <div id="bar"><i></i></div>
+  <a class="rights" href="https://www.healcono.com/">© کافه هلکانو · <bdi dir="ltr">www.healcono.com</bdi></a>
 </footer>
 
 <script src="../cups.js"></script>
